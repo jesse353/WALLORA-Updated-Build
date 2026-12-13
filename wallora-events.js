@@ -18,7 +18,7 @@
           <b>VERIFIED SOLANA EVENTS</b>
           <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Solana.com source"}</span>
         </div>
-        <p class="note" style="margin:7px 0 10px">Event links are collected from Solana's official events page. Dates appear only when the event listing publishes a verifiable date; otherwise open the organiser's page.</p>
+        <p class="note" style="margin:7px 0 10px">Event links are collected from Solana's official events page. Dates appear only when the event listing publishes a verifiable date; otherwise open the organiser's page. Times are shown in your device timezone.</p>
         <div class="seg" style="margin:0 0 12px;gap:6px;flex-wrap:wrap">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-event-filter="${c}" style="min-height:30px;padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
         ${visible.length?visible.map(e=>`
           <div class="evr" style="align-items:flex-start">
@@ -39,6 +39,14 @@
           <a class="chip" href="https://hackathons.solana.com/" target="_blank" rel="noopener noreferrer">Solana hackathons ↗</a>
         </div>
       </div>`;
+    const grid=document.querySelector(".cal .cg");
+    if(grid){
+      grid.querySelectorAll("[data-cal-day]").forEach(cell=>{cell.classList.remove("ev");cell.removeAttribute("title")});
+      const today=new Date();
+      const byDay=new Map();
+      events.forEach(event=>{if(!event.startAt)return;const d=new Date(event.startAt);if(d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()){const day=d.getDate();byDay.set(day,[...(byDay.get(day)||[]),event.title])}});
+      byDay.forEach((titles,day)=>{const cell=grid.querySelector("[data-cal-day=\""+day+"\"]");if(cell){cell.classList.add("ev");cell.title=titles.join(" · ")}});
+    }
   }
   async function refresh(force=false){
     if(busy)return;const cached=read(),root=document.getElementById("solana-events");if(!root)return;
