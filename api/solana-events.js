@@ -61,7 +61,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ success: false, error: "Method not allowed." });
   try {
     const response = await fetch(SOURCE, { headers: { "user-agent": "WALLORA-Solana-Pulse/1.0", "accept": "text/html" }, signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new Error("Solana's official events page is temporarily unavailable.");
+    if (!response.ok) throw new Error("Solana official events returned HTTP " + response.status + ".");
     const html = await response.text();
     const re = /<a\b[^>]*href=["'](https?:\/\/(?:lu\.ma|luma\.com)\/[^"'#?]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
     const seen = new Set(), candidates = [];
