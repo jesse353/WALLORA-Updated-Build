@@ -2613,7 +2613,10 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
 
 /* ---------- Boot ---------- */
 (async function boot(){
- try{await walletStandardBoot();S=load();setTheme(S.set.theme);S.tab='home';
+ try{
+  /* Wallet discovery is optional and must never hold the app's first render hostage. */
+  walletStandardBoot().catch(err=>console.warn('WALLORA wallet discovery skipped; app remains available',err));
+  S=load();setTheme(S.set.theme);S.tab='home';
   const bar=$('#bootbar');await paintAll(p=>bar.style.setProperty('--w',Math.round(p*100)+'%'));
   render();if(Object.keys(SCENE_ASSETS).length)loadSceneAssets();const b=$('#boot');b.style.opacity=0;setTimeout(()=>b.remove(),420);authInit();photoBoot();
   if(STORAGE_STATUS==='recovered') toast(STORAGE_ERROR);
