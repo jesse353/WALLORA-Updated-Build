@@ -489,6 +489,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <div id="layer"></div>
 <input type="file" id="fileIn" accept="image/png,image/jpeg,image/webp" class="sr" tabindex="-1" aria-hidden="true">
 <div id="toastbox" aria-live="polite"></div>
+<script src="./wallora-config.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -1790,7 +1791,7 @@ function gateHTML(){
   <form id="fsi" novalidate data-form="signin"><label class="lbl" for="siE">Email</label><div class="txt"><input id="siE" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
   <label class="lbl" for="siP">Password</label><div class="txt"><input id="siP" type="password" autocomplete="current-password" placeholder="Your password">${eye('siP')}</div>
   <p class="errm" id="gerr" role="alert" ${GMSG?'':'hidden'}>${esc(GMSG)}</p><button class="btn p" type="submit" style="width:100%;margin-top:12px">Sign In</button></form><button class="glink" data-a="gview" data-id="forgot" style="margin-top:10px">Forgot password?</button>${gAlt()}${protoNote}</div>`;
- if(GV==='forgot')return `<div class="gin"><button class="glink" data-a="gview" data-id="signin" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Forgot password','Password recovery needs an email service.')}
+ if(GV==='forgot'&&!(SB.on||FB.on))return `<div class="gin"><button class="glink" data-a="gview" data-id="signin" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Forgot password','Password recovery needs an email service.')}
   <label class="lbl" for="fgE">Email</label><div class="txt"><input id="fgE" type="email" placeholder="you@example.com"></div><p class="errm" id="gerr" hidden></p><button class="btn p" data-a="gforgot" style="width:100%;margin-top:12px">Show recovery options</button>
   <div class="msg" style="margin-top:14px">No email can be sent from this prototype, so nothing is "sent". Real recovery arrives with a secure provider. For now you can create a new local account, or erase local accounts on this device.</div><button class="btn g" data-a="gerase" style="width:100%;color:var(--bad)" data-armed="">${ic('trash',17)}<span>Erase local accounts on this device</span></button></div>`;
  if(GV==='claim'){const n=legacyState()||{};return `<div class="gin">${gHead('Data already on this device',`This device holds WALLORA data from before accounts (${(n.saved||[]).length} saved wallpapers, ${(n.designs||[]).length} creations). It stays as guest data and is not shared with new accounts.`)}<div class="gacts"><button class="btn p" data-a="gclaim" data-id="no">Start fresh</button><button class="btn g" data-a="gclaim" data-id="yes">Copy it to this account</button></div><p class="foot">Copying makes a separate copy. The guest data is left untouched, and only one account on this device can copy it.</p></div>`}
