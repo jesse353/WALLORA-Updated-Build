@@ -1470,11 +1470,40 @@ async function hashPw(pw,salt){if(!(window.crypto&&crypto.subtle))throw new Erro
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256)))}
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const pwProblem=p=>p.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(p)||!/\d/.test(p)?'Use letters and at least one number.':'';
-async function walletStandardBoot(){if(window.WALLORA_WALLETS&&typeof window.WALLORA_WALLETS.get==='function')return window.WALLORA_WALLETS;try{const mod=await import('https://esm.sh/@wallet-standard/app@1.1.0?bundle');if(mod&&typeof mod.getWallets==='function'){window.WALLORA_WALLETS=mod.getWallets();return window.WALLORA_WALLETS}}catch(e){console.warn('WALLORA Wallet Standard discovery unavailable',e)}return null}
+async function walletStandardBoot(){
+ if(window.WALLORA_WALLETS&&typeof window.WALLORA_WALLETS.get==='function')return window.WALLORA_WALLETS;
+ try{
+  /* Keep Wallet Standard on its shared ESM dependency graph so mobile adapters
+     register into the same global registry used by getWallets(). */
+  const mod=await import('https://esm.sh/@wallet-standard/app@1.1.0');
+  if(!mod||typeof mod.getWallets!=='function')throw new Error('Wallet Standard registry unavailable');
+  window.WALLORA_WALLETS=mod.getWallets();
+  /* Official Solana Mobile Wallet Adapter. On supported Android browsers and
+     Solana Mobile shells this registers compatible on-device wallets (including
+     Jupiter Mobile) in the same Wallet Standard registry. It is optional:
+     injected/desktop wallets must still work if MWA is unavailable. */
+  if(!window.WALLORA_MWA_REGISTERED){
+   try{
+    const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile');
+    if(typeof mwa.registerMwa==='function'){
+     mwa.registerMwa({
+      appIdentity:{name:'WALLORA',uri:location.origin,icon:new URL('/favicon.ico',location.origin).href},
+      authorizationCache:typeof mwa.createDefaultAuthorizationCache==='function'?mwa.createDefaultAuthorizationCache():undefined,
+      chains:['solana:mainnet'],
+      chainSelector:typeof mwa.createDefaultChainSelector==='function'?mwa.createDefaultChainSelector():undefined,
+      onWalletNotFound:typeof mwa.createDefaultWalletNotFoundHandler==='function'?mwa.createDefaultWalletNotFoundHandler():()=>{}
+     });
+     window.WALLORA_MWA_REGISTERED=true;
+    }
+   }catch(e){console.warn('WALLORA Mobile Wallet Adapter unavailable in this browser context',e)}
+  }
+  return window.WALLORA_WALLETS;
+ }catch(e){console.warn('WALLORA Wallet Standard discovery unavailable',e);return null}
+}
 function walletOptions(){
  const out=[],seen=new Set();
  const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
- [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{
+ [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Jupiter',window.jupiter&&(window.jupiter.solana||window.jupiter)],['Coinbase',window.coinbaseSolana],['Trust Wallet',window.trustwallet&&window.trustwallet.solana],['Brave Wallet',window.braveSolana],['OKX',window.okxwallet&&window.okxwallet.solana],['Bitget',window.bitkeep&&window.bitkeep.solana],['Backpack',window.xnft&&window.xnft.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{
   if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()},'injected',async message=>{
    if(typeof p.signMessage!=='function')throw new Error('This wallet does not support message signing');
    const r=await p.signMessage(new TextEncoder().encode(message),'utf8');
@@ -1963,7 +1992,7 @@ Object.assign(act,{
  gguest:()=>{store.del(SBKEY);store.del(FBKEY);AUTH.session={guest:true,ts:Date.now()};const r=authSave();if(!r.ok)toast(failText(r));if(NS!=='guest'){location.reload();return}hideGate()},
  gwallet:()=>{const opts=walletOptions();sheet(`<h3>Sign in with Solana</h3><p class="sub">Verify your wallet and use it as your WALLORA account.</p>
  <div class="msg"><b>Secure wallet sign-in</b><br><span style="color:var(--mute);font-size:13px">WALLORA asks your wallet to sign a one-time message. It is not a transaction, costs no SOL and cannot move funds. Your seed phrase and private key are never requested.</span></div>
- ${!FB.on?'<div class="msg">Firebase is not configured for wallet sign-in on this deployment yet.</div>':!opts.length?'<div class="msg">No compatible wallet detected. Open WALLORA inside Phantom, Solflare or Backpack, or use a supported Seeker wallet browser.</div>':`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wauth" data-wallet="${i}" ${typeof x.signMessage!=='function'?'disabled':''}>Sign in with ${esc(x.name)} ${typeof x.signMessage!=='function'?'· message signing unavailable':''}</button>`).join('')}</div>`}
+ ${!FB.on?'<div class="msg">Firebase is not configured for wallet sign-in on this deployment yet.</div>':!opts.length?'<div class="msg">No compatible Solana wallet was detected. Open WALLORA in your wallet's browser, or use a browser that supports Solana Wallet Standard / Mobile Wallet Adapter.</div>':`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wauth" data-wallet="${i}" ${typeof x.signMessage!=='function'?'disabled':''}>Sign in with ${esc(x.name)} ${typeof x.signMessage!=='function'?'· message signing unavailable':''}</button>`).join('')}</div>`}
  <p class="note">A wallet account is separate from an email/Google account unless you explicitly link them later.</p>
  <div class="acts"><button class="btn g" data-a="gback" style="grid-column:1/-1">Back</button></div>`)},
  wauth:el=>walletAuthStart(el),
