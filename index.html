@@ -1650,7 +1650,7 @@ async function fbLoad(){
  try{return await FB.loading}catch(e){FB.loading=null;FB.sdkFail=true;throw e}}
 async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.persistenceReady=true;
   try{let localOK=false;try{const k='wallora.storage.probe';localStorage.setItem(k,'1');localOK=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch(e){}
-   try{await sdk.setPersistence(FB.auth,localOK?sdk.browserLocalPersistence:sdk.browserSessionPersistence)}catch(e){try{await sdk.setPersistence(FB.auth,sdk.inMemoryPersistence);FB.msg='This browser only allows a temporary sign-in session. Keep this tab open.'}catch(x){FB.persistenceReady=false;throw x}}
+   try{await sdk.setPersistence(FB.auth,localOK?sdk.browserLocalPersistence:sdk.browserSessionPersistence)}catch(e){try{await sdk.setPersistence(FB.auth,sdk.inMemoryPersistence);FB.memoryOnly=true;FB.msg='This browser only allows a temporary sign-in session. Keep this tab open.'}catch(x){FB.persistenceReady=false;throw x}}
   }catch(e){FB.persistenceReady=false;throw e}}
  if(!FB.listening){FB.listening=true;
   try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user)FB.msg='Signed in with Google'}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
@@ -1659,10 +1659,14 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
 function fbOnAuth(u){
  if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;const hintWrite=fbSetHint(u);
   if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){
-    /* If both localStorage and sessionStorage are blocked, keep the authenticated
-       Firebase user in memory for this tab. Start clean to prevent guest data leaking. */
-    if(!hintWrite||!hintWrite.ok||hintWrite.sessionOnly){FB.memoryOnly=true;S=blankState();S.acct=uid;S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);STORAGE_STATUS='unavailable';STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.'}
-    else{store.del(FBKEY);showGate('signin');gerr('This browser is blocking storage. Enable site storage for WALLORA, then try signing in again.');return}
+    /* The Firebase user is already authenticated by Firebase. A browser may
+       partition or block WALLORA's UID hint even when Firebase auth succeeds.
+       Never reject that verified session: isolate it in memory for this tab. */
+    FB.memoryOnly=true;S=blankState();S.acct=uid;
+    S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);
+    STORAGE_STATUS='unavailable';
+    STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';
+    FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.';
    }else{location.reload();return}}
   AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
   const first=FB.entered!==uid;FB.entered=uid;
