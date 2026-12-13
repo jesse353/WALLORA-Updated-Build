@@ -1468,7 +1468,22 @@ async function hashPw(pw,salt){if(!(window.crypto&&crypto.subtle))throw new Erro
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256)))}
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const pwProblem=p=>p.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(p)||!/\d/.test(p)?'Use letters and at least one number.':'';
-function walletProvider(){const p=(window.phantom&&window.phantom.solana)||window.solana||null;return p&&typeof p.connect==='function'?p:null}
+function walletProvider(){
+ const candidates=[
+  window.phantom&&window.phantom.solana,
+  window.solflare,
+  window.backpack&&window.backpack.solana,
+  window.solana
+ ];
+ return candidates.find(p=>p&&typeof p.connect==='function')||null;
+}
+function walletProviderName(p){
+ if(!p)return '';
+ if(window.phantom&&p===window.phantom.solana)return 'Phantom';
+ if(window.solflare&&p===window.solflare)return 'Solflare';
+ if(window.backpack&&p===window.backpack.solana)return 'Backpack';
+ return 'Solana wallet';
+}
 const shortAddr=a=>a.slice(0,4)+'…'+a.slice(-4);
 /* ===== Supabase authentication (REST, no extra library) =====
    Fill in the two values below (or define window.WALLORA_CONFIG before this script).
@@ -2401,7 +2416,7 @@ function sheetConnect(){const p=walletProvider(),w=S.wallet,pr=S.wpriv||{show:fa
   :CONNST==='busy'?`<div class="msg"><b>Waiting for your wallet…</b><br><span style="color:var(--mute);font-size:13px">Approve or reject the request in your wallet. Nothing is signed and no funds can move.</span></div>`
   :CONNST==='rejected'?`<div class="msg" style="border-color:var(--bad)"><b>Connection declined</b><br><span style="color:var(--mute);font-size:13px">You rejected the request in your wallet. Nothing was shared. You can try again or continue without a wallet.</span></div>`
   :CONNST==='error'?`<div class="msg" style="border-color:var(--bad)"><b>Could not connect</b><br><span style="color:var(--mute);font-size:13px">Your wallet returned an error. Make sure it is unlocked, then try again.</span></div>`
-  :!p?`<div class="msg"><b>No supported wallet found</b><br><span style="color:var(--mute);font-size:13px">This browser has no Solana wallet that WALLORA can talk to. Wallets that add a Solana provider to the page (for example the Phantom browser extension) can connect here. Mobile wallet support for Seeker comes with the Android build (V1.4).</span></div>`
+  :!p?`<div class="msg"><b>No supported wallet found</b><br><span style="color:var(--mute);font-size:13px">This browser has no Solana wallet that WALLORA can talk to. Wallets that add a Solana provider to the page (for example the Phantom browser extension) can connect here. For mobile, open WALLORA inside your wallet's in-app browser when it exposes a Solana provider. Native Seeker Mobile Wallet Adapter support is a separate Android integration and is not enabled in this website build yet.</span></div>`
   :`<div class="msg"><b>Wallet detected</b><br><span style="color:var(--mute);font-size:13px">Connecting only asks your wallet to share its public address.</span></div>`;
  sheet(`<h3>WALLORA Connect</h3><p class="sub">Optional. Everything ordinary in WALLORA works without a wallet.</p>${st}
  <div class="msg"><b>Why you might connect</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Show a wallet identity on your profile (you control visibility).</li><li>Later: unlock collections that need a verified digital collectible. <b style="color:var(--fg)">Not active yet.</b></li><li>Later: link creator releases to verifiable records. <b style="color:var(--fg)">Not active yet.</b></li></ul></div>
@@ -2409,7 +2424,7 @@ function sheetConnect(){const p=walletProvider(),w=S.wallet,pr=S.wpriv||{show:fa
  <div class="li"><span class="tx"><b>Show my address on my public profile</b><small>Off by default. Applies once public profiles exist.</small></span>${togBtn(pr.show,'data-a="wpriv"','Show address on public profile')}</div>
  <div class="msg"><b>Collectibles showcase</b><br><span style="color:var(--mute);font-size:13px">Nothing is shown here. Ownership verification is not built, and WALLORA will never display unverified collectibles as owned.</span></div>
  <div class="acts">${w?`<button class="btn g" data-a="wdisc">Disconnect</button>`:`<button class="btn p" data-a="wgo" ${CONNST==='busy'?'disabled':''}>${ic('pin',17)}Connect wallet</button>`}<button class="btn g" data-a="close">Continue without connecting</button></div>
- <p class="note">Supported now: wallets that expose a Solana provider in this browser. To disconnect, use the button above and also revoke access inside your wallet app.</p>`)}
+ <p class="note">Supported now: injected Solana providers such as Phantom, Solflare and Backpack when available in this browser. WALLORA only requests the public address. Native Seeker Mobile Wallet Adapter is not yet integrated. To disconnect, use the button above and also revoke access inside your wallet app.</p>`)}
 Object.assign(act,{connect:()=>{CONNST='idle';sheetConnect()},wconn:()=>{CONNST='idle';sheetConnect()},
  wgo:async()=>{const p=walletProvider();if(!p){CONNST='idle';sheetConnect();return}CONNST='busy';sheetConnect();try{const r=await p.connect(),addr=String((r&&r.publicKey)||p.publicKey||'');if(!addr)throw new Error('no key');S.wallet={addr,ts:Date.now(),verified:false};CONNST='ok';persist('Wallet linked (address only, not verified)')}catch(e){CONNST=(e&&(e.code===4001||/reject|denied|cancel|declin/i.test(e.message||'')))?'rejected':'error'}sheetConnect()},
  wdisc:async()=>{try{const p=walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;CONNST='idle';persist('Wallet disconnected');sheetConnect()},
