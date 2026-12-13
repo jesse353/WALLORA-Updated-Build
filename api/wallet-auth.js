@@ -107,6 +107,22 @@ module.exports = async function handler(req, res) {
   const docId = crypto.createHash("sha256").update(address + ":" + String(body.nonce || "")).digest("hex");
 
   if (action === "nonce") {
+    const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+    const bucket = Math.floor(now / 600000);
+    const limitRef = db.collection("walloraWalletAuthLimits").doc(
+      crypto.createHash("sha256").update(ip + ":" + bucket).digest("hex")
+    );
+    try {
+      await db.runTransaction(async tx => {
+        const snap = await tx.get(limitRef);
+        const count = snap.exists ? Number(snap.data().count || 0) : 0;
+        if (count >= 12) throw new Error("RATE_LIMITED");
+        tx.set(limitRef, { count: count + 1, bucket, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
+      });
+    } catch (error) {
+      if (error && error.message === "RATE_LIMITED") return json(res, 429, { error: "Too many wallet sign-in attempts. Wait a few minutes and try again." });
+      return json(res, 503, { error: "Could not start wallet sign-in. Please try again." });
+    }
     const nonce = crypto.randomBytes(24).toString("base64url");
     const issuedAt = new Date(now).toISOString();
     const expiresAt = new Date(now + NONCE_TTL_MS).toISOString();
