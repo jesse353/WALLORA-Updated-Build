@@ -1,89 +1,82 @@
-// Public, read-only event discovery from Solana's official events listing.
-// Dates are included only when the linked event page exposes a machine-readable start date.
-const SOURCE = "https://solana.com/events";
-const READER = "https://r.jina.ai/http://lu.ma/solana?period=upcoming";
-const ALLOWED = /^https?:\/\/(?:lu\.ma|luma\.com)\//i;
+// Public Solana Foundation events calendar via Luma's public calendar feed.
+// No Luma API key is required for this public read-only calendar endpoint.
+const CALENDAR_ID = "cal-J8WZ4jDbwzD9TWi";
+const CALENDAR_URL = "https://luma.com/calendar/" + CALENDAR_ID;
+const FEED_URL = "https://api.lu.ma/calendar/get-items?calendar_api_id=" + CALENDAR_ID + "&period=future&pagination_limit=50";
 
-function decode(s) {
-  return String(s || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
-}
-function clean(s) {
-  return decode(String(s || "").replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " "))
-    .replace(/\s+/g, " ").trim();
-}
-function category(title) {
-  const t = title.toLowerCase();
-  if (/hackathon|hacker house|buildathon/.test(t)) return "Hackathon";
-  if (/governance|vote|validator|network upgrade|mainnet|testnet|release/.test(t)) return "Network";
-  if (/conference|summit|breakpoint|accelerate/.test(t)) return "Conference";
-  if (/workshop|bootcamp|demo day/.test(t)) return "Workshop";
+function category(event) {
+  const labels = (event.tags || []).map(t => typeof t === "string" ? t : t.name || "").join(" ").toLowerCase();
+  const title = String(event.name || "").toLowerCase();
+  const all = labels + " " + title;
+  if (/hackathon|hacker house|buildathon/.test(all)) return "Hackathon";
+  if (/governance|vote|validator|network upgrade|mainnet|testnet|release/.test(all)) return "Network";
+  if (/conference|summit|breakpoint|accelerate/.test(all)) return "Conference";
+  if (/workshop|bootcamp|demo day/.test(all)) return "Workshop";
   return "Community";
 }
-function parseDate(html) {
-  const scripts = html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
-  for (const tag of scripts) {
-    const raw = tag.replace(/^.*?>|<\/script>$/gis, "");
-    try {
-      const parsed = JSON.parse(raw);
-      const stack = Array.isArray(parsed) ? [...parsed] : [parsed];
-      while (stack.length) {
-        const obj = stack.pop();
-        if (!obj || typeof obj !== "object") continue;
-        if (Array.isArray(obj)) { stack.push(...obj); continue; }
-        if (obj.startDate) {
-          const d = new Date(obj.startDate);
-          if (!Number.isNaN(d.getTime())) return { startAt: d.toISOString(), endAt: obj.endDate ? new Date(obj.endDate).toISOString() : null, place: obj.location?.name || obj.location?.address?.addressLocality || "" };
-        }
-        stack.push(...Object.values(obj));
-      }
-    } catch (_) {}
-  }
-  const m = html.match(/"(?:startAt|start_at|startDate)"\s*:\s*"([^"]+)"/i);
-  if (m) {
-    const d = new Date(m[1]);
-    if (!Number.isNaN(d.getTime())) return { startAt: d.toISOString(), endAt: null, place: "" };
-  }
-  return { startAt: null, endAt: null, place: "" };
+function validDate(value) {
+  if (!value) return null;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
-async function getDetails(url) {
-  try {
-    const res = await fetch(url, { headers: { "user-agent": "WALLORA-Solana-Pulse/1.0", "accept": "text/html" }, signal: AbortSignal.timeout(4500) });
-    if (!res.ok) return { startAt: null, endAt: null, place: "" };
-    const html = await res.text();
-    return parseDate(html);
-  } catch (_) { return { startAt: null, endAt: null, place: "" }; }
+function eventUrl(event) {
+  if (event.url && /^https:\/\/(?:lu\.ma|luma\.com)\//i.test(event.url)) return event.url;
+  const slug = event.url_slug || event.slug;
+  if (slug && /^[a-z0-9-]+$/i.test(slug)) return "https://luma.com/" + slug;
+  return CALENDAR_URL;
 }
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "s-maxage=900, stale-while-revalidate=3600");
+  res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1800");
   res.setHeader("Access-Control-Allow-Origin", "*");
   if (req.method !== "GET") return res.status(405).json({ success: false, error: "Method not allowed." });
   try {
-    const response = await fetch(READER, { headers: { "accept": "text/plain", "x-return-format": "markdown" }, signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error("Official Solana event reader returned HTTP " + response.status + ".");
-    const html = await response.text();
-    const re = /\[([^\]]+)\]\((https?:\/\/(?:lu\.ma|luma\.com)\/[^)\s]+)\)/gi;
-    const seen = new Set(), candidates = [];
-    let m;
-    while ((m = re.exec(html)) && candidates.length < 30) {
-      const url = m[2].replace(/&amp;/g, "&").replace(/\/$/, "");
-      const title = clean(m[1]);
-      const path = new URL(url).pathname.replace(/^\\/+|\\/+$/g, "").toLowerCase();
-      if (!ALLOWED.test(url) || !path || /^(discover|signin|solana|create|pricing|help|about|calendar)$/.test(path) || !title || title.length < 5 || /^(details|follow on luma|submit event on luma calendar|see past events|discover events|skip to content|sign in)$/i.test(title)) continue;
-      if (seen.has(url)) continue;
-      seen.add(url);
-      candidates.push({ title: title.replace(/\s+(?:London|Online|Toronto|Montreal|Vancouver|Singapore|Mumbai|Accra|Seoul|Serbia|Canada|India)$/i, "").trim() || title, url });
-    }
-    const events = await Promise.all(candidates.slice(0, 12).map(async (e) => ({
-      ...e, source: "Solana Foundation Luma calendar", category: category(e.title), ...(await getDetails(e.url))
-    })));
+    const response = await fetch(FEED_URL, {
+      headers: {
+        "accept": "application/json",
+        "origin": "https://luma.com",
+        "referer": CALENDAR_URL,
+        "user-agent": "Mozilla/5.0 WALLORA-Solana-Pulse/1.0"
+      },
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!response.ok) throw new Error("Luma public calendar returned HTTP " + response.status + ".");
+    const payload = await response.json();
+    const entries = payload.entries || payload.data?.entries || payload.result?.entries || [];
+    if (!Array.isArray(entries)) throw new Error("Luma returned an unexpected calendar response.");
     const now = Date.now();
-    const upcoming = events.filter(e => !e.startAt || new Date(e.startAt).getTime() >= now - 86400000)
+    const events = entries.map(entry => {
+      const event = entry.event || entry;
+      const startAt = validDate(event.start_at || entry.start_at || event.startAt);
+      const endAt = validDate(event.end_at || entry.end_at || event.endAt);
+      const location = event.geo_address_info || event.location || {};
+      const place = location.city_state || location.city || location.full_address || location.address || (event.location_type === "online" ? "Online" : "");
+      const title = String(event.name || entry.name || "").trim();
+      if (!title) return null;
+      return {
+        id: event.api_id || entry.api_id || null,
+        title,
+        category: category({ ...event, tags: entry.tags || event.tags || [] }),
+        startAt,
+        endAt,
+        place,
+        url: eventUrl(event),
+        source: "Solana Foundation · Luma",
+        sourceUrl: CALENDAR_URL
+      };
+    }).filter(e => e && (!e.startAt || new Date(e.startAt).getTime() >= now - 86400000))
       .sort((a,b) => (a.startAt ? new Date(a.startAt).getTime() : Number.MAX_SAFE_INTEGER) - (b.startAt ? new Date(b.startAt).getTime() : Number.MAX_SAFE_INTEGER));
-    return res.status(200).json({ success: true, source: SOURCE, checkedAt: new Date().toISOString(), events: upcoming });
+    return res.status(200).json({
+      success: true,
+      source: CALENDAR_URL,
+      checkedAt: new Date().toISOString(),
+      count: events.length,
+      events
+    });
   } catch (error) {
-    return res.status(502).json({ success: false, error: error.message || "Unable to load official Solana events.", source: SOURCE });
+    return res.status(502).json({
+      success: false,
+      error: error.message || "Unable to load the Solana Foundation event calendar.",
+      source: CALENDAR_URL
+    });
   }
 };
