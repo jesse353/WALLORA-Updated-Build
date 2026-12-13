@@ -1661,7 +1661,7 @@ function fbOnAuth(u){
   if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){
     /* If both localStorage and sessionStorage are blocked, keep the authenticated
        Firebase user in memory for this tab. Start clean to prevent guest data leaking. */
-    if(NS==='guest'&&(!hintWrite||!hintWrite.ok)){FB.memoryOnly=true;S=blankState();S.acct=uid;S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);STORAGE_STATUS='unavailable';STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.'}
+    if(!hintWrite||!hintWrite.ok||hintWrite.sessionOnly){FB.memoryOnly=true;S=blankState();S.acct=uid;S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);STORAGE_STATUS='unavailable';STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.'}
     else{store.del(FBKEY);showGate('signin');gerr('This browser is blocking storage. Enable site storage for WALLORA, then try signing in again.');return}
    }else{location.reload();return}}
   AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
