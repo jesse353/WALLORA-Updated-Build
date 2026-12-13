@@ -1346,7 +1346,7 @@ function sheetSubmit(){if(!S.designs.length){sheet(`<h3>Submit a design</h3><div
 /* ----- explore shell ----- */
 const xtabs=()=>`<div class="chips xt" role="tablist">${XTABS.map(([k,n,i])=>`<button class="chip ${S.xtab===k?'on':''}" role="tab" aria-selected="${S.xtab===k}" data-a="xt" data-t="${k}">${ic(i,16)}${n}</button>`).join('')}</div>`;
 function rExplore(){return hdr('Explore','Discover visual worlds for your screen.')+xtabs()+({discover:xDiscover,heroes:xHeroes,pulse:xPulse,drops:xDrops,community:xCommunity,universe:xUniverse}[S.xtab]||xDiscover)()}
-function homeExtras(){return `<div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Calendar wallpaper concepts. Sample data only.','See concepts','data-a="xt" data-t="pulse"')}`}
+function homeExtras(){return `<div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}`}
 
 /* ----- details inside the full-screen preview ----- */
 function wMeta(it){const c=CR[it.cr];
