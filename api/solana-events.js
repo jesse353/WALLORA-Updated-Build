@@ -20,9 +20,9 @@ function validDate(value) {
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 }
 function eventUrl(event) {
-  if (event.url && /^https:\/\/(?:lu\.ma|luma\.com)\//i.test(event.url)) return event.url;
-  const slug = event.url_slug || event.slug;
-  if (slug && /^[a-z0-9-]+$/i.test(slug)) return "https://luma.com/" + slug;
+  const raw = event.url || event.url_slug || event.slug;
+  if (raw && /^https:\/\/(?:lu\.ma|luma\.com)\//i.test(raw)) return raw;
+  if (raw && /^[a-z0-9-]+$/i.test(raw)) return "https://lu.ma/" + raw;
   return CALENDAR_URL;
 }
 module.exports = async function handler(req, res) {
