@@ -491,6 +491,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <div id="toastbox" aria-live="polite"></div>
 <script src="./wallora-config.js"></script>
 <script src="./wallora-market.js"></script>
+<script src="./wallora-events.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -921,8 +922,8 @@ const allCols=()=>FEAT.concat(HCOLS,PCOLS);const findCol=id=>allCols().find(x=>x
 const XTABS=[['discover','Discover','compass'],['heroes','Heroes','bolt'],['pulse','Pulse','radio'],['drops','Drops','cal'],['community','Community','users'],['universe','Universe','crown']];
 /* sample community pieces (demo): each points at a library wallpaper so it can be previewed */
 const COMM=[{id:'m1',w:'h_vanta',n:'Rain on the Roof',by:'vex',v:412},{id:'m2',w:'sakura',n:'After the Bloom',by:'kuro',v:366},{id:'m3',w:'h_solstice',n:'Orbit Study',by:'rook',v:331},{id:'m4',w:'p_orange',n:'Ember Month',by:'pulselab',v:297},{id:'m5',w:'arena',n:'Run Mode',by:'neo',v:268},{id:'m6',w:'peaks',n:'Last Stripe',by:'astra',v:244},{id:'m7',w:'h_meridian',n:'Issue One',by:'lumen',v:219},{id:'m8',w:'luxe',n:'Gold Vein',by:'kuro',v:188}];
-/* pulse sample events: SAMPLE ONLY. Dates are relative to today so they are never mistaken for real schedules. */
-const PULSE_SAMPLE=[{d:3,t:'Sample hackathon deadline',k:'Developer',s:'Sample'},{d:9,t:'Sample community meetup',k:'Community',s:'Sample'},{d:16,t:'Sample governance vote closes',k:'Governance',s:'Sample'},{d:22,t:'Sample token unlock (estimated)',k:'Token',s:'Estimated'}];
+/* Event dates are loaded from the official Solana events feed; never invent calendar entries. */
+const PULSE_SAMPLE=[];
 const AVS=['radial-gradient(circle at 30% 25%,#f6b765,#9b3f2a 70%)','radial-gradient(circle at 30% 25%,#9be0e0,#1a4a58 70%)','radial-gradient(circle at 30% 25%,#e0b0ff,#4a2a7a 70%)','radial-gradient(circle at 30% 25%,#b8f0b0,#1f5a34 70%)','radial-gradient(circle at 30% 25%,#f0c0c8,#7a2a40 70%)'];
 const THEMES=[['dark','Signature Dark','Amber on near-black. The WALLORA default.',['#0b0907','#f2a24d','#f6eadc']],['amoled','Deep Black','True black for OLED screens.',['#000','#f2a24d','#f6eadc']],['midnight','Midnight','Cool blue-violet night.',['#070b16','#7fa4ff','#e6ecff']],['orange','Dark Orange','Hot orange on dark brown.',['#140803','#ff7a2a','#ffe6d0']],['light','Minimal Light','Clean light with a burnt-orange accent.',['#f6f2ec','#c4601a','#1d1510']],['warm','Warm Neutral','Soft sand and umber.',['#e9dcc8','#a8501f','#2a1c10']]];
 Object.assign(catIc,{Dark:'moon',Minimal:'layers',Art:'palette',Living:'play',Cinematic:'image',Luxury:'crown',Gaming:'bolt',Superheroes:'bolt',Blockchain:'radio'});
@@ -1091,7 +1092,7 @@ const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Cr
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
 function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
-function after(){v13After();window.WALLORA_MARKET?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
+function after(){v13After();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
 function sync(){render();if(V)vPanelRender()}
 let tt;function toast(m){const b=$('#toastbox');b.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{b.innerHTML=''},2800)}
@@ -1313,16 +1314,16 @@ function calMonth(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),first=ne
  return `<div class="cg">${h}</div>`}
 const pHead=()=>new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});
 function sampleEvents(adv){return PULSE_SAMPLE.filter(e=>adv||e.s==='Sample').slice(0,adv?4:2).map(e=>{const d=new Date();d.setDate(d.getDate()+e.d);return `<div class="evr"><span class="evd">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span style="min-width:0;flex:1"><b>${esc(e.t)}</b><small>${esc(e.k)} · in ${e.d} days</small></span><span class="chip" style="min-height:24px;padding:2px 8px;font-size:11px;cursor:default;${e.s==='Estimated'?'border-style:dashed':''}">${e.s}</span></div>`}).join('')}
-function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 16px var(--disp)">${pHead()}</b><small style="opacity:.75;font-size:10.5px;letter-spacing:.08em">SAMPLE EVENTS</small></div>${calMonth()}</div>`}
+function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 16px var(--disp)">${pHead()}</b><small style="opacity:.75;font-size:10.5px;letter-spacing:.08em">WALLORA CALENDAR</small></div>${calMonth()}</div>`}
 function xPulse(){const adv=S.pm==='advanced';
- return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Market snapshots and calendar wallpapers, starting with Solana.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · sample events</span></div></div>
+ return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Live Solana market data, ecosystem events and calendar wallpapers.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · official event listings</span></div></div>
  <div id="cg-market" aria-live="polite"><div class="msg" style="margin-top:14px">Connecting to CoinGecko…</div></div>
- <div class="msg" style="margin-top:12px"><b>Market data</b><br><span style="color:var(--mute);font-size:13px">SOL market prices and the 7-day chart are fetched from CoinGecko and refreshed every five minutes. Calendar events below remain <b>sample entries</b> until a verified event feed is connected.</span></div>
- <div class="sech"><h2 class="sec">Calendar Preview</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
- <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 (preview)':'Simple calendar'}</small></h4>${calMonth()}<div style="margin-top:10px">${sampleEvents(adv)}</div>${adv?'<p class="note">Estimated dates are shown dashed and are never presented as confirmed. Calendar events are not market signals or financial advice.</p>':''}</div>
+ <div class="sech"><h2 class="sec">Calendar</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
+ <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 calendar':'Monthly date grid'}</small></h4>${calMonth()}<p class="note" style="margin-bottom:0">The date grid is local to your device. Event dates below are sourced separately and are not guessed or treated as market signals.</p></div>
+ <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading verified Solana event listings…</div></div>
  <div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div>
  <div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}
- <div class="sech"><h2 class="sec">What comes next</h2></div>${[['Calendar creation studio','Layouts, fonts, positions and colours'],['Verified Solana events','From official sources, with last-verified dates'],['Advanced Web3 mode','Selected milestones with confirmed vs estimated labels'],['Native live calendar','Needs the Android build to update on the home screen']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
+ <div class="sech"><h2 class="sec">Coming next</h2></div>${[['Event reminders','Save an event and get notified before it starts'],['Personal calendar sync','Add confirmed events to your phone calendar'],['Native live calendar','Automatic home-screen refresh in the Android build']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
 
 /* ----- community showcase (prototype content) ----- */
 function xCommunity(){const mine=S.subs;const vb=(id,n)=>`<button class="chip ${S.votes[id]?'on':''}" data-a="cvote" data-id="${id}" aria-pressed="${!!S.votes[id]}" style="min-height:32px;padding:5px 10px">${ic('heart',14)}${n+(S.votes[id]?1:0)}</button>`;
