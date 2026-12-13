@@ -492,6 +492,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <script src="./wallora-config.js"></script>
 <script src="./wallora-market.js"></script>
 <script src="./wallora-events.js"></script>
+<script type="module" src="./wallora-wallets.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -1468,22 +1469,17 @@ async function hashPw(pw,salt){if(!(window.crypto&&crypto.subtle))throw new Erro
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256)))}
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const pwProblem=p=>p.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(p)||!/\d/.test(p)?'Use letters and at least one number.':'';
-function walletProvider(){
- const candidates=[
-  window.phantom&&window.phantom.solana,
-  window.solflare,
-  window.backpack&&window.backpack.solana,
-  window.solana
- ];
- return candidates.find(p=>p&&typeof p.connect==='function')||null;
+function walletOptions(){
+ const out=[],seen=new Set();
+ const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
+ [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()},'injected',async message=>{if(typeof p.signMessage!=='function')throw new Error('This wallet does not support message signing.');const r=await p.signMessage(new TextEncoder().encode(message),'utf8');const sig=r&&r.signature?r.signature:r;return btoa(String.fromCharCode(...new Uint8Array(sig)))})});
+ const standard=window.WALLORA_WALLETS&&window.WALLORA_WALLETS.list?window.WALLORA_WALLETS.list():[];
+ standard.forEach(w=>{const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;let account=null;add(w.name,async()=>{const r=await f.connect();account=r&&r.accounts&&r.accounts[0];return account&&account.address?String(account.address):''},async()=>{const d=w.features&&w.features['standard:disconnect'];if(d&&typeof d.disconnect==='function')await d.disconnect()},/mobile wallet adapter/i.test(w.name)?'mwa':'standard',async message=>{const sf=w.features&&w.features['solana:signMessage'];if(!sf||typeof sf.signMessage!=='function'||!account)throw new Error('This wallet does not support message signing.');const r=await sf.signMessage({account,message:new TextEncoder().encode(message)});const first=Array.isArray(r)?r[0]:r;const sig=first&&first.signature;if(!sig)throw new Error('The wallet did not return a signature.');return btoa(String.fromCharCode(...new Uint8Array(sig)))})});
+ return out;
 }
-function walletProviderName(p){
- if(!p)return '';
- if(window.phantom&&p===window.phantom.solana)return 'Phantom';
- if(window.solflare&&p===window.solflare)return 'Solflare';
- if(window.backpack&&p===window.backpack.solana)return 'Backpack';
- return 'Solana wallet';
-}
+function walletProvider(){return walletOptions()[0]||null}
+function walletProviderName(p){return p&&p.name||''}
+function walletBrowseLinks(){const site=encodeURIComponent(location.href),ref=encodeURIComponent(location.origin);return [['Phantom','https://phantom.app/ul/browse/'+site+'?ref='+ref],['Solflare','https://solflare.com/ul/v1/browse/'+site+'?ref='+ref],['Backpack','https://backpack.app/ul/browse/'+site+'?ref='+ref]]}
 const shortAddr=a=>a.slice(0,4)+'…'+a.slice(-4);
 /* ===== Supabase authentication (REST, no extra library) =====
    Fill in the two values below (or define window.WALLORA_CONFIG before this script).
@@ -1791,6 +1787,9 @@ save=function(){const r=_saveOrig.apply(this,arguments);if(FB.on&&FB.user&&!FBS.
 Object.assign(act,{syncnow:async()=>{if(!FB.user)return;FBS.warned=true;toast('Syncing…');await fbSyncRun();toast(fbSyncText());if($('#layer').classList.contains('on'))sheetAccount()}});
 
 let GV='welcome',GMSG='';
+let WALLET_AUTH_BUSY=false;
+function walletAuthSheet(message){const opts=walletOptions();sheet(`<h3>Sign in with Solana</h3><p class="sub">Use your wallet to create or access your WALLORA account.</p>${message?`<div class="msg" style="border-color:var(--line)">${esc(message)}</div>`:''}<div class="msg"><b>Secure sign-in</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>WALLORA requests a fresh one-time message.</li><li>Your wallet signs that message locally.</li><li>The server verifies the signature and creates your Firebase session.</li><li>No transaction, token approval, seed phrase or private key is requested.</li></ul></div>${opts.length?opts.map((p,i)=>`<button class="btn p" data-a="gwsign" data-wallet="${i}" style="width:100%;margin-top:8px" ${WALLET_AUTH_BUSY?'disabled':''}>${WALLET_AUTH_BUSY?'Please wait…':'Continue with '+esc(p.name)}</button>`).join(''):`<div class="msg">No compatible Solana wallet detected. On iPhone, open WALLORA in your wallet's browser. On Seeker, use a compatible Android wallet browser.</div>` }<div class="acts"><button class="btn g" data-a="gback" style="grid-column:1/-1">Back</button></div>`)}
+
 const eye=(id)=>`<button type="button" data-a="gpw" data-id="${id}" aria-label="Show or hide password">${ic('eye',18)}</button>`;
 P.eye='<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';P.logout='<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>';P.mail='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>';P.lock='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 const gHead=(t,s)=>`<div class="glogo">${LOGO}<span>WALLORA</span></div><h1 class="title" style="margin-top:22px">${t}</h1><p class="sub">${s}</p><div class="ul"></div>`;
@@ -1827,7 +1826,7 @@ function gateHTML(){
 function gAlt(){const w=walletProvider();return `<div class="gor"><i></i><span>or</span><i></i></div>
  ${FB.on?fbGBtn():SB.on?sbGBtn():`<button class="btn g" type="button" disabled style="width:100%;margin-bottom:8px" aria-describedby="gnote">${ic('mail',18)}Continue with Google <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">Not set up</span></button>`}
  <button class="btn g" type="button" data-a="gwallet" style="width:100%">${ic('pin',18)}Solana wallet (optional) <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">${w?'Detected':'Not detected'}</span></button>
- <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in needs a server-side signature check that does not exist yet, so wallets can only be linked optionally from Profile.</p>`}
+ <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in uses a one-time signed message. It never sends a transaction or asks for your recovery phrase.</p>`}
 function showGate(v){GV=v;GMSG='';let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.className='';g.innerHTML=gateHTML();document.body.style.overflow='hidden';g.scrollTop=0;const f=g.querySelector('input:not([type=checkbox])');if(f&&v!=='welcome')setTimeout(()=>f.focus(),60)}
 function hideGate(){const g=$('#gate');if(g)g.remove();document.body.style.overflow='';render()}
 function gerr(m){const e=$('#gerr');if(e){e.textContent=m;e.hidden=!m}}
@@ -1885,14 +1884,16 @@ function sheetAccount(){const a=me(),w=S.wallet,p=walletProvider();
  ${a&&a.fb?`<div class="li"><span class="tx"><b>Cloud sync</b><small>${esc(fbSyncText())}</small></span><button class="btn g" data-a="syncnow" style="min-height:36px;padding:6px 12px">Sync now</button></div>`:''}
  ${a&&a.fb&&a.provider==='email'?`<div class="li"><span class="tx"><b>Password</b><small>${a.verified?'Email verified':'Email not verified yet'}</small></span><button class="btn g" data-a="chpw" style="min-height:36px;padding:6px 12px">Change</button></div>`:''}
  <div class="li"><span class="tx"><b>Solana wallet</b><small>${w?'Linked '+shortAddr(w.addr)+' · ownership not verified':p?'Optional. A wallet was detected in this browser.':'No Solana wallet detected in this browser.'}</small></span><button class="btn g" data-a="connect" style="min-height:36px;padding:6px 12px">Manage</button></div>
- <p class="note">Wallet linking only reads your public address from your wallet. WALLORA never asks for a seed phrase or private key. A linked address is not proof of ownership until a server verifies a signed message, and is not proof of any NFT or on-chain holding.</p>
+ <p class="note">Wallet linking only reads your public address from your wallet. WALLORA never asks for a seed phrase or private key. This optional link does not verify ownership. Wallet sign-in separately verifies a signed message; neither flow proves any NFT or on-chain holding.</p>
  <div class="acts"><button class="btn g" data-a="logout" style="grid-column:1/-1">${ic('logout',18)}Log out</button></div>`)}
 Object.assign(act,{
  gview:el=>showGate(el.dataset.id),
  ggoogle:()=>FB.on?fbGoogle():sbGoogle(),grset:()=>sbSetPassword(),
  gpw:el=>{const i=$('#'+el.dataset.id);i.type=i.type==='password'?'text':'password'},
  gguest:()=>{store.del(SBKEY);store.del(FBKEY);AUTH.session={guest:true,ts:Date.now()};const r=authSave();if(!r.ok)toast(failText(r));if(NS!=='guest'){location.reload();return}hideGate()},
- gwallet:()=>sheet(`<h3>Solana wallet</h3><p class="sub">Optional</p><div class="msg">Signing up or in with a wallet needs a server that issues a one-time message and verifies your wallet's signature. That backend is not built yet, so WALLORA does not pretend to do it.<br><br>${walletProvider()?'A wallet is detected in this browser. After you are in, you can link its public address from Profile › Account.':'No Solana wallet is detected in this browser.'}</div><div class="acts"><button class="btn p" data-a="gback" style="grid-column:1/-1">Back</button></div>`),
+ gwallet:()=>walletAuthSheet(''),
+ gwsign:async el=>{if(WALLET_AUTH_BUSY)return;if(!FB.on){walletAuthSheet('Firebase Authentication is not available in this build.');return}const opts=walletOptions(),p=opts[Number(el&&el.dataset&&el.dataset.wallet)||0];if(!p){walletAuthSheet('No compatible wallet was found. Open WALLORA inside your wallet app and try again.');return}if(typeof p.signMessage!=='function'){walletAuthSheet(p.name+' can connect, but this browser does not expose its message-signing feature. Try its in-app browser or another compatible wallet.');return}WALLET_AUTH_BUSY=true;walletAuthSheet('Waiting for '+p.name+'… Approve the connection and sign-in message in your wallet. No transaction will be sent.');try{const address=String(await p.connect()||'');if(!address)throw new Error('The wallet did not return a public address.');const nonceRes=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'nonce',publicKey:address})});const nonceData=await nonceRes.json().catch(()=>({}));if(!nonceRes.ok)throw new Error(nonceData.error||'Could not start wallet sign-in.');const signature=await p.signMessage(nonceData.message);const verifyRes=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',publicKey:address,nonce:nonceData.nonce,message:nonceData.message,signature})});const verifyData=await verifyRes.json().catch(()=>({}));if(!verifyRes.ok||!verifyData.token)throw new Error(verifyData.error||'Wallet signature could not be verified.');const sdk=await fbEnsure();FB.msg='Signed in with Solana wallet';await sdk.signInWithCustomToken(FB.auth,verifyData.token)}catch(e){walletAuthSheet(e&&e.message?e.message:'Wallet sign-in failed. Please try again.')}finally{WALLET_AUTH_BUSY=false}},
+
  gback:()=>{$('#layer').classList.remove('on');$('#layer').innerHTML='';document.body.style.overflow='hidden'},
  gforgot:()=>{const e=$('#fgE').value.trim();const er=$('#gerr');if(!okEmail(e)){er.textContent='Enter a valid email address.';er.hidden=false;return}er.hidden=true;if(FB.on)return fbRecover(e);if(SB.on)return sbRecover(e);toast('Recovery is not available in this local prototype. No email was sent.')},
  gerase:el=>{if(el.dataset.armed){AUTH.accounts=[];AUTH.session=null;authSave();toast('Local accounts erased');showGate('welcome')}else{el.dataset.armed=1;el.lastChild.textContent='Tap again to erase local accounts'}},
@@ -2409,26 +2410,27 @@ Object.assign(act,{
  crren:el=>{const d=S.designs.find(x=>x.id===el.dataset.id),v=$('#crn').value.trim();if(!d)return;if(!v){toast('Name cannot be empty');return}const o=d.name;d.name=v.slice(0,40);const r=save();if(!r.ok){d.name=o;toast(failText(r));return}render();sheetCreation(d.id);report(r,'Renamed')},
  crdel:el=>{const id=el.dataset.id;if(!el.dataset.armed){sheetCreation(id,true);return}const snap=jclone({d:S.designs,c:S.cols,e:S.entries,cu:S.cur,a:S.auto.rows,ce:S.cent||{}});dropDesign(id);const r=save();if(!r.ok){S.designs=snap.d;S.cols=snap.c;S.entries=snap.e;S.cur=snap.cu;S.auto.rows=snap.a;S.cent=snap.ce;toast(failText(r));return}render();sheetCreations();toast('Deleted')},
  dprev:()=>openPhone({k:'draft'}),dexp:()=>openExport({k:'draft'})});
-/* ---- WALLORA Connect (interface and honest states; no signature or ownership verification yet) ---- */
+/* ---- WALLORA Connect: optional address-only linking. Wallet sign-in uses the separate server-verified challenge flow. ---- */
 let CONNST='idle';
-function sheetConnect(){const p=walletProvider(),w=S.wallet,pr=S.wpriv||{show:false};
- const st=w?`<div class="msg" style="border-color:rgba(127,214,164,.5)"><b style="color:var(--good)">Connected</b><br><span style="font:12px ui-monospace,Menlo,monospace;word-break:break-all">${esc(w.addr)}</span><br><span style="color:var(--mute);font-size:12.5px">Public address only. Ownership is not verified: a connection alone is not proof that you control this wallet, and WALLORA has not checked any holdings.</span></div>`
-  :CONNST==='busy'?`<div class="msg"><b>Waiting for your wallet…</b><br><span style="color:var(--mute);font-size:13px">Approve or reject the request in your wallet. Nothing is signed and no funds can move.</span></div>`
-  :CONNST==='rejected'?`<div class="msg" style="border-color:var(--bad)"><b>Connection declined</b><br><span style="color:var(--mute);font-size:13px">You rejected the request in your wallet. Nothing was shared. You can try again or continue without a wallet.</span></div>`
-  :CONNST==='error'?`<div class="msg" style="border-color:var(--bad)"><b>Could not connect</b><br><span style="color:var(--mute);font-size:13px">Your wallet returned an error. Make sure it is unlocked, then try again.</span></div>`
-  :!p?`<div class="msg"><b>No supported wallet found</b><br><span style="color:var(--mute);font-size:13px">This browser has no Solana wallet that WALLORA can talk to. Wallets that add a Solana provider to the page (for example the Phantom browser extension) can connect here. For mobile, open WALLORA inside your wallet's in-app browser when it exposes a Solana provider. Native Seeker Mobile Wallet Adapter support is a separate Android integration and is not enabled in this website build yet.</span></div>`
-  :`<div class="msg"><b>${esc(walletProviderName(p))} detected</b><br><span style="color:var(--mute);font-size:13px">Connecting only asks your wallet to share its public address.</span></div>`;
+function sheetConnect(){const opts=walletOptions(),w=S.wallet,pr=S.wpriv||{show:false};
+ const st=w?`<div class="msg" style="border-color:rgba(127,214,164,.5)"><b style="color:var(--good)">Connected</b><br><span style="font:12px ui-monospace,Menlo,monospace;word-break:break-all">${esc(w.addr)}</span><br><span style="color:var(--mute);font-size:12.5px">Public address only. Ownership is not verified; no holdings have been checked.</span></div>`
+  :CONNST==='busy'?`<div class="msg"><b>Waiting for your wallet…</b><br><span style="color:var(--mute);font-size:13px">Approve the connection in your wallet. Nothing is signed and no funds can move.</span></div>`
+  :CONNST==='rejected'?`<div class="msg" style="border-color:var(--bad)"><b>Connection declined</b><br><span style="color:var(--mute);font-size:13px">You declined the request. You can try again or continue without a wallet.</span></div>`
+  :CONNST==='error'?`<div class="msg" style="border-color:var(--bad)"><b>Could not connect</b><br><span style="color:var(--mute);font-size:13px">The wallet returned an error. Make sure it is unlocked, then try again.</span></div>`
+  :!opts.length?`<div class="msg"><b>No compatible wallet detected yet</b><br><span style="color:var(--mute);font-size:13px">On Android/Seeker, open WALLORA in Chrome or the Seeker dApp browser for Mobile Wallet Adapter. On iPhone, open WALLORA inside Phantom, Solflare or Backpack.</span></div>`
+  :`<div class="msg"><b>${opts.length} wallet option${opts.length===1?'':'s'} detected</b><br><span style="color:var(--mute);font-size:13px">Choose one below. WALLORA requests only your public address.</span></div>`;
  sheet(`<h3>WALLORA Connect</h3><p class="sub">Optional. Everything ordinary in WALLORA works without a wallet.</p>${st}
- <div class="msg"><b>Why you might connect</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Show a wallet identity on your profile (you control visibility).</li><li>Later: unlock collections that need a verified digital collectible. <b style="color:var(--fg)">Not active yet.</b></li><li>Later: link creator releases to verifiable records. <b style="color:var(--fg)">Not active yet.</b></li></ul></div>
- <div class="msg"><b>What WALLORA can and cannot do</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Can read: your public wallet address.</li><li>Cannot: see your seed phrase or private key, move funds, or sign anything. WALLORA will never ask for a seed phrase or private key.</li><li>Connecting is not a payment and not a transaction. Signing a message to prove ownership is a separate step that is not built yet, and it also moves no funds.</li></ul></div>
+ <div class="msg"><b>Connection options</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Wallet Standard discovery for compatible wallets.</li><li>Direct injected providers for Phantom, Solflare and Backpack.</li><li>Mobile Wallet Adapter for compatible Android/Seeker wallets.</li></ul></div>
+ ${!w&&opts.length?`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wgo" data-wallet="${i}" ${CONNST==='busy'?'disabled':''}>${ic('pin',17)}Connect ${esc(x.name)}</button>`).join('')}</div>`:''}
+ ${!w&&!opts.length?`<div class="msg"><b>Open WALLORA in a wallet app</b><div style="display:grid;gap:8px;margin-top:10px">${walletBrowseLinks().map(([n,u])=>`<a class="btn g" href="${u}" rel="noopener">${esc(n)} browser</a>`).join('')}</div></div>`:''}
+ <div class="msg"><b>What WALLORA can and cannot do</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Can read your public wallet address.</li><li>Cannot access your seed phrase or private key, move funds, or sign anything in this flow.</li><li>This optional link stores only the public address; it does not prove control. Wallet sign-in separately verifies a signed challenge.</li></ul></div>
  <div class="li"><span class="tx"><b>Show my address on my public profile</b><small>Off by default. Applies once public profiles exist.</small></span>${togBtn(pr.show,'data-a="wpriv"','Show address on public profile')}</div>
- <div class="msg"><b>Collectibles showcase</b><br><span style="color:var(--mute);font-size:13px">Nothing is shown here. Ownership verification is not built, and WALLORA will never display unverified collectibles as owned.</span></div>
- <div class="acts">${w?`<button class="btn g" data-a="wdisc">Disconnect</button>`:`<button class="btn p" data-a="wgo" ${CONNST==='busy'?'disabled':''}>${ic('pin',17)}Connect wallet</button>`}<button class="btn g" data-a="close">Continue without connecting</button></div>
- <p class="note">Supported now: injected Solana providers such as Phantom, Solflare and Backpack when available in this browser. WALLORA only requests the public address. Native Seeker Mobile Wallet Adapter is not yet integrated. To disconnect, use the button above and also revoke access inside your wallet app.</p>`)}
-Object.assign(act,{connect:()=>{CONNST='idle';sheetConnect()},wconn:()=>{CONNST='idle';sheetConnect()},
- wgo:async()=>{const p=walletProvider();if(!p){CONNST='idle';sheetConnect();return}CONNST='busy';sheetConnect();try{const r=await p.connect(),addr=String((r&&r.publicKey)||p.publicKey||'');if(!addr)throw new Error('no key');S.wallet={addr,ts:Date.now(),verified:false};CONNST='ok';persist('Wallet linked (address only, not verified)')}catch(e){CONNST=(e&&(e.code===4001||/reject|denied|cancel|declin/i.test(e.message||'')))?'rejected':'error'}sheetConnect()},
- wdisc:async()=>{try{const p=walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;CONNST='idle';persist('Wallet disconnected');sheetConnect()},
- wpriv:()=>{S.wpriv={show:!(S.wpriv&&S.wpriv.show)};keep();sheetConnect()}});
+ <div class="msg"><b>Collectibles showcase</b><br><span style="color:var(--mute);font-size:13px">Ownership verification is not built, so unverified collectibles will never be shown as owned.</span></div>
+ <div class="acts">${w?`<button class="btn g" data-a="wdisc">Disconnect</button>`:''}<button class="btn g" data-a="close">Continue without connecting</button></div>
+ <p class="note">iPhone users should open WALLORA in their wallet app's in-app browser. MWA requires a supported Android browser and compatible wallet. Revoke site access in your wallet app to fully disconnect.</p>`)}
+ Object.assign(act,{connect:()=>{CONNST='idle';sheetConnect()},wconn:()=>{CONNST='idle';sheetConnect()},
+
+ wgo:async el=>{const opts=walletOptions(),p=opts[Number(el&&el.dataset&&el.dataset.wallet)||0];if(!p){CONNST='idle';sheetConnect();return}CONNST='busy';sheetConnect();try{const addr=String(await p.connect()||'');if(!addr)throw new Error('no public address returned');S.wallet={addr,providerName:p.name,ts:Date.now(),verified:false};CONNST='ok';persist('Wallet linked (address only, not verified)')}catch(e){CONNST=(e&&(e.code===4001||/reject|denied|cancel|declin/i.test(e.message||'')))?'rejected':'error'}sheetConnect()},wdisc:async()=>{try{const p=walletOptions().find(x=>x.name===(S.wallet&&S.wallet.providerName))||walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;CONNST='idle';persist('Wallet disconnected');sheetConnect()},wpriv:()=>{S.wpriv={show:!(S.wpriv&&S.wpriv.show)};keep();sheetConnect()}});
 /* ---- Universe: creator challenges and Seeker collections (local prototype) ---- */
 const CHALS=[['dark','Darkest Wallpaper of the Week','Push the blacks. Make the darkest design that still reads on an AMOLED screen.','moon'],['cyber','Best Cyberpunk Design','Neon, rain and a city that never sleeps.','bolt'],['amoled','Best AMOLED Design','True-black backgrounds that make a few colours glow.','sparkle'],['hero','Create Your Own Hero','Design an original character in the Heroes studio. No existing franchise characters.','crown'],['sol','Best Solana-Inspired Wallpaper','Make something inspired by the Solana ecosystem and its colours.','radio'],['cine','Best Cinematic Wallpaper','Light, depth and atmosphere like a film still.','image']];
 const wkKey=()=>{const n=new Date(),t=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),d=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-d);const y=t.getUTCFullYear();return y+'-W'+pad(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7))};
