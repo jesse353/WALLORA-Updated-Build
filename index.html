@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+window.addEventListener('error',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA script error: '+(e.message||'unknown error')+' ('+(e.filename||'inline')+':'+(e.lineno||0)+')';}catch(_){}});
+window.addEventListener('unhandledrejection',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA startup promise error: '+String(e.reason&&e.reason.message||e.reason||'unknown error');}catch(_){}});
+</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2617,9 +2620,9 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
   /* Optional wallet discovery runs independently of the app shell. */
   walletStandardBoot().catch(err=>console.warn('WALLORA wallet discovery skipped; app remains available',err));
   S=load();setTheme(S.set.theme);S.tab='home';
-  /* Show the actual app immediately; scene artwork is hydrated after first paint. */
-  render();
+  /* Clear the splash before rendering so a render exception cannot masquerade as a frozen loader. */
   const b=$('#boot');if(b){b.style.opacity=0;setTimeout(()=>b.remove(),180)}
+  render();
   authInit();photoBoot();
   if(STORAGE_STATUS==='recovered') toast(STORAGE_ERROR);
   else if(STORAGE_STATUS==='unavailable') toast('Browser storage is blocked here. Open this file in Safari or Chrome to keep your saves.');
