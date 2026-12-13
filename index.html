@@ -490,6 +490,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <input type="file" id="fileIn" accept="image/png,image/jpeg,image/webp" class="sr" tabindex="-1" aria-hidden="true">
 <div id="toastbox" aria-live="polite"></div>
 <script src="./wallora-config.js"></script>
+<script src="./wallora-market.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -1090,7 +1091,7 @@ const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Cr
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
 function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
-function after(){v13After();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
+function after(){v13After();window.WALLORA_MARKET?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
 function sync(){render();if(V)vPanelRender()}
 let tt;function toast(m){const b=$('#toastbox');b.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{b.innerHTML=''},2800)}
@@ -1314,8 +1315,9 @@ const pHead=()=>new Date().toLocaleDateString(undefined,{month:'long',year:'nume
 function sampleEvents(adv){return PULSE_SAMPLE.filter(e=>adv||e.s==='Sample').slice(0,adv?4:2).map(e=>{const d=new Date();d.setDate(d.getDate()+e.d);return `<div class="evr"><span class="evd">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span style="min-width:0;flex:1"><b>${esc(e.t)}</b><small>${esc(e.k)} · in ${e.d} days</small></span><span class="chip" style="min-height:24px;padding:2px 8px;font-size:11px;cursor:default;${e.s==='Estimated'?'border-style:dashed':''}">${e.s}</span></div>`}).join('')}
 function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 16px var(--disp)">${pHead()}</b><small style="opacity:.75;font-size:10.5px;letter-spacing:.08em">SAMPLE EVENTS</small></div>${calMonth()}</div>`}
 function xPulse(){const adv=S.pm==='advanced';
- return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Calendar wallpapers that carry useful dates, starting with Solana.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Concept · sample data</span></div></div>
- <div class="msg" style="margin-top:14px"><b>Foundation preview</b><br><span style="color:var(--mute);font-size:13px">The wallpapers are concept art and the calendar shows today's real date. The events listed are <b>sample entries</b>. No live blockchain data, event feed or external calendar is connected yet.</span></div>
+ return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Market snapshots and calendar wallpapers, starting with Solana.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · sample events</span></div></div>
+ <div id="cg-market" aria-live="polite"><div class="msg" style="margin-top:14px">Connecting to CoinGecko…</div></div>
+ <div class="msg" style="margin-top:12px"><b>Market data</b><br><span style="color:var(--mute);font-size:13px">SOL market prices and the 7-day chart are fetched from CoinGecko and refreshed every five minutes. Calendar events below remain <b>sample entries</b> until a verified event feed is connected.</span></div>
  <div class="sech"><h2 class="sec">Calendar Preview</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
  <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 (preview)':'Simple calendar'}</small></h4>${calMonth()}<div style="margin-top:10px">${sampleEvents(adv)}</div>${adv?'<p class="note">Estimated dates are shown dashed and are never presented as confirmed. Calendar events are not market signals or financial advice.</p>':''}</div>
  <div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div>
