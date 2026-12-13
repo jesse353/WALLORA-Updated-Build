@@ -1623,7 +1623,7 @@ async function sbSettings(){/* public endpoint: tells us whether Google is switc
 /* ===== Firebase Authentication (primary provider) =====
    Public web config only (from wallora-config.js). No admin SDK, no service-account keys. */
 const FBV='10.14.1',FBKEY='wallora.fb.v1';
-const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,msg:'',signupName:'',user:null};
+const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,memoryOnly:false,msg:'',signupName:'',user:null};
 const fbUidOk=u=>/^[A-Za-z0-9]{6,128}$/.test(String(u));
 const fbHint=()=>{const g=store.get(FBKEY);try{const j=JSON.parse(g.v||'null');return j&&fbUidOk(j.uid)?j:null}catch(e){return null}};
 const fbSetHint=u=>store.set(FBKEY,JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||FB.signupName||'',provider:fbProv(u),created:(u.metadata&&u.metadata.creationTime)||'',ts:Date.now()}));
@@ -1657,13 +1657,18 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
 function fbOnAuth(u){
- if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;fbSetHint(u);
-  if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){store.del(FBKEY);showGate('signin');gerr('This browser is blocking storage, so WALLORA cannot keep you signed in.');return}location.reload();return}
-  AUTH.session={fb:true,id:uid,ts:Date.now()};authSave();ownState();
+ if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;const hintWrite=fbSetHint(u);
+  if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){
+    /* If both localStorage and sessionStorage are blocked, keep the authenticated
+       Firebase user in memory for this tab. Start clean to prevent guest data leaking. */
+    if(NS==='guest'&&(!hintWrite||!hintWrite.ok)){FB.memoryOnly=true;S=blankState();S.acct=uid;S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);STORAGE_STATUS='unavailable';STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.'}
+    else{store.del(FBKEY);showGate('signin');gerr('This browser is blocking storage. Enable site storage for WALLORA, then try signing in again.');return}
+   }else{location.reload();return}}
+  AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
   const first=FB.entered!==uid;FB.entered=uid;
   const g=$('#gate');const inAuth=g&&['welcome','signin','signup','forgot','busy','reset'].includes(GV);
   if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}nextGate(!g)}
-  if(typeof fbSyncStart==='function')fbSyncStart();return}
+  if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
  if(FB.out)return;const h=fbHint();
  if(h&&NS==='fb.'+h.uid){store.del(FBKEY);try{sessionStorage.setItem('wallora.ended','1')}catch(e){}AUTH.session=null;authSave();location.reload();return}
@@ -1678,10 +1683,11 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
-  /* Mobile browsers, especially iOS Safari, are more reliable with a full-page redirect than a popup. */
-  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
-  if(mobile){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr);return}
-  try{await sdk.signInWithPopup(FB.auth,pr)}catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr)}else throw x}
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');let redirectStorage=false;
+  try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
+  /* Use redirect only when its required browser storage is available. In restricted in-app browsers, try the popup path instead. */
+  if(mobile&&redirectStorage){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr);return}
+  try{await sdk.signInWithPopup(FB.auth,pr)}catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)&&redirectStorage){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr)}else if(!redirectStorage&&/popup-blocked|operation-not-supported/.test(c)){throw new Error('This browser blocks both sign-in storage and the Google popup. Open WALLORA in Safari or Chrome, or your wallet browser with site storage enabled.')}else throw x}
   }catch(x){FB.msg='';gerr(fbMsg(x,'google'))}})}
 async function fbRecover(e){return fbOnce('[data-a=gforgot]',async()=>{try{const sdk=await fbEnsure();await sdk.sendPasswordResetEmail(FB.auth,e)}catch(x){if(!/user-not-found/.test(String(x&&x.code))){return gerr(fbMsg(x))}}
   const m=$('#gerr');m.textContent='If an account exists for that address, a reset link is on its way. The link opens a secure page to choose a new password.';m.hidden=false;m.style.color='var(--good)'})}
