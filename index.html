@@ -965,7 +965,7 @@ const isQuota=e=>!!e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014
 const errMsg=e=>isQuota(e)?'storage is full':(e&&e.message==='verify'?'saved data could not be verified':(e&&(e.name==='SecurityError'||/denied|insecure|blocked/i.test(e.message||''))?'browser storage is blocked':'browser storage is unavailable'));
 /* Every storage call returns {ok,...}; nothing is swallowed. [BACKEND] swap this object for a remote store later. */
 const store={
- get(k){try{return{ok:true,v:window.localStorage.getItem(k)}}catch(e){try{return{ok:true,v:window.sessionStorage.getItem(k),sessionOnly:true}}catch(x){return{ok:false,error:errMsg(e)}}}},
+ get(k){try{const v=window.localStorage.getItem(k);if(v!==null)return{ok:true,v}}catch(e){}try{return{ok:true,v:window.sessionStorage.getItem(k),sessionOnly:true}}catch(e){return{ok:false,error:'browser storage is blocked'}}},
  set(k,v){try{window.localStorage.setItem(k,v);if(window.localStorage.getItem(k)!==v)throw new Error('verify');return{ok:true}}catch(e){try{window.sessionStorage.setItem(k,v);if(window.sessionStorage.getItem(k)!==v)throw new Error('verify');return{ok:true,sessionOnly:true}}catch(x){return{ok:false,error:errMsg(e),quota:isQuota(e)}}}},
  del(k){let ok=false;try{window.localStorage.removeItem(k);ok=true}catch(e){}try{window.sessionStorage.removeItem(k);ok=true}catch(e){}return{ok,error:ok?'':'browser storage is blocked'}}};
 function fit(def,v){if(v===undefined||v===null)return def;
