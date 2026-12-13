@@ -1471,13 +1471,59 @@ const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const pwProblem=p=>p.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(p)||!/\d/.test(p)?'Use letters and at least one number.':'';
 function walletOptions(){
  const out=[],seen=new Set();
- const add=(name,connect,disconnect,kind='injected')=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind})};
- [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()})});
+ const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
+ [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{
+  if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()},'injected',async message=>{
+   if(typeof p.signMessage!=='function')throw new Error('This wallet does not support message signing');
+   const r=await p.signMessage(new TextEncoder().encode(message),'utf8');
+   return r&&r.signature?r.signature:(r&&r.signature===undefined?r: r.signature);
+  });
+ });
  const standard=window.WALLORA_WALLETS&&window.WALLORA_WALLETS.list?window.WALLORA_WALLETS.list():[];
- standard.forEach(w=>{const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;add(w.name,async()=>{const r=await f.connect();const a=r&&r.accounts&&r.accounts[0];return a&&a.address?String(a.address):''},async()=>{const d=w.features&&w.features['standard:disconnect'];if(d&&typeof d.disconnect==='function')await d.disconnect()},/mobile wallet adapter/i.test(w.name)?'mwa':'standard')});
+ standard.forEach(w=>{
+  const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;
+  add(w.name,async()=>{const r=await f.connect();const a=r&&r.accounts&&r.accounts[0];return a&&a.address?String(a.address):''},
+   async()=>{const d=w.features&&w.features['standard:disconnect'];if(d&&typeof d.disconnect==='function')await d.disconnect()},
+   /mobile wallet adapter/i.test(w.name)?'mwa':'standard',
+   async message=>{const sf=w.features&&w.features['solana:signMessage'];if(!sf||typeof sf.signMessage!=='function')throw new Error('This wallet does not support message signing');const account=w.accounts&&w.accounts[0];const r=await sf.signMessage({account,message:new TextEncoder().encode(message)});const item=Array.isArray(r)?r[0]:r;return item&&item.signature?item.signature:item}
+  );
+ });
  return out;
 }
 function walletProvider(){return walletOptions()[0]||null}
+function walletSignatureBase64(value){
+ let bytes=value&&value.signature?value.signature:value;
+ if(bytes instanceof ArrayBuffer)bytes=new Uint8Array(bytes);
+ if(ArrayBuffer.isView(bytes))bytes=new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ if(!bytes||typeof bytes.length!=='number'||bytes.length!==64)throw new Error('The wallet did not return a valid signature');
+ let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+ return btoa(binary);
+}
+async function walletAuthStart(el){
+ const opts=walletOptions(),p=opts[Number(el&&el.dataset&&el.dataset.wallet)||0];
+ if(!p)return toast('Choose a detected wallet to continue.');
+ if(!FB.on)return toast('Firebase is not configured for wallet sign-in yet.');
+ if(typeof p.signMessage!=='function')return toast(p.name+' does not support secure message signing. Try another wallet.');
+ try{
+  const layer=$('#layer');if(layer){layer.classList.remove('on');layer.innerHTML=''}
+  document.body.style.overflow='hidden';
+  toast('Approve the connection request in your wallet.');
+  const address=String(await p.connect()||'');if(!address)throw new Error('The wallet did not return a public address.');
+  const ask=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'challenge',address})});
+  const challenge=await ask.json().catch(()=>({}));if(!ask.ok)throw new Error(challenge.error||'Could not start wallet sign-in.');
+  toast('Sign the WALLORA message in your wallet. This is not a transaction.');
+  const raw=await p.signMessage(challenge.message);
+  const signature=walletSignatureBase64(raw);
+  const check=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'verify',address,nonce:challenge.nonce,signature})});
+  const verified=await check.json().catch(()=>({}));if(!check.ok||!verified.token)throw new Error(verified.error||'Wallet ownership could not be verified.');
+  const sdk=await fbEnsure();FB.msg='Signed in with Solana wallet';
+  await sdk.signInWithCustomToken(FB.auth,verified.token);
+ }catch(e){
+  const m=String(e&&e.message||'');
+  toast(/reject|declin|cancel/i.test(m)?'Wallet sign-in was cancelled.':m.slice(0,180));
+  if($('#gate')){showGate('welcome')}
+ }
+}
 function walletProviderName(p){return p&&p.name||''}
 function walletBrowseLinks(){const site=encodeURIComponent(location.href),ref=encodeURIComponent(location.origin);return [['Phantom','https://phantom.app/ul/browse/'+site+'?ref='+ref],['Solflare','https://solflare.com/ul/v1/browse/'+site+'?ref='+ref],['Backpack','https://backpack.app/ul/browse/'+site+'?ref='+ref]]}
 const shortAddr=a=>a.slice(0,4)+'…'+a.slice(-4);
@@ -1579,7 +1625,7 @@ const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading
 const fbUidOk=u=>/^[A-Za-z0-9]{6,128}$/.test(String(u));
 const fbHint=()=>{const g=store.get(FBKEY);try{const j=JSON.parse(g.v||'null');return j&&fbUidOk(j.uid)?j:null}catch(e){return null}};
 const fbSetHint=u=>store.set(FBKEY,JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||FB.signupName||'',provider:fbProv(u),created:(u.metadata&&u.metadata.creationTime)||'',ts:Date.now()}));
-function fbProv(u){const p=u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId;return p==='google.com'?'google':'email'}
+function fbProv(u){if(u&&String(u.uid||'').startsWith('sol_'))return 'wallet';const p=u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId;return p==='google.com'?'google':'email'}
 function fbMsg(e,ctx){const c=String((e&&e.code)||'');
  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'That email and password do not match.';
  if(/email-already-in-use/.test(c))return 'An account with this email already exists. Try signing in.';
@@ -1823,7 +1869,7 @@ function gateHTML(){
 function gAlt(){const w=walletProvider();return `<div class="gor"><i></i><span>or</span><i></i></div>
  ${FB.on?fbGBtn():SB.on?sbGBtn():`<button class="btn g" type="button" disabled style="width:100%;margin-bottom:8px" aria-describedby="gnote">${ic('mail',18)}Continue with Google <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">Not set up</span></button>`}
  <button class="btn g" type="button" data-a="gwallet" style="width:100%">${ic('pin',18)}Solana wallet (optional) <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">${w?'Detected':'Not detected'}</span></button>
- <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in needs a server-side signature check that does not exist yet, so wallets can only be linked optionally from Profile.</p>`}
+ <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in uses a one-time signed message and server-side verification when the backend is configured.</p>`}
 function showGate(v){GV=v;GMSG='';let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.className='';g.innerHTML=gateHTML();document.body.style.overflow='hidden';g.scrollTop=0;const f=g.querySelector('input:not([type=checkbox])');if(f&&v!=='welcome')setTimeout(()=>f.focus(),60)}
 function hideGate(){const g=$('#gate');if(g)g.remove();document.body.style.overflow='';render()}
 function gerr(m){const e=$('#gerr');if(e){e.textContent=m;e.hidden=!m}}
@@ -1875,7 +1921,7 @@ async function sbBoot(){
 function authInit(){authLoad();if(FB.on){fbBoot();return}if(SB.on){sbLoad();sbBoot();setInterval(async()=>{if(SB.sess&&SB.sess.expires_at-Date.now()<120000){const ok=await sbRefresh();if(ok===false){showGate('signin');gerr('Your session expired. Please sign in again.')}}},60000);return}const s=AUTH.session;const ok=s&&(s.guest||AUTH.accounts.some(a=>a.id===s.id));if(!ok){showGate('welcome');return}if(!s.guest){ownState();nextGate(true)}}
 const me=()=>AUTH.session&&AUTH.session.fb?fbMe():AUTH.session&&AUTH.session.sb&&SB.sess?{id:SB.sess.user.id,email:SB.sess.user.email,name:SB.sess.user.name,provider:SB.sess.user.provider,created:Date.parse(SB.sess.user.created)||Date.now(),sb:1}:AUTH.session&&!AUTH.session.guest?AUTH.accounts.find(a=>a.id===AUTH.session.id):null;
 function sheetAccount(){const a=me(),w=S.wallet,p=walletProvider();
- sheet(`<h3>Account</h3><p class="sub">${a&&a.sb?(a.provider==='google'?'Signed in with Google':'Signed in with email'):'Local prototype session'}</p><div class="msg"><b>${a?esc(a.email):'Guest'}</b><br><span style="color:var(--mute);font-size:13px">${a?(a.sb?'Member since '+new Date(a.created).toLocaleDateString():'Created '+new Date(a.created).toLocaleDateString()+' · stored only in this browser'):'Browsing without an account. Everything is stored in this browser.'}</span></div>
+ sheet(`<h3>Account</h3><p class="sub">${a&&a.sb?(a.provider==='google'?'Signed in with Google':a.provider==='wallet'?'Signed in with Solana wallet':'Signed in with email'):'Local prototype session'}</p><div class="msg"><b>${a?esc(a.email):'Guest'}</b><br><span style="color:var(--mute);font-size:13px">${a?(a.sb?'Member since '+new Date(a.created).toLocaleDateString():'Created '+new Date(a.created).toLocaleDateString()+' · stored only in this browser'):'Browsing without an account. Everything is stored in this browser.'}</span></div>
  <div class="li"><span class="tx"><b>Display name</b><small>${esc(S.prof.name)}</small></span><button class="btn g" data-a="editp" style="min-height:36px;padding:6px 12px">Edit</button></div>
  <div class="li"><span class="tx"><b>Interests</b><small>${(S.interests||[]).length?esc(S.interests.join(', ')):'None chosen'}</small></span><button class="btn g" data-a="gedit" style="min-height:36px;padding:6px 12px">Change</button></div>
  ${a&&a.fb?`<div class="li"><span class="tx"><b>Cloud sync</b><small>${esc(fbSyncText())}</small></span><button class="btn g" data-a="syncnow" style="min-height:36px;padding:6px 12px">Sync now</button></div>`:''}
@@ -1888,7 +1934,12 @@ Object.assign(act,{
  ggoogle:()=>FB.on?fbGoogle():sbGoogle(),grset:()=>sbSetPassword(),
  gpw:el=>{const i=$('#'+el.dataset.id);i.type=i.type==='password'?'text':'password'},
  gguest:()=>{store.del(SBKEY);store.del(FBKEY);AUTH.session={guest:true,ts:Date.now()};const r=authSave();if(!r.ok)toast(failText(r));if(NS!=='guest'){location.reload();return}hideGate()},
- gwallet:()=>sheet(`<h3>Solana wallet</h3><p class="sub">Optional</p><div class="msg">Signing up or in with a wallet needs a server that issues a one-time message and verifies your wallet's signature. That backend is not built yet, so WALLORA does not pretend to do it.<br><br>${walletProvider()?'A wallet is detected in this browser. After you are in, you can link its public address from Profile › Account.':'No Solana wallet is detected in this browser.'}</div><div class="acts"><button class="btn p" data-a="gback" style="grid-column:1/-1">Back</button></div>`),
+ gwallet:()=>{const opts=walletOptions();sheet(`<h3>Sign in with Solana</h3><p class="sub">Verify your wallet and use it as your WALLORA account.</p>
+ <div class="msg"><b>Secure wallet sign-in</b><br><span style="color:var(--mute);font-size:13px">WALLORA asks your wallet to sign a one-time message. It is not a transaction, costs no SOL and cannot move funds. Your seed phrase and private key are never requested.</span></div>
+ ${!FB.on?'<div class="msg">Firebase is not configured for wallet sign-in on this deployment yet.</div>':!opts.length?'<div class="msg">No compatible wallet detected. Open WALLORA inside Phantom, Solflare or Backpack, or use a supported Seeker wallet browser.</div>':`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wauth" data-wallet="${i}" ${typeof x.signMessage!=='function'?'disabled':''}>Sign in with ${esc(x.name)} ${typeof x.signMessage!=='function'?'· message signing unavailable':''}</button>`).join('')}</div>`}
+ <p class="note">A wallet account is separate from an email/Google account unless you explicitly link them later.</p>
+ <div class="acts"><button class="btn g" data-a="gback" style="grid-column:1/-1">Back</button></div>`)},
+ wauth:el=>walletAuthStart(el),
  gback:()=>{$('#layer').classList.remove('on');$('#layer').innerHTML='';document.body.style.overflow='hidden'},
  gforgot:()=>{const e=$('#fgE').value.trim();const er=$('#gerr');if(!okEmail(e)){er.textContent='Enter a valid email address.';er.hidden=false;return}er.hidden=true;if(FB.on)return fbRecover(e);if(SB.on)return sbRecover(e);toast('Recovery is not available in this local prototype. No email was sent.')},
  gerase:el=>{if(el.dataset.armed){AUTH.accounts=[];AUTH.session=null;authSave();toast('Local accounts erased');showGate('welcome')}else{el.dataset.armed=1;el.lastChild.textContent='Tap again to erase local accounts'}},
