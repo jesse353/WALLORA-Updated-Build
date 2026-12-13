@@ -18,7 +18,7 @@
           <b>VERIFIED SOLANA EVENTS</b>
           <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Official Solana calendar"}</span>
         </div>
-        <p class="note" style="margin:7px 0 10px">Event links are collected from Solana's official events page. Dates appear only when the event listing publishes a verifiable date; otherwise open the organiser's page. Times are shown in your device timezone.</p>
+        <p class="note" style="margin:7px 0 10px">Event links are collected from Solana Foundation's public Luma calendar. Dates appear only when the event listing publishes a verifiable date; otherwise open the organiser's page. Times are shown in your device timezone.</p>
         <div class="seg" style="margin:0 0 12px;gap:6px;flex-wrap:wrap">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-event-filter="${c}" style="min-height:30px;padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
         ${visible.length?visible.map(e=>`
           <div class="evr" style="align-items:flex-start">
@@ -35,7 +35,7 @@
         </div>
         ${error?'<p class="note" style="margin-bottom:0">'+esc(error)+'</p>':""}
         <div class="seg" style="margin-top:12px">
-          <a class="chip" href="https://solana.com/events" target="_blank" rel="noopener noreferrer">Official Solana events ↗</a>
+          <a class="chip" href="https://luma.com/calendar/cal-J8WZ4jDbwzD9TWi" target="_blank" rel="noopener noreferrer">Solana Foundation calendar ↗</a>
           <a class="chip" href="https://hackathons.solana.com/" target="_blank" rel="noopener noreferrer">Solana hackathons ↗</a>
         </div>
       </div>`;
