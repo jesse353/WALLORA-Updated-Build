@@ -1,7 +1,7 @@
 // Public, read-only event discovery from Solana's official events listing.
 // Dates are included only when the linked event page exposes a machine-readable start date.
 const SOURCE = "https://solana.com/events";
-const READER = "https://r.jina.ai/http://lu.ma/solana";
+const READER = "https://r.jina.ai/http://lu.ma/solana?period=upcoming";
 const ALLOWED = /^https?:\/\/(?:lu\.ma|luma\.com)\//i;
 
 function decode(s) {
@@ -70,13 +70,14 @@ module.exports = async function handler(req, res) {
     while ((m = re.exec(html)) && candidates.length < 30) {
       const url = m[2].replace(/&amp;/g, "&").replace(/\/$/, "");
       const title = clean(m[1]);
-      if (!ALLOWED.test(url) || !title || title.length < 5 || /^(details|follow on luma|submit event on luma calendar|see past events)$/i.test(title)) continue;
+      const path = new URL(url).pathname.replace(/^\\/+|\\/+$/g, "").toLowerCase();
+      if (!ALLOWED.test(url) || !path || /^(discover|signin|solana|create|pricing|help|about|calendar)$/.test(path) || !title || title.length < 5 || /^(details|follow on luma|submit event on luma calendar|see past events|discover events|skip to content|sign in)$/i.test(title)) continue;
       if (seen.has(url)) continue;
       seen.add(url);
       candidates.push({ title: title.replace(/\s+(?:London|Online|Toronto|Montreal|Vancouver|Singapore|Mumbai|Accra|Seoul|Serbia|Canada|India)$/i, "").trim() || title, url });
     }
     const events = await Promise.all(candidates.slice(0, 12).map(async (e) => ({
-      ...e, source: "Solana.com", category: category(e.title), ...(await getDetails(e.url))
+      ...e, source: "Solana Foundation Luma calendar", category: category(e.title), ...(await getDetails(e.url))
     })));
     const now = Date.now();
     const upcoming = events.filter(e => !e.startAt || new Date(e.startAt).getTime() >= now - 86400000)
