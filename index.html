@@ -1690,13 +1690,17 @@ async function fbChangePw(){const c=$('#cpC').value,n=$('#cpN').value,k=$('#cpK'
  return fbOnce('#cpGo',async()=>{try{const sdk=await fbEnsure(),u=FB.auth.currentUser;if(!u)return bad('Please sign in again.');
   await sdk.reauthenticateWithCredential(u,sdk.EmailAuthProvider.credential(u.email,c));await sdk.updatePassword(u,n);closeL();toast('Password updated')}catch(x){bad(fbMsg(x))}})}
 async function fbBoot(){
- const h=fbHint(),s=AUTH.session;let redir=false;try{redir=!!sessionStorage.getItem('wallora.fbredir');sessionStorage.removeItem('wallora.fbredir')}catch(e){}
- if(!h&&redir){showGate('busy');try{await fbEnsure()}catch(e){showGate('welcome');gerr(fbMsg(e,'google'))}return}
- if(!h){if(s&&s.guest)return;showGate('welcome');try{if(sessionStorage.getItem('wallora.ended')){sessionStorage.removeItem('wallora.ended');toast('Your session ended. Please sign in again.')}}catch(e){}return}
+ /* Always initialise Firebase on startup. A redirect can return without the
+    sessionStorage marker (especially in mobile/in-app browsers), and a valid
+    Firebase session may exist even when WALLORA's local UID hint is missing.
+    getRedirectResult plus onAuthStateChanged must run before showing the gate. */
+ const h=fbHint(),s=AUTH.session;
  showGate('busy');
  try{await fbEnsure()}catch(e){/* offline or SDK blocked: keep working locally, never lose data */
-  if(NS==='fb.'+h.uid){AUTH.session={fb:true,id:h.uid,ts:Date.now(),offline:true};ownState();hideGate();toast('You are offline. Changes are saved on this device and will sync later.');
-   addEventListener('online',()=>{if(FB.sdkFail)fbEnsure().catch(()=>{})},{once:false})}else{showGate('welcome')}}}
+  if(h&&NS==='fb.'+h.uid){AUTH.session={fb:true,id:h.uid,ts:Date.now(),offline:true};ownState();hideGate();toast('You are offline. Changes are saved on this device and will sync later.');
+   addEventListener('online',()=>{if(FB.sdkFail)fbEnsure().catch(()=>{})},{once:false})}
+  else{showGate('welcome');gerr(fbMsg(e,'google'))}
+ }}
 const fbMe=()=>{const u=FB.user,h=fbHint();const id=(u&&u.uid)||(h&&h.uid);if(!id)return null;return{id,email:(u&&u.email)||(h&&h.email)||'',name:(u&&u.displayName)||(h&&h.name)||'',provider:u?fbProv(u):(h&&h.provider)||'email',created:Date.parse((u&&u.metadata&&u.metadata.creationTime)||(h&&h.created))||Date.now(),sb:1,fb:1,verified:!!(u&&u.emailVerified)}};
 const fbGBtn=()=>`<button class="btn g" type="button" id="ggbtn" data-a="ggoogle" style="width:100%;margin-bottom:8px">${ic('mail',18)}Continue with Google</button>`;
 Object.assign(act,{chpw:()=>sheet(`<h3>Change password</h3><p class="sub">Enter your current password first.</p>
