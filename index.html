@@ -2612,19 +2612,26 @@ const _ctab=act.ctab;act.ctab=el=>{S.ctab=el.dataset.id;if(el.dataset.go){keep()
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id==='rCon'){const b=t.id==='rBri',k=b?'bri':'con';S.draft[k]=+t.value;t.style.setProperty('--p',(t.value-50)+'%');$(b?'#vBri':'#vCon').textContent=t.value+'%';$('#cprev').innerHTML=prevHTML();save()}});
 
 /* ---------- Boot ---------- */
-(async function boot(){
+(function boot(){
  try{
-  /* Wallet discovery is optional and must never hold the app's first render hostage. */
+  /* Optional wallet discovery runs independently of the app shell. */
   walletStandardBoot().catch(err=>console.warn('WALLORA wallet discovery skipped; app remains available',err));
   S=load();setTheme(S.set.theme);S.tab='home';
-  const bar=$('#bootbar');await paintAll(p=>bar.style.setProperty('--w',Math.round(p*100)+'%'));
-  render();if(Object.keys(SCENE_ASSETS).length)loadSceneAssets();const b=$('#boot');b.style.opacity=0;setTimeout(()=>b.remove(),420);authInit();photoBoot();
+  /* Show the actual app immediately; scene artwork is hydrated after first paint. */
+  render();
+  const b=$('#boot');if(b){b.style.opacity=0;setTimeout(()=>b.remove(),180)}
+  authInit();photoBoot();
   if(STORAGE_STATUS==='recovered') toast(STORAGE_ERROR);
   else if(STORAGE_STATUS==='unavailable') toast('Browser storage is blocked here. Open this file in Safari or Chrome to keep your saves.');
   else if(STORAGE_STATUS==='limited') toast('Storage is nearly full. Some uploaded images may not persist.');
+  /* Canvas generation is non-critical and must never keep the splash screen visible. */
+  setTimeout(()=>{
+   paintAll(()=>{}).then(()=>{if(Object.keys(SCENE_ASSETS).length)loadSceneAssets()})
+    .catch(err=>console.warn('WALLORA scene artwork skipped; app remains available',err));
+  },0);
   setInterval(()=>{document.querySelectorAll('[data-clk=t]').forEach(e=>e.textContent=hhmm());document.querySelectorAll('[data-clk=d]').forEach(e=>e.textContent=dstr())},15000);
   setInterval(()=>{if(S.auto.on&&S.tab==='home'&&!$('#layer.on'))render()},60000);
- }catch(err){console.error(err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
+ }catch(err){console.error('WALLORA startup error',err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
 })();
 </script>
 
