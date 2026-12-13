@@ -1672,7 +1672,10 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
-  try{await sdk.signInWithPopup(FB.auth,pr)}catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr);await new Promise(r=>setTimeout(r,4000))}else throw x}
+  /* Mobile browsers, especially iOS Safari, are more reliable with a full-page redirect than a popup. */
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+  if(mobile){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr);return}
+  try{await sdk.signInWithPopup(FB.auth,pr)}catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr)}else throw x}
   }catch(x){FB.msg='';gerr(fbMsg(x,'google'))}})}
 async function fbRecover(e){return fbOnce('[data-a=gforgot]',async()=>{try{const sdk=await fbEnsure();await sdk.sendPasswordResetEmail(FB.auth,e)}catch(x){if(!/user-not-found/.test(String(x&&x.code))){return gerr(fbMsg(x))}}
   const m=$('#gerr');m.textContent='If an account exists for that address, a reset link is on its way. The link opens a secure page to choose a new password.';m.hidden=false;m.style.color='var(--good)'})}
