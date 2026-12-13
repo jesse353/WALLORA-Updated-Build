@@ -939,10 +939,11 @@ const KEY0='wallora.v1',META_K='wallora.meta.v1';
 const CFG0=window.WALLORA_CONFIG||{},FBCFG=CFG0.FIREBASE_CONFIG||{};
 const FBOK=['apiKey','authDomain','projectId','appId'].every(k=>typeof FBCFG[k]==='string'&&FBCFG[k].length>3)&&/^[a-z0-9.-]+$/i.test(FBCFG.authDomain)&&!/private_key|service_account/i.test(JSON.stringify(FBCFG));
 const PROV=['firebase','supabase','local'].includes(CFG0.AUTH_PROVIDER)?CFG0.AUTH_PROVIDER:(FBOK?'firebase':(CFG0.SUPABASE_URL&&CFG0.SUPABASE_PUBLISHABLE_KEY?'supabase':'local'));
-function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(localStorage.getItem('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
- if(PROV!=='supabase'){const a0=JSON.parse(localStorage.getItem('wallora.auth.v1')||'null'),s0=a0&&a0.session;if(s0&&!s0.guest&&!s0.sb&&!s0.fb&&/^[A-Za-z0-9]{3,40}$/.test(String(s0.id))&&Array.isArray(a0.accounts)&&a0.accounts.some(x=>x&&x.id===s0.id))return 'loc.'+s0.id;return 'guest'}
- const sb=JSON.parse(localStorage.getItem('wallora.sb.v1')||'null');if(sb&&sb.access_token&&sb.user&&/^[A-Za-z0-9-]{8,64}$/.test(String(sb.user.id)))return 'sb.'+sb.user.id;
- const a=JSON.parse(localStorage.getItem('wallora.auth.v1')||'null'),s=a&&a.session;if(s&&!s.guest&&!s.sb&&/^[A-Za-z0-9]{3,40}$/.test(String(s.id))&&Array.isArray(a.accounts)&&a.accounts.some(x=>x&&x.id===s.id))return 'loc.'+s.id}catch(e){}return 'guest'}
+function readBrowserStore(k){try{const v=window.localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return window.sessionStorage.getItem(k)}catch(e){return null}}
+function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(readBrowserStore('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
+ if(PROV!=='supabase'){const a0=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s0=a0&&a0.session;if(s0&&!s0.guest&&!s0.sb&&!s0.fb&&/^[A-Za-z0-9]{3,40}$/.test(String(s0.id))&&Array.isArray(a0.accounts)&&a0.accounts.some(x=>x&&x.id===s0.id))return 'loc.'+s0.id;return 'guest'}
+ const sb=JSON.parse(readBrowserStore('wallora.sb.v1')||'null');if(sb&&sb.access_token&&sb.user&&/^[A-Za-z0-9-]{8,64}$/.test(String(sb.user.id)))return 'sb.'+sb.user.id;
+ const a=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s=a&&a.session;if(s&&!s.guest&&!s.sb&&/^[A-Za-z0-9]{3,40}$/.test(String(s.id))&&Array.isArray(a.accounts)&&a.accounts.some(x=>x&&x.id===s.id))return 'loc.'+s.id}catch(e){}return 'guest'}
 const NS=resolveNS(),KEY=NS==='guest'?KEY0:KEY0+'.u.'+NS,OWNER=NS==='guest'?'':NS.split('.').slice(1).join('.'),IDBSFX=NS==='guest'?'':'-'+NS;
 const nid=()=>Math.random().toString(36).slice(2,8);
 const mkD=(name,sc,o={})=>({id:'d'+nid(),name,scene:sc,img:'',mood:'epic',tone:'amber',blur:28,glow:66,clock:true,fx:{...DFX},cpos:'mid',cfont:'serif',lay:'center',kind:'wall',bri:100,con:100,...o});
@@ -964,9 +965,9 @@ const isQuota=e=>!!e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014
 const errMsg=e=>isQuota(e)?'storage is full':(e&&e.message==='verify'?'saved data could not be verified':(e&&(e.name==='SecurityError'||/denied|insecure|blocked/i.test(e.message||''))?'browser storage is blocked':'browser storage is unavailable'));
 /* Every storage call returns {ok,...}; nothing is swallowed. [BACKEND] swap this object for a remote store later. */
 const store={
- get(k){try{return{ok:true,v:window.localStorage.getItem(k)}}catch(e){return{ok:false,error:errMsg(e)}}},
- set(k,v){try{window.localStorage.setItem(k,v);if(window.localStorage.getItem(k)!==v)throw new Error('verify');return{ok:true}}catch(e){return{ok:false,error:errMsg(e),quota:isQuota(e)}}},
- del(k){try{window.localStorage.removeItem(k);return{ok:true}}catch(e){return{ok:false,error:errMsg(e)}}}};
+ get(k){try{const v=window.localStorage.getItem(k);if(v!==null)return{ok:true,v}}catch(e){}try{return{ok:true,v:window.sessionStorage.getItem(k),sessionOnly:true}}catch(e){return{ok:false,error:'browser storage is blocked'}}},
+ set(k,v){try{window.localStorage.setItem(k,v);if(window.localStorage.getItem(k)!==v)throw new Error('verify');return{ok:true}}catch(e){try{window.sessionStorage.setItem(k,v);if(window.sessionStorage.getItem(k)!==v)throw new Error('verify');return{ok:true,sessionOnly:true}}catch(x){return{ok:false,error:errMsg(e),quota:isQuota(e)}}}},
+ del(k){let ok=false;try{window.localStorage.removeItem(k);ok=true}catch(e){}try{window.sessionStorage.removeItem(k);ok=true}catch(e){}return{ok,error:ok?'':'browser storage is blocked'}}};
 function fit(def,v){if(v===undefined||v===null)return def;
  if(Array.isArray(def))return Array.isArray(v)?v:def;
  if(def&&typeof def==='object'){if(!v||typeof v!=='object'||Array.isArray(v))return def;const o={};for(const k in def)o[k]=fit(def[k],v[k]);for(const k in v)if(!(k in def))o[k]=v[k];return o}
@@ -1469,6 +1470,7 @@ async function hashPw(pw,salt){if(!(window.crypto&&crypto.subtle))throw new Erro
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256)))}
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const pwProblem=p=>p.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(p)||!/\d/.test(p)?'Use letters and at least one number.':'';
+async function walletStandardBoot(){if(window.WALLORA_WALLETS&&typeof window.WALLORA_WALLETS.get==='function')return window.WALLORA_WALLETS;try{const mod=await import('https://esm.sh/@wallet-standard/app@1.1.0?bundle');if(mod&&typeof mod.getWallets==='function'){window.WALLORA_WALLETS=mod.getWallets();return window.WALLORA_WALLETS}}catch(e){console.warn('WALLORA Wallet Standard discovery unavailable',e)}return null}
 function walletOptions(){
  const out=[],seen=new Set();
  const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
@@ -1481,11 +1483,11 @@ function walletOptions(){
  });
  const standard=window.WALLORA_WALLETS&&window.WALLORA_WALLETS.list?window.WALLORA_WALLETS.list():[];
  standard.forEach(w=>{
-  const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;
-  add(w.name,async()=>{const r=await f.connect();const a=r&&r.accounts&&r.accounts[0];return a&&a.address?String(a.address):''},
+  const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;let connectedAccount=null;
+  add(w.name,async()=>{const r=await f.connect();connectedAccount=r&&r.accounts&&r.accounts[0]||w.accounts&&w.accounts[0]||null;return connectedAccount&&connectedAccount.address?String(connectedAccount.address):''},
    async()=>{const d=w.features&&w.features['standard:disconnect'];if(d&&typeof d.disconnect==='function')await d.disconnect()},
    /mobile wallet adapter/i.test(w.name)?'mwa':'standard',
-   async message=>{const sf=w.features&&w.features['solana:signMessage'];if(!sf||typeof sf.signMessage!=='function')throw new Error('This wallet does not support message signing');const account=w.accounts&&w.accounts[0];const r=await sf.signMessage({account,message:new TextEncoder().encode(message)});const item=Array.isArray(r)?r[0]:r;return item&&item.signature?item.signature:item}
+   async message=>{const sf=w.features&&w.features['solana:signMessage'];if(!sf||typeof sf.signMessage!=='function')throw new Error('This wallet does not support message signing');const account=connectedAccount||w.accounts&&w.accounts[0];if(!account)throw new Error('Connect the wallet account before signing');const r=await sf.signMessage({account,message:new TextEncoder().encode(message)});const item=Array.isArray(r)?r[0]:r;return item&&item.signature?item.signature:item}
   );
  });
  return out;
@@ -1621,7 +1623,7 @@ async function sbSettings(){/* public endpoint: tells us whether Google is switc
 /* ===== Firebase Authentication (primary provider) =====
    Public web config only (from wallora-config.js). No admin SDK, no service-account keys. */
 const FBV='10.14.1',FBKEY='wallora.fb.v1';
-const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,entered:null,busy:false,out:false,sdkFail:false,msg:'',signupName:'',user:null};
+const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,msg:'',signupName:'',user:null};
 const fbUidOk=u=>/^[A-Za-z0-9]{6,128}$/.test(String(u));
 const fbHint=()=>{const g=store.get(FBKEY);try{const j=JSON.parse(g.v||'null');return j&&fbUidOk(j.uid)?j:null}catch(e){return null}};
 const fbSetHint=u=>store.set(FBKEY,JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||FB.signupName||'',provider:fbProv(u),created:(u.metadata&&u.metadata.creationTime)||'',ts:Date.now()}));
@@ -1646,7 +1648,11 @@ async function fbLoad(){
   const [a,au,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
   const sdk=Object.assign({},a,au,fs);FB.app=sdk.initializeApp(FBCFG);FB.auth=sdk.getAuth(FB.app);FB.db=sdk.getFirestore(FB.app);FB.sdk=sdk;FB.sdkFail=false;return sdk})();
  try{return await FB.loading}catch(e){FB.loading=null;FB.sdkFail=true;throw e}}
-async function fbEnsure(){const sdk=await fbLoad();if(!FB.listening){FB.listening=true;
+async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.persistenceReady=true;
+  try{let localOK=false;try{const k='wallora.storage.probe';localStorage.setItem(k,'1');localOK=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch(e){}
+   try{await sdk.setPersistence(FB.auth,localOK?sdk.browserLocalPersistence:sdk.browserSessionPersistence)}catch(e){try{await sdk.setPersistence(FB.auth,sdk.inMemoryPersistence);FB.msg='This browser only allows a temporary sign-in session. Keep this tab open.'}catch(x){FB.persistenceReady=false;throw x}}
+  }catch(e){FB.persistenceReady=false;throw e}}
+ if(!FB.listening){FB.listening=true;
   try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user)FB.msg='Signed in with Google'}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
@@ -2560,7 +2566,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
 
 /* ---------- Boot ---------- */
 (async function boot(){
- try{S=load();setTheme(S.set.theme);S.tab='home';
+ try{await walletStandardBoot();S=load();setTheme(S.set.theme);S.tab='home';
   const bar=$('#bootbar');await paintAll(p=>bar.style.setProperty('--w',Math.round(p*100)+'%'));
   render();if(Object.keys(SCENE_ASSETS).length)loadSceneAssets();const b=$('#boot');b.style.opacity=0;setTimeout(()=>b.remove(),420);authInit();photoBoot();
   if(STORAGE_STATUS==='recovered') toast(STORAGE_ERROR);
