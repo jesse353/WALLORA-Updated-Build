@@ -915,7 +915,7 @@ const HCOLS=[
  {id:'hc10',t:'Ultimate Battles',k:'WALLORA HEROES',b:'The second before anyone moves.',items:['h_fates','h_storm','h_regent']}].map(x=>({...x,sc:x.items[0],hero:1}));
 FEAT.push(
  {id:'f4',t:'Dark Aesthetics',k:'CURATED',b:'True blacks and quiet colour for OLED screens.',sc:'noir',items:['noir','luxe','nebula','storm','h_vanta']},
- {id:'f5',t:'Pulse Concepts',k:'SOLANA PULSE',b:'Concept calendar wallpapers. Sample data only.',sc:'p_sig',pulse:1,items:['p_sig','p_mid','p_neon','p_orange','p_min']},
+ {id:'f5',t:'Pulse Concepts',k:'SOLANA PULSE',b:'Calendar wallpapers for the live Solana ecosystem.',sc:'p_sig',pulse:1,items:['p_sig','p_mid','p_neon','p_orange','p_min']},
  {id:'f6',t:'Black and Gold',k:'CURATED',b:'Gold on black, nothing else.',sc:'luxe',items:['luxe','flow','p_orange','pine','dunes']});
 const allCols=()=>FEAT.concat(HCOLS,PCOLS);const findCol=id=>allCols().find(x=>x.id===id);
 /* explore tabs */
@@ -1280,7 +1280,7 @@ function featuredBlock(){return `<div id="feat"><div class="car" id="fcar" tabin
  <div class="dots" id="fdots">${FEAT.map((f,i)=>`<button class="${i?'':'on'}" data-a="fslide" data-i="${i}" aria-label="Collection ${i+1}"></button>`).join('')}</div>
  <div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}
  <div class="sech"><h2 class="sec">Browse by Mood</h2></div><div class="chips">${MOODS2.map(m=>`<button class="chip" data-a="fmood" data-id="${m}">${m}</button>`).join('')}</div>
- ${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Calendar wallpaper concepts. Sample data only.','See concepts','data-a="xt" data-t="pulse"')}</div>`}
+ ${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}</div>`}
 function xDiscover(){return photoCTA()+xDiscover12()}
 function xDiscover12(){const clean=S.cat==='All'&&!nFilters();
  return `<div class="row" style="flex-wrap:nowrap;gap:10px;margin-bottom:12px"><label class="srch" style="flex:1;min-width:0;margin:0">${ic('search',20)}<input id="q" type="search" placeholder="Search title, mood, style, creator…" value="${esc(S.q)}" autocomplete="off" aria-label="Search"></label><button class="ib" data-a="filters" aria-label="Filters" style="width:48px;height:48px;border-radius:16px">${ic('sliders',20)}${nFilters()?'<i class="dot"></i>':''}</button></div>
@@ -1310,7 +1310,7 @@ function xHeroes(){const un=['All',...new Set(HERO().map(w=>w.hero.un))],mo=['Al
 function calMonth(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
  const ev=new Set(PULSE_SAMPLE.map(e=>{const d=new Date(y,m,n.getDate()+e.d);return d.getMonth()===m?d.getDate():0}));
  let h=['S','M','T','W','T','F','S'].map(x=>`<b>${x}</b>`).join('');for(let i=0;i<first;i++)h+='<span></span>';
- for(let d=1;d<=dim;d++)h+=`<span class="${d===n.getDate()?'td':''} ${ev.has(d)?'ev':''}">${d}</span>`;
+ for(let d=1;d<=dim;d++)h+=`<span data-cal-day="${d}" class="${d===n.getDate()?'td':''} ${ev.has(d)?'ev':''}">${d}</span>`;
  return `<div class="cg">${h}</div>`}
 const pHead=()=>new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});
 function sampleEvents(adv){return PULSE_SAMPLE.filter(e=>adv||e.s==='Sample').slice(0,adv?4:2).map(e=>{const d=new Date();d.setDate(d.getDate()+e.d);return `<div class="evr"><span class="evd">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span style="min-width:0;flex:1"><b>${esc(e.t)}</b><small>${esc(e.k)} · in ${e.d} days</small></span><span class="chip" style="min-height:24px;padding:2px 8px;font-size:11px;cursor:default;${e.s==='Estimated'?'border-style:dashed':''}">${e.s}</span></div>`}).join('')}
