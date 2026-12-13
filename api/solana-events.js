@@ -1,6 +1,7 @@
 // Public, read-only event discovery from Solana's official events listing.
 // Dates are included only when the linked event page exposes a machine-readable start date.
 const SOURCE = "https://solana.com/events";
+const READER = "https://r.jina.ai/http://solana.com/events";
 const ALLOWED = /^https?:\/\/(?:lu\.ma|luma\.com)\//i;
 
 function decode(s) {
@@ -60,19 +61,19 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   if (req.method !== "GET") return res.status(405).json({ success: false, error: "Method not allowed." });
   try {
-    const response = await fetch(SOURCE, { headers: { "user-agent": "WALLORA-Solana-Pulse/1.0", "accept": "text/html" }, signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new Error("Solana official events returned HTTP " + response.status + ".");
+    const response = await fetch(READER, { headers: { "accept": "text/plain", "x-return-format": "markdown" }, signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error("Official Solana event reader returned HTTP " + response.status + ".");
     const html = await response.text();
-    const re = /<a\b[^>]*href=["'](https?:\/\/(?:lu\.ma|luma\.com)\/[^"'#?]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    const re = /\\[([^\\]]+)\\]\\((https?:\\/\\/(?:lu\\.ma|luma\\.com)\\/[^)\\s]+)\\)/gi;
     const seen = new Set(), candidates = [];
     let m;
     while ((m = re.exec(html)) && candidates.length < 30) {
-      const url = m[1].replace(/&amp;/g, "&").replace(/\/$/, "");
-      const title = clean(m[2]);
+      const url = m[2].replace(/&amp;/g, "&").replace(/\\/$/, "");
+      const title = clean(m[1]);
       if (!ALLOWED.test(url) || !title || title.length < 5 || /^(details|follow on luma|submit event on luma calendar|see past events)$/i.test(title)) continue;
       if (seen.has(url)) continue;
       seen.add(url);
-      candidates.push({ title: title.replace(/\s+(?:London|Online|Toronto|Montreal|Vancouver|Singapore|Mumbai|Accra|Seoul|Serbia|Canada|India)$/i, "").trim() || title, url });
+      candidates.push({ title: title.replace(/\\s+(?:London|Online|Toronto|Montreal|Vancouver|Singapore|Mumbai|Accra|Seoul|Serbia|Canada|India)$/i, "").trim() || title, url });
     }
     const events = await Promise.all(candidates.slice(0, 12).map(async (e) => ({
       ...e, source: "Solana.com", category: category(e.title), ...(await getDetails(e.url))
