@@ -16,7 +16,7 @@
       <div class="msg" style="margin-top:14px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <b>VERIFIED SOLANA EVENTS</b>
-          <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Solana.com source"}</span>
+          <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Official Solana calendar"}</span>
         </div>
         <p class="note" style="margin:7px 0 10px">Event links are collected from Solana's official events page. Dates appear only when the event listing publishes a verifiable date; otherwise open the organiser's page. Times are shown in your device timezone.</p>
         <div class="seg" style="margin:0 0 12px;gap:6px;flex-wrap:wrap">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-event-filter="${c}" style="min-height:30px;padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
