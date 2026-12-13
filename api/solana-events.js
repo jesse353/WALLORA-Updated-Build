@@ -1,7 +1,7 @@
 // Public, read-only event discovery from Solana's official events listing.
 // Dates are included only when the linked event page exposes a machine-readable start date.
 const SOURCE = "https://solana.com/events";
-const READER = "https://r.jina.ai/http://solana.com/events";
+const READER = "https://r.jina.ai/http://lu.ma/solana";
 const ALLOWED = /^https?:\/\/(?:lu\.ma|luma\.com)\//i;
 
 function decode(s) {
