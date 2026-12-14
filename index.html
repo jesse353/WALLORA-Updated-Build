@@ -1738,7 +1738,8 @@ async function fbBoot(){
     Firebase session may exist even when WALLORA's local UID hint is missing.
     getRedirectResult plus onAuthStateChanged must run before showing the gate. */
  const h=fbHint(),s=AUTH.session;
- showGate('busy');
+ /* Show the real entry choice while Firebase checks for an existing session. */
+ showGate('welcome');
  try{await fbEnsure()}catch(e){/* offline or SDK blocked: keep working locally, never lose data */
   if(h&&NS==='fb.'+h.uid){AUTH.session={fb:true,id:h.uid,ts:Date.now(),offline:true};ownState();hideGate();toast('You are offline. Changes are saved on this device and will sync later.');
    addEventListener('online',()=>{if(FB.sdkFail)fbEnsure().catch(()=>{})},{once:false})}
@@ -1912,6 +1913,7 @@ function gateHTML(){
   <div class="msg" style="margin-top:14px">No email can be sent from this prototype, so nothing is "sent". Real recovery arrives with a secure provider. For now you can create a new local account, or erase local accounts on this device.</div><button class="btn g" data-a="gerase" style="width:100%;color:var(--bad)" data-armed="">${ic('trash',17)}<span>Erase local accounts on this device</span></button></div>`;
  if(GV==='claim'){const n=legacyState()||{};return `<div class="gin">${gHead('Data already on this device',`This device holds WALLORA data from before accounts (${(n.saved||[]).length} saved wallpapers, ${(n.designs||[]).length} creations). It stays as guest data and is not shared with new accounts.`)}<div class="gacts"><button class="btn p" data-a="gclaim" data-id="no">Start fresh</button><button class="btn g" data-a="gclaim" data-id="yes">Copy it to this account</button></div><p class="foot">Copying makes a separate copy. The guest data is left untouched, and only one account on this device can copy it.</p></div>`}
  if(GV==='busy')return `<div class="gin" style="justify-content:center;text-align:center">${gHead('Signing you in','One moment.')}</div>`;
+ if(GV==='signout')return `<div class="gin" style="justify-content:center;text-align:center">${gHead('Signing out','One moment.')}</div>`;
  if(GV==='reset')return `<div class="gin">${gHead('Choose a new password','Use at least 8 characters, with a number.')}
   <label class="lbl" for="rsP">New password</label><div class="txt"><input id="rsP" type="password" autocomplete="new-password">${eye('rsP')}</div>
   <label class="lbl" for="rsC">Confirm password</label><div class="txt"><input id="rsC" type="password" autocomplete="new-password">${eye('rsC')}</div>
@@ -2007,7 +2009,7 @@ Object.assign(act,{
  gskip:()=>{S.skipOb=true;S.onboarded=true;keep();hideGate()},
  gedit:()=>{closeL();showGate('onboard');$('#gate').dataset.edit=1},
  acct:()=>sheetAccount(),
- logout:async()=>{if(FB.on&&FB.sdk&&FB.auth){FB.out=true;try{if(typeof fbSyncFlush==='function')await fbSyncFlush(2500)}catch(e){}try{await FB.sdk.signOut(FB.auth)}catch(e){}}store.del(FBKEY);if(SB.on&&SB.sess){await sbSignOut()}AUTH.session=null;store.del(SBKEY);authSave();closeL();if(NS!=='guest'){location.reload();return}showGate('welcome')},
+ logout:async()=>{showGate('signout');if(FB.on&&FB.sdk&&FB.auth){FB.out=true;try{if(typeof fbSyncFlush==='function')await fbSyncFlush(2500)}catch(e){}try{await FB.sdk.signOut(FB.auth)}catch(e){}}store.del(FBKEY);if(SB.on&&SB.sess){await sbSignOut()}AUTH.session=null;store.del(SBKEY);authSave();closeL();if(NS!=='guest'){location.reload();return}showGate('welcome')},
  wconn:async()=>{const p=walletProvider();if(!p){toast('No Solana wallet detected');return}try{const r=await p.connect();const addr=String((r&&r.publicKey)||p.publicKey||'');if(!addr)throw new Error('no key');S.wallet={addr,ts:Date.now(),verified:false};persist('Wallet linked (address only, not verified)');sheetAccount()}catch(e){toast('Wallet connection was cancelled or failed')}},
  wdisc:async()=>{try{const p=walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;persist('Wallet unlinked');sheetAccount()}});
 document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(f){e.preventDefault();f==='signup'?doSignup():doSignin()}});
