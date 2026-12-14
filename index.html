@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+window.addEventListener('error',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA script error: '+(e.message||'unknown error')+' ('+(e.filename||'inline')+':'+(e.lineno||0)+')';}catch(_){}});
+window.addEventListener('unhandledrejection',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA startup promise error: '+String(e.reason&&e.reason.message||e.reason||'unknown error');}catch(_){}});
+</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -489,6 +492,10 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <div id="layer"></div>
 <input type="file" id="fileIn" accept="image/png,image/jpeg,image/webp" class="sr" tabindex="-1" aria-hidden="true">
 <div id="toastbox" aria-live="polite"></div>
+<script src="./wallora-config.js"></script>
+<script src="./wallora-market.js"></script>
+<script src="./wallora-events.js"></script>
+<script type="module" src="./wallora-wallets.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -912,15 +919,15 @@ const HCOLS=[
  {id:'hc10',t:'Ultimate Battles',k:'WALLORA HEROES',b:'The second before anyone moves.',items:['h_fates','h_storm','h_regent']}].map(x=>({...x,sc:x.items[0],hero:1}));
 FEAT.push(
  {id:'f4',t:'Dark Aesthetics',k:'CURATED',b:'True blacks and quiet colour for OLED screens.',sc:'noir',items:['noir','luxe','nebula','storm','h_vanta']},
- {id:'f5',t:'Pulse Concepts',k:'SOLANA PULSE',b:'Concept calendar wallpapers. Sample data only.',sc:'p_sig',pulse:1,items:['p_sig','p_mid','p_neon','p_orange','p_min']},
+ {id:'f5',t:'Pulse Concepts',k:'SOLANA PULSE',b:'Calendar wallpapers for the live Solana ecosystem.',sc:'p_sig',pulse:1,items:['p_sig','p_mid','p_neon','p_orange','p_min']},
  {id:'f6',t:'Black and Gold',k:'CURATED',b:'Gold on black, nothing else.',sc:'luxe',items:['luxe','flow','p_orange','pine','dunes']});
 const allCols=()=>FEAT.concat(HCOLS,PCOLS);const findCol=id=>allCols().find(x=>x.id===id);
 /* explore tabs */
 const XTABS=[['discover','Discover','compass'],['heroes','Heroes','bolt'],['pulse','Pulse','radio'],['drops','Drops','cal'],['community','Community','users'],['universe','Universe','crown']];
 /* sample community pieces (demo): each points at a library wallpaper so it can be previewed */
 const COMM=[{id:'m1',w:'h_vanta',n:'Rain on the Roof',by:'vex',v:412},{id:'m2',w:'sakura',n:'After the Bloom',by:'kuro',v:366},{id:'m3',w:'h_solstice',n:'Orbit Study',by:'rook',v:331},{id:'m4',w:'p_orange',n:'Ember Month',by:'pulselab',v:297},{id:'m5',w:'arena',n:'Run Mode',by:'neo',v:268},{id:'m6',w:'peaks',n:'Last Stripe',by:'astra',v:244},{id:'m7',w:'h_meridian',n:'Issue One',by:'lumen',v:219},{id:'m8',w:'luxe',n:'Gold Vein',by:'kuro',v:188}];
-/* pulse sample events: SAMPLE ONLY. Dates are relative to today so they are never mistaken for real schedules. */
-const PULSE_SAMPLE=[{d:3,t:'Sample hackathon deadline',k:'Developer',s:'Sample'},{d:9,t:'Sample community meetup',k:'Community',s:'Sample'},{d:16,t:'Sample governance vote closes',k:'Governance',s:'Sample'},{d:22,t:'Sample token unlock (estimated)',k:'Token',s:'Estimated'}];
+/* Event dates are loaded from the official Solana events feed; never invent calendar entries. */
+const PULSE_SAMPLE=[];
 const AVS=['radial-gradient(circle at 30% 25%,#f6b765,#9b3f2a 70%)','radial-gradient(circle at 30% 25%,#9be0e0,#1a4a58 70%)','radial-gradient(circle at 30% 25%,#e0b0ff,#4a2a7a 70%)','radial-gradient(circle at 30% 25%,#b8f0b0,#1f5a34 70%)','radial-gradient(circle at 30% 25%,#f0c0c8,#7a2a40 70%)'];
 const THEMES=[['dark','Signature Dark','Amber on near-black. The WALLORA default.',['#0b0907','#f2a24d','#f6eadc']],['amoled','Deep Black','True black for OLED screens.',['#000','#f2a24d','#f6eadc']],['midnight','Midnight','Cool blue-violet night.',['#070b16','#7fa4ff','#e6ecff']],['orange','Dark Orange','Hot orange on dark brown.',['#140803','#ff7a2a','#ffe6d0']],['light','Minimal Light','Clean light with a burnt-orange accent.',['#f6f2ec','#c4601a','#1d1510']],['warm','Warm Neutral','Soft sand and umber.',['#e9dcc8','#a8501f','#2a1c10']]];
 Object.assign(catIc,{Dark:'moon',Minimal:'layers',Art:'palette',Living:'play',Cinematic:'image',Luxury:'crown',Gaming:'bolt',Superheroes:'bolt',Blockchain:'radio'});
@@ -935,10 +942,11 @@ const KEY0='wallora.v1',META_K='wallora.meta.v1';
 const CFG0=window.WALLORA_CONFIG||{},FBCFG=CFG0.FIREBASE_CONFIG||{};
 const FBOK=['apiKey','authDomain','projectId','appId'].every(k=>typeof FBCFG[k]==='string'&&FBCFG[k].length>3)&&/^[a-z0-9.-]+$/i.test(FBCFG.authDomain)&&!/private_key|service_account/i.test(JSON.stringify(FBCFG));
 const PROV=['firebase','supabase','local'].includes(CFG0.AUTH_PROVIDER)?CFG0.AUTH_PROVIDER:(FBOK?'firebase':(CFG0.SUPABASE_URL&&CFG0.SUPABASE_PUBLISHABLE_KEY?'supabase':'local'));
-function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(localStorage.getItem('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
- if(PROV!=='supabase'){const a0=JSON.parse(localStorage.getItem('wallora.auth.v1')||'null'),s0=a0&&a0.session;if(s0&&!s0.guest&&!s0.sb&&!s0.fb&&/^[A-Za-z0-9]{3,40}$/.test(String(s0.id))&&Array.isArray(a0.accounts)&&a0.accounts.some(x=>x&&x.id===s0.id))return 'loc.'+s0.id;return 'guest'}
- const sb=JSON.parse(localStorage.getItem('wallora.sb.v1')||'null');if(sb&&sb.access_token&&sb.user&&/^[A-Za-z0-9-]{8,64}$/.test(String(sb.user.id)))return 'sb.'+sb.user.id;
- const a=JSON.parse(localStorage.getItem('wallora.auth.v1')||'null'),s=a&&a.session;if(s&&!s.guest&&!s.sb&&/^[A-Za-z0-9]{3,40}$/.test(String(s.id))&&Array.isArray(a.accounts)&&a.accounts.some(x=>x&&x.id===s.id))return 'loc.'+s.id}catch(e){}return 'guest'}
+function readBrowserStore(k){try{const v=window.localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return window.sessionStorage.getItem(k)}catch(e){return null}}
+function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(readBrowserStore('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
+ if(PROV!=='supabase'){const a0=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s0=a0&&a0.session;if(s0&&!s0.guest&&!s0.sb&&!s0.fb&&/^[A-Za-z0-9]{3,40}$/.test(String(s0.id))&&Array.isArray(a0.accounts)&&a0.accounts.some(x=>x&&x.id===s0.id))return 'loc.'+s0.id;return 'guest'}
+ const sb=JSON.parse(readBrowserStore('wallora.sb.v1')||'null');if(sb&&sb.access_token&&sb.user&&/^[A-Za-z0-9-]{8,64}$/.test(String(sb.user.id)))return 'sb.'+sb.user.id;
+ const a=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s=a&&a.session;if(s&&!s.guest&&!s.sb&&/^[A-Za-z0-9]{3,40}$/.test(String(s.id))&&Array.isArray(a.accounts)&&a.accounts.some(x=>x&&x.id===s.id))return 'loc.'+s.id}catch(e){}return 'guest'}
 const NS=resolveNS(),KEY=NS==='guest'?KEY0:KEY0+'.u.'+NS,OWNER=NS==='guest'?'':NS.split('.').slice(1).join('.'),IDBSFX=NS==='guest'?'':'-'+NS;
 const nid=()=>Math.random().toString(36).slice(2,8);
 const mkD=(name,sc,o={})=>({id:'d'+nid(),name,scene:sc,img:'',mood:'epic',tone:'amber',blur:28,glow:66,clock:true,fx:{...DFX},cpos:'mid',cfont:'serif',lay:'center',kind:'wall',bri:100,con:100,...o});
@@ -960,9 +968,9 @@ const isQuota=e=>!!e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014
 const errMsg=e=>isQuota(e)?'storage is full':(e&&e.message==='verify'?'saved data could not be verified':(e&&(e.name==='SecurityError'||/denied|insecure|blocked/i.test(e.message||''))?'browser storage is blocked':'browser storage is unavailable'));
 /* Every storage call returns {ok,...}; nothing is swallowed. [BACKEND] swap this object for a remote store later. */
 const store={
- get(k){try{return{ok:true,v:window.localStorage.getItem(k)}}catch(e){return{ok:false,error:errMsg(e)}}},
- set(k,v){try{window.localStorage.setItem(k,v);if(window.localStorage.getItem(k)!==v)throw new Error('verify');return{ok:true}}catch(e){return{ok:false,error:errMsg(e),quota:isQuota(e)}}},
- del(k){try{window.localStorage.removeItem(k);return{ok:true}}catch(e){return{ok:false,error:errMsg(e)}}}};
+ get(k){try{const v=window.localStorage.getItem(k);if(v!==null)return{ok:true,v}}catch(e){}try{return{ok:true,v:window.sessionStorage.getItem(k),sessionOnly:true}}catch(e){return{ok:false,error:'browser storage is blocked'}}},
+ set(k,v){try{window.localStorage.setItem(k,v);if(window.localStorage.getItem(k)!==v)throw new Error('verify');return{ok:true}}catch(e){try{window.sessionStorage.setItem(k,v);if(window.sessionStorage.getItem(k)!==v)throw new Error('verify');return{ok:true,sessionOnly:true}}catch(x){return{ok:false,error:errMsg(e),quota:isQuota(e)}}}},
+ del(k){let ok=false;try{window.localStorage.removeItem(k);ok=true}catch(e){}try{window.sessionStorage.removeItem(k);ok=true}catch(e){}return{ok,error:ok?'':'browser storage is blocked'}}};
 function fit(def,v){if(v===undefined||v===null)return def;
  if(Array.isArray(def))return Array.isArray(v)?v:def;
  if(def&&typeof def==='object'){if(!v||typeof v!=='object'||Array.isArray(v))return def;const o={};for(const k in def)o[k]=fit(def[k],v[k]);for(const k in v)if(!(k in def))o[k]=v[k];return o}
@@ -1089,7 +1097,7 @@ const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Cr
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
 function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
-function after(){v13After();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
+function after(){v13After();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
 function sync(){render();if(V)vPanelRender()}
 let tt;function toast(m){const b=$('#toastbox');b.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{b.innerHTML=''},2800)}
@@ -1277,7 +1285,7 @@ function featuredBlock(){return `<div id="feat"><div class="car" id="fcar" tabin
  <div class="dots" id="fdots">${FEAT.map((f,i)=>`<button class="${i?'':'on'}" data-a="fslide" data-i="${i}" aria-label="Collection ${i+1}"></button>`).join('')}</div>
  <div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}
  <div class="sech"><h2 class="sec">Browse by Mood</h2></div><div class="chips">${MOODS2.map(m=>`<button class="chip" data-a="fmood" data-id="${m}">${m}</button>`).join('')}</div>
- ${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Calendar wallpaper concepts. Sample data only.','See concepts','data-a="xt" data-t="pulse"')}</div>`}
+ ${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}</div>`}
 function xDiscover(){return photoCTA()+xDiscover12()}
 function xDiscover12(){const clean=S.cat==='All'&&!nFilters();
  return `<div class="row" style="flex-wrap:nowrap;gap:10px;margin-bottom:12px"><label class="srch" style="flex:1;min-width:0;margin:0">${ic('search',20)}<input id="q" type="search" placeholder="Search title, mood, style, creator…" value="${esc(S.q)}" autocomplete="off" aria-label="Search"></label><button class="ib" data-a="filters" aria-label="Filters" style="width:48px;height:48px;border-radius:16px">${ic('sliders',20)}${nFilters()?'<i class="dot"></i>':''}</button></div>
@@ -1307,19 +1315,20 @@ function xHeroes(){const un=['All',...new Set(HERO().map(w=>w.hero.un))],mo=['Al
 function calMonth(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
  const ev=new Set(PULSE_SAMPLE.map(e=>{const d=new Date(y,m,n.getDate()+e.d);return d.getMonth()===m?d.getDate():0}));
  let h=['S','M','T','W','T','F','S'].map(x=>`<b>${x}</b>`).join('');for(let i=0;i<first;i++)h+='<span></span>';
- for(let d=1;d<=dim;d++)h+=`<span class="${d===n.getDate()?'td':''} ${ev.has(d)?'ev':''}">${d}</span>`;
+ for(let d=1;d<=dim;d++)h+=`<span data-cal-day="${d}" class="${d===n.getDate()?'td':''} ${ev.has(d)?'ev':''}">${d}</span>`;
  return `<div class="cg">${h}</div>`}
 const pHead=()=>new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'});
 function sampleEvents(adv){return PULSE_SAMPLE.filter(e=>adv||e.s==='Sample').slice(0,adv?4:2).map(e=>{const d=new Date();d.setDate(d.getDate()+e.d);return `<div class="evr"><span class="evd">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span style="min-width:0;flex:1"><b>${esc(e.t)}</b><small>${esc(e.k)} · in ${e.d} days</small></span><span class="chip" style="min-height:24px;padding:2px 8px;font-size:11px;cursor:default;${e.s==='Estimated'?'border-style:dashed':''}">${e.s}</span></div>`}).join('')}
-function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 16px var(--disp)">${pHead()}</b><small style="opacity:.75;font-size:10.5px;letter-spacing:.08em">SAMPLE EVENTS</small></div>${calMonth()}</div>`}
+function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 16px var(--disp)">${pHead()}</b><small style="opacity:.75;font-size:10.5px;letter-spacing:.08em">WALLORA CALENDAR</small></div>${calMonth()}</div>`}
 function xPulse(){const adv=S.pm==='advanced';
- return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Calendar wallpapers that carry useful dates, starting with Solana.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Concept · sample data</span></div></div>
- <div class="msg" style="margin-top:14px"><b>Foundation preview</b><br><span style="color:var(--mute);font-size:13px">The wallpapers are concept art and the calendar shows today's real date. The events listed are <b>sample entries</b>. No live blockchain data, event feed or external calendar is connected yet.</span></div>
- <div class="sech"><h2 class="sec">Calendar Preview</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
- <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 (preview)':'Simple calendar'}</small></h4>${calMonth()}<div style="margin-top:10px">${sampleEvents(adv)}</div>${adv?'<p class="note">Estimated dates are shown dashed and are never presented as confirmed. Calendar events are not market signals or financial advice.</p>':''}</div>
+ return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Live Solana market data, ecosystem events and calendar wallpapers.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · official event listings</span></div></div>
+ <div id="cg-market" aria-live="polite"><div class="msg" style="margin-top:14px">Connecting to CoinGecko…</div></div>
+ <div class="sech"><h2 class="sec">Calendar</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
+ <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 calendar':'Monthly date grid'}</small></h4>${calMonth()}<p class="note" style="margin-bottom:0">The date grid is local to your device. Event dates below are sourced separately and are not guessed or treated as market signals.</p></div>
+ <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading verified Solana event listings…</div></div>
  <div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div>
  <div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}
- <div class="sech"><h2 class="sec">What comes next</h2></div>${[['Calendar creation studio','Layouts, fonts, positions and colours'],['Verified Solana events','From official sources, with last-verified dates'],['Advanced Web3 mode','Selected milestones with confirmed vs estimated labels'],['Native live calendar','Needs the Android build to update on the home screen']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
+ <div class="sech"><h2 class="sec">Coming next</h2></div>${[['Event reminders','Save an event and get notified before it starts'],['Personal calendar sync','Add confirmed events to your phone calendar'],['Native live calendar','Automatic home-screen refresh in the Android build']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
 
 /* ----- community showcase (prototype content) ----- */
 function xCommunity(){const mine=S.subs;const vb=(id,n)=>`<button class="chip ${S.votes[id]?'on':''}" data-a="cvote" data-id="${id}" aria-pressed="${!!S.votes[id]}" style="min-height:32px;padding:5px 10px">${ic('heart',14)}${n+(S.votes[id]?1:0)}</button>`;
@@ -1342,7 +1351,7 @@ function sheetSubmit(){if(!S.designs.length){sheet(`<h3>Submit a design</h3><div
 /* ----- explore shell ----- */
 const xtabs=()=>`<div class="chips xt" role="tablist">${XTABS.map(([k,n,i])=>`<button class="chip ${S.xtab===k?'on':''}" role="tab" aria-selected="${S.xtab===k}" data-a="xt" data-t="${k}">${ic(i,16)}${n}</button>`).join('')}</div>`;
 function rExplore(){return hdr('Explore','Discover visual worlds for your screen.')+xtabs()+({discover:xDiscover,heroes:xHeroes,pulse:xPulse,drops:xDrops,community:xCommunity,universe:xUniverse}[S.xtab]||xDiscover)()}
-function homeExtras(){return `<div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Calendar wallpaper concepts. Sample data only.','See concepts','data-a="xt" data-t="pulse"')}`}
+function homeExtras(){return `<div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}`}
 
 /* ----- details inside the full-screen preview ----- */
 function wMeta(it){const c=CR[it.cr];
@@ -1464,7 +1473,104 @@ async function hashPw(pw,salt){if(!(window.crypto&&crypto.subtle))throw new Erro
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:unb64(salt),iterations:150000,hash:'SHA-256'},k,256)))}
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const pwProblem=p=>p.length<8?'Use at least 8 characters.':!/[A-Za-z]/.test(p)||!/\d/.test(p)?'Use letters and at least one number.':'';
-function walletProvider(){const p=(window.phantom&&window.phantom.solana)||window.solana||null;return p&&typeof p.connect==='function'?p:null}
+async function walletStandardBoot(){
+ if(window.WALLORA_WALLETS&&typeof window.WALLORA_WALLETS.get==='function')return window.WALLORA_WALLETS;
+ try{
+  /* Keep Wallet Standard on its shared ESM dependency graph so mobile adapters
+     register into the same global registry used by getWallets(). */
+  const mod=await import('https://esm.sh/@wallet-standard/app@1.1.0');
+  if(!mod||typeof mod.getWallets!=='function')throw new Error('Wallet Standard registry unavailable');
+  window.WALLORA_WALLETS=mod.getWallets();
+  /* Official Solana Mobile Wallet Adapter. On supported Android browsers and
+     Solana Mobile shells this registers compatible on-device wallets (including
+     Jupiter Mobile) in the same Wallet Standard registry. It is optional:
+     injected/desktop wallets must still work if MWA is unavailable. */
+  if(!window.WALLORA_MWA_REGISTERED){
+   try{
+    const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile');
+    if(typeof mwa.registerMwa==='function'){
+     mwa.registerMwa({
+      appIdentity:{name:'WALLORA',uri:location.origin,icon:'/favicon.ico'},
+      authorizationCache:typeof mwa.createDefaultAuthorizationCache==='function'?mwa.createDefaultAuthorizationCache():undefined,
+      chains:['solana:mainnet'],
+      chainSelector:typeof mwa.createDefaultChainSelector==='function'?mwa.createDefaultChainSelector():undefined,
+      onWalletNotFound:typeof mwa.createDefaultWalletNotFoundHandler==='function'?mwa.createDefaultWalletNotFoundHandler():()=>{}
+     });
+     window.WALLORA_MWA_REGISTERED=true;
+    }
+   }catch(e){console.warn('WALLORA Mobile Wallet Adapter unavailable in this browser context',e)}
+  }
+  return window.WALLORA_WALLETS;
+ }catch(e){console.warn('WALLORA Wallet Standard discovery unavailable',e);return null}
+}
+function walletOptions(){
+ const out=[],seen=new Set();
+ const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
+ [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Jupiter',window.jupiter&&(window.jupiter.solana||window.jupiter)],['Coinbase',window.coinbaseSolana],['Trust Wallet',window.trustwallet&&window.trustwallet.solana],['Brave Wallet',window.braveSolana],['OKX',window.okxwallet&&window.okxwallet.solana],['Bitget',window.bitkeep&&window.bitkeep.solana],['Backpack',window.xnft&&window.xnft.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{
+  if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()},'injected',async message=>{
+   if(typeof p.signMessage!=='function')throw new Error('This wallet does not support message signing');
+   const r=await p.signMessage(new TextEncoder().encode(message),'utf8');
+   return r&&r.signature?r.signature:(r&&r.signature===undefined?r: r.signature);
+  });
+ });
+ const standard=window.WALLORA_WALLETS&&typeof window.WALLORA_WALLETS.get==='function'?window.WALLORA_WALLETS.get():[];
+ standard.forEach(w=>{
+  const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;let connectedAccount=null;
+  add(w.name,async()=>{const r=await f.connect();connectedAccount=r&&r.accounts&&r.accounts[0]||w.accounts&&w.accounts[0]||null;return connectedAccount&&connectedAccount.address?String(connectedAccount.address):''},
+   async()=>{const d=w.features&&w.features['standard:disconnect'];if(d&&typeof d.disconnect==='function')await d.disconnect()},
+   /mobile wallet adapter/i.test(w.name)?'mwa':'standard',
+   async message=>{const sf=w.features&&w.features['solana:signMessage'];if(!sf||typeof sf.signMessage!=='function')throw new Error('This wallet does not support message signing');const account=connectedAccount||w.accounts&&w.accounts[0];if(!account)throw new Error('Connect the wallet account before signing');const r=await sf.signMessage({account,message:new TextEncoder().encode(message)});const item=Array.isArray(r)?r[0]:r;return item&&item.signature?item.signature:item}
+  );
+ });
+ return out;
+}
+function walletProvider(){return walletOptions()[0]||null}
+function walletSignatureBase64(value){
+ let bytes=value&&value.signature?value.signature:value;
+ if(bytes instanceof ArrayBuffer)bytes=new Uint8Array(bytes);
+ if(ArrayBuffer.isView(bytes))bytes=new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ if(!bytes||typeof bytes.length!=='number'||bytes.length!==64)throw new Error('The wallet did not return a valid signature');
+ let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+ return btoa(binary);
+}
+async function walletAuthStart(el){
+ const opts=walletOptions(),p=opts[Number(el&&el.dataset&&el.dataset.wallet)||0];
+ if(!p)return toast('Choose a detected wallet to continue.');
+ if(!FB.on)return toast('Firebase is not configured for wallet sign-in yet.');
+ if(typeof p.signMessage!=='function')return toast(p.name+' does not support secure message signing. Try another wallet.');
+ let stage='wallet connection';
+ try{
+  const layer=$('#layer');if(layer){layer.classList.remove('on');layer.innerHTML=''}
+  document.body.style.overflow='hidden';
+  toast('Approve the connection request in your wallet.');
+  const address=String(await p.connect()||'');if(!address)throw new Error('The wallet did not return a public address.');
+  stage='challenge request';
+  const ask=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'challenge',address})});
+  const challenge=await ask.json().catch(()=>({}));if(!ask.ok)throw new Error(challenge.error||'Could not start wallet sign-in.');
+  if(!challenge.message||!challenge.nonce)throw new Error('The server returned an incomplete wallet challenge.');
+  stage='wallet message signature';
+  toast('Sign the WALLORA message in your wallet. This is not a transaction.');
+  const raw=await p.signMessage(challenge.message);
+  const signature=walletSignatureBase64(raw);
+  stage='server signature verification';
+  const check=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'verify',address,nonce:challenge.nonce,signature})});
+  const verified=await check.json().catch(()=>({}));if(!check.ok||!verified.token)throw new Error(verified.error||'Wallet ownership could not be verified.');
+  stage='Firebase initialization';
+  const sdk=await fbEnsure();FB.msg='Signed in with Solana wallet';
+  stage='Firebase custom-token sign-in';
+  await sdk.signInWithCustomToken(FB.auth,verified.token);
+ }catch(e){
+  const m=String(e&&e.message||'Unknown error').slice(0,220),code=String(e&&e.code||'');
+  const cancelled=/reject|declin|cancel|4001/i.test(m+' '+code);
+  const detail=cancelled?'The wallet request was cancelled.':m;
+  const message='Wallet sign-in failed during '+stage+'. '+detail+(code?' ('+code+')':'');
+  console.error('[WALLORA wallet auth]',{stage,code,message:detail});
+  if($('#gate')){showGate('signin');GMSG=message;gerr(message)}
+  else toast(message);
+ }
+}
+function walletProviderName(p){return p&&p.name||''}
+function walletBrowseLinks(){const site=encodeURIComponent(location.href),ref=encodeURIComponent(location.origin);return [['Phantom','https://phantom.app/ul/browse/'+site+'?ref='+ref],['Solflare','https://solflare.com/ul/v1/browse/'+site+'?ref='+ref],['Backpack','https://backpack.app/ul/browse/'+site+'?ref='+ref]]}
 const shortAddr=a=>a.slice(0,4)+'…'+a.slice(-4);
 /* ===== Supabase authentication (REST, no extra library) =====
    Fill in the two values below (or define window.WALLORA_CONFIG before this script).
@@ -1560,11 +1666,11 @@ async function sbSettings(){/* public endpoint: tells us whether Google is switc
 /* ===== Firebase Authentication (primary provider) =====
    Public web config only (from wallora-config.js). No admin SDK, no service-account keys. */
 const FBV='10.14.1',FBKEY='wallora.fb.v1';
-const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,entered:null,busy:false,out:false,sdkFail:false,msg:'',signupName:'',user:null};
+const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,memoryOnly:false,msg:'',signupName:'',user:null};
 const fbUidOk=u=>/^[A-Za-z0-9]{6,128}$/.test(String(u));
 const fbHint=()=>{const g=store.get(FBKEY);try{const j=JSON.parse(g.v||'null');return j&&fbUidOk(j.uid)?j:null}catch(e){return null}};
 const fbSetHint=u=>store.set(FBKEY,JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||FB.signupName||'',provider:fbProv(u),created:(u.metadata&&u.metadata.creationTime)||'',ts:Date.now()}));
-function fbProv(u){const p=u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId;return p==='google.com'?'google':'email'}
+function fbProv(u){if(u&&String(u.uid||'').startsWith('sol_'))return 'wallet';const p=u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId;return p==='google.com'?'google':'email'}
 function fbMsg(e,ctx){const c=String((e&&e.code)||'');
  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'That email and password do not match.';
  if(/email-already-in-use/.test(c))return 'An account with this email already exists. Try signing in.';
@@ -1585,18 +1691,31 @@ async function fbLoad(){
   const [a,au,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
   const sdk=Object.assign({},a,au,fs);FB.app=sdk.initializeApp(FBCFG);FB.auth=sdk.getAuth(FB.app);FB.db=sdk.getFirestore(FB.app);FB.sdk=sdk;FB.sdkFail=false;return sdk})();
  try{return await FB.loading}catch(e){FB.loading=null;FB.sdkFail=true;throw e}}
-async function fbEnsure(){const sdk=await fbLoad();if(!FB.listening){FB.listening=true;
+async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.persistenceReady=true;
+  try{let localOK=false;try{const k='wallora.storage.probe';localStorage.setItem(k,'1');localOK=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch(e){}
+   try{await sdk.setPersistence(FB.auth,localOK?sdk.browserLocalPersistence:sdk.browserSessionPersistence)}catch(e){try{await sdk.setPersistence(FB.auth,sdk.inMemoryPersistence);FB.memoryOnly=true;FB.msg='This browser only allows a temporary sign-in session. Keep this tab open.'}catch(x){FB.persistenceReady=false;throw x}}
+  }catch(e){FB.persistenceReady=false;throw e}}
+ if(!FB.listening){FB.listening=true;
   try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user)FB.msg='Signed in with Google'}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
 function fbOnAuth(u){
- if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;fbSetHint(u);
-  if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){store.del(FBKEY);showGate('signin');gerr('This browser is blocking storage, so WALLORA cannot keep you signed in.');return}location.reload();return}
-  AUTH.session={fb:true,id:uid,ts:Date.now()};authSave();ownState();
+ if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;const hintWrite=fbSetHint(u);
+  if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){
+    /* The Firebase user is already authenticated by Firebase. A browser may
+       partition or block WALLORA's UID hint even when Firebase auth succeeds.
+       Never reject that verified session: isolate it in memory for this tab. */
+    FB.memoryOnly=true;S=blankState();S.acct=uid;
+    S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);
+    STORAGE_STATUS='unavailable';
+    STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';
+    FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.';
+   }else{location.reload();return}}
+  AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
   const first=FB.entered!==uid;FB.entered=uid;
   const g=$('#gate');const inAuth=g&&['welcome','signin','signup','forgot','busy','reset'].includes(GV);
   if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}nextGate(!g)}
-  if(typeof fbSyncStart==='function')fbSyncStart();return}
+  if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
  if(FB.out)return;const h=fbHint();
  if(h&&NS==='fb.'+h.uid){store.del(FBKEY);try{sessionStorage.setItem('wallora.ended','1')}catch(e){}AUTH.session=null;authSave();location.reload();return}
@@ -1611,7 +1730,12 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
-  try{await sdk.signInWithPopup(FB.auth,pr)}catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr);await new Promise(r=>setTimeout(r,4000))}else throw x}
+  let redirectStorage=false;
+  try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
+  /* Start with a user-initiated popup on mobile and desktop. Redirects in mobile
+     browsers can return to the auth gate without restoring the app session. */
+  try{await sdk.signInWithPopup(FB.auth,pr)}
+  catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)&&redirectStorage){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr)}else if(!redirectStorage&&/popup-blocked|operation-not-supported/.test(c)){throw new Error('This browser blocks Google sign-in storage and popups. Open WALLORA in a browser that allows site storage, or enable storage for this site.')}else throw x}
   }catch(x){FB.msg='';gerr(fbMsg(x,'google'))}})}
 async function fbRecover(e){return fbOnce('[data-a=gforgot]',async()=>{try{const sdk=await fbEnsure();await sdk.sendPasswordResetEmail(FB.auth,e)}catch(x){if(!/user-not-found/.test(String(x&&x.code))){return gerr(fbMsg(x))}}
   const m=$('#gerr');m.textContent='If an account exists for that address, a reset link is on its way. The link opens a secure page to choose a new password.';m.hidden=false;m.style.color='var(--good)'})}
@@ -1620,13 +1744,18 @@ async function fbChangePw(){const c=$('#cpC').value,n=$('#cpN').value,k=$('#cpK'
  return fbOnce('#cpGo',async()=>{try{const sdk=await fbEnsure(),u=FB.auth.currentUser;if(!u)return bad('Please sign in again.');
   await sdk.reauthenticateWithCredential(u,sdk.EmailAuthProvider.credential(u.email,c));await sdk.updatePassword(u,n);closeL();toast('Password updated')}catch(x){bad(fbMsg(x))}})}
 async function fbBoot(){
- const h=fbHint(),s=AUTH.session;let redir=false;try{redir=!!sessionStorage.getItem('wallora.fbredir');sessionStorage.removeItem('wallora.fbredir')}catch(e){}
- if(!h&&redir){showGate('busy');try{await fbEnsure()}catch(e){showGate('welcome');gerr(fbMsg(e,'google'))}return}
- if(!h){if(s&&s.guest)return;showGate('welcome');try{if(sessionStorage.getItem('wallora.ended')){sessionStorage.removeItem('wallora.ended');toast('Your session ended. Please sign in again.')}}catch(e){}return}
- showGate('busy');
+ /* Always initialise Firebase on startup. A redirect can return without the
+    sessionStorage marker (especially in mobile/in-app browsers), and a valid
+    Firebase session may exist even when WALLORA's local UID hint is missing.
+    getRedirectResult plus onAuthStateChanged must run before showing the gate. */
+ const h=fbHint(),s=AUTH.session;
+ /* Show the real entry choice while Firebase checks for an existing session. */
+ showGate('welcome');
  try{await fbEnsure()}catch(e){/* offline or SDK blocked: keep working locally, never lose data */
-  if(NS==='fb.'+h.uid){AUTH.session={fb:true,id:h.uid,ts:Date.now(),offline:true};ownState();hideGate();toast('You are offline. Changes are saved on this device and will sync later.');
-   addEventListener('online',()=>{if(FB.sdkFail)fbEnsure().catch(()=>{})},{once:false})}else{showGate('welcome')}}}
+  if(h&&NS==='fb.'+h.uid){AUTH.session={fb:true,id:h.uid,ts:Date.now(),offline:true};ownState();hideGate();toast('You are offline. Changes are saved on this device and will sync later.');
+   addEventListener('online',()=>{if(FB.sdkFail)fbEnsure().catch(()=>{})},{once:false})}
+  else{showGate('welcome');gerr(fbMsg(e,'google'))}
+ }}
 const fbMe=()=>{const u=FB.user,h=fbHint();const id=(u&&u.uid)||(h&&h.uid);if(!id)return null;return{id,email:(u&&u.email)||(h&&h.email)||'',name:(u&&u.displayName)||(h&&h.name)||'',provider:u?fbProv(u):(h&&h.provider)||'email',created:Date.parse((u&&u.metadata&&u.metadata.creationTime)||(h&&h.created))||Date.now(),sb:1,fb:1,verified:!!(u&&u.emailVerified)}};
 const fbGBtn=()=>`<button class="btn g" type="button" id="ggbtn" data-a="ggoogle" style="width:100%;margin-bottom:8px">${ic('mail',18)}Continue with Google</button>`;
 Object.assign(act,{chpw:()=>sheet(`<h3>Change password</h3><p class="sub">Enter your current password first.</p>
@@ -1787,14 +1916,15 @@ function gateHTML(){
   <label class="li" style="margin-top:8px"><input type="checkbox" id="suT" style="width:20px;height:20px;accent-color:var(--amber)"><span class="tx"><b style="font-weight:400">I accept the Terms and Privacy Policy</b><small>${(SB.on||FB.on)?'You can read the full terms before launch.':'Prototype wording: nothing is sent anywhere.'}</small></span></label>
   <p class="errm" id="gerr" role="alert" ${GMSG?'':'hidden'}>${esc(GMSG)}</p><button class="btn p" type="submit" style="width:100%;margin-top:12px">Create account</button></form>${gAlt()}${protoNote}</div>`;
  if(GV==='signin')return `<div class="gin"><button class="glink" data-a="gview" data-id="welcome" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Welcome back',(SB.on||FB.on)?'Sign in to continue.':'Sign in to this device\'s local account.')}
-  <form id="fsi" novalidate data-form="signin"><label class="lbl" for="siE">Email</label><div class="txt"><input id="siE" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+  <p class="foot" style="margin:-8px 0 12px">New to WALLORA? <button class="glink" type="button" data-a="gview" data-id="signup" style="display:inline;padding:0;color:var(--amber);font-weight:700">Create an account</button></p><form id="fsi" novalidate data-form="signin"><label class="lbl" for="siE">Email</label><div class="txt"><input id="siE" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
   <label class="lbl" for="siP">Password</label><div class="txt"><input id="siP" type="password" autocomplete="current-password" placeholder="Your password">${eye('siP')}</div>
   <p class="errm" id="gerr" role="alert" ${GMSG?'':'hidden'}>${esc(GMSG)}</p><button class="btn p" type="submit" style="width:100%;margin-top:12px">Sign In</button></form><button class="glink" data-a="gview" data-id="forgot" style="margin-top:10px">Forgot password?</button>${gAlt()}${protoNote}</div>`;
- if(GV==='forgot')return `<div class="gin"><button class="glink" data-a="gview" data-id="signin" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Forgot password','Password recovery needs an email service.')}
+ if(GV==='forgot'&&!(SB.on||FB.on))return `<div class="gin"><button class="glink" data-a="gview" data-id="signin" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Forgot password','Password recovery needs an email service.')}
   <label class="lbl" for="fgE">Email</label><div class="txt"><input id="fgE" type="email" placeholder="you@example.com"></div><p class="errm" id="gerr" hidden></p><button class="btn p" data-a="gforgot" style="width:100%;margin-top:12px">Show recovery options</button>
   <div class="msg" style="margin-top:14px">No email can be sent from this prototype, so nothing is "sent". Real recovery arrives with a secure provider. For now you can create a new local account, or erase local accounts on this device.</div><button class="btn g" data-a="gerase" style="width:100%;color:var(--bad)" data-armed="">${ic('trash',17)}<span>Erase local accounts on this device</span></button></div>`;
  if(GV==='claim'){const n=legacyState()||{};return `<div class="gin">${gHead('Data already on this device',`This device holds WALLORA data from before accounts (${(n.saved||[]).length} saved wallpapers, ${(n.designs||[]).length} creations). It stays as guest data and is not shared with new accounts.`)}<div class="gacts"><button class="btn p" data-a="gclaim" data-id="no">Start fresh</button><button class="btn g" data-a="gclaim" data-id="yes">Copy it to this account</button></div><p class="foot">Copying makes a separate copy. The guest data is left untouched, and only one account on this device can copy it.</p></div>`}
  if(GV==='busy')return `<div class="gin" style="justify-content:center;text-align:center">${gHead('Signing you in','One moment.')}</div>`;
+ if(GV==='signout')return `<div class="gin" style="justify-content:center;text-align:center">${gHead('Signing out','One moment.')}</div>`;
  if(GV==='reset')return `<div class="gin">${gHead('Choose a new password','Use at least 8 characters, with a number.')}
   <label class="lbl" for="rsP">New password</label><div class="txt"><input id="rsP" type="password" autocomplete="new-password">${eye('rsP')}</div>
   <label class="lbl" for="rsC">Confirm password</label><div class="txt"><input id="rsC" type="password" autocomplete="new-password">${eye('rsC')}</div>
@@ -1808,8 +1938,11 @@ function gateHTML(){
 function gAlt(){const w=walletProvider();return `<div class="gor"><i></i><span>or</span><i></i></div>
  ${FB.on?fbGBtn():SB.on?sbGBtn():`<button class="btn g" type="button" disabled style="width:100%;margin-bottom:8px" aria-describedby="gnote">${ic('mail',18)}Continue with Google <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">Not set up</span></button>`}
  <button class="btn g" type="button" data-a="gwallet" style="width:100%">${ic('pin',18)}Solana wallet (optional) <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">${w?'Detected':'Not detected'}</span></button>
- <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in needs a server-side signature check that does not exist yet, so wallets can only be linked optionally from Profile.</p>`}
-function showGate(v){GV=v;GMSG='';let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.className='';g.innerHTML=gateHTML();document.body.style.overflow='hidden';g.scrollTop=0;const f=g.querySelector('input:not([type=checkbox])');if(f&&v!=='welcome')setTimeout(()=>f.focus(),60)}
+ <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in uses a one-time signed message and server-side verification when the backend is configured.</p>`}
+function showGate(v){GV=v;GMSG='';let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.className='';g.innerHTML=gateHTML();document.body.style.overflow='hidden';g.scrollTop=0;const f=g.querySelector('input:not([type=checkbox])');if(f&&v!=='welcome')setTimeout(()=>f.focus(),60);
+ const refreshWalletBadge=()=>{const chip=g.querySelector('button[data-a="gwallet"] .chip');if(chip)chip.textContent=walletProvider()?'Detected':'Not detected'};
+ if(typeof walletStandardBoot==='function')walletStandardBoot().then(refreshWalletBadge).catch(()=>refreshWalletBadge());
+}
 function hideGate(){const g=$('#gate');if(g)g.remove();document.body.style.overflow='';render()}
 function gerr(m){const e=$('#gerr');if(e){e.textContent=m;e.hidden=!m}}
 async function doSignup(){const n=$('#suN').value.trim(),e=$('#suE').value.trim().toLowerCase(),p=$('#suP').value,c=$('#suC').value;
@@ -1835,6 +1968,9 @@ function legacyState(){if(NS==='guest')return null;const g=store.get(KEY0);if(!g
 function claimOffer(){if(NS==='guest'||S.onboarded||S.skipOb)return null;const m=metaGet();if(m.claimed||m.decided[NS])return null;const l=legacyState();return l?{saved:(l.saved||[]).length,designs:(l.designs||[]).length}:null}
 function ownState(){const m=me();if(!m||NS==='guest')return;let ch=false;if(S.acct!==m.id){S.acct=m.id;ch=true}if(!S.prof.name){S.prof.name=(m.name||String(m.email||'').split('@')[0]||'').slice(0,30)||'Creator';ch=true}if(ch)keep()}
 function enterAccount(){/* call right after a successful sign-in. Different owner => reload so nothing from the previous owner stays in memory */
+ /* A Firebase session can remain valid in memory when a wallet browser blocks
+    both storage APIs. Keep that session in this tab instead of rejecting it. */
+ if(FB.on&&FB.memoryOnly){ownState();return false}
  if(resolveNS()===NS){ownState();return false}
  if(resolveNS()==='guest'){store.del(SBKEY);store.del(FBKEY);AUTH.session=null;showGate('signin');gerr('This browser is blocking storage, so WALLORA cannot keep you signed in.');return true}
  location.reload();return true}
@@ -1860,7 +1996,7 @@ async function sbBoot(){
 function authInit(){authLoad();if(FB.on){fbBoot();return}if(SB.on){sbLoad();sbBoot();setInterval(async()=>{if(SB.sess&&SB.sess.expires_at-Date.now()<120000){const ok=await sbRefresh();if(ok===false){showGate('signin');gerr('Your session expired. Please sign in again.')}}},60000);return}const s=AUTH.session;const ok=s&&(s.guest||AUTH.accounts.some(a=>a.id===s.id));if(!ok){showGate('welcome');return}if(!s.guest){ownState();nextGate(true)}}
 const me=()=>AUTH.session&&AUTH.session.fb?fbMe():AUTH.session&&AUTH.session.sb&&SB.sess?{id:SB.sess.user.id,email:SB.sess.user.email,name:SB.sess.user.name,provider:SB.sess.user.provider,created:Date.parse(SB.sess.user.created)||Date.now(),sb:1}:AUTH.session&&!AUTH.session.guest?AUTH.accounts.find(a=>a.id===AUTH.session.id):null;
 function sheetAccount(){const a=me(),w=S.wallet,p=walletProvider();
- sheet(`<h3>Account</h3><p class="sub">${a&&a.sb?(a.provider==='google'?'Signed in with Google':'Signed in with email'):'Local prototype session'}</p><div class="msg"><b>${a?esc(a.email):'Guest'}</b><br><span style="color:var(--mute);font-size:13px">${a?(a.sb?'Member since '+new Date(a.created).toLocaleDateString():'Created '+new Date(a.created).toLocaleDateString()+' · stored only in this browser'):'Browsing without an account. Everything is stored in this browser.'}</span></div>
+ sheet(`<h3>Account</h3><p class="sub">${a&&a.sb?(a.provider==='google'?'Signed in with Google':a.provider==='wallet'?'Signed in with Solana wallet':'Signed in with email'):'Local prototype session'}</p><div class="msg"><b>${a?esc(a.email):'Guest'}</b><br><span style="color:var(--mute);font-size:13px">${a?(a.sb?'Member since '+new Date(a.created).toLocaleDateString():'Created '+new Date(a.created).toLocaleDateString()+' · stored only in this browser'):'Browsing without an account. Everything is stored in this browser.'}</span></div>
  <div class="li"><span class="tx"><b>Display name</b><small>${esc(S.prof.name)}</small></span><button class="btn g" data-a="editp" style="min-height:36px;padding:6px 12px">Edit</button></div>
  <div class="li"><span class="tx"><b>Interests</b><small>${(S.interests||[]).length?esc(S.interests.join(', ')):'None chosen'}</small></span><button class="btn g" data-a="gedit" style="min-height:36px;padding:6px 12px">Change</button></div>
  ${a&&a.fb?`<div class="li"><span class="tx"><b>Cloud sync</b><small>${esc(fbSyncText())}</small></span><button class="btn g" data-a="syncnow" style="min-height:36px;padding:6px 12px">Sync now</button></div>`:''}
@@ -1873,7 +2009,12 @@ Object.assign(act,{
  ggoogle:()=>FB.on?fbGoogle():sbGoogle(),grset:()=>sbSetPassword(),
  gpw:el=>{const i=$('#'+el.dataset.id);i.type=i.type==='password'?'text':'password'},
  gguest:()=>{store.del(SBKEY);store.del(FBKEY);AUTH.session={guest:true,ts:Date.now()};const r=authSave();if(!r.ok)toast(failText(r));if(NS!=='guest'){location.reload();return}hideGate()},
- gwallet:()=>sheet(`<h3>Solana wallet</h3><p class="sub">Optional</p><div class="msg">Signing up or in with a wallet needs a server that issues a one-time message and verifies your wallet's signature. That backend is not built yet, so WALLORA does not pretend to do it.<br><br>${walletProvider()?'A wallet is detected in this browser. After you are in, you can link its public address from Profile › Account.':'No Solana wallet is detected in this browser.'}</div><div class="acts"><button class="btn p" data-a="gback" style="grid-column:1/-1">Back</button></div>`),
+ gwallet:async()=>{await walletStandardBoot();const opts=walletOptions();sheet(`<h3>Sign in with Solana</h3><p class="sub">Verify your wallet and use it as your WALLORA account.</p>
+ <div class="msg"><b>Secure wallet sign-in</b><br><span style="color:var(--mute);font-size:13px">WALLORA asks your wallet to sign a one-time message. It is not a transaction, costs no SOL and cannot move funds. Your seed phrase and private key are never requested.</span></div>
+ ${!FB.on?'<div class="msg">Firebase is not configured for wallet sign-in on this deployment yet.</div>':!opts.length?'<div class="msg">No compatible Solana wallet was detected. Open WALLORA in your wallet browser, or use a browser that supports Solana Wallet Standard / Mobile Wallet Adapter.</div>':`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wauth" data-wallet="${i}" ${typeof x.signMessage!=='function'?'disabled':''}>Sign in with ${esc(x.name)} ${typeof x.signMessage!=='function'?'· message signing unavailable':''}</button>`).join('')}</div>`}
+ <p class="note">A wallet account is separate from an email/Google account unless you explicitly link them later.</p>
+ <div class="acts"><button class="btn g" data-a="gback" style="grid-column:1/-1">Back</button></div>`)},
+ wauth:el=>walletAuthStart(el),
  gback:()=>{$('#layer').classList.remove('on');$('#layer').innerHTML='';document.body.style.overflow='hidden'},
  gforgot:()=>{const e=$('#fgE').value.trim();const er=$('#gerr');if(!okEmail(e)){er.textContent='Enter a valid email address.';er.hidden=false;return}er.hidden=true;if(FB.on)return fbRecover(e);if(SB.on)return sbRecover(e);toast('Recovery is not available in this local prototype. No email was sent.')},
  gerase:el=>{if(el.dataset.armed){AUTH.accounts=[];AUTH.session=null;authSave();toast('Local accounts erased');showGate('welcome')}else{el.dataset.armed=1;el.lastChild.textContent='Tap again to erase local accounts'}},
@@ -1882,7 +2023,7 @@ Object.assign(act,{
  gskip:()=>{S.skipOb=true;S.onboarded=true;keep();hideGate()},
  gedit:()=>{closeL();showGate('onboard');$('#gate').dataset.edit=1},
  acct:()=>sheetAccount(),
- logout:async()=>{if(FB.on&&FB.sdk&&FB.auth){FB.out=true;try{if(typeof fbSyncFlush==='function')await fbSyncFlush(2500)}catch(e){}try{await FB.sdk.signOut(FB.auth)}catch(e){}}store.del(FBKEY);if(SB.on&&SB.sess){await sbSignOut()}AUTH.session=null;store.del(SBKEY);authSave();closeL();if(NS!=='guest'){location.reload();return}showGate('welcome')},
+ logout:async()=>{showGate('signout');if(FB.on&&FB.sdk&&FB.auth){FB.out=true;try{if(typeof fbSyncFlush==='function')await fbSyncFlush(2500)}catch(e){}try{await FB.sdk.signOut(FB.auth)}catch(e){}}store.del(FBKEY);if(SB.on&&SB.sess){await sbSignOut()}AUTH.session=null;store.del(SBKEY);authSave();closeL();if(NS!=='guest'){location.reload();return}showGate('welcome')},
  wconn:async()=>{const p=walletProvider();if(!p){toast('No Solana wallet detected');return}try{const r=await p.connect();const addr=String((r&&r.publicKey)||p.publicKey||'');if(!addr)throw new Error('no key');S.wallet={addr,ts:Date.now(),verified:false};persist('Wallet linked (address only, not verified)');sheetAccount()}catch(e){toast('Wallet connection was cancelled or failed')}},
  wdisc:async()=>{try{const p=walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;persist('Wallet unlinked');sheetAccount()}});
 document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(f){e.preventDefault();f==='signup'?doSignup():doSignin()}});
@@ -2024,7 +2165,7 @@ function exSheet(){const[w,h]=exSize(),sp=specOf(EX.it);if(!sp){closeL();return}
  ${sp.kind==='live'||sp.kind==='hero'?'<p class="note">A still file captures one frame of the animation. Use Export video in the Live studio for motion.</p>':''}${sp.kind==='pulse'?'<p class="note">The calendar is drawn with today\'s date as of the moment you export. It does not update afterwards, and events shown are sample or estimated.</p>':''}
  ${EX.err?`<div class="msg" style="border-color:var(--bad)"><b>Export failed</b><br><span style="color:var(--mute)">${esc(EX.err)}</span></div>`:''}
  ${r?`<div class="msg" id="exres"><b>File ready · ${esc(r.name)}</b><br><span style="color:var(--mute)">${r.w}×${r.h} · ${r.fmt.toUpperCase()} · ${humanSize(r.size)}. A download was started. If nothing was saved, press and hold the image to save it, or use Share.${r.info&&r.info.up?` Your photo region is ${r.info.src} pixels, so it was enlarged to fill this size and may look soft.`:''}${r.info&&r.info.lowres?' The original photo could not be found in storage, so a smaller preview copy was used.':''}</span><img src="${r.url}" alt="Exported wallpaper" style="width:100%;max-width:200px;border-radius:12px;margin-top:10px;display:block"></div>`:''}
- <div class="acts"><button class="btn p" data-a="exgo" ${EX.busy?'disabled':''}>${ic('dl',18)}${EX.busy?'Exporting…':'Export'}</button><button class="btn g" data-a="exshare">${ic('share',18)}Share</button></div><button class="btn g" data-a="exphone" style="width:100%;margin-top:8px">${ic('image',18)}Preview on a phone</button>`);exPrev()}
+ <div class="acts"><button class="btn p" data-a="exsetdevice" ${EX.busy?'disabled':''}>${ic('image',18)}${EX.busy?'Preparing…':'Set as Wallpaper'}</button><button class="btn g" data-a="exgo" ${EX.busy?'disabled':''}>${ic('dl',18)}Export</button></div><button class="btn g" data-a="exshare">${ic('share',18)}Share</button><button class="btn g" data-a="exphone" style="width:100%;margin-top:8px">${ic('image',18)}Preview on a phone</button>`);exPrev()}
 let exTm=0;function exPrev(){clearTimeout(exTm);exTm=setTimeout(async()=>{const cv=$('#exc');if(!cv||!EX)return;const[w,h]=exSize(),sp=specOf(EX.it);if(!sp)return;const pw=Math.round(Math.min(220,200*w/h*(w>h?1:1)));const ph=Math.round(pw*h/w);try{const b=await renderBase(sp,pw*2,ph*2,{zoom:EX.zoom,ox:EX.ox,oy:EX.oy});if(sp.kind==='pulse'&&sp.cal)drawCalendar(b.getContext('2d'),sp.cal,pw*2,ph*2,new Date());if(EX.clock&&sp.kind!=='pulse')drawClock(b.getContext('2d'),sp,pw*2,ph*2,new Date());cv.width=pw*2;cv.height=ph*2;cv.style.width=pw+'px';cv.style.height=ph+'px';cv.getContext('2d').drawImage(b,0,0)}catch(e){console.error(e)}},40)}
 function openExport(it){EX=exDefaults(it);if(!specOf(it)){toast('That item is no longer available');return}exSheet()}
 async function runExport(share){if(!EX||EX.busy)return;const[w,h]=exSize();EX.busy=true;EX.err='';EX.res&&EX.res.url&&URL.revokeObjectURL(EX.res.url);EX.res=null;exSheet();
@@ -2034,12 +2175,20 @@ async function runExport(share){if(!EX||EX.busy)return;const[w,h]=exSize();EX.bu
   if(share)await shareBlob(blob,name)}
  catch(e){console.error(e);EX.busy=false;EX.err=(e&&e.message&&e.message!=='image'?e.message:'The image could not be created.')+(Math.max(w,h)>2600?' This size may be too large for this device. Try a smaller size.':'');exSheet()}}
 async function shareBlob(blob,name){const f=new File([blob],name,{type:blob.type});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'WALLORA wallpaper'});toast('Shared');return true}catch(e){if(e&&e.name==='AbortError')return false;toast('Sharing was refused here. Use Export and save the file.');return false}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'WALLORA wallpaper'});toast('Shared. Save the image to Photos or Downloads, then set it in your phone settings.');return true}catch(e){if(e&&e.name==='AbortError')return false;toast('Sharing was refused here. Use Export and save the file.');return false}}
  toast('File sharing is not supported in this browser. Use Export instead.');return false}
+function blobBase64(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>{const v=String(r.result||'');const i=v.indexOf(',');i<0?reject(new Error('Could not encode wallpaper')):resolve(v.slice(i+1))};r.onerror=()=>reject(new Error('Could not read exported wallpaper'));r.readAsDataURL(blob)})}
+async function setDeviceWallpaper(){if(!EX||EX.busy)return;const[w,h]=exSize();EX.busy=true;EX.err='';exSheet();try{const blob=await exportBlob(EX.it,{w,h,zoom:EX.zoom,ox:EX.ox,oy:EX.oy,fmt:EX.fmt,q:EX.q,clock:EX.clock}),name=exFile();
+ const native=window.WalloraWallpaper;
+ if(native&&typeof native.setWallpaper==='function'){const b64=await blobBase64(blob);const result=native.setWallpaper(b64,blob.type,name);EX.busy=false;exSheet();if(result==='OK'||result==='OPENED'){toast('Wallpaper sent to Android. Check your home screen.');return}throw new Error(result||'Android could not apply this wallpaper.')}
+ EX.busy=false;exSheet();
+ const shared=await shareBlob(blob,name);if(!shared){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast(/iPhone|iPad|iPod/i.test(navigator.userAgent)?'Saved/exported. Open Photos, choose the image, then use Share → Use as Wallpaper.':'Wallpaper exported. Open the image and choose Set as wallpaper in your phone gallery.')}
+ }catch(e){console.error(e);EX.busy=false;EX.err=e.message||'Could not set wallpaper';exSheet();toast(EX.err)}}
 Object.assign(act,{
  expreset:el=>{EX.preset=el.dataset.id;EX.res=null;exSheet()},exfmt:el=>{EX.fmt=el.dataset.id;EX.res=null;exSheet()},exclk:()=>{EX.clock=!EX.clock;EX.res=null;exSheet()},
  exgo:()=>runExport(false),
  exshare:async()=>{if(EX.res&&EX.res.blob){await shareBlob(EX.res.blob,EX.res.name)}else await runExport(true)},
+ exsetdevice:()=>setDeviceWallpaper(),
  exphone:()=>openPhone(EX.it,{zoom:EX.zoom,ox:EX.ox,oy:EX.oy,preset:EX.preset})});
 document.addEventListener('input',e=>{const t=e.target;if(!EX||!t.id||t.id.slice(0,2)!=='ex')return;
  const set=(k,v,vid,txt)=>{EX[k]=v;EX.res=null;t.style.setProperty('--p',t.id==='exz'?(v-1)/2*100+'%':t.id==='exq'?(v-60)*2.5+'%':(v+1)*50+'%');$(vid).textContent=txt;exPrev();$('#exres')?.remove()};
@@ -2384,24 +2533,25 @@ Object.assign(act,{
  dprev:()=>openPhone({k:'draft'}),dexp:()=>openExport({k:'draft'})});
 /* ---- WALLORA Connect (interface and honest states; no signature or ownership verification yet) ---- */
 let CONNST='idle';
-function sheetConnect(){const p=walletProvider(),w=S.wallet,pr=S.wpriv||{show:false};
- const st=w?`<div class="msg" style="border-color:rgba(127,214,164,.5)"><b style="color:var(--good)">Connected</b><br><span style="font:12px ui-monospace,Menlo,monospace;word-break:break-all">${esc(w.addr)}</span><br><span style="color:var(--mute);font-size:12.5px">Public address only. Ownership is not verified: a connection alone is not proof that you control this wallet, and WALLORA has not checked any holdings.</span></div>`
-  :CONNST==='busy'?`<div class="msg"><b>Waiting for your wallet…</b><br><span style="color:var(--mute);font-size:13px">Approve or reject the request in your wallet. Nothing is signed and no funds can move.</span></div>`
-  :CONNST==='rejected'?`<div class="msg" style="border-color:var(--bad)"><b>Connection declined</b><br><span style="color:var(--mute);font-size:13px">You rejected the request in your wallet. Nothing was shared. You can try again or continue without a wallet.</span></div>`
-  :CONNST==='error'?`<div class="msg" style="border-color:var(--bad)"><b>Could not connect</b><br><span style="color:var(--mute);font-size:13px">Your wallet returned an error. Make sure it is unlocked, then try again.</span></div>`
-  :!p?`<div class="msg"><b>No supported wallet found</b><br><span style="color:var(--mute);font-size:13px">This browser has no Solana wallet that WALLORA can talk to. Wallets that add a Solana provider to the page (for example the Phantom browser extension) can connect here. Mobile wallet support for Seeker comes with the Android build (V1.4).</span></div>`
-  :`<div class="msg"><b>Wallet detected</b><br><span style="color:var(--mute);font-size:13px">Connecting only asks your wallet to share its public address.</span></div>`;
+function sheetConnect(){const opts=walletOptions(),w=S.wallet,pr=S.wpriv||{show:false};
+ const st=w?`<div class="msg" style="border-color:rgba(127,214,164,.5)"><b style="color:var(--good)">Connected</b><br><span style="font:12px ui-monospace,Menlo,monospace;word-break:break-all">${esc(w.addr)}</span><br><span style="color:var(--mute);font-size:12.5px">Public address only. Ownership is not verified; no holdings have been checked.</span></div>`
+  :CONNST==='busy'?`<div class="msg"><b>Waiting for your wallet…</b><br><span style="color:var(--mute);font-size:13px">Approve the connection in your wallet. Nothing is signed and no funds can move.</span></div>`
+  :CONNST==='rejected'?`<div class="msg" style="border-color:var(--bad)"><b>Connection declined</b><br><span style="color:var(--mute);font-size:13px">You declined the request. You can try again or continue without a wallet.</span></div>`
+  :CONNST==='error'?`<div class="msg" style="border-color:var(--bad)"><b>Could not connect</b><br><span style="color:var(--mute);font-size:13px">The wallet returned an error. Make sure it is unlocked, then try again.</span></div>`
+  :!opts.length?`<div class="msg"><b>No compatible wallet detected yet</b><br><span style="color:var(--mute);font-size:13px">On Android/Seeker, open WALLORA in Chrome or the Seeker dApp browser for Mobile Wallet Adapter. On iPhone, open WALLORA inside Phantom, Solflare or Backpack.</span></div>`
+  :`<div class="msg"><b>${opts.length} wallet option${opts.length===1?'':'s'} detected</b><br><span style="color:var(--mute);font-size:13px">Choose one below. WALLORA requests only your public address.</span></div>`;
  sheet(`<h3>WALLORA Connect</h3><p class="sub">Optional. Everything ordinary in WALLORA works without a wallet.</p>${st}
- <div class="msg"><b>Why you might connect</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Show a wallet identity on your profile (you control visibility).</li><li>Later: unlock collections that need a verified digital collectible. <b style="color:var(--fg)">Not active yet.</b></li><li>Later: link creator releases to verifiable records. <b style="color:var(--fg)">Not active yet.</b></li></ul></div>
- <div class="msg"><b>What WALLORA can and cannot do</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Can read: your public wallet address.</li><li>Cannot: see your seed phrase or private key, move funds, or sign anything. WALLORA will never ask for a seed phrase or private key.</li><li>Connecting is not a payment and not a transaction. Signing a message to prove ownership is a separate step that is not built yet, and it also moves no funds.</li></ul></div>
+ <div class="msg"><b>Connection options</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Wallet Standard discovery for compatible wallets.</li><li>Direct injected providers for Phantom, Solflare and Backpack.</li><li>Mobile Wallet Adapter for compatible Android/Seeker wallets.</li></ul></div>
+ ${!w&&opts.length?`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wgo" data-wallet="${i}" ${CONNST==='busy'?'disabled':''}>${ic('pin',17)}Connect ${esc(x.name)}</button>`).join('')}</div>`:''}
+ ${!w&&!opts.length?`<div class="msg"><b>Open WALLORA in a wallet app</b><div style="display:grid;gap:8px;margin-top:10px">${walletBrowseLinks().map(([n,u])=>`<a class="btn g" href="${u}" rel="noopener">${esc(n)} browser</a>`).join('')}</div></div>`:''}
+ <div class="msg"><b>What WALLORA can and cannot do</b><ul style="margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.55"><li>Can read your public wallet address.</li><li>Cannot access your seed phrase or private key, move funds, or sign anything in this flow.</li><li>Wallet sign-in and ownership verification are separate features and are not enabled yet.</li></ul></div>
  <div class="li"><span class="tx"><b>Show my address on my public profile</b><small>Off by default. Applies once public profiles exist.</small></span>${togBtn(pr.show,'data-a="wpriv"','Show address on public profile')}</div>
- <div class="msg"><b>Collectibles showcase</b><br><span style="color:var(--mute);font-size:13px">Nothing is shown here. Ownership verification is not built, and WALLORA will never display unverified collectibles as owned.</span></div>
- <div class="acts">${w?`<button class="btn g" data-a="wdisc">Disconnect</button>`:`<button class="btn p" data-a="wgo" ${CONNST==='busy'?'disabled':''}>${ic('pin',17)}Connect wallet</button>`}<button class="btn g" data-a="close">Continue without connecting</button></div>
- <p class="note">Supported now: wallets that expose a Solana provider in this browser. To disconnect, use the button above and also revoke access inside your wallet app.</p>`)}
-Object.assign(act,{connect:()=>{CONNST='idle';sheetConnect()},wconn:()=>{CONNST='idle';sheetConnect()},
- wgo:async()=>{const p=walletProvider();if(!p){CONNST='idle';sheetConnect();return}CONNST='busy';sheetConnect();try{const r=await p.connect(),addr=String((r&&r.publicKey)||p.publicKey||'');if(!addr)throw new Error('no key');S.wallet={addr,ts:Date.now(),verified:false};CONNST='ok';persist('Wallet linked (address only, not verified)')}catch(e){CONNST=(e&&(e.code===4001||/reject|denied|cancel|declin/i.test(e.message||'')))?'rejected':'error'}sheetConnect()},
- wdisc:async()=>{try{const p=walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;CONNST='idle';persist('Wallet disconnected');sheetConnect()},
- wpriv:()=>{S.wpriv={show:!(S.wpriv&&S.wpriv.show)};keep();sheetConnect()}});
+ <div class="msg"><b>Collectibles showcase</b><br><span style="color:var(--mute);font-size:13px">Ownership verification is not built, so unverified collectibles will never be shown as owned.</span></div>
+ <div class="acts">${w?`<button class="btn g" data-a="wdisc">Disconnect</button>`:''}<button class="btn g" data-a="close">Continue without connecting</button></div>
+ <p class="note">iPhone users should open WALLORA in their wallet app's in-app browser. MWA requires a supported Android browser and compatible wallet. Revoke site access in your wallet app to fully disconnect.</p>`)}
+ Object.assign(act,{connect:()=>{CONNST='idle';sheetConnect()},wconn:()=>{CONNST='idle';sheetConnect()},
+
+ wgo:async el=>{const opts=walletOptions(),p=opts[Number(el&&el.dataset&&el.dataset.wallet)||0];if(!p){CONNST='idle';sheetConnect();return}CONNST='busy';sheetConnect();try{const addr=String(await p.connect()||'');if(!addr)throw new Error('no public address returned');S.wallet={addr,providerName:p.name,ts:Date.now(),verified:false};CONNST='ok';persist('Wallet linked (address only, not verified)')}catch(e){CONNST=(e&&(e.code===4001||/reject|denied|cancel|declin/i.test(e.message||'')))?'rejected':'error'}sheetConnect()},wdisc:async()=>{try{const p=walletOptions().find(x=>x.name===(S.wallet&&S.wallet.providerName))||walletProvider();if(p&&p.disconnect)await p.disconnect()}catch(e){}S.wallet=null;CONNST='idle';persist('Wallet disconnected');sheetConnect()},wpriv:()=>{S.wpriv={show:!(S.wpriv&&S.wpriv.show)};keep();sheetConnect()}});
 /* ---- Universe: creator challenges and Seeker collections (local prototype) ---- */
 const CHALS=[['dark','Darkest Wallpaper of the Week','Push the blacks. Make the darkest design that still reads on an AMOLED screen.','moon'],['cyber','Best Cyberpunk Design','Neon, rain and a city that never sleeps.','bolt'],['amoled','Best AMOLED Design','True-black backgrounds that make a few colours glow.','sparkle'],['hero','Create Your Own Hero','Design an original character in the Heroes studio. No existing franchise characters.','crown'],['sol','Best Solana-Inspired Wallpaper','Make something inspired by the Solana ecosystem and its colours.','radio'],['cine','Best Cinematic Wallpaper','Light, depth and atmosphere like a film still.','image']];
 const wkKey=()=>{const n=new Date(),t=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),d=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-d);const y=t.getUTCFullYear();return y+'-W'+pad(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7))};
@@ -2481,16 +2631,26 @@ const _ctab=act.ctab;act.ctab=el=>{S.ctab=el.dataset.id;if(el.dataset.go){keep()
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id==='rCon'){const b=t.id==='rBri',k=b?'bri':'con';S.draft[k]=+t.value;t.style.setProperty('--p',(t.value-50)+'%');$(b?'#vBri':'#vCon').textContent=t.value+'%';$('#cprev').innerHTML=prevHTML();save()}});
 
 /* ---------- Boot ---------- */
-(async function boot(){
- try{S=load();setTheme(S.set.theme);S.tab='home';
-  const bar=$('#bootbar');await paintAll(p=>bar.style.setProperty('--w',Math.round(p*100)+'%'));
-  render();if(Object.keys(SCENE_ASSETS).length)loadSceneAssets();const b=$('#boot');b.style.opacity=0;setTimeout(()=>b.remove(),420);authInit();photoBoot();
+(function boot(){
+ try{
+  /* Optional wallet discovery runs independently of the app shell. */
+  walletStandardBoot().then(()=>{const chip=document.querySelector('#gate button[data-a="gwallet"] .chip');if(chip)chip.textContent=walletProvider()?'Detected':'Not detected'}).catch(err=>console.warn('WALLORA wallet discovery skipped; app remains available',err));
+  S=load();setTheme(S.set.theme);S.tab='home';
+  /* Clear the splash before rendering so a render exception cannot masquerade as a frozen loader. */
+  const b=$('#boot');if(b){b.style.opacity=0;setTimeout(()=>b.remove(),180)}
+  render();
+  authInit();photoBoot();
   if(STORAGE_STATUS==='recovered') toast(STORAGE_ERROR);
   else if(STORAGE_STATUS==='unavailable') toast('Browser storage is blocked here. Open this file in Safari or Chrome to keep your saves.');
   else if(STORAGE_STATUS==='limited') toast('Storage is nearly full. Some uploaded images may not persist.');
+  /* Canvas generation is non-critical and must never keep the splash screen visible. */
+  setTimeout(()=>{
+   paintAll(()=>{}).then(()=>{if(Object.keys(SCENE_ASSETS).length)loadSceneAssets()})
+    .catch(err=>console.warn('WALLORA scene artwork skipped; app remains available',err));
+  },0);
   setInterval(()=>{document.querySelectorAll('[data-clk=t]').forEach(e=>e.textContent=hhmm());document.querySelectorAll('[data-clk=d]').forEach(e=>e.textContent=dstr())},15000);
   setInterval(()=>{if(S.auto.on&&S.tab==='home'&&!$('#layer.on'))render()},60000);
- }catch(err){console.error(err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
+ }catch(err){console.error('WALLORA startup error',err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
 })();
 </script>
 
