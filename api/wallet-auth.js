@@ -49,10 +49,32 @@ function service() {
   return { auth: admin.auth(), db: admin.firestore() };
 }
 function allowedOrigin(req) {
-  const origin = String(req.headers.origin || "");
   const allowed = String(process.env.WALLORA_ALLOWED_ORIGINS || "")
-    .split(",").map(x => x.trim()).filter(Boolean);
-  return origin && allowed.includes(origin) ? origin : "";
+    .split(",").map(x => {
+      try { return new URL(x.trim()).origin; } catch (_) { return ""; }
+    }).filter(Boolean);
+  const suppliedOrigin = String(req.headers.origin || "").trim();
+
+  // When a browser supplies Origin, require an exact authorised origin.
+  if (suppliedOrigin) {
+    try {
+      const origin = new URL(suppliedOrigin).origin;
+      return allowed.includes(origin) ? origin : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  // Some embedded wallet webviews omit Origin on same-origin POSTs.
+  // In that case, accept only a host/protocol pair that independently
+  // matches the explicit allowlist; never trust an arbitrary forwarded host.
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "")
+    .split(",")[0].trim().toLowerCase();
+  const proto = String(req.headers["x-forwarded-proto"] || "https")
+    .split(",")[0].trim().toLowerCase();
+  if (!host || !/^[a-z0-9.-]+(?::[0-9]+)?$/.test(host) || !/^https?$/.test(proto)) return "";
+  const derivedOrigin = proto + "://" + host;
+  return allowed.includes(derivedOrigin) ? derivedOrigin : "";
 }
 function baseMessage(origin, address, nonce, issuedAt, expiresAt) {
   const url = new URL(origin);
