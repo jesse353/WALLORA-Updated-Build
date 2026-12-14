@@ -115,6 +115,28 @@ async function rateLimit(db, req) {
 }
 module.exports = async function handler(req, res) {
   const origin = allowedOrigin(req);
+  // Temporary, privacy-conscious diagnostics for wallet-webview origin failures.
+  // Never log wallet addresses, signatures, nonces, or authentication tokens.
+  const rawOrigin = req.headers.origin;
+  const rawHost = req.headers.host;
+  const forwardedHost = req.headers["x-forwarded-host"];
+  const forwardedProto = req.headers["x-forwarded-proto"];
+  const refererOrigin = (() => {
+    try { return req.headers.referer ? new URL(req.headers.referer).origin : null; }
+    catch (_) { return "invalid"; }
+  })();
+  console.info("[WALLORA origin diagnostic]", {
+    method: req.method,
+    action: req.body && typeof req.body === "object" ? String(req.body.action || "") : "",
+    originPresent: typeof rawOrigin === "string" && rawOrigin.length > 0,
+    originValue: typeof rawOrigin === "string" ? rawOrigin.slice(0, 200) : null,
+    host: typeof rawHost === "string" ? rawHost.slice(0, 200) : null,
+    forwardedHost: typeof forwardedHost === "string" ? forwardedHost.slice(0, 200) : null,
+    forwardedProto: typeof forwardedProto === "string" ? forwardedProto.slice(0, 80) : null,
+    refererOrigin,
+    userAgent: typeof req.headers["user-agent"] === "string" ? req.headers["user-agent"].slice(0, 180) : null,
+    acceptedOrigin: origin || null
+  });
   if (origin) {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
