@@ -1939,7 +1939,10 @@ function gAlt(){const w=walletProvider();return `<div class="gor"><i></i><span>o
  ${FB.on?fbGBtn():SB.on?sbGBtn():`<button class="btn g" type="button" disabled style="width:100%;margin-bottom:8px" aria-describedby="gnote">${ic('mail',18)}Continue with Google <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">Not set up</span></button>`}
  <button class="btn g" type="button" data-a="gwallet" style="width:100%">${ic('pin',18)}Solana wallet (optional) <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">${w?'Detected':'Not detected'}</span></button>
  <p class="foot" id="gnote">${FB.on?'':SB.on?(SB.google===false?'Google sign-in is not switched on for this project yet. Email sign-in works.':''):'Google sign-in switches on once a Supabase project is connected (see SETUP). '} Wallet sign-in uses a one-time signed message and server-side verification when the backend is configured.</p>`}
-function showGate(v){GV=v;GMSG='';let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.className='';g.innerHTML=gateHTML();document.body.style.overflow='hidden';g.scrollTop=0;const f=g.querySelector('input:not([type=checkbox])');if(f&&v!=='welcome')setTimeout(()=>f.focus(),60)}
+function showGate(v){GV=v;GMSG='';let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.className='';g.innerHTML=gateHTML();document.body.style.overflow='hidden';g.scrollTop=0;const f=g.querySelector('input:not([type=checkbox])');if(f&&v!=='welcome')setTimeout(()=>f.focus(),60);
+ const refreshWalletBadge=()=>{const chip=g.querySelector('button[data-a="gwallet"] .chip');if(chip)chip.textContent=walletProvider()?'Detected':'Not detected'};
+ if(typeof walletStandardBoot==='function')walletStandardBoot().then(refreshWalletBadge).catch(()=>refreshWalletBadge());
+}
 function hideGate(){const g=$('#gate');if(g)g.remove();document.body.style.overflow='';render()}
 function gerr(m){const e=$('#gerr');if(e){e.textContent=m;e.hidden=!m}}
 async function doSignup(){const n=$('#suN').value.trim(),e=$('#suE').value.trim().toLowerCase(),p=$('#suP').value,c=$('#suC').value;
