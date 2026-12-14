@@ -55,8 +55,11 @@ function allowedOrigin(req) {
     }).filter(Boolean);
   const suppliedOrigin = String(req.headers.origin || "").trim();
 
-  // When a browser supplies Origin, require an exact authorised origin.
-  if (suppliedOrigin) {
+  // Browsers normally send Origin on POST requests. Some embedded wallet
+  // webviews send the opaque value "null" instead; treat only that value
+  // like a missing Origin and validate the request host against the explicit
+  // allowlist below. Any other supplied Origin must still match exactly.
+  if (suppliedOrigin && suppliedOrigin.toLowerCase() !== "null") {
     try {
       const origin = new URL(suppliedOrigin).origin;
       return allowed.includes(origin) ? origin : "";
