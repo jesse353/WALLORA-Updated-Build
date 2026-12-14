@@ -1538,24 +1538,35 @@ async function walletAuthStart(el){
  if(!p)return toast('Choose a detected wallet to continue.');
  if(!FB.on)return toast('Firebase is not configured for wallet sign-in yet.');
  if(typeof p.signMessage!=='function')return toast(p.name+' does not support secure message signing. Try another wallet.');
+ let stage='wallet connection';
  try{
   const layer=$('#layer');if(layer){layer.classList.remove('on');layer.innerHTML=''}
   document.body.style.overflow='hidden';
   toast('Approve the connection request in your wallet.');
   const address=String(await p.connect()||'');if(!address)throw new Error('The wallet did not return a public address.');
+  stage='challenge request';
   const ask=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'challenge',address})});
   const challenge=await ask.json().catch(()=>({}));if(!ask.ok)throw new Error(challenge.error||'Could not start wallet sign-in.');
+  if(!challenge.message||!challenge.nonce)throw new Error('The server returned an incomplete wallet challenge.');
+  stage='wallet message signature';
   toast('Sign the WALLORA message in your wallet. This is not a transaction.');
   const raw=await p.signMessage(challenge.message);
   const signature=walletSignatureBase64(raw);
+  stage='server signature verification';
   const check=await fetch('/api/wallet-auth',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'verify',address,nonce:challenge.nonce,signature})});
   const verified=await check.json().catch(()=>({}));if(!check.ok||!verified.token)throw new Error(verified.error||'Wallet ownership could not be verified.');
+  stage='Firebase initialization';
   const sdk=await fbEnsure();FB.msg='Signed in with Solana wallet';
+  stage='Firebase custom-token sign-in';
   await sdk.signInWithCustomToken(FB.auth,verified.token);
  }catch(e){
-  const m=String(e&&e.message||'');
-  toast(/reject|declin|cancel/i.test(m)?'Wallet sign-in was cancelled.':m.slice(0,180));
-  if($('#gate')){showGate('welcome')}
+  const m=String(e&&e.message||'Unknown error').slice(0,220),code=String(e&&e.code||'');
+  const cancelled=/reject|declin|cancel|4001/i.test(m+' '+code);
+  const detail=cancelled?'The wallet request was cancelled.':m;
+  const message='Wallet sign-in failed during '+stage+'. '+detail+(code?' ('+code+')':'');
+  console.error('[WALLORA wallet auth]',{stage,code,message:detail});
+  if($('#gate')){showGate('signin');GMSG=message;gerr(message)}
+  else toast(message);
  }
 }
 function walletProviderName(p){return p&&p.name||''}
