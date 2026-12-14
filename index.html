@@ -1513,7 +1513,7 @@ function walletOptions(){
    return r&&r.signature?r.signature:(r&&r.signature===undefined?r: r.signature);
   });
  });
- const standard=window.WALLORA_WALLETS&&window.WALLORA_WALLETS.list?window.WALLORA_WALLETS.list():[];
+ const standard=window.WALLORA_WALLETS&&typeof window.WALLORA_WALLETS.get==='function'?window.WALLORA_WALLETS.get():[];
  standard.forEach(w=>{
   const f=w.features&&w.features['standard:connect'];if(!f||typeof f.connect!=='function')return;let connectedAccount=null;
   add(w.name,async()=>{const r=await f.connect();connectedAccount=r&&r.accounts&&r.accounts[0]||w.accounts&&w.accounts[0]||null;return connectedAccount&&connectedAccount.address?String(connectedAccount.address):''},
@@ -2006,7 +2006,7 @@ Object.assign(act,{
  ggoogle:()=>FB.on?fbGoogle():sbGoogle(),grset:()=>sbSetPassword(),
  gpw:el=>{const i=$('#'+el.dataset.id);i.type=i.type==='password'?'text':'password'},
  gguest:()=>{store.del(SBKEY);store.del(FBKEY);AUTH.session={guest:true,ts:Date.now()};const r=authSave();if(!r.ok)toast(failText(r));if(NS!=='guest'){location.reload();return}hideGate()},
- gwallet:()=>{const opts=walletOptions();sheet(`<h3>Sign in with Solana</h3><p class="sub">Verify your wallet and use it as your WALLORA account.</p>
+ gwallet:async()=>{await walletStandardBoot();const opts=walletOptions();sheet(`<h3>Sign in with Solana</h3><p class="sub">Verify your wallet and use it as your WALLORA account.</p>
  <div class="msg"><b>Secure wallet sign-in</b><br><span style="color:var(--mute);font-size:13px">WALLORA asks your wallet to sign a one-time message. It is not a transaction, costs no SOL and cannot move funds. Your seed phrase and private key are never requested.</span></div>
  ${!FB.on?'<div class="msg">Firebase is not configured for wallet sign-in on this deployment yet.</div>':!opts.length?'<div class="msg">No compatible Solana wallet was detected. Open WALLORA in your wallet browser, or use a browser that supports Solana Wallet Standard / Mobile Wallet Adapter.</div>':`<div style="display:grid;gap:8px;margin:12px 0">${opts.map((x,i)=>`<button class="btn p" data-a="wauth" data-wallet="${i}" ${typeof x.signMessage!=='function'?'disabled':''}>Sign in with ${esc(x.name)} ${typeof x.signMessage!=='function'?'· message signing unavailable':''}</button>`).join('')}</div>`}
  <p class="note">A wallet account is separate from an email/Google account unless you explicitly link them later.</p>
