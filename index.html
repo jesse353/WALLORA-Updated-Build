@@ -1490,7 +1490,7 @@ async function walletStandardBoot(){
     const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile');
     if(typeof mwa.registerMwa==='function'){
      mwa.registerMwa({
-      appIdentity:{name:'WALLORA',uri:location.origin,icon:new URL('/favicon.ico',location.origin).href},
+      appIdentity:{name:'WALLORA',uri:location.origin,icon:'/favicon.ico'},
       authorizationCache:typeof mwa.createDefaultAuthorizationCache==='function'?mwa.createDefaultAuthorizationCache():undefined,
       chains:['solana:mainnet'],
       chainSelector:typeof mwa.createDefaultChainSelector==='function'?mwa.createDefaultChainSelector():undefined,
@@ -2631,7 +2631,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
 (function boot(){
  try{
   /* Optional wallet discovery runs independently of the app shell. */
-  walletStandardBoot().catch(err=>console.warn('WALLORA wallet discovery skipped; app remains available',err));
+  walletStandardBoot().then(()=>{const chip=document.querySelector('#gate button[data-a="gwallet"] .chip');if(chip)chip.textContent=walletProvider()?'Detected':'Not detected'}).catch(err=>console.warn('WALLORA wallet discovery skipped; app remains available',err));
   S=load();setTheme(S.set.theme);S.tab='home';
   /* Clear the splash before rendering so a render exception cannot masquerade as a frozen loader. */
   const b=$('#boot');if(b){b.style.opacity=0;setTimeout(()=>b.remove(),180)}
