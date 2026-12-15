@@ -924,8 +924,6 @@ FEAT.push(
 const allCols=()=>FEAT.concat(HCOLS,PCOLS);const findCol=id=>allCols().find(x=>x.id===id);
 /* explore tabs */
 const XTABS=[['discover','Discover','compass'],['heroes','Heroes','bolt'],['pulse','Pulse','radio'],['drops','Drops','cal'],['community','Community','users'],['universe','Universe','crown']];
-/* sample community pieces (demo): each points at a library wallpaper so it can be previewed */
-const COMM=[{id:'m1',w:'h_vanta',n:'Rain on the Roof',by:'vex',v:412},{id:'m2',w:'sakura',n:'After the Bloom',by:'kuro',v:366},{id:'m3',w:'h_solstice',n:'Orbit Study',by:'rook',v:331},{id:'m4',w:'p_orange',n:'Ember Month',by:'pulselab',v:297},{id:'m5',w:'arena',n:'Run Mode',by:'neo',v:268},{id:'m6',w:'peaks',n:'Last Stripe',by:'astra',v:244},{id:'m7',w:'h_meridian',n:'Issue One',by:'lumen',v:219},{id:'m8',w:'luxe',n:'Gold Vein',by:'kuro',v:188}];
 /* Event dates are loaded from the official Solana events feed; never invent calendar entries. */
 const PULSE_SAMPLE=[];
 const AVS=['radial-gradient(circle at 30% 25%,#f6b765,#9b3f2a 70%)','radial-gradient(circle at 30% 25%,#9be0e0,#1a4a58 70%)','radial-gradient(circle at 30% 25%,#e0b0ff,#4a2a7a 70%)','radial-gradient(circle at 30% 25%,#b8f0b0,#1f5a34 70%)','radial-gradient(circle at 30% 25%,#f0c0c8,#7a2a40 70%)'];
@@ -1419,17 +1417,60 @@ function xPulse(){const adv=S.pm==='advanced';
  <div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}
  <div class="sech"><h2 class="sec">Coming next</h2></div>${[['Event reminders','Save an event and get notified before it starts'],['Personal calendar sync','Add confirmed events to your phone calendar'],['Native live calendar','Automatic home-screen refresh in the Android build']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
 
-/* ----- community showcase (prototype content) ----- */
-function xCommunity(){const mine=S.subs;const vb=(id,n)=>`<button class="chip ${S.votes[id]?'on':''}" data-a="cvote" data-id="${id}" aria-pressed="${!!S.votes[id]}" style="min-height:32px;padding:5px 10px">${ic('heart',14)}${n+(S.votes[id]?1:0)}</button>`;
- return `<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>A look at what a WALLORA community could be.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Prototype · sample content</span></div></div>
- <div class="msg" style="margin-top:14px"><span style="color:var(--mute);font-size:13px">Everything below is <b>sample content</b> and not real people's activity. Votes and submissions are stored on this device only until a community service exists.</span></div>
- <div class="sech"><h2 class="sec">Featured Creators</h2><button class="more am" data-a="creators">View All ${ic('arrow',14)}</button></div><div class="hs">${Object.values(CR).map(c=>`<button class="era" data-a="creator" data-id="${c.id}" style="aspect-ratio:1/1.05"><div class="wimg sc-${c.sc}"></div><div class="shade b"></div><b>${esc(c.n)}</b><small>${fmtK(c.f)} followers</small></button>`).join('')}</div>
- <div class="sech"><h2 class="sec">Popular Designs</h2></div>${COMM.slice(0,4).map(e=>{const w=byId(e.w);return `<div class="li"><button data-a="open" data-id="${w.id}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left"><span class="th wl"><div class="wimg sc-${w.sc}"></div></span><span class="tx"><b>${esc(e.n)}</b><small>by ${esc(CR[e.by].n)}</small></span></button>${vb(e.id,e.v)}</div>`}).join('')}
- <div class="sech"><h2 class="sec">Community Gallery</h2></div><div class="g2">${mine.map(s=>{const d=S.designs.find(x=>x.id===s.did);return d?`<div class="wc wl" data-a="opend" data-id="${d.id}" role="button" tabindex="0" aria-label="Open ${esc(s.t)}">${wall(d)}<div class="shade"></div><span class="tag" style="left:8px;top:8px;font-size:10.5px;padding:3px 8px">You · this device only</span><div class="nm"><b>${esc(s.t)}</b><small>by ${esc(S.prof.name)}</small></div></div>`:''}).join('')}${COMM.map(e=>{const w=byId(e.w);return `<div class="wc wl" data-a="open" data-id="${w.id}" role="button" tabindex="0" aria-label="Open ${esc(e.n)}"><div class="wimg sc-${w.sc}"></div><div class="shade"></div><span class="tag" style="left:8px;top:8px;font-size:10.5px;padding:3px 8px">Sample</span><div class="nm"><b>${esc(e.n)}</b><small>by ${esc(CR[e.by].n)}</small></div></div>`}).join('')}</div>
- <div class="sech"><h2 class="sec">Submit a Design</h2></div><div class="opt inl"><span class="oi">${ic('upload',26)}</span><span class="ot"><b>Share a design</b><small>${S.designs.length?'Choose one of your designs':'Make a design in Create first'}</small></span><button class="btn o" data-a="subopen" style="padding:9px 12px;min-height:40px;font-size:13px">Submit</button></div>
- ${mine.length?`<span class="lbl">Your submissions (local only)</span>${mine.map(s=>`<div class="li"><span class="tx"><b>${esc(s.t)}</b><small>${esc(catName(s.cat))} · ${new Date(s.ts).toLocaleDateString()} · not shared</small></span><button class="ib" data-a="subrm" data-id="${s.id}" aria-label="Remove submission ${esc(s.t)}">${ic('x',16)}</button></div>`).join('')}`:''}
- <div class="acts"><button class="btn g" data-a="comm" style="grid-column:1/-1">${ic('trophy',18)}Daily Canvas wall</button></div>`}
-function sheetSubmit(){if(!S.designs.length){sheet(`<h3>Submit a design</h3><div class="empty"><b>No designs yet</b>Make one in Create first.<div style="margin-top:12px"><button class="btn p" data-a="go" data-t="create">Go to Create</button></div></div>`);return}
+/* ----- live community showcase ----- */
+let COMMUNITY_DATA=null,COMMUNITY_LOADING=false;
+async function communityApi(payload){
+ const res=await fetch('/api/creator',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok||!data.success)throw new Error(data.error||'Community showcase is temporarily unavailable.');
+ return data;
+}
+function communityCreatorCard(p){
+ const avatar=p.avatarUrl?'<img src="'+esc(p.avatarUrl)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">':'<div class="wimg sc-falls"></div>';
+ return '<button class="era" data-a="communityProfile" data-uid="'+esc(p.uid)+'" style="aspect-ratio:1/1.05">'+avatar+'<div class="shade b"></div><b>'+esc(p.displayName||'WALLORA creator')+'</b><small>'+Number(p.followers||0).toLocaleString()+' followers</small></button>';
+}
+function communityWorkCard(w,compact=false){
+ const img='<img src="'+esc(w.assetUrl)+'" alt="'+esc(w.title)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover">';
+ if(compact)return '<div class="li"><button data-a="communityWork" data-id="'+esc(w.id)+'" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left"><span class="th wl">'+img+'</span><span class="tx"><b>'+esc(w.title)+'</b><small>by '+esc(w.ownerName)+'</small></span></button><span class="chip" style="min-height:32px;padding:5px 10px;cursor:default">'+ic('heart',14)+Number(w.likes||0).toLocaleString()+'</span></div>';
+ return '<button class="wc wl" data-a="communityWork" data-id="'+esc(w.id)+'" style="text-align:left">'+img+'<div class="shade"></div><div class="nm"><b>'+esc(w.title)+'</b><small>by '+esc(w.ownerName)+'</small></div></button>';
+}
+function renderCommunityData(){
+ const d=COMMUNITY_DATA||{},creators=d.creators||[],popular=d.popular||[],gallery=d.gallery||[];
+ const c=document.getElementById('community-creators'),p=document.getElementById('community-popular'),g=document.getElementById('community-gallery');
+ if(c)c.innerHTML=creators.length?creators.map(communityCreatorCard).join(''):'<div class="empty">No creators have published yet. Be the first to share your work.</div>';
+ if(p)p.innerHTML=popular.length?popular.slice(0,4).map(w=>communityWorkCard(w,true)).join(''):'<div class="empty">Popular designs will appear here as creators publish wallpapers.</div>';
+ if(g)g.innerHTML=gallery.length?gallery.map(w=>communityWorkCard(w)).join(''):'<div class="empty">The gallery is waiting for its first published wallpaper.</div>';
+}
+async function loadCommunityShowcase(force=false){
+ if(COMMUNITY_LOADING)return;
+ if(!force&&COMMUNITY_DATA){renderCommunityData();return;}
+ COMMUNITY_LOADING=true;
+ try{COMMUNITY_DATA=await communityApi({action:'community'});renderCommunityData()}
+ catch(e){const ids=['community-creators','community-popular','community-gallery'];ids.forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="empty">Could not load community data. Please try again.</div>'})}
+ finally{COMMUNITY_LOADING=false}
+}
+function sheetCommunityWork(id){
+ const w=(COMMUNITY_DATA?.gallery||[]).find(x=>x.id===id);
+ if(!w)return;
+ const signed=!!FB.user;
+ sheet('<h3>'+esc(w.title)+'</h3><img src="'+esc(w.assetUrl)+'" alt="'+esc(w.title)+'" style="width:100%;max-height:55vh;object-fit:contain;border-radius:14px;background:var(--bg2)"><p class="sub">By '+esc(w.ownerName)+(w.ownerUsername?' · @'+esc(w.ownerUsername):'')+'</p><p class="note">'+esc(w.description||'')+'</p><div class="acts"><button class="btn p" data-a="downloadCommunityWork" data-id="'+esc(w.id)+'" data-url="'+esc(w.assetUrl)+'">Download</button>'+(signed?'<button class="btn g" data-a="likeCommunityWork" data-id="'+esc(w.id)+'">Like · '+Number(w.likes||0)+'</button>':'<button class="btn g" data-a="communitySignIn">Sign in to like</button>')+'</div>');
+}
+function sheetCommunityProfile(uid){
+ const p=(COMMUNITY_DATA?.creators||[]).find(x=>x.uid===uid);
+ if(!p)return;
+ const avatar=p.avatarUrl?'<img src="'+esc(p.avatarUrl)+'" alt="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--amber)">':'<span class="ava">'+esc(String(p.displayName||'W').slice(0,1).toUpperCase())+'</span>';
+ const works=(COMMUNITY_DATA?.gallery||[]).filter(w=>w.ownerUid===uid);
+ sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">'+avatar+'<div><h3>'+esc(p.displayName||'WALLORA creator')+'</h3><p class="sub">'+(p.username?'@'+esc(p.username)+' · ':'')+Number(p.followers||0).toLocaleString()+' followers</p></div></div><p class="note">'+esc(p.bio||'')+'</p><div class="sech"><h2 class="sec">Published wallpapers</h2></div>'+(works.length?'<div class="g2">'+works.map(w=>communityWorkCard(w)).join('')+'</div>':'<div class="empty">No public wallpapers yet.</div>')+'<div class="acts">'+(FB.user?'<button class="btn p" data-a="communityFollow" data-uid="'+esc(uid)+'">'+(S.follow.includes(uid)?'Following · Unfollow':'Follow creator')+'</button>':'<button class="btn p" data-a="communitySignIn">Sign in to follow</button>')+'<button class="btn g" data-a="close">Close</button></div>');
+}
+function xCommunity(){
+ setTimeout(()=>loadCommunityShowcase(),0);
+ return `<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>Discover the people and wallpapers shaping WALLORA.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live community</span></div></div>
+ <div class="sech"><h2 class="sec">Featured Creators</h2><button class="more am" data-a="communityRefresh">Refresh ${ic('arrow',14)}</button></div><div class="hs" id="community-creators"><div class="empty">Loading creators…</div></div>
+ <div class="sech"><h2 class="sec">Popular Designs</h2></div><div id="community-popular"><div class="empty">Loading published wallpapers…</div></div>
+ <div class="sech"><h2 class="sec">Community Gallery</h2></div><div class="g2" id="community-gallery"><div class="empty">Loading gallery…</div></div>
+ <div class="sech"><h2 class="sec">Submit a Design</h2></div><div class="opt inl"><span class="oi">${ic('upload',26)}</span><span class="ot"><b>Share a design</b><small>${FB.user?(S.prof.creatorEnabled?'Publish an original wallpaper to the community':'Enable Creator Mode to publish'):'Sign in and enable Creator Mode to publish'}</small></span><button class="btn o" data-a="communitySubmit" style="padding:9px 12px;min-height:40px;font-size:13px">Submit</button></div>
+ <div class="acts"><button class="btn g" data-a="communityRefresh" style="grid-column:1/-1">${ic('trophy',18)}Refresh Community</button></div>`;
+}function sheetSubmit(){if(!S.designs.length){sheet(`<h3>Submit a design</h3><div class="empty"><b>No designs yet</b>Make one in Create first.<div style="margin-top:12px"><button class="btn p" data-a="go" data-t="create">Go to Create</button></div></div>`);return}
  sheet(`<h3>Submit a design</h3><p class="sub">Prototype showcase: your submission stays on this device and is credited to ${esc(S.prof.name)}.</p>
  <label class="lbl" for="sD">Design</label><select class="sel" id="sD" style="width:100%;padding:11px;color:var(--fg)">${S.designs.slice().reverse().map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select>
  <label class="lbl" for="sT">Title</label><div class="txt"><input id="sT" maxlength="40" placeholder="Name your submission" autocomplete="off"></div>
@@ -1465,6 +1506,14 @@ Object.assign(act,{
  vdet:()=>{V.det=!V.det;vPanelRender()},
  pm:el=>{S.pm=el.dataset.id;save();render()},
  dropopen:el=>{const id=el.dataset.id;S.seen[dKey(0)]=id;const ks=Object.keys(S.seen).sort();while(ks.length>60)delete S.seen[ks.shift()];keep();openViewer({w:id});render()},
+ communityRefresh:()=>{COMMUNITY_DATA=null;loadCommunityShowcase(true)},
+ communityWork:el=>sheetCommunityWork(el.dataset.id),
+ communityProfile:el=>sheetCommunityProfile(el.dataset.uid),
+ communitySignIn:()=>{go('profile');toast('Sign in to your WALLORA account to like or follow creators.')},
+ communitySubmit:()=>{if(!FB.user){toast('Sign in to publish a design.');return}if(!S.prof.creatorEnabled){toast('Enable Creator Mode from your Profile to publish.');return}sheetCreatorPublish()},
+ downloadCommunityWork:async el=>{const id=el.dataset.id,url=el.dataset.url;try{const r=await fetch(url);if(!r.ok)throw new Error('Download could not be prepared.');const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='wallora-'+id+'.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);if(FB.user)await recordCreatorEvent({type:'download',workId:id});toast('Wallpaper download prepared.')}catch(e){toast(e.message||'Could not download wallpaper.')}}, 
+ likeCommunityWork:async el=>{try{const r=await creatorApi({action:'engage',type:'like',workId:el.dataset.id});const w=(COMMUNITY_DATA?.gallery||[]).find(x=>x.id===el.dataset.id);if(w)w.likes=Math.max(0,Number(w.likes||0)+(r.active?1:-1));sheetCommunityWork(el.dataset.id);renderCommunityData()}catch(e){toast(e.message||'Could not update like.')}}, 
+ communityFollow:async el=>{try{const uid=el.dataset.uid,on=await toggleCloudFollow(uid),p=(COMMUNITY_DATA?.creators||[]).find(x=>x.uid===uid);if(p)p.followers=Math.max(0,Number(p.followers||0)+(on?1:-1));sheetCommunityProfile(uid);toast(on?'You are now following this creator.':'You unfollowed this creator.')}catch(e){toast(e.message||'Could not update follow.')}}, 
  cvote:el=>{const id=el.dataset.id;if(S.votes[id])delete S.votes[id];else S.votes[id]=1;keep();render()},
  subopen:()=>sheetSubmit(),
  subsend:()=>{const t=$('#sT').value.trim(),e=$('#sErr');if(!t||!$('#sOwn').checked){e.textContent=!t?'Give your submission a title.':'Confirm that this is your own work.';e.hidden=false;return}

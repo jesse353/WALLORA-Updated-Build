@@ -95,9 +95,52 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") return json(res,405,{error:"Method not allowed."});
   if (!origin) return json(res,403,{error:"This WALLORA address is not authorised for creator services."});
   try {
-    const {auth,db,bucket}=service(), user=await identity(req,auth), uid=user.uid;
+    const {auth,db,bucket}=service();
     const body=req.body && typeof req.body==="object" ? req.body : {};
     const action=String(body.action || "");
+    // Public, read-only showcase data. No sign-in is required to browse community work.
+    if (action==="community") {
+      const [worksSnap,profilesSnap]=await Promise.all([
+        db.collection("publishedWallpapers").where("visibility","==","public").get(),
+        db.collection("publicProfiles").where("creatorEnabled","==",true).get()
+      ]);
+      const profiles=new Map(profilesSnap.docs.map(d=>[d.id,{uid:d.id,...(d.data()||{})}]));
+      const works=worksSnap.docs.map(d=>({id:d.id,...(d.data()||{})}))
+        .filter(w=>w.ownerUid && w.assetUrl && w.title)
+        .sort((a,b)=>{
+          const at=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+          const bt=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;
+          return bt-at;
+        }).slice(0,36);
+      const ownerIds=[...new Set(works.map(w=>w.ownerUid))];
+      await Promise.all(ownerIds.map(async id=>{
+        if(!profiles.has(id)){
+          const snap=await db.collection("publicProfiles").doc(id).get();
+          if(snap.exists)profiles.set(id,{uid:id,...(snap.data()||{})});
+        }
+      }));
+      const [creatorRows,workRows]=await Promise.all([
+        Promise.all(profilesSnap.docs.map(async d=>{
+          const p=profiles.get(d.id)||{};
+          const followers=await d.ref.collection("followers").count().get();
+          return {uid:d.id,displayName:clean(p.displayName,60),username:clean(p.username,24),
+            bio:clean(p.bio,160),avatarUrl:clean(p.avatarUrl,2048),followers:followers.data().count};
+        })),
+        Promise.all(works.map(async w=>{
+          const p=profiles.get(w.ownerUid)||{};
+          const likes=await db.collection("publishedWallpapers").doc(w.id).collection("likes").count().get();
+          return {id:w.id,title:clean(w.title,80),description:clean(w.description,240),
+            assetUrl:w.assetUrl,ownerUid:w.ownerUid,ownerName:clean(p.displayName,60)||"WALLORA member",
+            ownerUsername:clean(p.username,24),ownerAvatarUrl:clean(p.avatarUrl,2048),
+            likes:likes.data().count,featured:!!w.featured,
+            createdAt:w.createdAt&&w.createdAt.toDate?w.createdAt.toDate().toISOString():null};
+        }))
+      ]);
+      creatorRows.sort((a,b)=>b.followers-a.followers);
+      workRows.sort((a,b)=>b.likes-a.likes);
+      return json(res,200,{success:true,creators:creatorRows.slice(0,24),popular:workRows.slice(0,8),gallery:workRows.slice(0,36)});
+    }
+    const user=await identity(req,auth), uid=user.uid;
     const profileRef=db.collection("publicProfiles").doc(uid);
     const profileSnap=await profileRef.get();
     const profile=profileSnap.exists ? profileSnap.data() : {};
