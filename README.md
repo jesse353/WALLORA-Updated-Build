@@ -1,3 +1,4 @@
+
 # WALLORA
 
 WALLORA is a mobile-first wallpaper and personalisation web app with a dark, warm-amber interface. It combines wallpaper discovery and creation with optional account features, community publishing, Solana-related information, and Pokémon card market data.
@@ -74,9 +75,32 @@ WALLORA does not ask users for a seed phrase or private key. Never enter or shar
 
 ## Screenshots
 
-Add verified current production screenshots before submitting the project to a showcase or campaign. Suggested captures: Home/wallpaper discovery, Create or wallpaper preview, Solana Pulse with the seven-day chart, and Community/public creator profile.
+Captured from the live production app at [wallora-pink.vercel.app](https://wallora-pink.vercel.app) on a phone, in the mobile layout.
 
-No screenshots are included in this documentation commit because verified current production captures have not been supplied.
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/home.png" alt="WALLORA Home screen showing the current wallpaper, library counters, quick actions, and Made for You picks" width="280"><br>
+      <sub><b>Home</b><br>Current wallpaper with Customize and Change, library counters, Use Your Own Photo, Quick Actions, Made for You picks, and the Daily Canvas challenge.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/explore.png" alt="WALLORA Explore screen showing search, category filters, a featured collection, and Today's Drop" width="280"><br>
+      <sub><b>Explore</b><br>Discover tab with search, category filters, a featured collection, Today's Drop, Browse by Mood, and the WALLORA Heroes entry point.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/create-studio.png" alt="WALLORA Create screen showing a live wallpaper preview, base styles, and zoom and position controls for an imported photo" width="280"><br>
+      <sub><b>Create Studio</b><br>Live preview with base styles and a user-imported photo, plus Zoom, Left-right, and Up-down crop controls.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="docs/screenshots/solana-pulse.png" alt="WALLORA Solana Pulse screen showing SOL market data, a seven-day price chart, a calendar, and verified Solana events" width="280"><br>
+      <sub><b>Solana Pulse</b><br>SOL/USD market data from CoinGecko with a seven-day price trend, a calendar, and event listings from the Solana Foundation's public Luma calendar.</sub>
+    </td>
+  </tr>
+</table>
+
+Market figures in the Solana Pulse capture reflect the moment it was taken (15 December 2026) and are informational only.
 
 ## Checks
 
