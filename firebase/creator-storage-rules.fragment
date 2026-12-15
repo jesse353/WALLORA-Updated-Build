@@ -15,3 +15,13 @@ match /profileMedia/{uid}/{fileName} {
 // Store avatar and banner objects at:
 // profileMedia/{uid}/avatar.(jpg|png|webp)
 // profileMedia/{uid}/banner.(jpg|png|webp)
+
+// Published wallpaper originals. The owner uploads; only the Creator API can publish metadata.
+match /publishedWallpapers/{uid}/{workId}/{fileName} {
+  allow read: if true;
+  allow create, update: if request.auth != null
+    && request.auth.uid == uid
+    && request.resource.size <= 15 * 1024 * 1024
+    && request.resource.contentType.matches('image/(jpeg|png|webp)');
+  allow delete: if request.auth != null && request.auth.uid == uid;
+}
