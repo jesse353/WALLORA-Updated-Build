@@ -1733,11 +1733,11 @@ async function fbSavePublicProfile(files={}){
  const uid=u.uid,profRef=sdk.doc(db,'publicProfiles',uid),username=String(S.prof.username||'').toLowerCase();
  const upload=async(file,kind)=>{if(!file)return null;if(!FB.storage)throw new Error('Profile image storage is unavailable.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path='profileMedia/'+uid+'/'+kind+'.'+ext,ref=sdk.ref(FB.storage,path);await sdk.uploadBytes(ref,file,{contentType:file.type,cacheControl:'public,max-age=3600'});return await sdk.getDownloadURL(ref)};
  const avatarUrl=await upload(files.avatar,'avatar'),bannerUrl=await upload(files.banner,'banner');
- const existing=await tmo(sdk.getDoc(profRef));const prior=existing.exists()?existing.data()||:{}:{};
+ const existing=await tmo(sdk.getDoc(profRef));const prior=existing.exists()?(existing.data()||{}):{};
  await tmo(sdk.runTransaction(db,async tx=>{const oldName=String(prior.username||'').toLowerCase(),newRef=username?sdk.doc(db,'usernames',username):null;let newSnap=null;if(newRef)newSnap=await tx.get(newRef);if(newSnap&&newSnap.exists()&&newSnap.data().uid!==uid)throw new Error('That username is already taken.');if(oldName&&oldName!==username){const oldRef=sdk.doc(db,'usernames',oldName),oldSnap=await tx.get(oldRef);if(oldSnap.exists()&&oldSnap.data().uid===uid)tx.delete(oldRef)}if(newRef)tx.set(newRef,{uid,username,updatedAt:sdk.serverTimestamp()});tx.set(profRef,{uid,displayName:String(S.prof.name||'').slice(0,30),username,bio:String(S.prof.bio||'').slice(0,60),avatarUrl:avatarUrl||prior.avatarUrl||'',bannerUrl:bannerUrl||prior.bannerUrl||'',creatorEnabled:!!prior.creatorEnabled,createdAt:prior.createdAt||sdk.serverTimestamp(),updatedAt:sdk.serverTimestamp()},{merge:true})}),20000);
  S.prof.avatarUrl=avatarUrl||prior.avatarUrl||'';S.prof.bannerUrl=bannerUrl||prior.bannerUrl||'';S.prof.creatorEnabled=!!prior.creatorEnabled;return true;
 }
-async function fbSaveMemoryProfile(){}
+async function fbSaveMemoryProfile(){
  /* Persist preferences directly for authenticated sessions where site storage is blocked. */
  try{
   const u=FB.user;if(!FB.memoryOnly||!u||!FB.sdk||!FB.db)return false;
