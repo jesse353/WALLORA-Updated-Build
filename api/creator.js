@@ -118,7 +118,7 @@ module.exports = async function handler(req, res) {
       await profileRef.set(next,{merge:true});
       return json(res,200,{success:true,creatorEnabled:body.enabled});
     }
-    if (action==="dashboard") {
+    if (action==="discover") {\n      const [profiles, followingSnap] = await Promise.all([db.collection("publicProfiles").limit(40).get(), db.collection("users").doc(uid).collection("following").get()]);\n      const followingIds = new Set(followingSnap.docs.map(d=>d.id));\n      const people = await Promise.all(profiles.docs.filter(d=>d.id!==uid).map(async d=>{const p=d.data()||{};const count=await d.ref.collection("followers").count().get();return {uid:d.id,displayName:clean(p.displayName,60),username:clean(p.username,24),bio:clean(p.bio,160),avatarUrl:clean(p.avatarUrl,2048),creatorEnabled:!!p.creatorEnabled,followers:count.data().count,following:followingIds.has(d.id)};}));\n      people.sort((a,b)=>Number(b.creatorEnabled)-Number(a.creatorEnabled)||b.followers-a.followers);\n      return json(res,200,{success:true,people:people.slice(0,24)});\n    }\n    if (action==="dashboard") {
       const data=await dashboard(db,uid);
       return json(res,200,{success:true,data});
     }
