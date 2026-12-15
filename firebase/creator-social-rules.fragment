@@ -4,6 +4,72 @@
 // existing users/{uid} sync, favorites, collections and items permissions.
 // This repository did not contain the currently deployed Firestore rules.
 
+// Username reservation documents are public lookup records; writes are owner-bound.
+match /usernames/{username} {
+  allow read: if true;
+  allow create, update: if request.auth != null
+    && request.resource.data.keys().hasOnly(['uid', 'username', 'updatedAt'])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.username == username
+    && username.matches('^[a-z0-9_]{3,20}
+  // Public profile documents must contain public-safe fields only.
+  allow read: if true;
+  allow create, update: if request.auth != null
+    && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly([
+      'uid', 'displayName', 'username', 'bio',
+      'avatarUrl', 'bannerUrl', 'creatorEnabled', 'createdAt', 'updatedAt'
+    ])
+    && request.resource.data.uid == uid
+    && request.resource.data.displayName is string
+    && request.resource.data.displayName.size() <= 60
+    && request.resource.data.bio is string
+    && request.resource.data.bio.size() <= 160
+    && request.resource.data.username is string
+    && request.resource.data.username.size() <= 24
+    && request.resource.data.avatarUrl is string
+    && request.resource.data.bannerUrl is string
+    && request.resource.data.creatorEnabled is bool;
+  allow delete: if false;
+
+  // A user may only create/remove their own follower edge.
+  // Followers are stored under the profile being followed.
+  match /followers/{followerUid} {
+    allow read: if true;
+    allow create: if request.auth != null
+      && request.auth.uid == followerUid
+      && followerUid != uid
+      && request.resource.data.keys().hasOnly(['followedAt']);
+    allow delete: if request.auth != null
+      && request.auth.uid == followerUid;
+    allow update: if false;
+  }
+}
+
+// Private analytics are written by trusted server code only.
+// The owner can read their own dashboard; other users cannot read it.
+match /users/{uid}/privateAnalytics/{entryId} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow write: if false;
+}
+
+// Private event inbox: no client reads or writes.
+// Trusted Cloud Functions/Admin SDK bypasses Firestore rules.
+match /privateAnalyticsEvents/{eventId} {
+  allow read, write: if false;
+}
+
+// IMPORTANT:
+// - Do not add client-writable analytics counters.
+// - Do not expose analytics fields on publicProfiles.
+// - The profile owner cannot directly increment their own downloads/views.
+// - Use trusted functions to validate and aggregate event submissions.
+// - This fragment intentionally does not alter existing users/{uid} sync rules.
+);
+  allow delete: if request.auth != null
+    && resource.data.uid == request.auth.uid;
+}
+
 match /publicProfiles/{uid} {
   // Public profile documents must contain public-safe fields only.
   allow read: if true;
