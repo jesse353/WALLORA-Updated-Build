@@ -106,14 +106,23 @@ match /users/{uid}/following/{targetUid} {
   allow update: if false;
 }
 
+// Public published wallpapers. The trusted Creator API is the only writer.
+match /publishedWallpapers/{workId} {
+  allow read: if resource.data.visibility == 'public';
+  allow create, update, delete: if false;
+}
+
 // Private analytics aggregates: owner-readable, server-written only.
 match /users/{uid}/privateAnalytics/{entryId} {
   allow read: if request.auth != null && request.auth.uid == uid;
   allow write: if false;
 }
 
-// Raw analytics events: no client access. Trusted server code uses Admin SDK.
+// Raw analytics events and deduplication keys: no client access. Trusted server code uses Admin SDK.
 match /privateAnalyticsEvents/{eventId} {
+  allow read, write: if false;
+}
+match /privateAnalyticsUnique/{eventId} {
   allow read, write: if false;
 }
 
