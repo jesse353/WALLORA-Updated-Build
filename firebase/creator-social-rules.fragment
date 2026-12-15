@@ -112,6 +112,18 @@ match /publishedWallpapers/{workId} {
   allow create, update, delete: if false;
 }
 
+// Public likes are readable as public engagement edges; the Creator API owns writes.
+match /publishedWallpapers/{workId}/likes/{uid} {
+  allow read: if true;
+  allow create, update, delete: if false;
+}
+
+// Saved published work is private to the member; the Creator API owns writes.
+match /users/{uid}/savedPublished/{workId} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow create, update, delete: if false;
+}
+
 // Private analytics aggregates: owner-readable, server-written only.
 match /users/{uid}/privateAnalytics/{entryId} {
   allow read: if request.auth != null && request.auth.uid == uid;
