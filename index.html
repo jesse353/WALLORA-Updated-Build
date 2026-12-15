@@ -1420,6 +1420,7 @@ function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justi
 function xPulse(){const adv=S.pm==='advanced';
  return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Live Solana market data, ecosystem events and calendar wallpapers.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · official event listings</span></div></div>
  <div id="cg-market" aria-live="polite"><div class="msg" style="margin-top:14px">Connecting to CoinGecko…</div></div>
+ <p class="note" style="margin:6px 0 0">Market data provided by CoinGecko API.</p>
  <div class="sech"><h2 class="sec">Calendar</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
  <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 calendar':'Monthly date grid'}</small></h4>${calMonth()}<p class="note" style="margin-bottom:0">The date grid is local to your device. Event dates below are sourced separately and are not guessed or treated as market signals.</p></div>
  <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading verified Solana event listings…</div></div>
