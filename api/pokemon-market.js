@@ -1,6 +1,5 @@
 const BASE = "https://api.pkmnprices.com/v1";
-const WORTH_THE_RIP = "https://worththerip.com/ev-snapshot.json";
-const WORTH_THE_RIP_FALLBACK = "https://worththerip.com/sealed-prices.json";
+const SEALED_BASE = "https://api.pokemontcgapi.com/v1";
 const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
 
 function json(res, status, body) {
@@ -25,56 +24,72 @@ async function featuredCard(name, key) {
   const price = firstPrice(detail.prices);
   return { id: String(detail.id), type: "card", name: detail.name || first.name || name, image: detail.image_url || first.image_url || null, set: detail.set && detail.set.name ? detail.set.name : "", rarity: detail.rarity || "", number: detail.number || "", price: price ? price.market_price : null, currency: price ? price.currency : "USD", source: price ? price.source : "TCGplayer", condition: price ? price.condition : "Near Mint", variant: price ? price.variant : "", updatedAt: price ? price.created_at : null };
 }
-function worthTheRipItems(snapshot) {
-  const results = snapshot && [snapshot.results, snapshot.sets, snapshot.data].find(value => value && typeof value === "object") || {};
-  const items = [];
-  for (const [setKey, set] of Object.entries(results)) {
-    const game = String(set && set.game || "").toLowerCase().replace(/[^a-z]/g, "");
-    if (!game.includes("pokemon")) continue;
-    const products = set && set.products && typeof set.products === "object" ? set.products : {};
-    for (const [productKey, product] of Object.entries(products)) {
-      const rawPrice = product && (product.sealedPrice ?? product.price ?? product.marketPrice ?? product.market_price);
-      const price = Number(rawPrice);
-      if (!product || rawPrice == null || !Number.isFinite(price) || price <= 0) continue;
-      items.push({ id: "wtr:" + setKey + ":" + productKey, type: "sealed", name: product.name || String(productKey).replace(/-/g, " "), image: product.image || product.imageUrl || null, set: set.name || set.displayName || setKey, price, currency: "USD", source: "TCGplayer via Worth the Rip", condition: "Sealed", variant: "", updatedAt: snapshot.updatedAt || snapshot.generatedAt || snapshot.updated_at || null, productUrl: product.url || product.productUrl || null, expectedValue: Number.isFinite(Number(product.ev)) ? Number(product.ev) : null, evPerPack: Number.isFinite(Number(product.evPerPack)) ? Number(product.evPerPack) : null });
-    }
-  }
-  return items.sort((a, b) => a.name.localeCompare(b.name));
-}
-async function fetchWorthTheRipEndpoint(url) {
-  const response = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
-  if (!response.ok) throw new Error("Worth the Rip returned HTTP " + response.status);
-  return response.json();
-}
-async function fetchWorthTheRip() {
-  let primaryError = null;
-  try {
-    const snapshot = await fetchWorthTheRipEndpoint(WORTH_THE_RIP);
-    const items = worthTheRipItems(snapshot);
-    if (items.length) return items;
-    primaryError = new Error("Worth the Rip EV snapshot contained no matching Pokémon sealed products.");
-  } catch (error) { primaryError = error; }
-  try {
-    const fallback = await fetchWorthTheRipEndpoint(WORTH_THE_RIP_FALLBACK);
-    const items = worthTheRipItems(fallback);
-    if (items.length) return items;
-    throw new Error("Worth the Rip sealed-price snapshot contained no matching Pokémon products.");
-  } catch (fallbackError) {
-    const error = new Error("Worth the Rip sealed feeds are currently unavailable.");
-    error.cause = { primary: primaryError && primaryError.message, fallback: fallbackError && fallbackError.message };
+async function fetchSealedProducts(key) {
+  if (!key) throw new Error("Pokémon TCG API key is not configured.");
+  const response = await fetch(SEALED_BASE + "/sealed?include=index&limit=50&orderBy=-last_price_at", {
+    headers: { "X-Api-Key": key, Accept: "application/json" }
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(payload.error && payload.error.message || "Pokémon TCG API sealed catalogue request failed.");
+    error.status = response.status;
+    error.code = payload.error && payload.error.code;
     throw error;
   }
+  const products = Array.isArray(payload.data) ? payload.data : [];
+  // Keep the section compact and avoid spending trial credits on an oversized catalogue.
+  const selected = products.filter(p => p && p.id && p.name).slice(0, 8);
+  const items = await Promise.all(selected.map(async product => {
+    let quote = null;
+    try {
+      const priceResponse = await fetch(SEALED_BASE + "/sealed/" + encodeURIComponent(product.id) + "/prices", {
+        headers: { "X-Api-Key": key, Accept: "application/json" }
+      });
+      const pricePayload = await priceResponse.json().catch(() => ({}));
+      if (priceResponse.ok) {
+        const quotes = pricePayload.data && Array.isArray(pricePayload.data.quotes) ? pricePayload.data.quotes : [];
+        const valid = quotes.filter(q => q && Number.isFinite(Number(q.amount)));
+        quote = valid.find(q => q.currency === "USD" && q.variant === "MARKET")
+          || valid.find(q => q.currency === "USD" && q.variant === "LOW")
+          || valid.find(q => q.currency === "USD")
+          || valid.find(q => q.currency === "EUR" && q.variant === "MARKET")
+          || valid.find(q => q.currency === "EUR" && q.variant === "LOW")
+          || valid.find(q => q.currency === "EUR")
+          || valid[0] || null;
+      }
+    } catch (_) {}
+    const hasQuote = !!quote;
+    const price = hasQuote ? Number(quote.amount) : (product.index_eur == null ? null : Number(product.index_eur));
+    return {
+      id: String(product.id),
+      type: "sealed",
+      name: product.name,
+      image: product.image_url || null,
+      set: product.set_name || product.kind || "Sealed Pokémon product",
+      price: Number.isFinite(price) ? price : null,
+      currency: hasQuote ? quote.currency : "EUR",
+      source: hasQuote ? (quote.provenance || quote.source || "Pokémon TCG API") : (price != null ? "Pokémon TCG API index" : "Pokémon TCG API"),
+      condition: "Sealed",
+      variant: hasQuote ? (quote.variant || "") : "INDEX",
+      updatedAt: hasQuote ? quote.as_of : (product.last_price_at || product.updated_at || null),
+      productUrl: null,
+      kind: product.kind || null,
+      packCount: product.pack_count == null ? null : product.pack_count
+    };
+  }));
+  return items;
 }
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") return json(res, 405, { error: "Method not allowed" });
   const kind = String(req.query.kind || "featured");
   const key = process.env.PKMNPRICES_API_KEY;
+  const sealedKey = process.env.POKEMON_TCG_API_KEY;
   try {
     if (kind === "featured") {
-      const [cardsResult, sealedResult] = await Promise.allSettled([key ? Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null))) : Promise.resolve([]), fetchWorthTheRip()]);
+      const [cardsResult, sealedResult] = await Promise.allSettled([key ? Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null))) : Promise.resolve([]), fetchSealedProducts(sealedKey)]);
       const cards = cardsResult.status === "fulfilled" ? cardsResult.value.filter(Boolean) : [];
       const sealed = sealedResult.status === "fulfilled" ? sealedResult.value : [];
-      return json(res, 200, { items: [...cards, ...sealed], cardsSetupRequired: !key, sealedUnavailable: sealedResult.status === "rejected", sealedError: sealedResult.status === "rejected" ? "Worth the Rip sealed-product feed is temporarily unavailable." : "", updatedAt: new Date().toISOString(), refresh: "about every 2 hours", sources: ["PkmnPrices", "Worth the Rip", "TCGplayer"], note: "Trading-card prices use PkmnPrices. Sealed-product market snapshots come from Worth the Rip and refresh about every two hours." });
+      return json(res, 200, { items: [...cards, ...sealed], cardsSetupRequired: !key, sealedUnavailable: sealedResult.status === "rejected", sealedError: sealedResult.status === "rejected" ? "Sealed products are temporarily unavailable. Please try again shortly." : "", updatedAt: new Date().toISOString(), refresh: "about every 2 hours", sources: ["PkmnPrices", "Pokémon TCG API"], note: "Trading-card prices use PkmnPrices. Sealed products and available market quotes come from Pokémon TCG API." });
     }
     if (kind === "search") {
       const name = String(req.query.name || "").trim().slice(0, 60);
@@ -95,7 +110,7 @@ module.exports = async function handler(req, res) {
     if (kind === "history") {
       const type = req.query.type === "sealed" ? "sealed" : "cards";
       const id = String(req.query.id || "");
-      if (type === "sealed") return json(res, 501, { error: "Historical prices are not provided by Worth the Rip. Sealed prices are current market snapshots refreshed about every two hours." });
+      if (type === "sealed") return json(res, 501, { error: "Historical sealed-product prices are not currently available from Pokémon TCG API." });
       if (!key) return json(res, 503, { error: "Trading-card price history requires the PkmnPrices API key." });
       if (!/^\d+$/.test(id)) return json(res, 400, { error: "A valid item ID is required." });
       const period = ["7d", "30d", "90d", "180d", "365d"].includes(String(req.query.period)) ? String(req.query.period) : "30d";
