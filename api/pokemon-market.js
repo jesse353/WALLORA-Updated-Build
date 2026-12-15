@@ -93,9 +93,11 @@ module.exports = async function handler(req, res) {
     }
     if (kind === "search") {
       const name = String(req.query.name || "").trim().slice(0, 60);
-      if (!name) return json(res, 400, { error: "Enter a Pokémon name to search." });
+      const number = String(req.query.number || "").trim().slice(0, 12);
+      if (!name && !number) return json(res, 400, { error: "Enter a Pokémon or trading-card name or card number to search." });
       if (!key) return json(res, 503, { setupRequired: true, error: "Trading-card pricing needs the PkmnPrices API key." });
-      const filter = number ? "number=" + encodeURIComponent(number) : "name=" + encodeURIComponent(name);\n      const list = await request("/cards?" + filter + "&per_page=20&page=1", key);
+      const filter = number ? "number=" + encodeURIComponent(number) : "name=" + encodeURIComponent(name);
+      const list = await request("/cards?" + filter + "&per_page=20&page=1", key);
       const records = Array.isArray(list.data) ? list.data : [];
       const details = await Promise.all(records.map(async first => {
         if (!first || first.id == null) return null;
