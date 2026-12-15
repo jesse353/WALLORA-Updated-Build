@@ -1,6 +1,6 @@
 package com.wallora.app
 
-import android.app.Activity
+import androidx.activity.ComponentActivity
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
@@ -24,7 +24,7 @@ import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private val amber = Color.rgb(239, 145, 55)
     private val background = Color.rgb(12, 12, 13)
     private val panel = Color.rgb(27, 27, 29)
