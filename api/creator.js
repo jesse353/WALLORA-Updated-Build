@@ -122,6 +122,16 @@ module.exports = async function handler(req, res) {
       await ref.set({ownerUid:uid,title,description,assetPath,assetUrl,mimeType:type,size,visibility:"public",featured:old.exists?!!old.data().featured:false,createdAt:old.exists?old.data().createdAt:admin.firestore.FieldValue.serverTimestamp():admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
       return json(res,200,{success:true,work:{id:workId,title,description,assetUrl,featured:old.exists?!!old.data().featured:false}});
     }
+    if (action==="republish") {
+      if (!profile.creatorEnabled) return json(res,403,{error:"Enable Creator Mode to republish work."});
+      const workId=clean(body.workId,80), ref=db.collection("publishedWallpapers").doc(workId), snap=await ref.get();
+      if (!snap.exists || snap.data().ownerUid!==uid) return json(res,404,{error:"Wallpaper not found."});
+      const path=String(snap.data().assetPath||"");
+      const [exists]=await bucket.file(path).exists();
+      if(!exists) return json(res,404,{error:"The original wallpaper file is missing. Upload it again."});
+      await ref.update({visibility:"public",updatedAt:admin.firestore.FieldValue.serverTimestamp()});
+      return json(res,200,{success:true});
+    }
     if (action==="unpublish" || action==="feature") {
       const workId=clean(body.workId,80), ref=db.collection("publishedWallpapers").doc(workId), snap=await ref.get();
       if (!snap.exists || snap.data().ownerUid!==uid) return json(res,404,{error:"Published wallpaper not found."});
