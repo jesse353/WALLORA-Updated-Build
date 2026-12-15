@@ -55,6 +55,22 @@ module.exports = async function handler(req, res) {
       const sealed = sealedResult.status === "fulfilled" ? sealedResult.value : [];
       return json(res, 200, { items: [...cards, ...sealed], cardsSetupRequired: !key, sealedUnavailable: sealedResult.status === "rejected", sealedError: sealedResult.status === "rejected" ? "Worth the Rip sealed-product feed is temporarily unavailable." : "", updatedAt: new Date().toISOString(), refresh: "about every 2 hours", sources: ["PkmnPrices", "Worth the Rip", "TCGplayer"], note: "Trading-card prices use PkmnPrices. Sealed-product market snapshots come from Worth the Rip and refresh about every two hours." });
     }
+    if (kind === "search") {
+      const name = String(req.query.name || "").trim().slice(0, 60);
+      if (!name) return json(res, 400, { error: "Enter a Pokémon name to search." });
+      if (!key) return json(res, 503, { setupRequired: true, error: "Trading-card pricing needs the PkmnPrices API key." });
+      const list = await request("/cards?name=" + encodeURIComponent(name) + "&per_page=5&page=1", key);
+      const records = Array.isArray(list.data) ? list.data : [];
+      const details = await Promise.all(records.map(async first => {
+        if (!first || first.id == null) return null;
+        try {
+          const detail = await request("/cards/" + encodeURIComponent(first.id) + "?currency=usd", key);
+          const price = firstPrice(detail.prices);
+          return { id: String(detail.id), type: "card", name: detail.name || first.name || name, image: detail.image_url || first.image_url || null, set: detail.set && detail.set.name ? detail.set.name : "", rarity: detail.rarity || "", number: detail.number || "", price: price ? price.market_price : null, currency: price ? price.currency : "USD", source: price ? price.source : "TCGplayer", condition: price ? price.condition : "Near Mint", variant: price ? price.variant : "", updatedAt: price ? price.created_at : null };
+        } catch (error) { return null; }
+      }));
+      return json(res, 200, { query: name, items: details.filter(Boolean), updatedAt: new Date().toISOString(), note: "Market prices are provider-supplied daily data, not live quotes." });
+    }
     if (kind === "history") {
       const type = req.query.type === "sealed" ? "sealed" : "cards";
       const id = String(req.query.id || "");
