@@ -47,6 +47,22 @@ Keep the existing `users/{uid}` profile and sync document intact for backwards c
 - Never put service-account credentials in browser code or this repository.
 - Existing `users/{uid}` sync and collection migration paths must remain compatible.
 
+## Branch implementation status (2026-12-15)
+
+Implemented in the isolated feature branch:
+- Firebase Storage SDK is loaded alongside the existing Firebase app/auth/Firestore SDKs.
+- Profile editor accepts a unique username, display name, short bio, avatar image and cover image. Client-side image validation is PNG/JPEG/WebP and max 5 MB per image.
+- Public-safe profile records are stored separately at publicProfiles/{uid}; username reservations use usernames/{username}. Existing users/{uid} sync payload remains unchanged.
+- Account discovery by username, public member profile sheet, public follower/following counts, and follow/unfollow edges are implemented in the branch.
+- Creator Mode can be toggled; disabling it preserves profile and social records. Publishing tools are not implemented yet.
+- Firestore and Storage rule fragments are review-only and have not been deployed. The actual deployed rules must be reconciled before testing cloud writes.
+
+Not yet implemented or verified:
+- Public wallpaper publishing, creator portfolio management and public published-work feeds.
+- Trusted analytics event ingestion, aggregation and private analytics dashboard.
+- Two-account end-to-end tests, Storage upload tests and direct cross-account security tests.
+- Firebase rules deployment. Do not assume the branch UI can save cloud profile/social data until the review fragments are merged into the real deployed rules.
+
 ## Implementation sequence
 
 ### A. Profile and social foundation
