@@ -72,12 +72,19 @@ async function dashboard(db, uid) {
       byWork.set(workId, cur);
     }
   });
-  const works = worksSnap.docs.map(d => {
-    const v = d.data() || {};
+  const works = await Promise.all(worksSnap.docs.map(async d => {
+    const v = d.data() || {}, metrics=byWork.get(d.id) || {views:0,uniqueViews:0,downloads:0,uniqueDownloads:0,likes:0,saves:0};
+    const [likes,saves] = await Promise.all([
+      d.ref.collection("likes").count().get(),
+      db.collectionGroup("savedPublished").where("ownerUid","==",uid).where("workId","==",d.id).count().get()
+    ]);
+    metrics.likes=likes.data().count; metrics.saves=saves.data().count;
     return { id:d.id, title:clean(v.title,80), assetUrl:v.assetUrl || "", featured:!!v.featured,
-      createdAt:v.createdAt && v.createdAt.toDate ? v.createdAt.toDate().toISOString() : null,
-      metrics:byWork.get(d.id) || {views:0,uniqueViews:0,downloads:0,uniqueDownloads:0,likes:0,saves:0} };
-  }).sort((a,b) => (b.metrics.views+b.metrics.downloads)-(a.metrics.views+a.metrics.downloads));
+      createdAt:v.createdAt && v.createdAt.toDate ? v.createdAt.toDate().toISOString() : null, metrics };
+  }));
+  works.sort((a,b) => (b.metrics.views+b.metrics.downloads)-(a.metrics.views+a.metrics.downloads));
+  totals.likes=works.reduce((n,w)=>n+w.metrics.likes,0);
+  totals.saves=works.reduce((n,w)=>n+w.metrics.saves,0);
   return { totals, followers:followers.data().count, following:following.data().count,
     publishedCount:works.length, works, spotlight:{status:"not_assessed",message:"Creator Spotlight eligibility criteria have not been published yet."}, daily:Array.from(daily,([date,values])=>({date,...values})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-30) };
 }
