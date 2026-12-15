@@ -97,6 +97,14 @@ module.exports = async function handler(req, res) {
       const data=await dashboard(db,uid);
       return json(res,200,{success:true,data});
     }
+    if (action==="myWorks" || action==="publicWorks") {
+      const ownerUid=action==="myWorks"?uid:clean(body.ownerUid,128);
+      if(action==="publicWorks" && !ownerUid) return json(res,400,{error:"Profile ID is required."});
+      if(action==="myWorks" && !profile.creatorEnabled) return json(res,403,{error:"Enable Creator Mode to manage publications."});
+      const snap=await db.collection("publishedWallpapers").where("ownerUid","==",ownerUid).get();
+      const works=snap.docs.map(d=>{const v=d.data()||{};return {id:d.id,title:clean(v.title,80),description:clean(v.description,240),assetUrl:v.assetUrl||"",visibility:v.visibility||"private",featured:!!v.featured,createdAt:v.createdAt&&v.createdAt.toDate?v.createdAt.toDate().toISOString():null}}).filter(w=>action==="myWorks"||w.visibility==="public").sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""));
+      return json(res,200,{success:true,works});
+    }
     if (action==="publish") {
       if (!profile.creatorEnabled) return json(res,403,{error:"Enable Creator Mode before publishing."});
       const workId=clean(body.workId,80), title=clean(body.title,80), description=clean(body.description,240), assetPath=clean(body.assetPath,300);
