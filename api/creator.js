@@ -125,6 +125,29 @@ module.exports = async function handler(req, res) {
       people.sort((a,b)=>Number(b.creatorEnabled)-Number(a.creatorEnabled)||b.followers-a.followers);
       return json(res,200,{success:true,people:people.slice(0,24)});
     }
+    if (action==="searchUser") {
+      const username=clean(body.username,24).replace(/^@/,"").toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) return json(res,400,{error:"Enter a valid username."});
+      const usernameSnap=await db.collection("usernames").doc(username).get();
+      if (!usernameSnap.exists) return json(res,200,{success:true,person:null});
+      const targetUid=clean(usernameSnap.data().uid,128);
+      if (!targetUid) return json(res,200,{success:true,person:null});
+      if (targetUid===uid) return json(res,200,{success:true,self:true});
+      const targetRef=db.collection("publicProfiles").doc(targetUid);
+      const [targetSnap,followingSnap,followersSnap]=await Promise.all([
+        targetRef.get(),
+        db.collection("users").doc(uid).collection("following").doc(targetUid).get(),
+        targetRef.collection("followers").count().get()
+      ]);
+      if (!targetSnap.exists) return json(res,200,{success:true,person:null});
+      const p=targetSnap.data()||{};
+      return json(res,200,{success:true,person:{
+        uid:targetUid,displayName:clean(p.displayName,60),username:clean(p.username,24),
+        bio:clean(p.bio,160),avatarUrl:clean(p.avatarUrl,2048),
+        creatorEnabled:!!p.creatorEnabled,followers:followersSnap.data().count,
+        following:followingSnap.exists
+      }});
+    }
     if (action==="dashboard") {
       const data=await dashboard(db,uid);
       return json(res,200,{success:true,data});
