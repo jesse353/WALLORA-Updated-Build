@@ -1,0 +1,145 @@
+// WALLORA Creator/Social Firestore rules — REVIEW FRAGMENT ONLY
+// NOT a complete firestore.rules file. Merge these matches into the currently
+// deployed rules only after reviewing the existing users/{uid} sync rules.
+// The deployed rules were not available in this repository, so do not replace
+// the live rules with this fragment.
+
+// Unique username -> account lookup. Public reads support username discovery.
+match /usernames/{username} {
+  allow read: if true;
+  allow create: if request.auth != null
+    && request.resource.data.keys().hasOnly(['uid', 'username', 'updatedAt'])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.username == username
+    && username.matches('^[a-z0-9_]{3,20}$');
+  allow update: if request.auth != null
+    && resource.data.uid == request.auth.uid
+    && request.resource.data.keys().hasOnly(['uid', 'username', 'updatedAt'])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.username == username
+    && username.matches('^[a-z0-9_]{3,20}$');
+  allow delete: if request.auth != null
+    && resource.data.uid == request.auth.uid;
+}
+
+match /publicProfiles/{uid} {
+  // Public profile documents contain public-safe fields only.
+  allow read: if true;
+  allow create: if request.auth != null
+    && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly([
+      'uid', 'displayName', 'username', 'bio',
+      'avatarUrl', 'bannerUrl', 'creatorEnabled', 'createdAt', 'updatedAt'
+    ])
+    && request.resource.data.uid == uid
+    && request.resource.data.displayName is string
+    && request.resource.data.displayName.size() <= 60
+    && request.resource.data.bio is string
+    && request.resource.data.bio.size() <= 160
+    && request.resource.data.username is string
+    && request.resource.data.username.size() <= 24
+    && request.resource.data.avatarUrl is string
+    && request.resource.data.bannerUrl is string
+    && request.resource.data.creatorEnabled is bool;
+  allow update: if request.auth != null
+    && request.auth.uid == uid
+    && request.resource.data.keys().hasOnly([
+      'uid', 'displayName', 'username', 'bio',
+      'avatarUrl', 'bannerUrl', 'creatorEnabled', 'createdAt', 'updatedAt'
+    ])
+    && request.resource.data.uid == uid
+    && request.resource.data.displayName is string
+    && request.resource.data.displayName.size() <= 60
+    && request.resource.data.bio is string
+    && request.resource.data.bio.size() <= 160
+    && request.resource.data.username is string
+    && request.resource.data.username.size() <= 24
+    && request.resource.data.avatarUrl is string
+    && request.resource.data.bannerUrl is string
+    && request.resource.data.creatorEnabled is bool;
+  allow delete: if false;
+
+  // Each authenticated user can create/delete only their own follower edge.
+  match /followers/{followerUid} {
+    allow read: if true;
+    allow create: if request.auth != null
+      && request.auth.uid == followerUid
+      && followerUid != uid
+      && request.resource.data.keys().hasOnly(['followedAt'])
+      && request.resource.data.followedAt is timestamp;
+    allow delete: if request.auth != null
+      && request.auth.uid == followerUid
+      && followerUid != uid;
+    allow update: if false;
+  }
+}
+
+// Public following edges expose only the account IDs a member follows,
+// allowing a public following count without exposing private account data.
+match /publicProfiles/{uid}/following/{targetUid} {
+  allow read: if true;
+  allow create: if request.auth != null
+    && request.auth.uid == uid
+    && targetUid != uid
+    && request.resource.data.keys().hasOnly(['targetUid', 'followedAt'])
+    && request.resource.data.targetUid == targetUid
+    && request.resource.data.followedAt is timestamp;
+  allow delete: if request.auth != null
+    && request.auth.uid == uid
+    && targetUid != uid;
+  allow update: if false;
+}
+
+// Outgoing follow index owned by the signed-in follower.
+// This mirrors publicProfiles/{targetUid}/followers/{followerUid}.
+match /users/{uid}/following/{targetUid} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow create: if request.auth != null
+    && request.auth.uid == uid
+    && targetUid != uid
+    && request.resource.data.keys().hasOnly(['targetUid', 'followedAt'])
+    && request.resource.data.targetUid == targetUid
+    && request.resource.data.followedAt is timestamp;
+  allow delete: if request.auth != null
+    && request.auth.uid == uid
+    && targetUid != uid;
+  allow update: if false;
+}
+
+// Public published wallpapers. The trusted Creator API is the only writer.
+match /publishedWallpapers/{workId} {
+  allow read: if resource.data.visibility == 'public';
+  allow create, update, delete: if false;
+}
+
+// Public likes are readable as public engagement edges; the Creator API owns writes.
+match /publishedWallpapers/{workId}/likes/{uid} {
+  allow read: if true;
+  allow create, update, delete: if false;
+}
+
+// Saved published work is private to the member; the Creator API owns writes.
+match /users/{uid}/savedPublished/{workId} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow create, update, delete: if false;
+}
+
+// Private analytics aggregates: owner-readable, server-written only.
+match /users/{uid}/privateAnalytics/{entryId} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow write: if false;
+}
+
+// Raw analytics events and deduplication keys: no client access. Trusted server code uses Admin SDK.
+match /privateAnalyticsEvents/{eventId} {
+  allow read, write: if false;
+}
+match /privateAnalyticsUnique/{eventId} {
+  allow read, write: if false;
+}
+
+// IMPORTANT:
+// - Do not add client-writable analytics counters.
+// - Do not expose analytics fields on publicProfiles.
+// - Keep existing users/{uid} sync/favorites/collections rules intact.
+// - This fragment must be merged and tested, never deployed as a complete file.
