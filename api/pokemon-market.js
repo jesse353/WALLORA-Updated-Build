@@ -95,7 +95,7 @@ module.exports = async function handler(req, res) {
       const name = String(req.query.name || "").trim().slice(0, 60);
       if (!name) return json(res, 400, { error: "Enter a Pokémon name to search." });
       if (!key) return json(res, 503, { setupRequired: true, error: "Trading-card pricing needs the PkmnPrices API key." });
-      const list = await request("/cards?name=" + encodeURIComponent(name) + "&per_page=5&page=1", key);
+      const filter = number ? "number=" + encodeURIComponent(number) : "name=" + encodeURIComponent(name);\n      const list = await request("/cards?" + filter + "&per_page=20&page=1", key);
       const records = Array.isArray(list.data) ? list.data : [];
       const details = await Promise.all(records.map(async first => {
         if (!first || first.id == null) return null;
@@ -105,7 +105,7 @@ module.exports = async function handler(req, res) {
           return { id: String(detail.id), type: "card", name: detail.name || first.name || name, image: detail.image_url || first.image_url || null, set: detail.set && detail.set.name ? detail.set.name : "", rarity: detail.rarity || "", number: detail.number || "", price: price ? price.market_price : null, currency: price ? price.currency : "USD", source: price ? price.source : "TCGplayer", condition: price ? price.condition : "Near Mint", variant: price ? price.variant : "", updatedAt: price ? price.created_at : null };
         } catch (error) { return null; }
       }));
-      return json(res, 200, { query: name, items: details.filter(Boolean), updatedAt: new Date().toISOString(), note: "Market prices are provider-supplied daily data, not live quotes." });
+      return json(res, 200, { query: name || number, items: details.filter(Boolean), updatedAt: new Date().toISOString(), note: "Searches the provider card catalogue across sets, not only WALLORA featured cards. Market prices are provider-supplied daily data, not live quotes." });
     }
     if (kind === "history") {
       const type = req.query.type === "sealed" ? "sealed" : "cards";
