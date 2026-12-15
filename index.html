@@ -1145,7 +1145,7 @@ function sheetCol(id){const c=S.cols.find(x=>x.id===id);if(!c)return sheetCols()
  <div class="acts"><button class="btn p" data-a="rencol" data-id="${id}">Save name</button><button class="btn g" data-a="delcol" data-id="${id}" style="color:var(--bad)">${ic('trash',17)}Delete</button></div>`)}
 function sheetNewCol(wid){sheet(`<h3>New collection</h3><p class="sub">${wid?'It will start with this wallpaper in it.':'Group wallpapers you want to keep together.'}</p><label class="lbl" for="nc">Name</label><div class="txt"><input id="nc" maxlength="30" placeholder="e.g. Sunday mornings" autocomplete="off"></div><div class="acts"><button class="btn p" data-a="mkcol" data-w="${wid||''}">Create</button><button class="btn g" data-a="close">Cancel</button></div>`);setTimeout(()=>$('#nc')?.focus(),60)}
 function sheetAddTo(id){const w=byId(id);sheet(`<h3>Add to collection</h3><p class="sub">${esc(w.n)}</p>${S.cols.map(c=>{const has=c.items.includes(id);return `<button class="li" data-a="addto" data-c="${c.id}" data-id="${id}"><span class="th" style="display:grid;place-items:center;color:var(--amber);background:var(--card)">${ic('folder',22)}</span><span class="tx"><b>${esc(c.n)}</b><small>${c.items.length} wallpapers</small></span>${has?`<span style="color:var(--amber)">${ic('check',20)}</span>`:''}</button>`}).join('')}<div class="acts"><button class="btn o" data-a="newcol" data-w="${id}">${ic('plus',18)}New collection</button><button class="btn g" data-a="close">Done</button></div>`)}
-function sheetEditP(){sheet(`<h3>Edit profile</h3><label class="lbl" for="pN">Name</label><div class="txt"><input id="pN" maxlength="30" value="${esc(S.prof.name)}"></div><label class="lbl" for="pB">Short bio</label><div class="txt"><input id="pB" maxlength="60" value="${esc(S.prof.bio)}"></div><span class="lbl">Avatar colour</span><div class="sw" id="avs" data-v="${S.prof.av||0}">${AVS.map((g,i)=>`<button class="${(S.prof.av||0)===i?'on':''}" style="background:${g}" data-a="avpick" data-id="${i}" aria-label="Avatar ${i+1}"></button>`).join('')}</div><p class="errm" id="pErr" hidden>Name can't be empty.</p><div class="acts"><button class="btn p" data-a="savep">Save</button><button class="btn g" data-a="close">Cancel</button></div>`)}
+function sheetEditP(){sheet(`<h3>Edit profile</h3><label class="lbl" for="pN">Display name</label><div class="txt"><input id="pN" maxlength="30" value="${esc(S.prof.name)}"></div><label class="lbl" for="pU">Username</label><div class="txt"><input id="pU" maxlength="20" autocapitalize="off" autocomplete="username" placeholder="yourname" value="${esc(S.prof.username||'')}"></div><label class="lbl" for="pB">Short bio</label><div class="txt"><input id="pB" maxlength="60" value="${esc(S.prof.bio)}"></div><label class="lbl" for="pAvatar">Profile picture</label><div class="txt"><input id="pAvatar" type="file" accept="image/png,image/jpeg,image/webp"></div><label class="lbl" for="pBanner">Cover image</label><div class="txt"><input id="pBanner" type="file" accept="image/png,image/jpeg,image/webp"></div><span class="lbl">Avatar colour fallback</span><div class="sw" id="avs" data-v="${S.prof.av||0}">${AVS.map((g,i)=>`<button class="${(S.prof.av||0)===i?'on':''}" style="background:${g}" data-a="avpick" data-id="${i}" aria-label="Avatar ${i+1}"></button>`).join('')}</div><p class="errm" id="pErr" hidden></p><div class="acts"><button class="btn p" data-a="savep">Save</button><button class="btn g" data-a="close">Cancel</button></div><p class="note">PNG, JPEG or WebP · maximum 5 MB per image.</p>`)}
 function sheetSet(k){
  if(k==='prefs')sheet(`<h3>Preferences</h3><p class="sub">App, content and quality</p>
   <div class="li"><span class="tx"><b>Reduce motion</b><small>Living previews show a still frame</small></span>${togBtn(S.set.rm,'data-a="tgl" data-k="rm" data-s="prefs"','Reduce motion')}</div>
@@ -1203,7 +1203,7 @@ autot:el=>{const k=el.dataset.id;S.auto[k]=!S.auto[k];const r=save();render();if
 schon:()=>{S.auto.on=!S.auto.on;if(S.auto.on)S.auto.time=true;save();sheetAuto();render()},
 schprev:()=>{const rv=S.auto.rows[slot()];if(rv&&rv.slice(0,2)==='d:'){const d=S.designs.find(x=>x.id===rv.slice(2));if(d){kindOf(d)==='wall'?openViewer({d}):sheetLivePrev(d);return}}const w=byId(rv)||WALLS[0];openViewer({w:w.id,fx:'time'})},
 editp:()=>sheetEditP(),
-savep:async()=>{const n=$('#pN').value.trim();if(!n){$('#pErr').hidden=false;return}S.prof={name:n,bio:$('#pB').value.trim(),av:+($('#avs')?.dataset.v||0)};closeL();render();persist('Profile updated');if(FB.memoryOnly&&FB.user){const cloud=await fbSaveMemoryProfile();toast(cloud?'Profile saved to your account':'Profile could not be saved to your account. Please try again.')}},
+savep:async()=>{const n=$('#pN').value.trim(),u=$('#pU').value.trim().replace(/^@/,'').toLowerCase(),err=$('#pErr');if(!n){err.textContent='Display name cannot be empty.';err.hidden=false;return}if(u&&!/^[a-z0-9_]{3,20}$/.test(u)){err.textContent='Username must be 3–20 characters: letters, numbers or underscores.';err.hidden=false;return}const avatar=$('#pAvatar')?.files?.[0]||null,banner=$('#pBanner')?.files?.[0]||null;for(const file of [avatar,banner])if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)){err.textContent='Choose a PNG, JPEG or WebP image under 5 MB.';err.hidden=false;return}const old={...S.prof};S.prof={...S.prof,name:n,username:u,bio:$('#pB').value.trim(),av:+($('#avs')?.dataset.v||0)};if(FB.user){try{await fbSavePublicProfile({avatar,banner})}catch(e){S.prof=old;err.textContent=e.message||'Could not save your public profile. Check your connection and try again.';err.hidden=false;return}}closeL();render();persist('Profile updated');if(FB.memoryOnly&&FB.user)await fbSaveMemoryProfile()},
 cols:()=>sheetCols(),col:el=>sheetCol(el.dataset.id),
 newcol:el=>sheetNewCol(el.dataset.w),
 mkcol:el=>{const n=$('#nc').value.trim();if(!n){toast('Give the collection a name');return}const c={id:'c'+nid(),n,items:el.dataset.w?[el.dataset.w]:[]};S.cols.push(c);el.dataset.w?(el.dataset.w.slice(0,2)==='d:'?sheetAddD(el.dataset.w.slice(2)):sheetAddTo(el.dataset.w)):sheetCols();render();persist(`Created "${n}"`)},
@@ -1672,7 +1672,7 @@ async function sbSettings(){/* public endpoint: tells us whether Google is switc
 /* ===== Firebase Authentication (primary provider) =====
    Public web config only (from wallora-config.js). No admin SDK, no service-account keys. */
 const FBV='10.14.1',FBKEY='wallora.fb.v1';
-const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,memoryOnly:false,msg:'',signupName:'',user:null};
+const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,storage:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,memoryOnly:false,msg:'',signupName:'',user:null};
 const fbUidOk=u=>/^[A-Za-z0-9_-]{6,128}$/.test(String(u));
 const fbHint=()=>{const g=store.get(FBKEY);try{const j=JSON.parse(g.v||'null');return j&&fbUidOk(j.uid)?j:null}catch(e){return null}};
 const fbSetHint=u=>store.set(FBKEY,JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||FB.signupName||'',provider:fbProv(u),created:(u.metadata&&u.metadata.creationTime)||'',ts:Date.now()}));
@@ -1694,8 +1694,8 @@ function fbMsg(e,ctx){const c=String((e&&e.code)||'');
 async function fbLoad(){
  if(FB.sdk)return FB.sdk;if(FB.loading)return FB.loading;
  FB.loading=(async()=>{const b=`https://www.gstatic.com/firebasejs/${FBV}/`;
-  const [a,au,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
-  const sdk=Object.assign({},a,au,fs);FB.app=sdk.initializeApp(FBCFG);FB.auth=sdk.getAuth(FB.app);FB.db=sdk.getFirestore(FB.app);FB.sdk=sdk;FB.sdkFail=false;return sdk})();
+  const [a,au,fs,st]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js'),import(b+'firebase-storage.js')]);
+  const sdk=Object.assign({},a,au,fs,st);FB.app=sdk.initializeApp(FBCFG);FB.auth=sdk.getAuth(FB.app);FB.db=sdk.getFirestore(FB.app);FB.storage=sdk.getStorage(FB.app);FB.sdk=sdk;FB.sdkFail=false;return sdk})();
  try{return await FB.loading}catch(e){FB.loading=null;FB.sdkFail=true;throw e}}
 async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.persistenceReady=true;
   try{let localOK=false;try{const k='wallora.storage.probe';localStorage.setItem(k,'1');localOK=localStorage.getItem(k)==='1';localStorage.removeItem(k)}catch(e){}
@@ -1728,7 +1728,16 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbSaveMemoryProfile(){
+async function fbSavePublicProfile(files={}){
+ const u=FB.user,sdk=FB.sdk,db=FB.db;if(!u||!sdk||!db)throw new Error('Sign in to save your public profile.');
+ const uid=u.uid,profRef=sdk.doc(db,'publicProfiles',uid),username=String(S.prof.username||'').toLowerCase();
+ const upload=async(file,kind)=>{if(!file)return null;if(!FB.storage)throw new Error('Profile image storage is unavailable.');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path='profileMedia/'+uid+'/'+kind+'.'+ext,ref=sdk.ref(FB.storage,path);await sdk.uploadBytes(ref,file,{contentType:file.type,cacheControl:'public,max-age=3600'});return await sdk.getDownloadURL(ref)};
+ const avatarUrl=await upload(files.avatar,'avatar'),bannerUrl=await upload(files.banner,'banner');
+ const existing=await tmo(sdk.getDoc(profRef));const prior=existing.exists()?existing.data()||:{}:{};
+ await tmo(sdk.runTransaction(db,async tx=>{const oldName=String(prior.username||'').toLowerCase(),newRef=username?sdk.doc(db,'usernames',username):null;let newSnap=null;if(newRef)newSnap=await tx.get(newRef);if(newSnap&&newSnap.exists()&&newSnap.data().uid!==uid)throw new Error('That username is already taken.');if(oldName&&oldName!==username){const oldRef=sdk.doc(db,'usernames',oldName),oldSnap=await tx.get(oldRef);if(oldSnap.exists()&&oldSnap.data().uid===uid)tx.delete(oldRef)}if(newRef)tx.set(newRef,{uid,username,updatedAt:sdk.serverTimestamp()});tx.set(profRef,{uid,displayName:String(S.prof.name||'').slice(0,30),username,bio:String(S.prof.bio||'').slice(0,60),avatarUrl:avatarUrl||prior.avatarUrl||'',bannerUrl:bannerUrl||prior.bannerUrl||'',creatorEnabled:!!prior.creatorEnabled,createdAt:prior.createdAt||sdk.serverTimestamp(),updatedAt:sdk.serverTimestamp()},{merge:true})}),20000);
+ S.prof.avatarUrl=avatarUrl||prior.avatarUrl||'';S.prof.bannerUrl=bannerUrl||prior.bannerUrl||'';S.prof.creatorEnabled=!!prior.creatorEnabled;return true;
+}
+async function fbSaveMemoryProfile(){}
  /* Persist preferences directly for authenticated sessions where site storage is blocked. */
  try{
   const u=FB.user;if(!FB.memoryOnly||!u||!FB.sdk||!FB.db)return false;
