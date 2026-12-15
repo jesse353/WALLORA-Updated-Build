@@ -39,7 +39,8 @@ match /usernames/{username} {
     allow create: if request.auth != null
       && request.auth.uid == followerUid
       && followerUid != uid
-      && request.resource.data.keys().hasOnly(['followedAt']);
+      && request.resource.data.keys().hasOnly(['followedAt'])
+      && request.resource.data.followedAt is timestamp;
     allow delete: if request.auth != null
       && request.auth.uid == followerUid;
     allow update: if false;
@@ -48,6 +49,19 @@ match /usernames/{username} {
 
 // Private analytics are written by trusted server code only.
 // The owner can read their own dashboard; other users cannot read it.
+// Each account owns its outgoing-follow index. The matching incoming edge
+// is stored under publicProfiles/{targetUid}/followers/{followerUid}.
+match /users/{uid}/following/{targetUid} {
+  allow read: if request.auth != null && request.auth.uid == uid;
+  allow create: if request.auth != null
+    && request.auth.uid == uid
+    && targetUid != uid
+    && request.resource.data.keys().hasOnly(['targetUid', 'followedAt'])
+    && request.resource.data.targetUid == targetUid;
+  allow delete: if request.auth != null && request.auth.uid == uid;
+  allow update: if false;
+}
+
 match /users/{uid}/privateAnalytics/{entryId} {
   allow read: if request.auth != null && request.auth.uid == uid;
   allow write: if false;
