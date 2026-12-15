@@ -50,18 +50,33 @@ Keep the existing `users/{uid}` profile and sync document intact for backwards c
 ## Branch implementation status (2026-12-15)
 
 Implemented in the isolated feature branch:
-- Firebase Storage SDK is loaded alongside the existing Firebase app/auth/Firestore SDKs.
-- Profile editor accepts a unique username, display name, short bio, avatar image and cover image. Client-side image validation is PNG/JPEG/WebP and max 5 MB per image.
-- Public-safe profile records are stored separately at publicProfiles/{uid}; username reservations use usernames/{username}. Existing users/{uid} sync payload remains unchanged.
-- Account discovery by username, public member profile sheet, public follower/following counts, and follow/unfollow edges are implemented in the branch.
-- Creator Mode can be toggled; disabling it preserves profile and social records. Publishing tools are not implemented yet.
-- Firestore and Storage rule fragments are review-only and have not been deployed. The actual deployed rules must be reconciled before testing cloud writes.
+- Firebase Storage SDK is loaded alongside Firebase app/auth/Firestore.
+- Member profile editor supports unique username, display name, bio, avatar and banner uploads.
+- Public-safe profile records are stored separately from existing account sync.
+- Member search, public profile views, follower/following counts and authenticated follow/unfollow are implemented.
+- Creator Mode now opens publishing controls and exposes a private dashboard, portfolio manager and feature/unpublish controls.
+- Creator publishing accepts PNG/JPEG/WebP originals up to 15 MB. The trusted API verifies the Firebase ID token, Creator Mode status, upload ownership/path, object existence, MIME type and size before publishing metadata.
+- Public creator portfolios show only published work. Creators can feature up to three works, unpublish work without deleting it, and republish it later.
+- Private analytics API verifies the Firebase ID token and derives the creator UID from that token; callers cannot request another creator's dashboard.
+- Profile views, wallpaper views, completed file-fetch download attempts, follows and unfollows are recorded server-side with 30-minute event deduplication and daily unique-viewer deduplication.
+- Likes and saves are toggled through the trusted API. Dashboard current like/save totals are derived from the actual engagement edge documents.
+- Private analytics aggregates are stored under users/{uid}/privateAnalytics. Raw event and deduplication records are server-only. The client cannot write these records.
+- Dashboard includes follower counts, profile and wallpaper views, unique views, downloads, likes, saves, follows/unfollows, daily view/audience trends and per-wallpaper performance.
+- Creator Spotlight status is explicitly "not yet assessed" until eligibility criteria are defined; the UI does not invent a qualification.
+- A Node syntax-check script and a GitHub Actions workflow were added for the server endpoint and inline app JavaScript.
 
-Not yet implemented or verified:
-- Public wallpaper publishing, creator portfolio management and public published-work feeds.
-- Trusted analytics event ingestion, aggregation and private analytics dashboard.
-- Two-account end-to-end tests, Storage upload tests and direct cross-account security tests.
-- Firebase rules deployment. Do not assume the branch UI can save cloud profile/social data until the review fragments are merged into the real deployed rules.
+Not yet verified:
+- The Firestore and Storage rule fragments remain review-only and have not been deployed. They must be merged with the actual live rules without replacing existing WALLORA sync/favorites/collections permissions.
+- The latest Vercel preview deployment is being prepared; no production deployment was made.
+- Two-account end-to-end testing, cross-account privacy testing, real Storage upload/download testing, and actual analytics event verification still need to pass before this is considered production-ready.
+- The analytics event pipeline is server-validated and deduplicated, but it is not a substitute for bot/fraud detection. Counts should be treated as basic product analytics, not audited billing data.
+- "Completed download" currently means the server recorded the event after the browser successfully fetched the full image blob and initiated the save action; the browser cannot confirm the user retained the file.
+
+Security and rollout:
+- Never deploy these fragments as complete rules files. Review and merge them into the existing Firebase rules.
+- Do not expose service-account credentials in browser code or the repository.
+- Keep production and wallet authentication unchanged until the preview passes the full test plan.
+- Private dashboard data must never be added to publicProfiles or returned by publicWorks.
 
 ## Implementation sequence
 
