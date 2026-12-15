@@ -1444,7 +1444,8 @@ function renderCommunityData(){
  if(g)g.innerHTML=gallery.length?gallery.map(w=>communityWorkCard(w)).join(''):'<div class="empty">The gallery is waiting for its first published wallpaper.</div>';
 }
 async function loadCommunityShowcase(force=false){
- if(COMMUNITY_LOADING||(!force&&COMMUNITY_DATA))return;
+ if(COMMUNITY_LOADING)return;
+ if(!force&&COMMUNITY_DATA){renderCommunityData();return;}
  COMMUNITY_LOADING=true;
  try{COMMUNITY_DATA=await communityApi({action:'community'});renderCommunityData()}
  catch(e){const ids=['community-creators','community-popular','community-gallery'];ids.forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="empty">Could not load community data. Please try again.</div>'})}
@@ -1461,11 +1462,11 @@ function sheetCommunityProfile(uid){
  if(!p)return;
  const avatar=p.avatarUrl?'<img src="'+esc(p.avatarUrl)+'" alt="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--amber)">':'<span class="ava">'+esc(String(p.displayName||'W').slice(0,1).toUpperCase())+'</span>';
  const works=(COMMUNITY_DATA?.gallery||[]).filter(w=>w.ownerUid===uid);
- sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">'+avatar+'<div><h3>'+esc(p.displayName||'WALLORA creator')+'</h3><p class="sub">'+(p.username?'@'+esc(p.username)+' · ':'')+Number(p.followers||0).toLocaleString()+' followers</p></div></div><p class="note">'+esc(p.bio||'')+'</p><div class="sech"><h2 class="sec">Published wallpapers</h2></div>'+(works.length?'<div class="g2">'+works.map(w=>communityWorkCard(w)).join('')+'</div>':'<div class="empty">No public wallpapers yet.</div>')+'<div class="acts">'+(FB.user?'<button class="btn p" data-a="communityFollow" data-uid="'+esc(uid)+'">Follow creator</button>':'<button class="btn p" data-a="communitySignIn">Sign in to follow</button>')+'<button class="btn g" data-a="close">Close</button></div>');
+ sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">'+avatar+'<div><h3>'+esc(p.displayName||'WALLORA creator')+'</h3><p class="sub">'+(p.username?'@'+esc(p.username)+' · ':'')+Number(p.followers||0).toLocaleString()+' followers</p></div></div><p class="note">'+esc(p.bio||'')+'</p><div class="sech"><h2 class="sec">Published wallpapers</h2></div>'+(works.length?'<div class="g2">'+works.map(w=>communityWorkCard(w)).join('')+'</div>':'<div class="empty">No public wallpapers yet.</div>')+'<div class="acts">'+(FB.user?'<button class="btn p" data-a="communityFollow" data-uid="'+esc(uid)+'">'+(S.follow.includes(uid)?'Following · Unfollow':'Follow creator')+'</button>':'<button class="btn p" data-a="communitySignIn">Sign in to follow</button>')+'<button class="btn g" data-a="close">Close</button></div>');
 }
 function xCommunity(){
  setTimeout(()=>loadCommunityShowcase(),0);
- return `<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>A look at what a WALLORA community could be.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live community</span></div></div>
+ return `<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>Discover the people and wallpapers shaping WALLORA.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live community</span></div></div>
  <div class="sech"><h2 class="sec">Featured Creators</h2><button class="more am" data-a="communityRefresh">Refresh ${ic('arrow',14)}</button></div><div class="hs" id="community-creators"><div class="empty">Loading creators…</div></div>
  <div class="sech"><h2 class="sec">Popular Designs</h2></div><div id="community-popular"><div class="empty">Loading published wallpapers…</div></div>
  <div class="sech"><h2 class="sec">Community Gallery</h2></div><div class="g2" id="community-gallery"><div class="empty">Loading gallery…</div></div>
