@@ -1,5 +1,6 @@
 const BASE = "https://api.pkmnprices.com/v1";
 const WORTH_THE_RIP = "https://worththerip.com/ev-snapshot.json";
+const WORTH_THE_RIP_FALLBACK = "https://worththerip.com/sealed-prices.json";
 const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
 
 function json(res, status, body) {
@@ -32,17 +33,37 @@ function worthTheRipItems(snapshot) {
     if (!game.includes("pokemon")) continue;
     const products = set && set.products && typeof set.products === "object" ? set.products : {};
     for (const [productKey, product] of Object.entries(products)) {
-      const price = product && Number(product.sealedPrice);
-      if (!product || !Number.isFinite(price) || price <= 0) continue;
+      const rawPrice = product && (product.sealedPrice ?? product.price ?? product.marketPrice ?? product.market_price);
+      const price = Number(rawPrice);
+      if (!product || rawPrice == null || !Number.isFinite(price) || price <= 0) continue;
       items.push({ id: "wtr:" + setKey + ":" + productKey, type: "sealed", name: product.name || String(productKey).replace(/-/g, " "), image: product.image || product.imageUrl || null, set: set.name || set.displayName || setKey, price, currency: "USD", source: "TCGplayer via Worth the Rip", condition: "Sealed", variant: "", updatedAt: snapshot.updatedAt || snapshot.generatedAt || snapshot.updated_at || null, productUrl: product.url || product.productUrl || null, expectedValue: Number.isFinite(Number(product.ev)) ? Number(product.ev) : null, evPerPack: Number.isFinite(Number(product.evPerPack)) ? Number(product.evPerPack) : null });
     }
   }
   return items.sort((a, b) => a.name.localeCompare(b.name));
 }
+async function fetchWorthTheRipEndpoint(url) {
+  const response = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
+  if (!response.ok) throw new Error("Worth the Rip returned HTTP " + response.status);
+  return response.json();
+}
 async function fetchWorthTheRip() {
-  const response = await fetch(WORTH_THE_RIP, { headers: { Accept: "application/json" }, cache: "no-store" });
-  if (!response.ok) throw new Error("Worth the Rip sealed-product feed is temporarily unavailable.");
-  return worthTheRipItems(await response.json());
+  let primaryError = null;
+  try {
+    const snapshot = await fetchWorthTheRipEndpoint(WORTH_THE_RIP);
+    const items = worthTheRipItems(snapshot);
+    if (items.length) return items;
+    primaryError = new Error("Worth the Rip EV snapshot contained no matching Pokémon sealed products.");
+  } catch (error) { primaryError = error; }
+  try {
+    const fallback = await fetchWorthTheRipEndpoint(WORTH_THE_RIP_FALLBACK);
+    const items = worthTheRipItems(fallback);
+    if (items.length) return items;
+    throw new Error("Worth the Rip sealed-price snapshot contained no matching Pokémon products.");
+  } catch (fallbackError) {
+    const error = new Error("Worth the Rip sealed feeds are currently unavailable.");
+    error.cause = { primary: primaryError && primaryError.message, fallback: fallbackError && fallbackError.message };
+    throw error;
+  }
 }
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") return json(res, 405, { error: "Method not allowed" });
