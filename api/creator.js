@@ -24,14 +24,15 @@ function allowedOrigin(req) {
   }).filter(Boolean);
   const supplied = String(req.headers.origin || "").trim();
   if (supplied && supplied.toLowerCase() !== "null") {
-    try { const origin = new URL(supplied).origin; return allowed.includes(origin) ? origin : ""; }
+    try { const parsed = new URL(supplied), origin = parsed.origin; const currentPreview = process.env.VERCEL_ENV === "preview" && parsed.host === String(process.env.VERCEL_URL || "").toLowerCase(); return allowed.includes(origin) || currentPreview ? origin : ""; }
     catch (_) { return ""; }
   }
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase();
   const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim().toLowerCase();
   if (!host || !/^[a-z0-9.-]+(?::[0-9]+)?$/.test(host) || !/^https?$/.test(proto)) return "";
   const origin = proto + "://" + host;
-  return allowed.includes(origin) ? origin : "";
+  const currentPreview = process.env.VERCEL_ENV === "preview" && host === String(process.env.VERCEL_URL || "").toLowerCase();
+  return allowed.includes(origin) || currentPreview ? origin : "";
 }
 async function identity(req, auth) {
   const header = String(req.headers.authorization || "");
