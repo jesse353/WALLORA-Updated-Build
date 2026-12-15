@@ -1510,11 +1510,11 @@ Object.assign(act,{
  communityRefresh:()=>{COMMUNITY_DATA=null;loadCommunityShowcase(true)},
  communityWork:el=>sheetCommunityWork(el.dataset.id),
  communityProfile:el=>sheetCommunityProfile(el.dataset.uid),
- communitySignIn:()=>{toast('Sign in to your WALLORA account first.')},
+ communitySignIn:()=>{go('profile');toast('Sign in to your WALLORA account to like or follow creators.')},
  communitySubmit:()=>{if(!FB.user){toast('Sign in to publish a design.');return}if(!S.prof.creatorEnabled){toast('Enable Creator Mode from your Profile to publish.');return}sheetCreatorPublish()},
  downloadCommunityWork:async el=>{const id=el.dataset.id,url=el.dataset.url;try{const r=await fetch(url);if(!r.ok)throw new Error('Download could not be prepared.');const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='wallora-'+id+'.jpg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);if(FB.user)await recordCreatorEvent({type:'download',workId:id});toast('Wallpaper download prepared.')}catch(e){toast(e.message||'Could not download wallpaper.')}}, 
  likeCommunityWork:async el=>{try{const r=await creatorApi({action:'engage',type:'like',workId:el.dataset.id});const w=(COMMUNITY_DATA?.gallery||[]).find(x=>x.id===el.dataset.id);if(w)w.likes=Math.max(0,Number(w.likes||0)+(r.active?1:-1));sheetCommunityWork(el.dataset.id);renderCommunityData()}catch(e){toast(e.message||'Could not update like.')}}, 
- communityFollow:async el=>{try{await toggleCloudFollow(el.dataset.uid);toast('You are now following this creator.')}catch(e){toast(e.message||'Could not follow creator.')}}, 
+ communityFollow:async el=>{try{const uid=el.dataset.uid,on=await toggleCloudFollow(uid),p=(COMMUNITY_DATA?.creators||[]).find(x=>x.uid===uid);if(p)p.followers=Math.max(0,Number(p.followers||0)+(on?1:-1));sheetCommunityProfile(uid);toast(on?'You are now following this creator.':'You unfollowed this creator.')}catch(e){toast(e.message||'Could not update follow.')}}, 
  cvote:el=>{const id=el.dataset.id;if(S.votes[id])delete S.votes[id];else S.votes[id]=1;keep();render()},
  subopen:()=>sheetSubmit(),
  subsend:()=>{const t=$('#sT').value.trim(),e=$('#sErr');if(!t||!$('#sOwn').checked){e.textContent=!t?'Give your submission a title.':'Confirm that this is your own work.';e.hidden=false;return}
