@@ -1084,7 +1084,7 @@ function rProfile(){const p=S.prof,ini=p.name.trim().split(/\s+/).map(x=>x[0]).s
  const st=[['dl',S.saved.length,'Saved'],['sparkle',S.designs.length,'Created'],['heart',S.favs.length,'Favorites'],['layers',S.cols.length,'Collections']];
  const sets=[['prefs','sliders','Preferences','App, content & quality'],['notif','bell','Notifications','Alerts & updates'],['dls','dl','Downloads','Offline & storage'],['theme','moon','Theme','Appearance & mode'],['acct','user','Account','Sign in, interests, session'],['connect','pin','WALLORA Connect','Optional wallet, never required']];
  return hdr('Profile','Manage your wallpapers, collections, and preferences')+
- `<div class="uc wl"><div class="wimg sc-peaks"></div><div class="shade"></div><span class="ava" style="background:${AVS[S.prof.av||0]||AVS[0]}">${esc(ini)}</span><div class="in"><h2>${esc(p.name)}<span class="crown">${ic('crown',15)}</span></h2><p>${esc(p.bio)}</p><button class="btn g" data-a="editp" style="padding:7px 14px;min-height:36px;font-size:13px">${ic('pencil',15)}Edit Profile</button></div></div>
+ `<div class="uc wl" style="${p.bannerUrl?'background-image:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.72)),url('+JSON.stringify(p.bannerUrl)+');background-size:cover;background-position:center':''}"><div class="wimg sc-peaks" ${p.bannerUrl?'style="opacity:0"':''}></div><div class="shade"></div><span class="ava" style="background:${p.avatarUrl?'center/cover no-repeat url('+JSON.stringify(p.avatarUrl)+')':AVS[S.prof.av||0]||AVS[0]}">${p.avatarUrl?'':esc(ini)}</span><div class="in"><h2>${esc(p.name)}${p.creatorEnabled?'<span class="crown">'+ic('crown',15)+'</span>':''}</h2>${p.username?'<p style="margin:0 0 5px;color:var(--amber)">@'+esc(p.username)+'</p>':''}<p>${esc(p.bio)}</p><button class="btn g" data-a="editp" style="padding:7px 14px;min-height:36px;font-size:13px">${ic('pencil',15)}Edit Profile</button></div></div>
  <div class="tiles">${st.map(([i,n,l])=>`<div class="tile"><span class="ico">${ic(i,18)}</span><div style="min-width:0"><b>${n}</b><span>${l}</span></div></div>`).join('')}</div>
  <div class="sech"><h2 class="sec">My Collections</h2><button class="more am" data-a="cols" style="color:var(--fg)">View All ${ic('arrow',14)}</button></div>
  <div class="g3">${S.cols.slice(0,3).map(c=>{const w=byId(c.items[0])||WALLS[0];return `<div class="gc wl" data-a="col" data-id="${c.id}" role="button" tabindex="0"><div class="wimg sc-${w.sc}"></div><div class="shade"></div><div class="nm">${ic('folder',20)}<span style="min-width:0"><b>${esc(c.n)}</b><small>${c.items.length} Wallpaper${c.items.length==1?'':'s'}</small></span></div></div>`}).join('')}</div>
@@ -1728,6 +1728,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists())return false;const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function fbSavePublicProfile(files={}){
  const u=FB.user,sdk=FB.sdk,db=FB.db;if(!u||!sdk||!db)throw new Error('Sign in to save your public profile.');
  const uid=u.uid,profRef=sdk.doc(db,'publicProfiles',uid),username=String(S.prof.username||'').toLowerCase();
@@ -1768,8 +1769,8 @@ function fbOnAuth(u){
   if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}const quiet=!g;
    /* Wait for the cloud profile before deciding whether onboarding is complete.
       Without this, returning users briefly look like new users on a fresh tab. */
-   if(!FB.memoryOnly){fbSyncRun().finally(()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid)nextGate(quiet)})}
-   else{fbRestoreMemoryProfile(uid).finally(()=>{if(FB.user&&FB.user.uid===uid)nextGate(quiet)})}}
+   if(!FB.memoryOnly){fbSyncRun().finally(async()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid){await fbLoadPublicProfile(uid);if(FB.user&&FB.user.uid===uid){nextGate(quiet);if(!quiet)render()}}})}
+   else{fbRestoreMemoryProfile(uid).finally(async()=>{if(FB.user&&FB.user.uid===uid){await fbLoadPublicProfile(uid);nextGate(quiet);if(!quiet)render()}})}}
   if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
  if(FB.out)return;const h=fbHint();
