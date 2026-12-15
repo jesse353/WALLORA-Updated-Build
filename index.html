@@ -2789,7 +2789,7 @@ Object.assign(act,{chd:el=>sheetCh(el.dataset.id),seek:el=>sheetSeek(el.dataset.
 
 
 /* PokéWorld: Pokédex search + live market references */
-const POKE={items:[],searchItems:[],pokemon:null,loading:false,searchLoading:false,loaded:false,error:"",searchError:"",tab:"cards",cardsSetupRequired:false,sealedUnavailable:false};
+const POKE={items:[],searchItems:[],pokemon:null,loading:false,searchLoading:false,loaded:false,didSearch:false,error:"",searchError:"",tab:"cards",cardsSetupRequired:false,sealedUnavailable:false};
 const pokeCap=s=>String(s||"").replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase());
 function pokeMoney(value,currency){
  if(value==null||!Number.isFinite(Number(value)))return "Price unavailable";
@@ -2806,7 +2806,7 @@ function pokeWorldHTML(){
  '<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · POKÉWORLD</span><span class="more">Cards daily · sealed market</span></div>'+
  '<h2 style="font-size:25px;margin:12px 0 5px">PokéWorld</h2>'+
  '<p style="margin:0 0 12px;color:var(--mute);font-size:13px;line-height:1.45">Search any Pokémon for its Pokédex details and market prices.</p>'+
- '<div class="row" style="gap:8px;align-items:stretch"><label class="srch" style="flex:1;min-width:0;margin:0">'+ic("search",18)+'<input id="pokeSearch" type="search" placeholder="Search Pokémon…" autocomplete="off" aria-label="Search Pokémon"></label><button class="btn p" data-a="pokeSearchRun" style="padding:0 14px">Search</button></div>'+
+ '<div class="row" style="gap:8px;align-items:stretch"><label class="srch" style="flex:1;min-width:0;margin:0">'+ic("search",18)+'<input id="pokeSearch" type="search" placeholder="Search any Pokémon or card name / number…" autocomplete="off" aria-label="Search Pokémon"></label><button class="btn p" data-a="pokeSearchRun" style="padding:0 14px">Search</button></div>'+
  '<div id="pokePokemonResult" style="margin-top:12px"></div>'+
  '<div class="row" style="gap:8px;align-items:center;margin-top:12px"><button class="chip on" id="pokeCardsTab" data-a="pokeMarketTab" data-id="cards">Trading Cards</button><button class="chip" id="pokeSealedTab" data-a="pokeMarketTab" data-id="sealed">Sealed Products</button><span style="flex:1"></span><button class="ib" data-a="pokeMarketRefresh" aria-label="Refresh market prices" title="Refresh market prices">'+ic("refresh",17)+'</button></div>'+
  '<div id="pokeMarketStatus" class="foot" style="margin:10px 0;color:var(--mute)">Search a Pokémon or browse featured market prices.</div>'+
@@ -2837,10 +2837,10 @@ function pokeMarketCard(item){
 }
 function pokeRender(){
  const grid=$("#pokeMarketGrid"),status=$("#pokeMarketStatus"),result=$("#pokePokemonResult");if(!grid)return;
- if(result)result.innerHTML=POKE.searchLoading?'<div class="msg"><span style="color:var(--mute);font-size:13px">Finding Pokémon…</span></div>':POKE.pokemon?pokePokemonHTML(POKE.pokemon):POKE.searchError?'<div class="msg"><span style="color:var(--mute);font-size:13px">'+esc(POKE.searchError)+'</span></div>':"";
- const list=POKE.tab==="sealed"?POKE.items.filter(x=>x.type==="sealed"):(POKE.pokemon?POKE.searchItems:POKE.items.filter(x=>x.type==="card"));
- grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed products are temporarily unavailable.":"No sealed products are listed right now."):(POKE.pokemon?"No matching trading-card prices found for this Pokémon.":"No featured trading-card prices are available yet."))+'</div>';
- if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed products and available market quotes by Pokémon TCG API."):(POKE.pokemon?(POKE.searchError||("Showing market matches for "+pokeCap(POKE.pokemon.name)+".")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
+ if(result)result.innerHTML=POKE.searchLoading?'<div class="msg"><span style="color:var(--mute);font-size:13px">Searching Pokémon and the full card catalogue…</span></div>':POKE.pokemon?pokePokemonHTML(POKE.pokemon):POKE.searchError?'<div class="msg"><span style="color:var(--mute);font-size:13px">'+esc(POKE.searchError)+'</span></div>':"";
+ const list=POKE.tab==="sealed"?POKE.items.filter(x=>x.type==="sealed"):(POKE.didSearch?POKE.searchItems:POKE.items.filter(x=>x.type==="card"));
+ grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed products are temporarily unavailable.":"No sealed products are listed right now."):(POKE.didSearch?"No matching cards were found in the wider trading-card catalogue.":"No featured trading-card prices are available yet."))+'</div>';
+ if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed products and available market quotes by Pokémon TCG API."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
  const c=$("#pokeCardsTab"),s=$("#pokeSealedTab");
  if(c)c.classList.toggle("on",POKE.tab==="cards");if(s)s.classList.toggle("on",POKE.tab==="sealed");
 }
@@ -2857,26 +2857,24 @@ async function pokeLoad(force){
 }
 async function pokeSearchRun(){
  const input=$("#pokeSearch"),raw=(input&&input.value||"").trim().replace(/^#/,"");
- const query=raw.toLowerCase().replace(/\s+/g,"-");
- if(!query){toast("Enter a Pokémon name or Pokédex number.");return;}
- POKE.searchLoading=true;POKE.searchError="";POKE.pokemon=null;POKE.searchItems=[];POKE.tab="cards";pokeRender();
+ if(!raw){toast("Enter a Pokémon name or trading-card name or number.");return;}
+ POKE.searchLoading=true;POKE.searchError="";POKE.pokemon=null;POKE.searchItems=[];POKE.didSearch=true;POKE.tab="cards";pokeRender();
+ const numeric=/^[0-9]{1,4}$/.test(raw);
+ const marketUrl="/api/pokemon-market?kind=search&"+(numeric?"number=":"name=")+encodeURIComponent(raw);
+ const marketPromise=fetch(marketUrl,{cache:"no-store"}).then(async r=>({ok:r.ok,data:await r.json().catch(()=>({}))}));
+ const pokemonPromise=(async()=>{try{const r=await fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(raw.toLowerCase().replace(/\s+/g,"-")));if(!r.ok)return null;const p=await r.json();if(p.species&&p.species.url){try{const sr=await fetch(p.species.url);if(sr.ok)p.speciesData=await sr.json();}catch(e){}}return p;}catch(e){return null;}})();
  try{
-  const pokemonResponse=await fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(query));
-  if(!pokemonResponse.ok)throw new Error("No Pokémon found with that name or number.");
-  const pokemon=await pokemonResponse.json();
-  const marketPromise=fetch("/api/pokemon-market?kind=search&name="+encodeURIComponent(pokemon.name.replace(/-/g," ")),{cache:"no-store"}).then(async r=>({ok:r.ok,data:await r.json().catch(()=>({}))}));
-  if(pokemon.species&&pokemon.species.url){
-   try{const sr=await fetch(pokemon.species.url);if(sr.ok)pokemon.speciesData=await sr.json();}catch(e){}
-  }
+  const [market,pokemon]=await Promise.all([marketPromise,pokemonPromise]);
   POKE.pokemon=pokemon;
-  const market=await marketPromise;
-  if(market.ok){POKE.searchItems=Array.isArray(market.data.items)?market.data.items:[];if(market.data.setupRequired)POKE.searchError="Pokédex details loaded, but card prices need the PkmnPrices API key.";}
-  else POKE.searchError=market.data.error||"Pokédex details loaded, but market prices could not be fetched.";
- }catch(e){POKE.searchError=e.message||"Pokémon could not load. Check your connection and try again.";}
+  if(market.ok){POKE.searchItems=Array.isArray(market.data.items)?market.data.items:[];if(market.data.setupRequired)POKE.searchError="Pokémon details may load, but card search needs the PkmnPrices API key.";}
+  else POKE.searchError=market.data.error||"Card catalogue search could not be completed.";
+  if(!pokemon&&!POKE.searchItems.length&&!POKE.searchError)POKE.searchError="No Pokémon or trading cards matched that search.";
+  if(pokemon&&!POKE.searchItems.length&&!POKE.searchError)POKE.searchError="Pokédex details loaded, but no matching cards were found in the market catalogue.";
+ }catch(e){POKE.searchError=e.message||"Search could not be completed. Check your connection and try again.";}
  finally{POKE.searchLoading=false;pokeRender();}
 }
 function pokeSearchClear(){
- POKE.pokemon=null;POKE.searchItems=[];POKE.searchError="";
+ POKE.pokemon=null;POKE.searchItems=[];POKE.didSearch=false;POKE.searchError="";
  const input=$("#pokeSearch");if(input)input.value="";
  pokeRender();
 }
