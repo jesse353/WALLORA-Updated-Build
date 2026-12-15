@@ -1720,7 +1720,11 @@ function fbOnAuth(u){
   AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
   const first=FB.entered!==uid;FB.entered=uid;
   const g=$('#gate');const inAuth=g&&['welcome','signin','signup','forgot','busy','reset'].includes(GV);
-  if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}nextGate(!g)}
+  if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}const quiet=!g;
+   /* Wait for the cloud profile before deciding whether onboarding is complete.
+      Without this, returning users briefly look like new users on a fresh tab. */
+   if(!FB.memoryOnly){fbSyncRun().finally(()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid)nextGate(quiet)})}
+   else nextGate(quiet)}
   if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
  if(FB.out)return;const h=fbHint();
