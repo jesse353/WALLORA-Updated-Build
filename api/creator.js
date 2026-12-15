@@ -78,7 +78,7 @@ async function dashboard(db, uid) {
       metrics:byWork.get(d.id) || {views:0,uniqueViews:0,downloads:0,uniqueDownloads:0,likes:0,saves:0} };
   }).sort((a,b) => (b.metrics.views+b.metrics.downloads)-(a.metrics.views+a.metrics.downloads));
   return { totals, followers:followers.data().count, following:following.data().count,
-    publishedCount:works.length, works, daily:Array.from(daily,([date,values])=>({date,...values})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-30) };
+    publishedCount:works.length, works, spotlight:{status:"not_assessed",message:"Creator Spotlight eligibility criteria have not been published yet."}, daily:Array.from(daily,([date,values])=>({date,...values})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-30) };
 }
 module.exports = async function handler(req, res) {
   const origin = allowedOrigin(req);
@@ -174,7 +174,7 @@ module.exports = async function handler(req, res) {
       return json(res,200,{success:true,active});
     }
     if (action==="event") {
-      const type=String(body.type||""), allowed=["profile_view","wallpaper_view","download","like","save","follow","unfollow"];
+      const type=String(body.type||""), allowed=["profile_view","wallpaper_view","download","follow","unfollow"];
       if (!allowed.includes(type)) return json(res,400,{error:"Unsupported analytics event."});
       let ownerUid=clean(body.ownerUid,128), workId=clean(body.workId,80);
       if (type==="profile_view") {
