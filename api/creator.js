@@ -153,6 +153,15 @@ module.exports = async function handler(req, res) {
       await ref.update({featured,updatedAt:admin.firestore.FieldValue.serverTimestamp()});
       return json(res,200,{success:true,featured});
     }
+    if (action==="engagementState") {
+      const workId=clean(body.workId,80), workRef=db.collection("publishedWallpapers").doc(workId), workSnap=await workRef.get();
+      if(!workSnap.exists || workSnap.data().visibility!=="public") return json(res,404,{error:"Published wallpaper not found."});
+      const [like,save]=await Promise.all([
+        workRef.collection("likes").doc(uid).get(),
+        db.collection("users").doc(uid).collection("savedPublished").doc(workId).get()
+      ]);
+      return json(res,200,{success:true,liked:like.exists,saved:save.exists,ownWork:workSnap.data().ownerUid===uid});
+    }
     if (action==="engage") {
       const type=String(body.type||""), workId=clean(body.workId,80);
       if(type!=="like" && type!=="save") return json(res,400,{error:"Unsupported engagement type."});
