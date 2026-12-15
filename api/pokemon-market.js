@@ -3,7 +3,7 @@ const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
 const SEALED_NAMES = ["Booster Box", "Elite Trainer Box"];
 
 function json(res, status, body) {
-  return res.status(status).setHeader("Cache-Control", "s-maxage=21600, stale-while-revalidate=43200").json(body);
+  return res.status(status).setHeader("Cache-Control", status >= 400 ? "no-store" : "s-maxage=21600, stale-while-revalidate=43200").json(body);
 }
 async function request(path, key) {
   const response = await fetch(BASE + path, {
