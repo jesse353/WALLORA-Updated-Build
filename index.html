@@ -1705,6 +1705,29 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
   try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user)FB.msg='Signed in with Google'}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
+async function fbRestoreMemoryProfile(uid){
+ /* Storage-blocked wallet browsers still have a verified Firebase identity.
+    Read the existing cloud profile directly; never merge or write blank local
+    state in this mode, because that could overwrite the user's saved profile. */
+ try{
+  const sdk=FB.sdk,db=FB.db;
+  const snap=await tmo(sdk.getDoc(sdk.doc(db,'users',uid)));
+  if(!snap.exists())return false;
+  const p=snap.data()||{};
+  S.prof=Object.assign({},S.prof,{
+   name:String(p.name||S.prof.name||'').slice(0,60),
+   bio:String(p.bio||'').slice(0,300),
+   av:Math.max(0,Math.min(99,+p.av||0))
+  });
+  S.interests=Array.isArray(p.interests)?p.interests.map(String).filter(x=>x.length<=40).slice(0,40):[];
+  S.onboarded=!!p.onboarded;
+  S.skipOb=false;
+  return true;
+ }catch(e){
+  console.warn('[WALLORA profile restore] Cloud profile could not be read',String(e&&e.code||e&&e.message||'unknown'));
+  return false;
+ }
+}
 function fbOnAuth(u){
  if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;const hintWrite=fbSetHint(u);
   if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){
@@ -1724,7 +1747,7 @@ function fbOnAuth(u){
    /* Wait for the cloud profile before deciding whether onboarding is complete.
       Without this, returning users briefly look like new users on a fresh tab. */
    if(!FB.memoryOnly){fbSyncRun().finally(()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid)nextGate(quiet)})}
-   else nextGate(quiet)}
+   else{fbRestoreMemoryProfile(uid).finally(()=>{if(FB.user&&FB.user.uid===uid)nextGate(quiet)})}}
   if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
  if(FB.out)return;const h=fbHint();
