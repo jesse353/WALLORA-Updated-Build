@@ -2726,22 +2726,78 @@ Object.assign(act,{chd:el=>sheetCh(el.dataset.id),seek:el=>sheetSeek(el.dataset.
  chvote:el=>{const v=el.dataset.v;if(S.votes[v])delete S.votes[v];else S.votes[v]=1;keep();sheetCh(el.dataset.id)}});
 
 
-/* PokéWorld: unofficial Pokédex powered by PokéAPI */
-const POKE={items:[],type:'all',offset:0,loaded:false,loading:false,error:''};
-const POKE_GENS=[['Generation I',0],['Generation II',151],['Generation III',251],['Generation IV',386],['Generation V',493],['Generation VI',649],['Generation VII',721],['Generation VIII',809],['Generation IX',905]];
-const pokeCap=s=>String(s||'').replace(/-/g,' ').replace(/\b\w/g,x=>x.toUpperCase());
-const pokeTypes=()=>[...new Set(POKE.items.flatMap(p=>(p.types||[]).map(t=>t.type.name)))].sort();
-function pokeWorldHTML(){return '<section style="margin:0 0 22px;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(242,162,77,.12),rgba(20,14,10,.2))"><div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · NEW WORLD</span><span class="more">Pokédex</span></div><h2 style="font-size:25px;margin:12px 0 5px">PokéWorld</h2><p style="margin:0 0 14px;color:var(--mute);font-size:13px;line-height:1.5">Explore Pokémon, discover their types and abilities, and find inspiration for your next wallpaper.</p><div class="row" style="gap:8px;align-items:stretch"><label class="srch" style="flex:1;min-width:0;margin:0">'+ic('search',18)+'<input id="pokeSearch" type="search" placeholder="Search a Pokémon…" autocomplete="off" aria-label="Search Pokémon"></label><button class="btn p" data-a="pokeSearchRun" style="padding:0 14px">Search</button></div><div class="row" style="margin-top:12px;gap:8px;align-items:center"><select class="sel" id="pokeGen" aria-label="Pokémon generation" style="flex:1">'+POKE_GENS.map((g,i)=>'<option value="'+g[1]+'" '+(POKE.offset===g[1]?'selected':'')+'>'+g[0]+'</option>').join('')+'</select><span class="more" id="pokeCount">Pokédex</span></div><div class="chips" id="pokeTypes" style="margin:12px 0 10px"><button class="chip on" data-a="pokeType" data-id="all">All types</button></div><div id="pokeStatus" class="foot" style="margin:8px 0;color:var(--mute)">Loading Pokémon…</div><div id="pokeGrid" class="g2"></div><p class="foot" style="margin:12px 0 0">Pokémon is a trademark of its respective owners. WALLORA is an unofficial fan experience and is not affiliated with or endorsed by Nintendo, Game Freak or The Pokémon Company.</p></section>';}
-function pokeCardHTML(p){const no=String(p.id).padStart(3,'0'),types=(p.types||[]).map(t=>t.type.name);return '<button class="wcard" data-a="pokeOpen" data-id="'+p.name+'" style="text-align:left;min-width:0"><div style="aspect-ratio:1.15;background:radial-gradient(circle at 50% 45%,rgba(242,162,77,.17),rgba(0,0,0,.12));display:grid;place-items:center;border-radius:14px 14px 0 0"><img src="'+(p.sprites?.other?.['official-artwork']?.front_default||p.sprites?.front_default||'')+'" alt="'+pokeCap(p.name)+'" loading="lazy" style="width:86%;height:86%;object-fit:contain"></div><div style="padding:10px"><small style="color:var(--mute)">#'+no+'</small><b style="display:block;margin:2px 0 6px">'+pokeCap(p.name)+'</b><span class="mt">'+types.map(t=>'<span class="mtg">'+pokeCap(t)+'</span>').join('')+'</span></div></button>';}
-function pokeRender(){const grid=$('#pokeGrid'),status=$('#pokeStatus'),count=$('#pokeCount'),types=$('#pokeTypes');if(!grid)return;const list=POKE.type==='all'?POKE.items:POKE.items.filter(p=>(p.types||[]).some(t=>t.type.name===POKE.type));grid.innerHTML=list.map(pokeCardHTML).join('')||'<div class="empty" style="grid-column:1/-1">No Pokémon in this type in the loaded selection.</div>';if(status)status.textContent=POKE.error||(POKE.loading?'Loading Pokémon…':list.length+' Pokémon shown');if(count)count.textContent=POKE.items.length+' loaded';if(types)types.innerHTML='<button class="chip '+(POKE.type==='all'?'on':'')+'" data-a="pokeType" data-id="all">All types</button>'+pokeTypes().map(t=>'<button class="chip '+(POKE.type===t?'on':'')+'" data-a="pokeType" data-id="'+t+'">'+pokeCap(t)+'</button>').join('');}
-async function pokeLoad(offset){if(POKE.loading)return;POKE.loading=true;POKE.error='';pokeRender();try{const r=await fetch('https://pokeapi.co/api/v2/pokemon?limit=24&offset='+offset);if(!r.ok)throw new Error();const d=await r.json();const items=await Promise.all(d.results.map(async x=>{const q=await fetch(x.url);if(!q.ok)throw new Error();return q.json()}));POKE.items=items;POKE.offset=offset;POKE.loaded=true;POKE.type='all';}catch(e){POKE.error='Pokémon could not load right now. Check your connection and try again.';}finally{POKE.loading=false;pokeRender();}}
-async function pokeSearch(){const q=($('#pokeSearch')?.value||'').trim().toLowerCase().replace(/^#/,'');if(!q){toast('Enter a Pokémon name or Pokédex number.');return;}POKE.loading=true;POKE.error='';pokeRender();try{const r=await fetch('https://pokeapi.co/api/v2/pokemon/'+encodeURIComponent(q));if(!r.ok)throw new Error();const p=await r.json();POKE.items=[p];POKE.type='all';POKE.loaded=true;pokeRender();toast('Pokémon found');}catch(e){POKE.error='No Pokémon found with that name or number.';pokeRender();}finally{POKE.loading=false;}}
-async function pokeOpen(name){try{let p=POKE.items.find(x=>x.name===name);if(!p){const r=await fetch('https://pokeapi.co/api/v2/pokemon/'+encodeURIComponent(name));if(!r.ok)throw new Error();p=await r.json();}const stats=p.stats.map(s=>'<div class="li"><span class="tx"><b>'+pokeCap(s.stat.name)+'</b><small>'+s.base_stat+'</small></span><div style="height:6px;width:42%;background:var(--line);border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,s.base_stat/255*100)+'%;background:var(--amber)"></i></div></div>').join('');sheet('<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">POKÉDEX #'+String(p.id).padStart(3,'0')+'</span><button class="ib" data-a="close" aria-label="Close">'+ic('x',18)+'</button></div><div style="display:grid;place-items:center;margin:12px 0;background:radial-gradient(circle,rgba(242,162,77,.17),transparent 68%);border-radius:22px"><img src="'+(p.sprites?.other?.['official-artwork']?.front_default||p.sprites?.front_default||'')+'" alt="'+pokeCap(p.name)+'" style="width:190px;height:190px;object-fit:contain"></div><h2 style="margin:0 0 8px;font-size:26px">'+pokeCap(p.name)+'</h2><div class="mt">'+p.types.map(t=>'<span class="mtg">'+pokeCap(t.type.name)+'</span>').join('')+'</div><div class="sech"><h2 class="sec">About</h2></div><p class="sub">Height: '+(p.height/10).toFixed(1)+' m · Weight: '+(p.weight/10).toFixed(1)+' kg</p><p class="sub">Abilities: '+p.abilities.map(a=>pokeCap(a.ability.name)+(a.is_hidden?' (Hidden)':'')).join(', ')+'</p><div class="sech"><h2 class="sec">Base Stats</h2></div>'+stats+'<div class="acts"><button class="btn g" data-a="close" style="grid-column:1/-1">Close Pokédex entry</button></div>');}catch(e){toast('Could not open that Pokédex entry.');}}
-function pokeAfter(){if(S.tab==='explore'&&S.xtab==='universe'&&!POKE.loaded&&!POKE.loading)pokeLoad(POKE.offset);}
-Object.assign(act,{pokeSearchRun:()=>pokeSearch(),pokeType:el=>{POKE.type=el.dataset.id;pokeRender();},pokeOpen:el=>pokeOpen(el.dataset.id)});
-document.addEventListener('change',e=>{if(e.target.id==='pokeGen'){POKE.loaded=false;POKE.type='all';pokeLoad(+e.target.value);}});
-document.addEventListener('keydown',e=>{if(e.target.id==='pokeSearch'&&e.key==='Enter'){e.preventDefault();pokeSearch();}});
-
+/* PokéWorld Market: curated daily Pokémon TCG prices */
+const POKE={items:[],loading:false,loaded:false,error:"",tab:"cards"};
+const pokeCap=s=>String(s||"").replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase());
+function pokeMoney(value,currency){
+ if(value==null||!Number.isFinite(Number(value)))return "Price unavailable";
+ const code=currency||"USD";
+ try{return new Intl.NumberFormat(undefined,{style:"currency",currency:code,maximumFractionDigits:2}).format(Number(value));}
+ catch(e){return code+" "+Number(value).toFixed(2);}
+}
+function pokeDate(value){
+ if(!value)return "Update date unavailable";
+ const d=new Date(value);return Number.isNaN(d.getTime())?"Update date unavailable":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+}
+function pokeWorldHTML(){
+ return '<section style="margin:0 0 22px;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(242,162,77,.12),rgba(20,14,10,.2))">'+
+ '<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · MARKET</span><span class="more">Daily market data</span></div>'+
+ '<h2 style="font-size:25px;margin:12px 0 5px">Pokémon Market</h2>'+
+ '<p style="margin:0 0 14px;color:var(--mute);font-size:13px;line-height:1.5">Track selected Pokémon cards and sealed products with market prices from TCGplayer. Prices refresh daily, not second by second.</p>'+
+ '<div class="row" style="gap:8px;align-items:center"><button class="chip on" id="pokeCardsTab" data-a="pokeMarketTab" data-id="cards">Trading cards</button><button class="chip" id="pokeSealedTab" data-a="pokeMarketTab" data-id="sealed">Sealed products</button><span style="flex:1"></span><button class="ib" data-a="pokeMarketRefresh" aria-label="Refresh market prices" title="Refresh market prices">'+ic("refresh",17)+'</button></div>'+
+ '<div id="pokeMarketStatus" class="foot" style="margin:12px 0;color:var(--mute)">Loading market prices…</div>'+
+ '<div id="pokeMarketGrid" class="g2"></div>'+
+ '<p class="foot" style="margin:12px 0 0">Market data supplied by PkmnPrices and TCGplayer. Prices vary by condition, printing and seller. WALLORA is an unofficial fan experience and is not affiliated with Nintendo, Game Freak or The Pokémon Company.</p></section>';
+}
+function pokeMarketCard(item){
+ const image=item.image?'<img src="'+esc(item.image)+'" alt="" loading="lazy" style="width:82%;height:82%;object-fit:contain">':'<span style="color:var(--mute);font-size:12px">Image unavailable</span>';
+ return '<button class="wcard" data-a="pokeMarketOpen" data-id="'+esc(item.id)+'" data-kind="'+item.type+'" style="text-align:left;min-width:0"><div style="aspect-ratio:1.18;background:radial-gradient(circle at 50% 45%,rgba(242,162,77,.15),rgba(0,0,0,.12));display:grid;place-items:center;border-radius:14px 14px 0 0">'+image+'</div><div style="padding:11px"><small style="color:var(--mute)">'+(item.type==="sealed"?"SEALED PRODUCT":"TRADING CARD")+'</small><b style="display:block;margin:4px 0 5px;line-height:1.3">'+esc(item.name)+'</b><span style="display:block;color:var(--amber);font-weight:750;font-size:17px">'+pokeMoney(item.price,item.currency)+'</span><small style="display:block;color:var(--mute);margin-top:5px">'+esc(item.set||item.condition||"Market listing")+'</small></div></button>';
+}
+function pokeRender(){
+ const grid=$("#pokeMarketGrid"),status=$("#pokeMarketStatus");if(!grid)return;
+ const list=POKE.items.filter(x=>x.type===(POKE.tab==="sealed"?"sealed":"card"));
+ grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">No market items are available yet.</div>';
+ if(status)status.textContent=POKE.error||(POKE.loading?"Refreshing market data…":POKE.loaded?"Prices shown are the latest values returned by the provider.":"Waiting for market data.");
+ const c=$("#pokeCardsTab"),s=$("#pokeSealedTab");
+ if(c)c.classList.toggle("on",POKE.tab==="cards");if(s)s.classList.toggle("on",POKE.tab==="sealed");
+}
+async function pokeLoad(force){
+ if(POKE.loading)return;POKE.loading=true;POKE.error="";pokeRender();
+ try{
+  const r=await fetch("/api/pokemon-market?kind=featured"+(force?"&refresh="+Date.now():""),{cache:"no-store"});
+  const data=await r.json().catch(()=>({}));
+  if(data.setupRequired){POKE.error="Pricing feed needs setup: add the PkmnPrices API key to the development environment. No sample prices are being shown.";POKE.items=[];}
+  else if(!r.ok)throw new Error(data.error||"Market data could not load.");
+  else{POKE.items=Array.isArray(data.items)?data.items:[];POKE.loaded=true;POKE.error=POKE.items.length?"":"The provider returned no matching featured products.";}
+ }catch(e){POKE.error=e.message||"Market data could not load. Check your connection and try again.";}
+ finally{POKE.loading=false;pokeRender();}
+}
+async function pokeMarketOpen(id,kind){
+ const item=POKE.items.find(x=>x.id===String(id)&&x.type===kind);if(!item)return;
+ sheet('<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">POKÉMON MARKET</span><button class="ib" data-a="close" aria-label="Close">'+ic("x",18)+'</button></div>'+
+ '<div style="display:grid;place-items:center;margin:12px 0;background:radial-gradient(circle,rgba(242,162,77,.15),transparent 70%);border-radius:20px;min-height:145px">'+(item.image?'<img src="'+esc(item.image)+'" alt="" style="width:170px;height:145px;object-fit:contain">':'')+'</div>'+
+ '<h2 style="margin:0 0 6px;font-size:23px">'+esc(item.name)+'</h2><p class="sub">'+esc(item.set||"Pokémon TCG")+(item.rarity?" · "+esc(item.rarity):"")+'</p>'+
+ '<div class="msg"><small style="color:var(--mute)">LATEST MARKET PRICE · '+esc(item.source||"TCGplayer")+'</small><h2 style="font-size:28px;margin:7px 0;color:var(--amber)">'+pokeMoney(item.price,item.currency)+'</h2><span style="color:var(--mute);font-size:12px">'+esc(item.condition||"Market condition")+(item.variant?" · "+esc(item.variant):"")+' · Updated '+pokeDate(item.updatedAt)+'</span></div>'+
+ '<div class="sech"><h2 class="sec">Price history</h2><span class="more">30 days</span></div><div id="pokeHistory" class="msg"><span style="color:var(--mute);font-size:13px">Loading historical prices…</span></div>'+
+ '<p class="foot">Prices are market references, not guaranteed sale prices. Actual value depends on condition, language, printing and seller.</p><div class="acts"><button class="btn g" data-a="close" style="grid-column:1/-1">Close</button></div>');
+ try{
+  const r=await fetch('/api/pokemon-market?kind=history&type='+(kind==="sealed"?"sealed":"card")+'&id='+encodeURIComponent(id)+'&period=30d',{cache:"no-store"});
+  const d=await r.json().catch(()=>({}));
+  const target=$("#pokeHistory");if(!target)return;
+  const points=(d.data||[]).filter(x=>Number.isFinite(Number(x.avg))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  if(!r.ok||!points.length){target.innerHTML='<span style="color:var(--mute);font-size:13px">'+(d.error||"Historical prices are not available on the connected API plan.")+'</span>';return;}
+  const vals=points.map(x=>Number(x.avg)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+  const coords=vals.map((v,i)=>({x:12+(i/(Math.max(1,vals.length-1)))*276,y:88-((v-min)/span)*68}));
+  const poly=coords.map(p=>p.x+","+p.y).join(" ");
+  target.innerHTML='<svg viewBox="0 0 300 105" role="img" aria-label="Thirty day market price history" style="width:100%;height:auto;overflow:visible"><polyline points="'+poly+'" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="2.5" fill="var(--amber)"/>').join('')+'</svg><div class="row" style="justify-content:space-between"><small style="color:var(--mute)">'+pokeDate(points[0].date)+'</small><b>'+pokeMoney(vals[vals.length-1],points[points.length-1].currency||item.currency)+'</b><small style="color:var(--mute)">'+pokeDate(points[points.length-1].date)+'</small></div>';
+ }catch(e){const target=$("#pokeHistory");if(target)target.innerHTML='<span style="color:var(--mute);font-size:13px">Price history could not load.</span>';}
+}
+function pokeAfter(){if(S.tab==="explore"&&S.xtab==="universe"&&!POKE.loaded&&!POKE.loading)pokeLoad(false);}
+Object.assign(act,{
+ pokeMarketTab:el=>{POKE.tab=el.dataset.id==="sealed"?"sealed":"cards";pokeRender();},
+ pokeMarketRefresh:()=>pokeLoad(true),
+ pokeMarketOpen:el=>pokeMarketOpen(el.dataset.id,el.dataset.kind)
+});
 /* ================= V1.3 personal photo import. Originals live in IndexedDB at full quality; a small preview lives in the design record. ================= */
 const IDB={db:null,err:'',open(){return new Promise(res=>{if(!window.indexedDB){this.err='IndexedDB is not available in this browser';return res(null)}try{const r=indexedDB.open('wallora-media'+IDBSFX,1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>{this.err=(r.error&&r.error.message)||'storage is blocked';res(null)};r.onblocked=()=>{this.err='storage is blocked';res(null)}}catch(e){this.err=e.message||'storage is blocked';res(null)}})},
  async tx(mode,fn){const db=this.db||await this.open();if(!db)throw new Error(this.err||'storage is unavailable');return new Promise((res,rej)=>{let rq;const t=db.transaction('photos',mode);t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error||new Error('storage error'));t.onabort=()=>rej(t.error||new Error('storage aborted'));rq=fn(t.objectStore('photos'))})},
