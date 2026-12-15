@@ -76,7 +76,7 @@ module.exports = async function handler(req, res) {
       const id = String(req.query.id || "");
       if (type === "sealed") return json(res, 501, { error: "Historical prices are not provided by Worth the Rip. Sealed prices are current market snapshots refreshed about every two hours." });
       if (!key) return json(res, 503, { error: "Trading-card price history requires the PkmnPrices API key." });
-      if (!/^\\d+$/.test(id)) return json(res, 400, { error: "A valid item ID is required." });
+      if (!/^\d+$/.test(id)) return json(res, 400, { error: "A valid item ID is required." });
       const period = ["7d", "30d", "90d", "180d", "365d"].includes(String(req.query.period)) ? String(req.query.period) : "30d";
       const data = await request("/cards/" + encodeURIComponent(id) + "/prices/history?currency=usd&period=" + period + "&limit=365", key);
       return json(res, 200, { data: Array.isArray(data.data) ? data.data : [], period });
