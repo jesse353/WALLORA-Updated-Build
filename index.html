@@ -1090,6 +1090,16 @@ function rProfile(){const p=S.prof,ini=p.name.trim().split(/\s+/).map(x=>x[0]).s
  <div class="g3">${S.cols.slice(0,3).map(c=>{const w=byId(c.items[0])||WALLS[0];return `<div class="gc wl" data-a="col" data-id="${c.id}" role="button" tabindex="0"><div class="wimg sc-${w.sc}"></div><div class="shade"></div><div class="nm">${ic('folder',20)}<span style="min-width:0"><b>${esc(c.n)}</b><small>${c.items.length} Wallpaper${c.items.length==1?'':'s'}</small></span></div></div>`}).join('')}</div>
  <div class="sech"><h2 class="sec">Recent Creations</h2><button class="more am" data-a="mycr" style="color:var(--fg)">My Creations (${S.designs.length}) ${ic('arrow',14)}</button></div>
  ${S.designs.length?`<div class="g4 rc">${S.designs.slice().reverse().slice(0,4).map(designCard).join('')}</div>`:`<div class="empty"><b>No designs yet</b>Make one in Create and it shows up here.<div style="margin-top:12px"><button class="btn p" data-a="go" data-t="create">Start creating</button></div></div>`}
+ <div class="sech"><h2 class="sec">Help us improve</h2></div>
+ <p class="sub" style="font-size:13px;margin:0 0 12px">Your feedback helps shape the future of WALLORA. Found a problem or have an idea? Let us know.</p>
+ <div class="g2">
+  <a class="st" href="https://docs.google.com/forms/d/e/1FAIpQLSeOaGAnbKrravsQ8Xdu1uqET0zdmfeWnpeFvTX7JcLOto-3Yg/viewform" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:112px">
+   ${ic('bug',26)}<span><b>Report a Bug</b><small>Tell us when something isn't working.</small></span><span class="ch">${ic('arrow',14)}</span>
+  </a>
+  <a class="st" href="https://docs.google.com/forms/d/e/1FAIpQLScxdhGqfkSyCosx_XMRC8hUTEOg9gGORMKN6yhrYDv-nuM0lA/viewform" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:112px">
+   ${ic('message-square-heart',26)}<span><b>Share Feedback</b><small>Ideas and suggestions are welcome.</small></span><span class="ch">${ic('arrow',14)}</span>
+  </a>
+ </div>
  ${storageNote()}<div class="sech"><h2 class="sec">Settings</h2></div>
  <div class="sg">${sets.map(([k,i,n,s])=>`<button class="st" data-a="${k==='acct'||k==='connect'?k:'set'}" data-id="${k}">${ic(i,26)}<span><b>${n}</b><small>${s}</small></span><span class="ch">${ic('chev',14)}</span></button>`).join('')}</div>`}
 /* ---------- Shell: tabs, render, sheets, toast ---------- */
