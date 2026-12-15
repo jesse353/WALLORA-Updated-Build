@@ -1421,7 +1421,7 @@ function xPulse(){const adv=S.pm==='advanced';
 
 /* ----- live community showcase ----- */
 let COMMUNITY_DATA=null,COMMUNITY_LOADING=false;
-async function communityApi(payload){
+async async function communityApi(payload){
  const res=await fetch('/api/creator',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const data=await res.json().catch(()=>({}));
  if(!res.ok||!data.success)throw new Error(data.error||'Community showcase is temporarily unavailable.');
@@ -1443,7 +1443,7 @@ function renderCommunityData(){
  if(p)p.innerHTML=popular.length?popular.slice(0,4).map(w=>communityWorkCard(w,true)).join(''):'<div class="empty">Popular designs will appear here as creators publish wallpapers.</div>';
  if(g)g.innerHTML=gallery.length?gallery.map(w=>communityWorkCard(w)).join(''):'<div class="empty">The gallery is waiting for its first published wallpaper.</div>';
 }
-async function loadCommunityShowcase(force=false){
+async async function loadCommunityShowcase(force=false){
  if(COMMUNITY_LOADING||(!force&&COMMUNITY_DATA))return;
  COMMUNITY_LOADING=true;
  try{COMMUNITY_DATA=await communityApi({action:'community'});renderCommunityData()}
@@ -1465,12 +1465,12 @@ function sheetCommunityProfile(uid){
 }
 function xCommunity(){
  setTimeout(()=>loadCommunityShowcase(),0);
- return '<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>A look at what a WALLORA community could be.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live community</span></div></div>
- <div class="sech"><h2 class="sec">Featured Creators</h2><button class="more am" data-a="communityRefresh">Refresh '+ic('arrow',14)+'</button></div><div class="hs" id="community-creators"><div class="empty">Loading creators…</div></div>
+ return `<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>A look at what a WALLORA community could be.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live community</span></div></div>
+ <div class="sech"><h2 class="sec">Featured Creators</h2><button class="more am" data-a="communityRefresh">Refresh ${ic('arrow',14)}</button></div><div class="hs" id="community-creators"><div class="empty">Loading creators…</div></div>
  <div class="sech"><h2 class="sec">Popular Designs</h2></div><div id="community-popular"><div class="empty">Loading published wallpapers…</div></div>
  <div class="sech"><h2 class="sec">Community Gallery</h2></div><div class="g2" id="community-gallery"><div class="empty">Loading gallery…</div></div>
- <div class="sech"><h2 class="sec">Submit a Design</h2></div><div class="opt inl"><span class="oi">'+ic('upload',26)+'</span><span class="ot"><b>Share a design</b><small>'+(FB.user?(S.prof.creatorEnabled?'Publish an original wallpaper to the community':'Enable Creator Mode to publish'):'Sign in and enable Creator Mode to publish')+'</small></span><button class="btn o" data-a="communitySubmit" style="padding:9px 12px;min-height:40px;font-size:13px">Submit</button></div>
- <div class="acts"><button class="btn g" data-a="communityRefresh" style="grid-column:1/-1">'+ic('trophy',18)+'Refresh Community</button></div>';
+ <div class="sech"><h2 class="sec">Submit a Design</h2></div><div class="opt inl"><span class="oi">${ic('upload',26)}</span><span class="ot"><b>Share a design</b><small>${FB.user?(S.prof.creatorEnabled?'Publish an original wallpaper to the community':'Enable Creator Mode to publish'):'Sign in and enable Creator Mode to publish'}</small></span><button class="btn o" data-a="communitySubmit" style="padding:9px 12px;min-height:40px;font-size:13px">Submit</button></div>
+ <div class="acts"><button class="btn g" data-a="communityRefresh" style="grid-column:1/-1">${ic('trophy',18)}Refresh Community</button></div>`;
 }function sheetSubmit(){if(!S.designs.length){sheet(`<h3>Submit a design</h3><div class="empty"><b>No designs yet</b>Make one in Create first.<div style="margin-top:12px"><button class="btn p" data-a="go" data-t="create">Go to Create</button></div></div>`);return}
  sheet(`<h3>Submit a design</h3><p class="sub">Prototype showcase: your submission stays on this device and is credited to ${esc(S.prof.name)}.</p>
  <label class="lbl" for="sD">Design</label><select class="sel" id="sD" style="width:100%;padding:11px;color:var(--fg)">${S.designs.slice().reverse().map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select>
