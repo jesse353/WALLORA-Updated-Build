@@ -26,7 +26,7 @@ async function featuredCard(name, key) {
   return { id: String(detail.id), type: "card", name: detail.name || first.name || name, image: detail.image_url || first.image_url || null, set: detail.set && detail.set.name ? detail.set.name : "", rarity: detail.rarity || "", number: detail.number || "", price: price ? price.market_price : null, currency: price ? price.currency : "USD", source: price ? price.source : "TCGplayer", condition: price ? price.condition : "Near Mint", variant: price ? price.variant : "", updatedAt: price ? price.created_at : null };
 }
 function worthTheRipItems(snapshot) {
-  const results = snapshot && snapshot.results && typeof snapshot.results === "object" ? snapshot.results : {};
+  const results = snapshot && [snapshot.results, snapshot.sets, snapshot.data].find(value => value && typeof value === "object") || {};
   const items = [];
   for (const [setKey, set] of Object.entries(results)) {
     const game = String(set && set.game || "").toLowerCase().replace(/[^a-z]/g, "");
