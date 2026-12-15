@@ -14,7 +14,7 @@ function service() {
     let account;
     try { account = JSON.parse(raw); } catch (_) { throw new Error("Firebase service account JSON is invalid"); }
     if (!account.project_id || !account.client_email || !account.private_key) throw new Error("Firebase service account JSON is incomplete");
-    admin.initializeApp({ credential: admin.credential.cert(account), projectId: account.project_id });
+    admin.initializeApp({ credential: admin.credential.cert(account), projectId: account.project_id, storageBucket: process.env.FIREBASE_STORAGE_BUCKET || "wallora-9c038.firebasestorage.app" });
   }
   return { auth: admin.auth(), db: admin.firestore(), bucket: admin.storage().bucket() };
 }
@@ -144,6 +144,34 @@ module.exports = async function handler(req, res) {
       }
       await ref.update({featured,updatedAt:admin.firestore.FieldValue.serverTimestamp()});
       return json(res,200,{success:true,featured});
+    }
+    if (action==="engage") {
+      const type=String(body.type||""), workId=clean(body.workId,80);
+      if(type!=="like" && type!=="save") return json(res,400,{error:"Unsupported engagement type."});
+      if(!workId) return json(res,400,{error:"Published wallpaper ID is required."});
+      const workRef=db.collection("publishedWallpapers").doc(workId), workSnap=await workRef.get();
+      if(!workSnap.exists || workSnap.data().visibility!=="public") return json(res,404,{error:"Published wallpaper not found."});
+      const ownerUid=workSnap.data().ownerUid;
+      if(ownerUid===uid) return json(res,200,{success:true,active:false,ownWork:true});
+      const edgeRef=type==="like" ? workRef.collection("likes").doc(uid) : db.collection("users").doc(uid).collection("savedPublished").doc(workId);
+      const day=DAY(), actor=hash(uid), bucketNo=Math.floor(Date.now()/1800000);
+      const eventRef=db.collection("privateAnalyticsEvents").doc(hash([ownerUid,type,workId,actor,day,bucketNo].join("|")));
+      const dailyRef=db.collection("users").doc(ownerUid).collection("privateAnalytics").doc("d_"+day);
+      const workAggRef=db.collection("users").doc(ownerUid).collection("privateAnalytics").doc("w_"+workId+"_"+day);
+      let active=false;
+      await db.runTransaction(async tx=>{
+        const [edge,event]=await Promise.all([tx.get(edgeRef),tx.get(eventRef)]);
+        if(edge.exists){tx.delete(edgeRef);active=false;return;}
+        tx.set(edgeRef,{uid,workId,ownerUid,createdAt:admin.firestore.FieldValue.serverTimestamp()});
+        active=true;
+        if(!event.exists){
+          tx.create(eventRef,{ownerUid,actorHash:actor,type,target:workId,day,createdAt:admin.firestore.FieldValue.serverTimestamp()});
+          const field=type==="like"?"likes":"saves", inc=admin.firestore.FieldValue.increment(1);
+          tx.set(dailyRef,{[field]:inc,updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+          tx.set(workAggRef,{workId,[field]:inc,updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+        }
+      });
+      return json(res,200,{success:true,active});
     }
     if (action==="event") {
       const type=String(body.type||""), allowed=["profile_view","wallpaper_view","download","like","save","follow","unfollow"];
