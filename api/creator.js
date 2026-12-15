@@ -101,6 +101,23 @@ module.exports = async function handler(req, res) {
     const profileRef=db.collection("publicProfiles").doc(uid);
     const profileSnap=await profileRef.get();
     const profile=profileSnap.exists ? profileSnap.data() : {};
+    if (action==="setCreatorMode") {
+      if (typeof body.enabled !== "boolean") return json(res,400,{error:"Choose whether Creator Mode should be enabled."});
+      const existing = profile || {};
+      const next = {
+        uid,
+        displayName: clean(existing.displayName || user.name || "WALLORA member",60),
+        username: clean(existing.username || "",24),
+        bio: clean(existing.bio || "",160),
+        avatarUrl: clean(existing.avatarUrl || "",2048),
+        bannerUrl: clean(existing.bannerUrl || "",2048),
+        creatorEnabled: body.enabled,
+        createdAt: existing.createdAt || admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      };
+      await profileRef.set(next,{merge:true});
+      return json(res,200,{success:true,creatorEnabled:body.enabled});
+    }
     if (action==="dashboard") {
       const data=await dashboard(db,uid);
       return json(res,200,{success:true,data});
