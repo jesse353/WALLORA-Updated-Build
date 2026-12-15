@@ -129,13 +129,23 @@ module.exports = async function handler(req, res) {
       const username=clean(body.username,24).replace(/^@/,"").toLowerCase();
       if (!/^[a-z0-9_]{3,20}$/.test(username)) return json(res,400,{error:"Enter a valid username."});
       const usernameSnap=await db.collection("usernames").doc(username).get();
-      if (!usernameSnap.exists) return json(res,200,{success:true,person:null});
-      const targetUid=clean(usernameSnap.data().uid,128);
+      let targetUid=usernameSnap.exists?clean(usernameSnap.data().uid,128):"";
+      let targetProfileSnap=null;
+      if (!targetUid) {
+        // Older profiles may have a publicProfiles record without a username index.
+        const profilesSnap=await db.collection("publicProfiles").limit(200).get();
+        const match=profilesSnap.docs.find(d=>{
+          const p=d.data()||{};
+          return clean(p.username,24).toLowerCase()===username ||
+            clean(p.displayName,60).toLowerCase()===username;
+        });
+        if (match) { targetUid=match.id; targetProfileSnap=match; }
+      }
       if (!targetUid) return json(res,200,{success:true,person:null});
       if (targetUid===uid) return json(res,200,{success:true,self:true});
       const targetRef=db.collection("publicProfiles").doc(targetUid);
       const [targetSnap,followingSnap,followersSnap]=await Promise.all([
-        targetRef.get(),
+        targetProfileSnap?Promise.resolve(targetProfileSnap):targetRef.get(),
         db.collection("users").doc(uid).collection("following").doc(targetUid).get(),
         targetRef.collection("followers").count().get()
       ]);
