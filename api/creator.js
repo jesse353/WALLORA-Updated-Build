@@ -57,7 +57,7 @@ async function dashboard(db, uid) {
     db.collection("users").doc(uid).collection("privateAnalytics").get(),
     profileRef.collection("followers").count().get(),
     profileRef.collection("following").count().get(),
-    db.collection("publishedWallpapers").where("ownerUid", "==", uid).where("visibility", "==", "public").get()
+    db.collection("publishedWallpapers").where("ownerUid", "==", uid).get()
   ]);
   const totals = counters(), byWork = new Map(), daily = new Map();
   aggSnap.forEach(doc => {
@@ -79,14 +79,14 @@ async function dashboard(db, uid) {
       db.collectionGroup("savedPublished").where("ownerUid","==",uid).where("workId","==",d.id).count().get()
     ]);
     metrics.likes=likes.data().count; metrics.saves=saves.data().count;
-    return { id:d.id, title:clean(v.title,80), assetUrl:v.assetUrl || "", featured:!!v.featured,
+    return { id:d.id, title:clean(v.title,80), assetUrl:v.assetUrl || "", visibility:v.visibility || "private", featured:!!v.featured,
       createdAt:v.createdAt && v.createdAt.toDate ? v.createdAt.toDate().toISOString() : null, metrics };
   }));
   works.sort((a,b) => (b.metrics.views+b.metrics.downloads)-(a.metrics.views+a.metrics.downloads));
   totals.likes=works.reduce((n,w)=>n+w.metrics.likes,0);
   totals.saves=works.reduce((n,w)=>n+w.metrics.saves,0);
   return { totals, followers:followers.data().count, following:following.data().count,
-    publishedCount:works.length, works, spotlight:{status:"not_assessed",message:"Creator Spotlight eligibility criteria have not been published yet."}, daily:Array.from(daily,([date,values])=>({date,...values})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-30) };
+    publishedCount:works.filter(w => w.visibility === "public").length, works, spotlight:{status:"not_assessed",message:"Creator Spotlight eligibility criteria have not been published yet."}, daily:Array.from(daily,([date,values])=>({date,...values})).sort((a,b)=>a.date.localeCompare(b.date)).slice(-30) };
 }
 module.exports = async function handler(req, res) {
   const origin = allowedOrigin(req);
