@@ -1,35 +1,47 @@
-# WALLORA Android companion (prototype)
+# WALLORA Native Android (development branch)
 
-This is an isolated Android WebView wrapper for the existing WALLORA dApp. It does not replace the website and is not wired into the production deployment.
+This branch contains the first native Android implementation of WALLORA. It is a separate Android application and does not replace or modify the live website.
 
-## Configure the hosted app URL
+## Native Solana Mobile Wallet Adapter
 
-Create or edit `android/gradle.properties` and add:
+The Android app uses the Solana Mobile Wallet Adapter Kotlin client library directly. It is not a WebView and does not rely on browser-based Wallet Standard MWA.
 
-```properties
-WALLORA_URL=https://your-real-wallora-domain.example
+The initial wallet test flow:
+1. Tap **Connect Jupiter Wallet** and approve the connection in a compatible wallet.
+2. WALLORA displays the connected account's public key.
+3. Tap **Sign a WALLORA Message** and approve the message-signing request.
+4. WALLORA displays the returned signature.
+
+The app never asks for a seed phrase or private key. Signing is initiated by the user and approved in the wallet.
+
+## CoinGecko data
+
+The native app requests SOL market data from the existing server endpoint:
+
+`https://wallora-pink.vercel.app/api/coingecko?type=market`
+
+The CoinGecko Demo API key remains on the server and is not bundled in the APK. If the server endpoint is not configured or CoinGecko is temporarily unavailable, the app displays an unavailable message.
+
+## Build locally
+
+Requirements: Android Studio, JDK 17, Android SDK 35, and Gradle 8.9.
+
+From this directory:
+
+```bash
+gradle :app:assembleDebug
 ```
 
-Use the exact HTTPS origin where the WALLORA web app is hosted. The app blocks navigation away from that host because the native JavaScript bridge can set the device wallpaper.
+The debug APK is produced at:
 
-## Build
+`app/build/outputs/apk/debug/app-debug.apk`
 
-1. Open the `android/` folder in Android Studio.
-2. Let Gradle sync.
-3. Set `WALLORA_URL` to the real deployed WALLORA HTTPS URL.
-4. Build and install the debug APK on an Android device.
-5. From WALLORA, choose a wallpaper, open its export sheet, then tap **Set as Wallpaper**.
+## Cloud build
 
-The native bridge receives the exported JPEG/PNG and calls Android `WallpaperManager` for the home-screen wallpaper. The user must install and open this companion app for native setting to be available. The website alone cannot change system wallpaper.
+GitHub Actions builds the debug APK on pushes to `feature/native-seeker-android`. Open the repository's **Actions** tab, select **WALLORA Native Android APK**, then download the `wallora-native-debug-apk` artifact after a successful run.
 
-## Safety notes
+## Current development scope and test status
 
-- The bridge accepts only JPEG and PNG images and limits encoded payload size.
-- The WebView allows only HTTPS navigation to the configured host.
-- This prototype sets the home-screen wallpaper (`FLAG_SYSTEM`), not the lock-screen wallpaper.
-- No wallet, seed phrase, account credential, or unrelated phone data is accessed.
-- Browser/iPhone use remains on the website and uses the existing export/share flow.
+This is the first native integration milestone: native app shell, wallet connection, detached message-signing request, and server-proxied SOL market summary. It is not yet a full native port of WALLORA's wallpaper studio, gallery, account, creator, or community features.
 
-## Current limitations
-
-This source scaffold has not yet been compiled, signed, installed, or tested on a Seeker. A real device test and a configured production URL are required before calling the native feature production-ready.
+A successful cloud compile does not prove device compatibility. The APK must still be installed and tested on a physical Android device with Jupiter Mobile, including wallet connection and an actual approved message signature, before MWA can be described as verified.
