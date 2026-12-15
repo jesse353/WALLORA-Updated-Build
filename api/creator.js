@@ -24,14 +24,14 @@ function allowedOrigin(req) {
   }).filter(Boolean);
   const supplied = String(req.headers.origin || "").trim();
   if (supplied && supplied.toLowerCase() !== "null") {
-    try { const parsed = new URL(supplied), origin = parsed.origin; const currentPreview = process.env.VERCEL_ENV === "preview" && parsed.host === String(process.env.VERCEL_URL || "").toLowerCase(); return allowed.includes(origin) || currentPreview ? origin : ""; }
+    try { const parsed = new URL(supplied), origin = parsed.origin; const previewHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].map(x => String(x || "").toLowerCase()).filter(Boolean); const currentPreview = process.env.VERCEL_ENV === "preview" && previewHosts.includes(parsed.host.toLowerCase()); return allowed.includes(origin) || currentPreview ? origin : ""; }
     catch (_) { return ""; }
   }
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase();
   const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim().toLowerCase();
   if (!host || !/^[a-z0-9.-]+(?::[0-9]+)?$/.test(host) || !/^https?$/.test(proto)) return "";
   const origin = proto + "://" + host;
-  const currentPreview = process.env.VERCEL_ENV === "preview" && host === String(process.env.VERCEL_URL || "").toLowerCase();
+  const previewHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].map(x => String(x || "").toLowerCase()).filter(Boolean); const currentPreview = process.env.VERCEL_ENV === "preview" && previewHosts.includes(host);
   return allowed.includes(origin) || currentPreview ? origin : "";
 }
 async function identity(req, auth) {
