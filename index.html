@@ -1558,7 +1558,13 @@ async function walletAuthStart(el){
   stage='Firebase initialization';
   const sdk=await fbEnsure();FB.msg='Signed in with Solana wallet';
   stage='Firebase custom-token sign-in';
-  await sdk.signInWithCustomToken(FB.auth,verified.token);
+  // A prior sign-out sets FB.out to suppress its auth-state callback. Reset
+  // that guard before a new, user-initiated wallet sign-in, then explicitly
+  // adopt the verified Firebase user (matching the email sign-up flow).
+  FB.out=false;FB.hold=false;FB.held=null;
+  const credential=await sdk.signInWithCustomToken(FB.auth,verified.token);
+  FB.out=false;
+  fbOnAuth(FB.auth.currentUser||credential.user);
  }catch(e){
   const m=String(e&&e.message||'Unknown error').slice(0,220),code=String(e&&e.code||'');
   const cancelled=/reject|declin|cancel|4001/i.test(m+' '+code);
