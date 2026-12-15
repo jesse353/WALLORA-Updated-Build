@@ -2727,7 +2727,7 @@ Object.assign(act,{chd:el=>sheetCh(el.dataset.id),seek:el=>sheetSeek(el.dataset.
 
 
 /* PokéWorld Market: curated daily Pokémon TCG prices */
-const POKE={items:[],loading:false,loaded:false,error:"",tab:"cards"};
+const POKE={items:[],loading:false,loaded:false,error:"",tab:"cards",cardsSetupRequired:false,sealedUnavailable:false};
 const pokeCap=s=>String(s||"").replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase());
 function pokeMoney(value,currency){
  if(value==null||!Number.isFinite(Number(value)))return "Price unavailable";
@@ -2741,13 +2741,13 @@ function pokeDate(value){
 }
 function pokeWorldHTML(){
  return '<section style="margin:0 0 22px;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(242,162,77,.12),rgba(20,14,10,.2))">'+
- '<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · MARKET</span><span class="more">Daily market data</span></div>'+
+ '<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · MARKET</span><span class="more">Updated about every 2 hours</span></div>'+
  '<h2 style="font-size:25px;margin:12px 0 5px">Pokémon Market</h2>'+
- '<p style="margin:0 0 14px;color:var(--mute);font-size:13px;line-height:1.5">Track selected Pokémon cards and sealed products with market prices from TCGplayer. Prices refresh daily, not second by second.</p>'+
+ '<p style="margin:0 0 14px;color:var(--mute);font-size:13px;line-height:1.5">Explore Pokémon trading cards and sealed products with market reference prices. Sealed-product data refreshes about every two hours.</p>'+
  '<div class="row" style="gap:8px;align-items:center"><button class="chip on" id="pokeCardsTab" data-a="pokeMarketTab" data-id="cards">Trading cards</button><button class="chip" id="pokeSealedTab" data-a="pokeMarketTab" data-id="sealed">Sealed products</button><span style="flex:1"></span><button class="ib" data-a="pokeMarketRefresh" aria-label="Refresh market prices" title="Refresh market prices">'+ic("refresh",17)+'</button></div>'+
  '<div id="pokeMarketStatus" class="foot" style="margin:12px 0;color:var(--mute)">Loading market prices…</div>'+
  '<div id="pokeMarketGrid" class="g2"></div>'+
- '<p class="foot" style="margin:12px 0 0">Market data supplied by PkmnPrices and TCGplayer. Prices vary by condition, printing and seller. WALLORA is an unofficial fan experience and is not affiliated with Nintendo, Game Freak or The Pokémon Company.</p></section>';
+ '<p class="foot" style="margin:12px 0 0">Trading-card data by PkmnPrices. Sealed-product market data by <a href="https://worththerip.com/" target="_blank" rel="noopener noreferrer" style="color:var(--amber)">Worth the Rip</a> using TCGplayer market snapshots. Prices are references, not guaranteed sale prices. WALLORA is an unofficial fan experience and is not affiliated with Nintendo, Game Freak or The Pokémon Company.</p></section>';
 }
 function pokeMarketCard(item){
  const image=item.image?'<img src="'+esc(item.image)+'" alt="" loading="lazy" style="width:82%;height:82%;object-fit:contain">':'<span style="color:var(--mute);font-size:12px">Image unavailable</span>';
@@ -2756,8 +2756,8 @@ function pokeMarketCard(item){
 function pokeRender(){
  const grid=$("#pokeMarketGrid"),status=$("#pokeMarketStatus");if(!grid)return;
  const list=POKE.items.filter(x=>x.type===(POKE.tab==="sealed"?"sealed":"card"));
- grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">No market items are available yet.</div>';
- if(status)status.textContent=POKE.error||(POKE.loading?"Refreshing market data…":POKE.loaded?"Prices shown are the latest values returned by the provider.":"Waiting for market data.");
+ grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?"No Pokémon sealed products are currently listed in the market feed. Try refreshing later.":"No trading-card prices are available yet.")+'</div>';
+ if(status)status.textContent=POKE.error||(POKE.loading?"Refreshing market data…":POKE.tab==="sealed"&&POKE.sealedUnavailable?"Worth the Rip sealed-product feed is temporarily unavailable.":POKE.tab==="cards"&&POKE.cardsSetupRequired?"Trading-card pricing needs the PkmnPrices API key. Sealed-product prices load independently.":POKE.loaded?"Prices shown are the latest values returned by the provider.":"Waiting for market data.");
  const c=$("#pokeCardsTab"),s=$("#pokeSealedTab");
  if(c)c.classList.toggle("on",POKE.tab==="cards");if(s)s.classList.toggle("on",POKE.tab==="sealed");
 }
@@ -2766,9 +2766,9 @@ async function pokeLoad(force){
  try{
   const r=await fetch("/api/pokemon-market?kind=featured"+(force?"&refresh="+Date.now():""),{cache:"no-store"});
   const data=await r.json().catch(()=>({}));
-  if(data.setupRequired){POKE.error="Pricing feed needs setup: add the PkmnPrices API key to the development environment. No sample prices are being shown.";POKE.items=[];}
-  else if(!r.ok)throw new Error(data.error||"Market data could not load.");
-  else{POKE.items=Array.isArray(data.items)?data.items:[];POKE.loaded=true;POKE.error=POKE.items.length?"":"The provider returned no matching featured products.";}
+  if(!r.ok)throw new Error(data.error||"Market data could not load.");
+  POKE.items=Array.isArray(data.items)?data.items:[];POKE.loaded=true;
+  POKE.cardsSetupRequired=!!data.cardsSetupRequired;POKE.sealedUnavailable=!!data.sealedUnavailable;POKE.error="";
  }catch(e){POKE.error=e.message||"Market data could not load. Check your connection and try again.";}
  finally{POKE.loading=false;pokeRender();}
 }
@@ -2781,7 +2781,8 @@ async function pokeMarketOpen(id,kind){
  '<div class="sech"><h2 class="sec">Price history</h2><span class="more">30 days</span></div><div id="pokeHistory" class="msg"><span style="color:var(--mute);font-size:13px">Loading historical prices…</span></div>'+
  '<p class="foot">Prices are market references, not guaranteed sale prices. Actual value depends on condition, language, printing and seller.</p><div class="acts"><button class="btn g" data-a="close" style="grid-column:1/-1">Close</button></div>');
  try{
-  const r=await fetch('/api/pokemon-market?kind=history&type='+(kind==="sealed"?"sealed":"card")+'&id='+encodeURIComponent(id)+'&period=30d',{cache:"no-store"});
+  if(kind==="sealed"){const target=$("#pokeHistory");if(target)target.innerHTML='<span style="color:var(--mute);font-size:13px">Worth the Rip provides sealed-product market snapshots rather than historical price series. Prices refresh about every two hours.</span>';return;}
+  const r=await fetch('/api/pokemon-market?kind=history&type=card&id='+encodeURIComponent(id)+'&period=30d',{cache:"no-store"});
   const d=await r.json().catch(()=>({}));
   const target=$("#pokeHistory");if(!target)return;
   const points=(d.data||[]).filter(x=>Number.isFinite(Number(x.avg))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
