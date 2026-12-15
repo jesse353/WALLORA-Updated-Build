@@ -1421,7 +1421,7 @@ function xPulse(){const adv=S.pm==='advanced';
 
 /* ----- live community showcase ----- */
 let COMMUNITY_DATA=null,COMMUNITY_LOADING=false;
-async async function communityApi(payload){
+async function communityApi(payload){
  const res=await fetch('/api/creator',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const data=await res.json().catch(()=>({}));
  if(!res.ok||!data.success)throw new Error(data.error||'Community showcase is temporarily unavailable.');
@@ -1443,7 +1443,7 @@ function renderCommunityData(){
  if(p)p.innerHTML=popular.length?popular.slice(0,4).map(w=>communityWorkCard(w,true)).join(''):'<div class="empty">Popular designs will appear here as creators publish wallpapers.</div>';
  if(g)g.innerHTML=gallery.length?gallery.map(w=>communityWorkCard(w)).join(''):'<div class="empty">The gallery is waiting for its first published wallpaper.</div>';
 }
-async async function loadCommunityShowcase(force=false){
+async function loadCommunityShowcase(force=false){
  if(COMMUNITY_LOADING||(!force&&COMMUNITY_DATA))return;
  COMMUNITY_LOADING=true;
  try{COMMUNITY_DATA=await communityApi({action:'community'});renderCommunityData()}
