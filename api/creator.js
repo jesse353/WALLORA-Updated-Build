@@ -127,7 +127,7 @@ module.exports = async function handler(req, res) {
       const assetUrl="https://firebasestorage.googleapis.com/v0/b/"+bucket.name+"/o/"+encodeURIComponent(assetPath)+"?alt=media";
       const ref=db.collection("publishedWallpapers").doc(workId), old=await ref.get();
       if (old.exists && old.data().ownerUid!==uid) return json(res,409,{error:"That publication ID is already in use."});
-      await ref.set({ownerUid:uid,title,description,assetPath,assetUrl,mimeType:type,size,visibility:"public",featured:old.exists?!!old.data().featured:false,createdAt:old.exists?old.data().createdAt:admin.firestore.FieldValue.serverTimestamp():admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+      await ref.set({ownerUid:uid,title,description,assetPath,assetUrl,mimeType:type,size,visibility:"public",featured:old.exists?!!old.data().featured:false,createdAt:old.exists && old.data().createdAt ? old.data().createdAt : admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
       return json(res,200,{success:true,work:{id:workId,title,description,assetUrl,featured:old.exists?!!old.data().featured:false}});
     }
     if (action==="republish") {
