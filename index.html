@@ -943,7 +943,7 @@ const CFG0=window.WALLORA_CONFIG||{},FBCFG=CFG0.FIREBASE_CONFIG||{};
 const FBOK=['apiKey','authDomain','projectId','appId'].every(k=>typeof FBCFG[k]==='string'&&FBCFG[k].length>3)&&/^[a-z0-9.-]+$/i.test(FBCFG.authDomain)&&!/private_key|service_account/i.test(JSON.stringify(FBCFG));
 const PROV=['firebase','supabase','local'].includes(CFG0.AUTH_PROVIDER)?CFG0.AUTH_PROVIDER:(FBOK?'firebase':(CFG0.SUPABASE_URL&&CFG0.SUPABASE_PUBLISHABLE_KEY?'supabase':'local'));
 function readBrowserStore(k){try{const v=window.localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return window.sessionStorage.getItem(k)}catch(e){return null}}
-function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(readBrowserStore('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
+function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(readBrowserStore('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9_-]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
  if(PROV!=='supabase'){const a0=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s0=a0&&a0.session;if(s0&&!s0.guest&&!s0.sb&&!s0.fb&&/^[A-Za-z0-9]{3,40}$/.test(String(s0.id))&&Array.isArray(a0.accounts)&&a0.accounts.some(x=>x&&x.id===s0.id))return 'loc.'+s0.id;return 'guest'}
  const sb=JSON.parse(readBrowserStore('wallora.sb.v1')||'null');if(sb&&sb.access_token&&sb.user&&/^[A-Za-z0-9-]{8,64}$/.test(String(sb.user.id)))return 'sb.'+sb.user.id;
  const a=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s=a&&a.session;if(s&&!s.guest&&!s.sb&&/^[A-Za-z0-9]{3,40}$/.test(String(s.id))&&Array.isArray(a.accounts)&&a.accounts.some(x=>x&&x.id===s.id))return 'loc.'+s.id}catch(e){}return 'guest'}
@@ -1673,7 +1673,7 @@ async function sbSettings(){/* public endpoint: tells us whether Google is switc
    Public web config only (from wallora-config.js). No admin SDK, no service-account keys. */
 const FBV='10.14.1',FBKEY='wallora.fb.v1';
 const FB={on:FBOK&&PROV==='firebase',sdk:null,app:null,auth:null,db:null,loading:null,listening:false,persistenceReady:false,entered:null,busy:false,out:false,sdkFail:false,memoryOnly:false,msg:'',signupName:'',user:null};
-const fbUidOk=u=>/^[A-Za-z0-9]{6,128}$/.test(String(u));
+const fbUidOk=u=>/^[A-Za-z0-9_-]{6,128}$/.test(String(u));
 const fbHint=()=>{const g=store.get(FBKEY);try{const j=JSON.parse(g.v||'null');return j&&fbUidOk(j.uid)?j:null}catch(e){return null}};
 const fbSetHint=u=>store.set(FBKEY,JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||FB.signupName||'',provider:fbProv(u),created:(u.metadata&&u.metadata.creationTime)||'',ts:Date.now()}));
 function fbProv(u){if(u&&String(u.uid||'').startsWith('sol_'))return 'wallet';const p=u&&u.providerData&&u.providerData[0]&&u.providerData[0].providerId;return p==='google.com'?'google':'email'}
