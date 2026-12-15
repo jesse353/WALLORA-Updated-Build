@@ -1203,7 +1203,7 @@ autot:el=>{const k=el.dataset.id;S.auto[k]=!S.auto[k];const r=save();render();if
 schon:()=>{S.auto.on=!S.auto.on;if(S.auto.on)S.auto.time=true;save();sheetAuto();render()},
 schprev:()=>{const rv=S.auto.rows[slot()];if(rv&&rv.slice(0,2)==='d:'){const d=S.designs.find(x=>x.id===rv.slice(2));if(d){kindOf(d)==='wall'?openViewer({d}):sheetLivePrev(d);return}}const w=byId(rv)||WALLS[0];openViewer({w:w.id,fx:'time'})},
 editp:()=>sheetEditP(),
-savep:()=>{const n=$('#pN').value.trim();if(!n){$('#pErr').hidden=false;return}S.prof={name:n,bio:$('#pB').value.trim(),av:+($('#avs')?.dataset.v||0)};closeL();render();persist('Profile updated')},
+savep:async()=>{const n=$('#pN').value.trim();if(!n){$('#pErr').hidden=false;return}S.prof={name:n,bio:$('#pB').value.trim(),av:+($('#avs')?.dataset.v||0)};closeL();render();persist('Profile updated');if(FB.memoryOnly&&FB.user){const cloud=await fbSaveMemoryProfile();toast(cloud?'Profile saved to your account':'Profile could not be saved to your account. Please try again.')}},
 cols:()=>sheetCols(),col:el=>sheetCol(el.dataset.id),
 newcol:el=>sheetNewCol(el.dataset.w),
 mkcol:el=>{const n=$('#nc').value.trim();if(!n){toast('Give the collection a name');return}const c={id:'c'+nid(),n,items:el.dataset.w?[el.dataset.w]:[]};S.cols.push(c);el.dataset.w?(el.dataset.w.slice(0,2)==='d:'?sheetAddD(el.dataset.w.slice(2)):sheetAddTo(el.dataset.w)):sheetCols();render();persist(`Created "${n}"`)},
@@ -1728,6 +1728,19 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
+async function fbSaveMemoryProfile(){
+ /* Persist preferences directly for authenticated sessions where site storage is blocked. */
+ try{
+  const u=FB.user;if(!FB.memoryOnly||!u||!FB.sdk||!FB.db)return false;
+  await tmo(FB.sdk.setDoc(FB.sdk.doc(FB.db,'users',u.uid),{
+   v:1,name:String(S.prof.name||'').slice(0,60),bio:String(S.prof.bio||'').slice(0,300),
+   av:Math.max(0,Math.min(99,+S.prof.av||0)),
+   interests:Array.isArray(S.interests)?S.interests.map(String).filter(x=>x.length<=40).slice(0,40):[],
+   onboarded:!!S.onboarded,updatedAt:FB.sdk.serverTimestamp()
+  },{merge:true}),15000);
+  return true;
+ }catch(e){console.warn('[WALLORA profile save] Cloud profile could not be saved',String(e&&e.code||e&&e.message||'unknown'));return false}
+}
 function fbOnAuth(u){
  if(u){const uid=u.uid;if(FB.out)return;if(FB.hold&&NS!=='fb.'+uid){FB.held=u;return}FB.user=u;const hintWrite=fbSetHint(u);
   if(NS!=='fb.'+uid){if(resolveNS()!=='fb.'+uid){
@@ -2052,8 +2065,8 @@ Object.assign(act,{
  gforgot:()=>{const e=$('#fgE').value.trim();const er=$('#gerr');if(!okEmail(e)){er.textContent='Enter a valid email address.';er.hidden=false;return}er.hidden=true;if(FB.on)return fbRecover(e);if(SB.on)return sbRecover(e);toast('Recovery is not available in this local prototype. No email was sent.')},
  gerase:el=>{if(el.dataset.armed){AUTH.accounts=[];AUTH.session=null;authSave();toast('Local accounts erased');showGate('welcome')}else{el.dataset.armed=1;el.lastChild.textContent='Tap again to erase local accounts'}},
  gint:el=>{const n=el.dataset.id;S.interests=S.interests||[];tog(S.interests,n);el.classList.toggle('on');el.setAttribute('aria-pressed',S.interests.includes(n))},
- gdone:()=>{S.onboarded=true;S.skipOb=false;if(S.interests.length&&S.sort==='Trending')S.sort='For you';const r=save();hideGate();report(r,S.interests.length?'Preferences saved':'Welcome to WALLORA')},
- gskip:()=>{S.skipOb=true;S.onboarded=true;keep();hideGate()},
+ gdone:async()=>{S.onboarded=true;S.skipOb=false;if(S.interests.length&&S.sort==='Trending')S.sort='For you';const r=save();if(FB.memoryOnly&&FB.user){const cloud=await fbSaveMemoryProfile();hideGate();toast(cloud?'Preferences saved to your account':'Could not save preferences to your account. Please try again.')}else{hideGate();report(r,S.interests.length?'Preferences saved':'Welcome to WALLORA')}},
+ gskip:async()=>{S.skipOb=true;S.onboarded=true;keep();if(FB.memoryOnly&&FB.user){const cloud=await fbSaveMemoryProfile();if(!cloud){toast('Could not save this choice to your account. Please try again.');return}}hideGate()},
  gedit:()=>{closeL();showGate('onboard');$('#gate').dataset.edit=1},
  acct:()=>sheetAccount(),
  logout:async()=>{showGate('signout');if(FB.on&&FB.sdk&&FB.auth){FB.out=true;try{if(typeof fbSyncFlush==='function')await fbSyncFlush(2500)}catch(e){}try{await FB.sdk.signOut(FB.auth)}catch(e){}}store.del(FBKEY);if(SB.on&&SB.sess){await sbSignOut()}AUTH.session=null;store.del(SBKEY);authSave();closeL();if(NS!=='guest'){location.reload();return}showGate('welcome')},
