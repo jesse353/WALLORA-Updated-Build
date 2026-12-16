@@ -85,7 +85,7 @@ jobs:
           fi
           npx --yes solana-mobile@latest webshell init wallora-seeker \
             --manifest ./manifest.json \
-            --url https://wallora-pink.vercel.app \
+            --url https://wallora-git-feat-seeker-webshell-release-jesse353s-projects.vercel.app \
             --app-name WALLORA \
             --application-id com.wallora.app \
             --version-code 3 \
