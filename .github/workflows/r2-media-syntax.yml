@@ -1,0 +1,22 @@
+name: WALLORA R2 media syntax checks
+on:
+  push:
+    branches:
+      - migration/cloudflare-workers
+  pull_request:
+    branches:
+      - migration/cloudflare-workers
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Cloudflare Worker syntax
+        run: node --check src/worker.js
+      - name: Check creator API syntax
+        run: node --check api/creator.js
+      - name: Check inline app JavaScript syntax
+        run: node scripts/check-inline-js.cjs
