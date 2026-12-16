@@ -8,8 +8,8 @@ function json(status, body) {
 }
 
 
-let firebaseJwksCache = null;
-let firebaseJwksExpiry = 0;
+let firebaseCertsCache = null;
+let firebaseCertsExpiry = 0;
 function decodeBase64Url(value) {
   const text = String(value);
   const padded = text.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((text.length + 3) % 4);
@@ -18,8 +18,30 @@ function decodeBase64Url(value) {
   for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
   return bytes;
 }
+function readDerTlv(bytes, offset) {
+  const tag = bytes[offset];
+  let length = bytes[offset + 1], cursor = offset + 2;
+  if (length & 0x80) {
+    const count = length & 0x7f;
+    length = 0;
+    for (let i = 0; i < count; i++) length = length * 256 + bytes[cursor++];
+  }
+  return {tag, start:offset, contentStart:cursor, end:cursor + length, next:cursor + length};
+}
+function certificateSpki(pem) {
+  const base64 = String(pem).replace(/-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----|\\s/g, "");
+  const der = decodeBase64Url(base64);
+  const outer = readDerTlv(der, 0);
+  const tbs = readDerTlv(der, outer.contentStart);
+  let cursor = tbs.contentStart;
+  let field = readDerTlv(der, cursor);
+  if (field.tag === 0xa0) { cursor = field.next; field = readDerTlv(der, cursor); }
+  for (let i = 0; i < 5; i++) { cursor = field.next; field = readDerTlv(der, cursor); }
+  if (field.tag !== 0x30 || field.end > der.length) throw new Error("Invalid Firebase signing certificate.");
+  return der.slice(field.start, field.end);
+}
 async function verifyFirebaseIdToken(request) {
-  const match = String(request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
+  const match = String(request.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
   if (!match) throw new Error("Sign in to upload media.");
   const parts = match[1].split(".");
   if (parts.length !== 3) throw new Error("Your session is invalid. Sign in again.");
@@ -32,20 +54,23 @@ async function verifyFirebaseIdToken(request) {
   if (header.alg !== "RS256" || !header.kid || claims.aud !== "wallora-9c038" ||
       claims.iss !== "https://securetoken.google.com/wallora-9c038" ||
       typeof claims.sub !== "string" || !claims.sub || Number(claims.exp) <= now ||
-      Number(claims.iat) > now + 60) throw new Error("Your session has expired. Sign in again.");
-  if (!firebaseJwksCache || Date.now() >= firebaseJwksExpiry) {
-    const response = await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com");
-    if (!response.ok) throw new Error("Sign-in verification is temporarily unavailable.");
-    const data = await response.json();
-    firebaseJwksCache = Array.isArray(data.keys) ? data.keys : [];
-    firebaseJwksExpiry = Date.now() + 50 * 60 * 1000;
+      Number(claims.iat) > now || Number(claims.auth_time) > now) {
+    throw new Error("Your session has expired. Sign in again.");
   }
-  const jwk = firebaseJwksCache.find(key => key.kid === header.kid);
-  if (!jwk) { firebaseJwksExpiry = 0; throw new Error("Your sign-in key has expired. Sign in again."); }
-  const key = await crypto.subtle.importKey("jwk", jwk,
+  if (!firebaseCertsCache || Date.now() >= firebaseCertsExpiry) {
+    const response = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
+    if (!response.ok) throw new Error("Sign-in verification is temporarily unavailable.");
+    firebaseCertsCache = await response.json();
+    const cacheControl = response.headers.get("cache-control") || "";
+    const maxAge = Number((cacheControl.match(/max-age=(\\d+)/i) || [])[1] || 3000);
+    firebaseCertsExpiry = Date.now() + Math.max(60, Math.min(maxAge, 21600)) * 1000;
+  }
+  const certificate = firebaseCertsCache[header.kid];
+  if (!certificate) { firebaseCertsExpiry = 0; throw new Error("Your sign-in key has expired. Sign in again."); }
+  const publicKey = await crypto.subtle.importKey("spki", certificateSpki(certificate),
     {name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"}, false, ["verify"]);
   const signed = new TextEncoder().encode(parts[0] + "." + parts[1]);
-  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decodeBase64Url(parts[2]), signed);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, decodeBase64Url(parts[2]), signed);
   if (!valid) throw new Error("Your session could not be verified. Sign in again.");
   return {uid:claims.sub};
 }
