@@ -37,7 +37,17 @@ export default {
       "https://wallora.jesseessej049.workers.dev"
     ];
     const requestOrigin = request.headers.get("origin") || "";
-    const corsOrigin = allowedMediaOrigins.includes(requestOrigin) ? requestOrigin : "";
+    let corsOrigin = "";
+    try {
+      const parsedOrigin = new URL(requestOrigin);
+      const isWALLORAVercelPreview =
+        parsedOrigin.protocol === "https:" &&
+        /^wallora-[a-z0-9-]+-jesse353s-projects\.vercel\.app$/i.test(parsedOrigin.hostname);
+      if (parsedOrigin.origin === requestOrigin &&
+          (allowedMediaOrigins.includes(parsedOrigin.origin) || isWALLORAVercelPreview)) {
+        corsOrigin = parsedOrigin.origin;
+      }
+    } catch (_) {}
     const mediaCors = {
       "Access-Control-Allow-Origin": corsOrigin || "null",
       "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
