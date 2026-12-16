@@ -14,7 +14,7 @@ function service() {
   return { auth: admin.auth(), db: admin.firestore() };
 }
 function allowedOrigin(req) {
-  const allowed = String(process.env.WALLORA_ALLOWED_ORIGINS || "").split(",").map(x => {
+  const allowed = String(process.env.WALLORA_ALLOWED_ORIGINS || "https://wallora-pink.vercel.app").split(",").map(x => {
     try { return new URL(x.trim()).origin; } catch (_) { return ""; }
   }).filter(Boolean);
   const supplied = String(req.headers.origin || "").trim();
