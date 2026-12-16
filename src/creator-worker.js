@@ -1,0 +1,207 @@
+import { getDocument, setDocument, runQuery } from "./firestore-rest.js";
+
+const MEDIA_ORIGIN = "https://wallora.jesseessej049.workers.dev";
+let certCache = null;
+let certExpiry = 0;
+
+function b64url(value) {
+  const normalized = String(value).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(normalized + "=".repeat((4 - normalized.length % 4) % 4));
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
+function derTlv(bytes, offset) {
+  const tag = bytes[offset];
+  let length = bytes[offset + 1], cursor = offset + 2;
+  if (length & 128) {
+    const count = length & 127; length = 0;
+    for (let i = 0; i < count; i++) length = length * 256 + bytes[cursor++];
+  }
+  return { tag, start: offset, contentStart: cursor, end: cursor + length, next: cursor + length };
+}
+function certSpki(pem) {
+  const body = String(pem).replace(/-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----|\s/g, "");
+  const der = b64url(body);
+  const outer = derTlv(der, 0), tbs = derTlv(der, outer.contentStart);
+  let cursor = tbs.contentStart, field = derTlv(der, cursor);
+  if (field.tag === 160) { cursor = field.next; field = derTlv(der, cursor); }
+  for (let i = 0; i < 5; i++) { cursor = field.next; field = derTlv(der, cursor); }
+  if (field.tag !== 48 || field.end > der.length) throw new Error("Invalid Firebase certificate.");
+  return der.slice(field.start, field.end);
+}
+async function identity(request) {
+  const match = String(request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
+  if (!match) throw Object.assign(new Error("Sign in to continue."), { status: 401 });
+  const parts = match[1].split(".");
+  if (parts.length !== 3) throw Object.assign(new Error("Your session is invalid. Sign in again."), { status: 401 });
+  let header, claims;
+  try {
+    header = JSON.parse(new TextDecoder().decode(b64url(parts[0])));
+    claims = JSON.parse(new TextDecoder().decode(b64url(parts[1])));
+  } catch (_) { throw Object.assign(new Error("Your session is invalid. Sign in again."), { status: 401 }); }
+  const now = Math.floor(Date.now() / 1000);
+  if (header.alg !== "RS256" || !header.kid || claims.aud !== "wallora-9c038" ||
+      claims.iss !== "https://securetoken.google.com/wallora-9c038" ||
+      typeof claims.sub !== "string" || !claims.sub || Number(claims.exp) <= now ||
+      !Number.isFinite(Number(claims.iat)) || Number(claims.iat) > now ||
+      !Number.isFinite(Number(claims.auth_time)) || Number(claims.auth_time) > now) {
+    throw Object.assign(new Error("Your session has expired. Sign in again."), { status: 401 });
+  }
+  if (!certCache || Date.now() >= certExpiry) {
+    const response = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
+    if (!response.ok) throw Object.assign(new Error("Sign-in verification is temporarily unavailable."), { status: 503 });
+    certCache = await response.json();
+    const age = Number(((response.headers.get("cache-control") || "").match(/max-age=(\d+)/i) || [])[1] || 3000);
+    certExpiry = Date.now() + Math.max(60, Math.min(age, 21600)) * 1000;
+  }
+  const cert = certCache[header.kid];
+  if (!cert) { certExpiry = 0; throw Object.assign(new Error("Your sign-in key has expired. Sign in again."), { status: 401 }); }
+  const key = await crypto.subtle.importKey("spki", certSpki(cert),
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64url(parts[2]),
+    new TextEncoder().encode(parts[0] + "." + parts[1]));
+  if (!valid) throw Object.assign(new Error("Your session could not be verified. Sign in again."), { status: 401 });
+  return { uid: claims.sub, name: claims.name || "" };
+}
+
+const clean = (value, max) => String(value || "").trim().slice(0, max);
+const mediaUrl = path => MEDIA_ORIGIN + "/media/public/" + String(path).split("/").map(encodeURIComponent).join("/");
+const extFor = type => type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg";
+const reply = (status, body) => new Response(JSON.stringify(body), {
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+});
+const profileFields = p => ({
+  displayName: clean(p.displayName, 60), username: clean(p.username, 24),
+  bio: clean(p.bio, 160), avatarUrl: clean(p.avatarUrl, 2048),
+  bannerUrl: clean(p.bannerUrl, 2048), creatorEnabled: !!p.creatorEnabled
+});
+
+async function list(env, parent, collectionId, limit = 100) {
+  const parentPath = parent
+    ? "projects/wallora-9c038/databases/(default)/documents/" + parent
+    : "projects/wallora-9c038/databases/(default)/documents";
+  const rows = await runQuery(env, {
+    from: [{ collectionId }],
+    limit
+  }, parentPath);
+  return rows;
+}
+
+async function handleKnown(request, env, body) {
+  const action = clean(body.action, 40);
+  if (action === "checkPublicMedia") {
+    const assetPath = clean(body.assetPath, 500);
+    const profileMatch = assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
+    if (profileMatch) {
+      const profile = await getDocument(env, "publicProfiles", profileMatch[1]);
+      const field = profileMatch[2] === "avatar" ? "avatarPath" : "bannerPath";
+      return reply(200, { success: true, public: !!(profile.exists && profile.data[field] === assetPath) });
+    }
+    return reply(200, { success: true, public: false });
+  }
+
+  if (action === "authorizeMediaUpload" || action === "setCreatorMode" ||
+      action === "myWorks" || action === "publicWorks" || action === "searchUser" || action === "discover") {
+    const user = await identity(request), uid = user.uid;
+    const profileDoc = await getDocument(env, "publicProfiles", uid);
+    const profile = profileDoc.data || {};
+
+    if (action === "authorizeMediaUpload") {
+      const kind = clean(body.kind, 20), type = clean(body.contentType, 40), size = Number(body.contentLength || 0);
+      if (!["image/jpeg", "image/png", "image/webp"].includes(type)) return reply(415, { error: "Choose a JPEG, PNG or WebP image." });
+      const ext = extFor(type);
+      let assetPath = "";
+      if (kind === "avatar" || kind === "banner") {
+        if (!size || size > 5 * 1024 * 1024) return reply(413, { error: "Profile images must be under 5 MB." });
+        assetPath = "profileMedia/" + uid + "/" + kind + "." + ext;
+      } else if (kind === "wallpaper") {
+        const workId = clean(body.workId, 80);
+        if (!profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode before publishing." });
+        if (!/^[A-Za-z0-9_-]{8,80}$/.test(workId)) return reply(400, { error: "Invalid wallpaper ID." });
+        if (!size || size < 1024 || size > 15 * 1024 * 1024) return reply(413, { error: "Wallpaper must be between 1 KB and 15 MB." });
+        assetPath = "publishedWallpapers/" + uid + "/" + workId + "/original." + ext;
+      } else return reply(400, { error: "Unsupported media type." });
+      return reply(200, { success: true, uid, assetPath, assetUrl: mediaUrl(assetPath) });
+    }
+
+    if (action === "setCreatorMode") {
+      if (typeof body.enabled !== "boolean") return reply(400, { error: "Choose whether Creator Mode should be enabled." });
+      const next = {
+        uid,
+        displayName: clean(profile.displayName || user.name || "WALLORA member", 60),
+        username: clean(profile.username, 24), bio: clean(profile.bio, 160),
+        avatarUrl: clean(profile.avatarUrl, 2048), bannerUrl: clean(profile.bannerUrl, 2048),
+        creatorEnabled: body.enabled,
+        createdAt: profile.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      await setDocument(env, "publicProfiles", uid, next, { merge: true });
+      return reply(200, { success: true, creatorEnabled: body.enabled });
+    }
+
+    if (action === "myWorks" || action === "publicWorks") {
+      const ownerUid = action === "myWorks" ? uid : clean(body.ownerUid, 128);
+      if (action === "myWorks" && !profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode to manage publications." });
+      if (!ownerUid) return reply(400, { error: "Profile ID is required." });
+      const rows = await list(env, "", "publishedWallpapers", 200);
+      const works = rows.filter(row => row.data.ownerUid === ownerUid &&
+        (action === "myWorks" || row.data.visibility === "public"))
+        .map(row => ({
+          id: row.id, title: clean(row.data.title, 80), description: clean(row.data.description, 240),
+          assetUrl: row.data.assetUrl || "", visibility: row.data.visibility || "private",
+          featured: !!row.data.featured, createdAt: row.data.createdAt || null
+        })).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+      return reply(200, { success: true, works });
+    }
+
+    if (action === "searchUser") {
+      const username = clean(body.username, 24).replace(/^@/, "").toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) return reply(400, { error: "Enter a valid username." });
+      const index = await getDocument(env, "usernames", username);
+      let targetUid = clean(index.data.uid, 128), target = null;
+      if (!targetUid) {
+        const profiles = await list(env, "", "publicProfiles", 300);
+        target = profiles.find(row => clean(row.data.username, 24).toLowerCase() === username ||
+          clean(row.data.displayName, 60).toLowerCase() === username) || null;
+        targetUid = target ? target.id : "";
+      }
+      if (!targetUid) return reply(200, { success: true, person: null });
+      if (targetUid === uid) return reply(200, { success: true, self: true });
+      target = target || await getDocument(env, "publicProfiles", targetUid);
+      if (!target.exists && !target.data) return reply(200, { success: true, person: null });
+      const following = await getDocument(env, "users/" + uid + "/following", targetUid);
+      const followers = await list(env, "publicProfiles/" + targetUid, "followers", 1000);
+      return reply(200, { success: true, person: {
+        uid: targetUid, ...profileFields(target.data), followers: followers.length, following: following.exists
+      }});
+    }
+
+    if (action === "discover") {
+      const profiles = await list(env, "", "publicProfiles", 100);
+      const followingRows = await list(env, "users/" + uid, "following", 1000);
+      const followingIds = new Set(followingRows.map(row => row.id));
+      const people = await Promise.all(profiles.filter(row => row.id !== uid).map(async row => {
+        const followers = await list(env, "publicProfiles/" + row.id, "followers", 1000);
+        return { uid: row.id, ...profileFields(row.data), followers: followers.length, following: followingIds.has(row.id) };
+      }));
+      people.sort((a, b) => Number(b.creatorEnabled) - Number(a.creatorEnabled) || b.followers - a.followers);
+      return reply(200, { success: true, people: people.slice(0, 24) });
+    }
+  }
+  return null;
+}
+
+export async function handleCreator(request, env) {
+  if (request.method === "OPTIONS") return reply(204, {});
+  if (request.method !== "POST") return reply(405, { error: "Method not allowed." });
+  let body;
+  try { body = await request.json(); } catch (_) { return reply(400, { error: "Invalid request body." }); }
+  try {
+    return await handleKnown(request, env, body);
+  } catch (error) {
+    const status = Number(error && error.status) || 500;
+    if (status >= 500) console.error("[WALLORA Cloudflare creator]", error && error.message);
+    return reply(status, { error: status >= 500 ? "Creator services are temporarily unavailable. Please try again." : String(error.message || "Creator request failed.") });
+  }
+}
