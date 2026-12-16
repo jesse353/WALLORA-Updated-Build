@@ -12,7 +12,7 @@ import com.google.firebase.messaging.RemoteMessage
 class WalloraMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        // MainActivity registers the refreshed token with the authenticated WALLORA session.
+        MainActivity.deliverFcmToken(token)
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
