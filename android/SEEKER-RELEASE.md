@@ -32,7 +32,7 @@ For the first build, add these two GitHub Actions repository secrets (Settings â
 - `SOLANA_MOBILE_KEYSTORE_PASSWORD`: choose a strong, unique keystore password.
 - `SOLANA_MOBILE_KEY_PASSWORD`: choose a strong, unique key password (it may be the same).
 
-If `WALLORA_ANDROID_KEYSTORE_BASE64` is not present, the workflow creates the permanent JKS keystore, signs the APK, and uploads a separate `wallora-release-keystore-backup` artifact. Download that backup immediately and keep at least two secure copies. It is the permanent signing identity for every future WALLORA Android update. Then, when possible, encode that same file as Base64 and add it as `WALLORA_ANDROID_KEYSTORE_BASE64` so later builds can restore it directly.
+If `WALLORA_ANDROID_KEYSTORE_BASE64` is not present, the workflow creates the permanent JKS keystore, signs the APK, and uploads a separately encrypted `wallora-release-keystore-backup` artifact. The repository is public, so the signing key is encrypted before upload; never upload a plain keystore. Download the encrypted backup immediately and keep at least two secure copies. It is the permanent signing identity for every future WALLORA Android update. To reuse it later, decrypt it with the same keystore password, encode the JKS file as Base64, and add it as `WALLORA_ANDROID_KEYSTORE_BASE64`.
 
 Do not paste the keystore, Base64 value, or passwords into chat or commit them to the repository. Never lose the keystore: a different key cannot update the published app.
 
