@@ -1,4 +1,5 @@
 import { handlePokemonMarket } from "./pokemon-market.js";
+import { handleCreator } from "./creator-worker.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -153,6 +154,36 @@ export default {
       });
       const data = await response.json().catch(() => ({}));
       return { response, data };
+    }
+
+    if (url.pathname === "/api/creator") {
+      const result = await handleCreator(request, env);
+      if (result) {
+        const headers = new Headers(result.headers);
+        if (corsOrigin) {
+          headers.set("Access-Control-Allow-Origin", corsOrigin);
+          headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+          headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+          headers.set("Vary", "Origin");
+        }
+        return new Response(result.body, { status: result.status, headers });
+      }
+      // Actions not yet migrated remain on the legacy API until their Worker
+      // implementations are complete and tested.
+      try {
+        const fallback = await creatorRequest(await request.clone().json(), request.headers.get("authorization") || "");
+        return new Response(JSON.stringify(fallback.data), {
+          status: fallback.response.status,
+          headers: { ...JSON_HEADERS, ...(corsOrigin ? {
+            "Access-Control-Allow-Origin": corsOrigin,
+            "Access-Control-Allow-Methods": "POST, OPTIONS",
+            "Access-Control-Allow-Headers": "Content-Type, Authorization",
+            "Vary": "Origin"
+          } : {}) }
+        });
+      } catch (_) {
+        return json(502, { error: "Creator services are temporarily unavailable." });
+      }
     }
 
     if (url.pathname === "/media/upload" && request.method === "POST") {
