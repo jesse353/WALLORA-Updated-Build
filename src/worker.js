@@ -44,6 +44,9 @@ export default {
       "Access-Control-Max-Age": "86400",
       "Vary": "Origin"
     };
+    const mediaJson = (status, body) => new Response(JSON.stringify(body), {
+      status, headers: { ...JSON_HEADERS, ...mediaCors }
+    });
 
     if (url.pathname === "/media/upload" && request.method === "OPTIONS") {
       return new Response(null, { status: corsOrigin ? 204 : 403, headers: mediaCors });
@@ -66,20 +69,20 @@ export default {
     }
 
     if (url.pathname === "/media/upload" && request.method === "POST") {
-      if (!env.WALLORA_MEDIA) return json(503, { error: "Media storage is not configured." });
-      if (!corsOrigin) return json(403, { error: "This WALLORA address is not authorised for media uploads." });
+      if (!env.WALLORA_MEDIA) return mediaJson(503, { error: "Media storage is not configured." });
+      if (!corsOrigin) return mediaJson(403, { error: "This WALLORA address is not authorised for media uploads." });
       const authorization = request.headers.get("authorization") || "";
-      if (!/^Bearer\s+.+$/i.test(authorization)) return json(401, { error: "Sign in to upload media." });
+      if (!/^Bearer\s+.+$/i.test(authorization)) return mediaJson(401, { error: "Sign in to upload media." });
       const contentType = String(request.headers.get("content-type") || "").toLowerCase();
       if (!["image/jpeg", "image/png", "image/webp"].includes(contentType)) {
-        return json(415, { error: "Choose a JPEG, PNG or WebP image." });
+        return mediaJson(415, { error: "Choose a JPEG, PNG or WebP image." });
       }
       const length = Number(request.headers.get("content-length") || 0);
       const kind = String(request.headers.get("x-wallora-media-kind") || "");
       const workId = String(request.headers.get("x-wallora-work-id") || "");
       const maxBytes = kind === "wallpaper" ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
       if (!length || length < 1 || length > maxBytes) {
-        return json(413, { error: kind === "wallpaper" ? "Wallpaper must be under 15 MB." : "Profile images must be under 5 MB." });
+        return mediaJson(413, { error: kind === "wallpaper" ? "Wallpaper must be under 15 MB." : "Profile images must be under 5 MB." });
       }
 
       let grant;
@@ -88,17 +91,17 @@ export default {
           action: "authorizeMediaUpload", kind, workId, contentType, contentLength: length
         }, authorization);
         if (!result.response.ok || !result.data.success) {
-          return json(result.response.status || 403, { error: result.data.error || "This upload is not authorised." });
+          return mediaJson(result.response.status || 403, { error: result.data.error || "This upload is not authorised." });
         }
         grant = result.data;
       } catch (_) {
-        return json(502, { error: "The media authorisation service is temporarily unavailable." });
+        return mediaJson(502, { error: "The media authorisation service is temporarily unavailable." });
       }
 
       try {
         const bytes = await request.arrayBuffer();
         if (bytes.byteLength !== length || bytes.byteLength > maxBytes) {
-          return json(400, { error: "The uploaded file size did not match its request." });
+          return mediaJson(400, { error: "The uploaded file size did not match its request." });
         }
         const stored = await env.WALLORA_MEDIA.put(grant.assetPath, bytes, {
           httpMetadata: { contentType, cacheControl: "public, max-age=300" },
