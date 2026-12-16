@@ -1,4 +1,4 @@
-import { getDocument, setDocument, runQuery } from "./firestore-rest.js";
+import { getDocument, setDocument, runQuery, commitWrites, encodeFields } from "./firestore-rest.js";
 
 const MEDIA_ORIGIN = "https://wallora.jesseessej049.workers.dev";
 let certCache = null;
@@ -71,6 +71,10 @@ const extFor = type => type === "image/png" ? "png" : type === "image/webp" ? "w
 const reply = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
+function firestoreName(collection, id) {
+  return "projects/wallora-9c038/databases/(default)/documents/" +
+    String(collection).split("/").map(encodeURIComponent).join("/") + "/" + encodeURIComponent(String(id));
+}
 const profileFields = p => ({
   displayName: clean(p.displayName, 60), username: clean(p.username, 24),
   bio: clean(p.bio, 160), avatarUrl: clean(p.avatarUrl, 2048),
@@ -266,6 +270,43 @@ async function handleKnown(request, env, body) {
     }
 
     if (action === "dashboard") return await creatorDashboard(env, uid);
+
+    if (action === "engagementState") {
+      const workId = clean(body.workId, 80);
+      const work = await getDocument(env, "publishedWallpapers", workId);
+      if (!work.exists || work.data.visibility !== "public") return reply(404, { error: "Published wallpaper not found." });
+      const [like, save] = await Promise.all([
+        getDocument(env, "publishedWallpapers/" + workId + "/likes", uid),
+        getDocument(env, "users/" + uid + "/savedPublished", workId)
+      ]);
+      return reply(200, { success: true, liked: like.exists, saved: save.exists, ownWork: work.data.ownerUid === uid });
+    }
+
+    if (action === "engage") {
+      const type = clean(body.type, 12), workId = clean(body.workId, 80);
+      if (type !== "like" && type !== "save") return reply(400, { error: "Unsupported engagement type." });
+      if (!workId) return reply(400, { error: "Published wallpaper ID is required." });
+      const work = await getDocument(env, "publishedWallpapers", workId);
+      if (!work.exists || work.data.visibility !== "public") return reply(404, { error: "Published wallpaper not found." });
+      const ownerUid = clean(work.data.ownerUid, 128);
+      if (ownerUid === uid) return reply(200, { success: true, active: false, ownWork: true });
+      const collection = type === "like" ? "publishedWallpapers/" + workId + "/likes" : "users/" + uid + "/savedPublished";
+      const id = type === "like" ? uid : workId;
+      const edge = await getDocument(env, collection, id);
+      const name = firestoreName(collection, id);
+      if (edge.exists) {
+        await commitWrites(env, [{ delete: name, currentDocument: { exists: true } }]);
+        return reply(200, { success: true, active: false });
+      }
+      const fields = encodeFields({
+        uid, workId, ownerUid, createdAt: { __serverTimestamp: true }
+      });
+      await commitWrites(env, [{
+        update: { name, fields },
+        currentDocument: { exists: false }
+      }]);
+      return reply(200, { success: true, active: true });
+    }
 
     if (action === "myWorks" || action === "publicWorks") {
       const ownerUid = action === "myWorks" ? uid : clean(body.ownerUid, 128);
