@@ -20,7 +20,7 @@ import android.webkit.WebViewClient.*
 import android.widget.Toast
 import java.net.URI
 
-class MainActivity : Activity() {
+class MainActivity : Activity() {\n    companion object {\n        @Volatile private var active: MainActivity? = null\n        fun deliverFcmToken(token: String) {\n            active?.runOnUiThread {\n                val activity = active ?: return@runOnUiThread\n                if (::activity.webView.isInitialized) {\n                    val safe = org.json.JSONObject.quote(token)\n                    activity.webView.evaluateJavascript("window.WalloraPush && window.WalloraPush.registerNativeToken($safe).catch(function(e){console.warn(e)})", null)\n                }\n            }\n        }\n    }
     private lateinit var webView: WebView
     private val allowedHost: String by lazy { URI(BuildConfig.WALLORA_URL).host ?: "" }
 
@@ -32,7 +32,7 @@ class MainActivity : Activity() {
             return
         }
 
-        webView = WebView(this)
+        active = this\n        webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
         webView.settings.allowFileAccess = false
@@ -86,7 +86,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        if (::webView.isInitialized) webView.destroy()
+        if (active === this) active = null\n        if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
 }
