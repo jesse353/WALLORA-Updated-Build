@@ -77,14 +77,17 @@ const profileFields = p => ({
   bannerUrl: clean(p.bannerUrl, 2048), creatorEnabled: !!p.creatorEnabled
 });
 
-async function list(env, parent, collectionId, limit = 100) {
+async function list(env, parent, collectionId, limit = 100, where = null) {
   const parentPath = parent
     ? "projects/wallora-9c038/databases/(default)/documents/" + parent
     : "projects/wallora-9c038/databases/(default)/documents";
-  const rows = await runQuery(env, {
-    from: [{ collectionId }],
-    limit
-  }, parentPath);
+  const structuredQuery = { from: [{ collectionId }], limit };
+  if (where) structuredQuery.where = { fieldFilter: {
+    field: { fieldPath: where.field },
+    op: "EQUAL",
+    value: { stringValue: String(where.value) }
+  }};
+  const rows = await runQuery(env, structuredQuery, parentPath);
   return rows;
 }
 
@@ -150,7 +153,7 @@ async function handleKnown(request, env, body) {
       const ownerUid = action === "myWorks" ? uid : clean(body.ownerUid, 128);
       if (action === "myWorks" && !profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode to manage publications." });
       if (!ownerUid) return reply(400, { error: "Profile ID is required." });
-      const rows = await list(env, "", "publishedWallpapers", 200);
+      const rows = await list(env, "", "publishedWallpapers", 200, { field: "ownerUid", value: ownerUid });
       const works = rows.filter(row => row.data.ownerUid === ownerUid &&
         (action === "myWorks" || row.data.visibility === "public"))
         .map(row => ({
