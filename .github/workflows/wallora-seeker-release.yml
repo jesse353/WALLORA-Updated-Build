@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build-release-apk:
@@ -44,6 +45,7 @@ jobs:
       - name: Restore or create the permanent release keystore
         env:
           WALLORA_ANDROID_KEYSTORE_BASE64: ${{ secrets.WALLORA_ANDROID_KEYSTORE_BASE64 }}
+          GITHUB_TOKEN: ${{ github.token }}
           SOLANA_MOBILE_KEYSTORE_PASSWORD: ${{ secrets.SOLANA_MOBILE_KEYSTORE_PASSWORD }}
           SOLANA_MOBILE_KEY_PASSWORD: ${{ secrets.SOLANA_MOBILE_KEY_PASSWORD }}
         run: |
@@ -56,16 +58,26 @@ jobs:
           if [ -n "$WALLORA_ANDROID_KEYSTORE_BASE64" ]; then
             echo "$WALLORA_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
           else
-            keytool -genkeypair -v \
-              -keystore "$KEYSTORE" \
-              -storetype JKS \
-              -alias android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=WALLORA" \
-              -storepass "$SOLANA_MOBILE_KEYSTORE_PASSWORD" \
-              -keypass "$SOLANA_MOBILE_KEY_PASSWORD"
+            # Reuse the original signing key from the first successful release.
+            # Never silently generate a different key for an installed app update.
+            ARCHIVE="$RUNNER_TEMP/wallora-signing/original-keystore.zip"
+            RESTORE_DIR="$RUNNER_TEMP/wallora-signing/restore"
+            mkdir -p "$RESTORE_DIR"
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/16972846338/zip" \
+              --output "$ARCHIVE"
+            unzip -q "$ARCHIVE" -d "$RESTORE_DIR"
+            ENCRYPTED_KEYSTORE=$(find "$RESTORE_DIR" -type f -name "*.enc" -print -quit)
+            if [ -z "$ENCRYPTED_KEYSTORE" ]; then
+              echo "::error::The original encrypted WALLORA signing key backup was not found."
+              exit 1
+            fi
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+              -in "$ENCRYPTED_KEYSTORE" \
+              -out "$KEYSTORE" \
+              -pass env:SOLANA_MOBILE_KEYSTORE_PASSWORD
           fi
           test -s "$KEYSTORE"
           keytool -list -keystore "$KEYSTORE" -storepass "$SOLANA_MOBILE_KEYSTORE_PASSWORD" -alias android >/dev/null
