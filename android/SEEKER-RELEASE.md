@@ -1,37 +1,37 @@
 # WALLORA — Seeker dApp Store release
 
-This workflow packages the live WALLORA web app in Solana Mobile's official Android WebView shell. It is intentionally separate from the existing native MWA prototype and does not change the production website.
+This workflow packages WALLORA in Solana Mobile's official Android WebView shell. It is intentionally separate from the existing native MWA prototype.
 
 ## App identity
 
 - Display name: WALLORA
 - Android application ID: `com.wallora.app`
-- Release version: `1.0.0` (version code `3`)
-- Hosted app: `https://wallora-pink.vercel.app`
+- Current test update: `1.0.1` (version code `4`)
+- Test APK hosted app: the Vercel preview for `feat/seeker-webshell-release`
+- Intended public release host: `https://wallora-pink.vercel.app`
 - Web manifest: `/manifest.json`
 
-The web app already registers Solana Mobile Wallet Adapter through `@solana-mobile/wallet-standard-mobile`. The official WebView shell routes wallet intents through Android instead of relying on a browser Trusted Web Activity.
+The test APK uses the branch preview so it can exercise the new cloud-sync code without changing the production website. Before store submission, change the WebView URL back to the production domain after the production web deployment has been approved and verified.
 
-## Permanent signing key — one-time setup
+## Permanent signing key
 
-The release keystore is permanent. Every future APK update must use the exact same keystore and alias. Never commit the keystore or its passwords to Git.
+The signing key created by the first successful build is permanent. Every future APK update must use the exact same keystore and alias. Never commit the keystore or its passwords to Git.
 
-The first-build workflow can generate the JKS keystore inside the isolated GitHub Actions runner, so a computer with Android Studio is not required. For the first build, add these two GitHub Actions repository secrets (Settings → Secrets and variables → Actions):
+The first successful release generated the signing key in the isolated GitHub Actions runner and uploaded an encrypted backup artifact named `wallora-release-keystore-backup` (artifact ID `16972846338`). The workflow now restores that original encrypted backup and decrypts it using the existing `SOLANA_MOBILE_KEYSTORE_PASSWORD` secret. It must fail rather than silently create a replacement key if the original backup cannot be restored.
 
-- `SOLANA_MOBILE_KEYSTORE_PASSWORD`: choose a strong, unique keystore password.
-- `SOLANA_MOBILE_KEY_PASSWORD`: choose a strong, unique key password (it may be the same).
+Repository Actions secrets required:
+- `SOLANA_MOBILE_KEYSTORE_PASSWORD`
+- `SOLANA_MOBILE_KEY_PASSWORD`
 
-If `WALLORA_ANDROID_KEYSTORE_BASE64` is not present, the workflow creates the permanent JKS keystore, signs the APK, and uploads a separately encrypted `wallora-release-keystore-backup` artifact. The repository is public, so the signing key is encrypted before upload; never upload a plain keystore. Download the encrypted backup immediately and keep at least two secure copies. It is the permanent signing identity for every future WALLORA Android update. To reuse it later, decrypt it with the same keystore password, encode the JKS file as Base64, and add it as `WALLORA_ANDROID_KEYSTORE_BASE64`.
-
-Do not paste the keystore, Base64 value, or passwords into chat or commit them to the repository. Never lose the keystore: a different key cannot update the published app.
+An optional `WALLORA_ANDROID_KEYSTORE_BASE64` secret can be used if a verified Base64 copy of the same original JKS is available. Do not paste passwords, keystore bytes, or Base64 values into chat or commit them to the repository.
 
 ## Build
 
-After adding the two password secrets, open Actions → **WALLORA Seeker release APK** → Run workflow. The workflow uses Solana Mobile's official `webshell init` and `webshell build` commands, verifies the APK signature, and uploads `wallora-seeker-release-apk`.
+Open Actions → **WALLORA Seeker release APK** → Run workflow. The workflow checks inline JavaScript and the pure cloud-sync logic, restores the permanent signing key, uses Solana Mobile's official `webshell init` and `webshell build` commands, verifies the APK package/signature, and uploads the signed APK.
 
 ## Before submitting
 
-- Install and test the signed APK on a physical Android device, including Firebase sign-in, wallet connect/signing, wallpaper import/save, navigation, and external links.
+- Install and test the signed APK on a physical Android device, including Firebase sign-in, wallet connect/signing, wallpaper import/save, cloud sync, navigation, and external links.
 - Confirm the package ID in the APK matches the Publisher Portal app.
 - Prepare a 512×512 opaque app icon, 1200×600 banner, and 4–8 accurate screenshots.
 - Confirm public Terms of Service and Privacy Policy URLs are available.
