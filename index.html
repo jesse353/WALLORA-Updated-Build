@@ -2966,8 +2966,12 @@ async function importPhoto(f,replace){
  else if(!r.ok)toast(failText(r));
  else toast(`Photo added · ${w}×${h}. ${qualityNote(w,h)}`)}
 async function gcPhotos(){try{const keep=new Set(S.designs.map(d=>d.photo).filter(Boolean));if(S.draft.photo)keep.add(S.draft.photo);const keys=await IDB.keys();for(const k of keys)if(!keep.has(k)){await IDB.del(k);const c=PCACHE[k];if(c){URL.revokeObjectURL(c.url);delete PCACHE[k]}}}catch(e){console.warn('photo cleanup',e)}}
-async function photoBoot(){let n=0;for(const d of S.designs){if(d.photo&&!d.img){const p=await photoImg(d.photo);if(p){d.img=await makePreview(p.im);n++}}}
- if(S.draft.photo&&!S.draft.img){const p=await photoImg(S.draft.photo);if(p){S.draft.img=await makePreview(p.im);n++}}
+async function photoBoot(){let n=0;
+ const restore=async d=>{if(!d||!d.photo)return;let rec;try{rec=await IDB.get(d.photo)}catch(e){return}
+  if(!rec||!rec.blob){d.photo='';n++;return}
+  if(!d.img){const p=await photoImg(d.photo);if(p){d.img=await makePreview(p.im);n++}}};
+ for(const d of S.designs)await restore(d);
+ await restore(S.draft);
  if(n){save();render()}}
 const cropCss=d=>{const c=d.crop;if(!c||!d.img)return'';const z=c.z||1;return `;background-position:${50+(c.x||0)*50}% ${50+(c.y||0)*50}%;transform:scale(${z});transform-origin:${50+(c.x||0)*50}% ${50+(c.y||0)*50}%`};
 function photoPanel(d){if(!d.img&&!d.photo)return'';const c=d.crop||{z:1,x:0,y:0};
