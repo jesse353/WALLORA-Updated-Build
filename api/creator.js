@@ -43,6 +43,13 @@ async function identity(req, auth) {
 }
 const DAY = () => new Date().toISOString().slice(0, 10);
 const clean = (v, max) => String(v || "").trim().slice(0, max);
+const MEDIA_PUBLIC_ORIGIN = "https://wallora.jesseessej049.workers.dev";
+function mediaPublicUrl(assetPath) {
+  return MEDIA_PUBLIC_ORIGIN + "/media/public/" + String(assetPath).split("/").map(encodeURIComponent).join("/");
+}
+function imageExtension(type) {
+  return type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg";
+}
 function counters() {
   return { profileViews:0, uniqueProfileViews:0, wallpaperViews:0, uniqueWallpaperViews:0,
     downloads:0, uniqueDownloads:0, likes:0, saves:0, follows:0, unfollows:0 };
@@ -144,6 +151,41 @@ module.exports = async function handler(req, res) {
     const profileRef=db.collection("publicProfiles").doc(uid);
     const profileSnap=await profileRef.get();
     const profile=profileSnap.exists ? profileSnap.data() : {};
+    if (action==="authorizeMediaUpload") {
+      const kind=String(body.kind||""), type=String(body.contentType||""), size=Number(body.contentLength||0);
+      if (!["image/jpeg","image/png","image/webp"].includes(type)) return json(res,415,{error:"Choose a JPEG, PNG or WebP image."});
+      const ext=imageExtension(type);
+      let assetPath="";
+      if (kind==="avatar" || kind==="banner") {
+        if (!size || size>5*1024*1024) return json(res,413,{error:"Profile images must be under 5 MB."});
+        assetPath="profileMedia/"+uid+"/"+kind+"."+ext;
+      } else if (kind==="wallpaper") {
+        const workId=clean(body.workId,80);
+        if (!profile.creatorEnabled) return json(res,403,{error:"Enable Creator Mode before publishing."});
+        if (!/^[A-Za-z0-9_-]{8,80}$/.test(workId)) return json(res,400,{error:"Invalid wallpaper ID."});
+        if (!size || size<1024 || size>15*1024*1024) return json(res,413,{error:"Wallpaper must be between 1 KB and 15 MB."});
+        assetPath="publishedWallpapers/"+uid+"/"+workId+"/original."+ext;
+      } else {
+        return json(res,400,{error:"Unsupported media type."});
+      }
+      return json(res,200,{success:true,uid,assetPath,assetUrl:mediaPublicUrl(assetPath)});
+    }
+    if (action==="checkPublicMedia") {
+      const assetPath=clean(body.assetPath,500);
+      const profileMatch=assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
+      const workMatch=assetPath.match(/^publishedWallpapers\/([A-Za-z0-9_-]{6,128})\/([A-Za-z0-9_-]{8,80})\/original\.(jpg|png|webp)$/);
+      if (profileMatch) {
+        const snap=await db.collection("publicProfiles").doc(profileMatch[1]).get();
+        const field=profileMatch[2]==="avatar"?"avatarPath":"bannerPath";
+        return json(res,200,{success:true,public:!!(snap.exists && snap.data()[field]===assetPath)});
+      }
+      if (workMatch) {
+        const snap=await db.collection("publishedWallpapers").doc(workMatch[2]).get();
+        const value=snap.exists?snap.data():{};
+        return json(res,200,{success:true,public:!!(snap.exists && value.ownerUid===workMatch[1] && value.assetPath===assetPath && value.storageProvider==="r2" && value.visibility==="public")});
+      }
+      return json(res,200,{success:true,public:false});
+    }
     if (action==="setCreatorMode") {
       if (typeof body.enabled !== "boolean") return json(res,400,{error:"Choose whether Creator Mode should be enabled."});
       const existing = profile || {};
@@ -220,14 +262,14 @@ module.exports = async function handler(req, res) {
       if (assetPath !== "publishedWallpapers/"+uid+"/"+workId+"/original.jpg" &&
           assetPath !== "publishedWallpapers/"+uid+"/"+workId+"/original.png" &&
           assetPath !== "publishedWallpapers/"+uid+"/"+workId+"/original.webp") return json(res,400,{error:"Invalid wallpaper upload path."});
-      const file=bucket.file(assetPath), [exists]=await file.exists();
-      if (!exists) return json(res,400,{error:"The wallpaper upload was not found. Upload it again."});
-      const [meta]=await file.getMetadata(), size=Number(meta.size||0), type=String(meta.contentType||"");
-      if (size<1024 || size>15*1024*1024 || !/^image\/(jpeg|png|webp)$/.test(type)) return json(res,400,{error:"Wallpaper must be a PNG, JPEG or WebP image under 15 MB."});
-      const assetUrl="https://firebasestorage.googleapis.com/v0/b/"+bucket.name+"/o/"+encodeURIComponent(assetPath)+"?alt=media";
+      const pathMatch=assetPath.match(/^publishedWallpapers\/([A-Za-z0-9_-]{6,128})\/([A-Za-z0-9_-]{8,80})\/original\.(jpg|png|webp)$/);
+      if (!pathMatch || pathMatch[1]!==uid || pathMatch[2]!==workId || !String(body.assetUrl||"").startsWith(MEDIA_PUBLIC_ORIGIN+"/media/public/")) return json(res,400,{error:"The R2 wallpaper upload was not found. Upload it again."});
+      const assetUrl=mediaPublicUrl(assetPath);
+      if (String(body.assetUrl)!==assetUrl) return json(res,400,{error:"Invalid public media URL."});
+      const type=assetPath.endsWith(".png")?"image/png":assetPath.endsWith(".webp")?"image/webp":"image/jpeg";
       const ref=db.collection("publishedWallpapers").doc(workId), old=await ref.get();
       if (old.exists && old.data().ownerUid!==uid) return json(res,409,{error:"That publication ID is already in use."});
-      await ref.set({ownerUid:uid,title,description,assetPath,assetUrl,mimeType:type,size,visibility:"public",featured:old.exists?!!old.data().featured:false,createdAt:old.exists && old.data().createdAt ? old.data().createdAt : admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+      await ref.set({ownerUid:uid,title,description,assetPath,assetUrl,storageProvider:"r2",mimeType:type,size:Number(body.size||0),visibility:"public",featured:old.exists?!!old.data().featured:false,createdAt:old.exists && old.data().createdAt ? old.data().createdAt : admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
       return json(res,200,{success:true,work:{id:workId,title,description,assetUrl,featured:old.exists?!!old.data().featured:false}});
     }
     if (action==="republish") {
@@ -235,8 +277,11 @@ module.exports = async function handler(req, res) {
       const workId=clean(body.workId,80), ref=db.collection("publishedWallpapers").doc(workId), snap=await ref.get();
       if (!snap.exists || snap.data().ownerUid!==uid) return json(res,404,{error:"Wallpaper not found."});
       const path=String(snap.data().assetPath||"");
-      const [exists]=await bucket.file(path).exists();
-      if(!exists) return json(res,404,{error:"The original wallpaper file is missing. Upload it again."});
+      if (snap.data().storageProvider==="r2" && !/^publishedWallpapers\/[A-Za-z0-9_-]{6,128}\/[A-Za-z0-9_-]{8,80}\/original\.(jpg|png|webp)$/.test(path)) return json(res,404,{error:"The original wallpaper file is missing. Upload it again."});
+      if (snap.data().storageProvider!=="r2") {
+        const [exists]=await bucket.file(path).exists();
+        if(!exists) return json(res,404,{error:"The original wallpaper file is missing. Upload it again."});
+      }
       await ref.update({visibility:"public",updatedAt:admin.firestore.FieldValue.serverTimestamp()});
       return json(res,200,{success:true});
     }
