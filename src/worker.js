@@ -42,20 +42,26 @@ export default {
       headers.delete("x-forwarded-for");
       headers.delete("x-real-ip");
 
+      // Cloudflare supplies this header at the edge. Forward only that value
+      // so the existing Vercel wallet rate limiter sees the visitor IP rather
+      // than treating every request as the same proxy connection.
+      const clientIp = request.headers.get("cf-connecting-ip");
+      if (clientIp) headers.set("x-forwarded-for", clientIp);
+
       try {
         const response = await fetch(target, {
           method: request.method,
           headers,
           body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
-          redirect: "manual",
-          cache: "no-store"
+          redirect: "manual"
         });
-        const responseHeaders = new Headers(response.headers);
-        responseHeaders.set("cache-control", "no-store");
+        // Preserve upstream cache headers: wallet-auth and creator endpoints
+        // already return no-store, while public market/calendar routes set
+        // their own short-lived caching policy.
         return new Response(response.body, {
           status: response.status,
           statusText: response.statusText,
-          headers: responseHeaders
+          headers: response.headers
         });
       } catch {
         return json(502, { error: "WALLORA API upstream is temporarily unavailable." });
