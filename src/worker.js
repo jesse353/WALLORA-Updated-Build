@@ -54,7 +54,8 @@ async function verifyFirebaseIdToken(request) {
   if (header.alg !== "RS256" || !header.kid || claims.aud !== "wallora-9c038" ||
       claims.iss !== "https://securetoken.google.com/wallora-9c038" ||
       typeof claims.sub !== "string" || !claims.sub || Number(claims.exp) <= now ||
-      Number(claims.iat) > now || Number(claims.auth_time) > now) {
+      !Number.isFinite(Number(claims.iat)) || Number(claims.iat) > now ||
+      !Number.isFinite(Number(claims.auth_time)) || Number(claims.auth_time) > now) {
     throw new Error("Your session has expired. Sign in again.");
   }
   if (!firebaseCertsCache || Date.now() >= firebaseCertsExpiry) {
