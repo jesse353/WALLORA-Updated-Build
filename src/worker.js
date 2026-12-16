@@ -20,14 +20,134 @@ export default {
       });
     }
 
-    // Safe readiness check: confirms the private R2 bucket binding exists
-    // without exposing bucket contents, credentials, or object names.
+    // Safe readiness check: confirms the private R2 bucket binding exists.
     if (url.pathname === "/media/_health") {
       return json(env.WALLORA_MEDIA ? 200 : 503, {
         ok: !!env.WALLORA_MEDIA,
         service: "WALLORA media storage",
         storage: env.WALLORA_MEDIA ? "r2-bound" : "not-configured"
       });
+    }
+
+    const mediaOrigin = url.origin;
+    const allowedMediaOrigins = [
+      "https://wallora-pink.vercel.app",
+      "https://wallora-git-migration-cloudflare-workers-jesse353s-projects.vercel.app",
+      "https://wallora.jesseessej049.workers.dev"
+    ];
+    const requestOrigin = request.headers.get("origin") || "";
+    const corsOrigin = allowedMediaOrigins.includes(requestOrigin) ? requestOrigin : "";
+    const mediaCors = {
+      "Access-Control-Allow-Origin": corsOrigin || "null",
+      "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Wallora-Media-Kind, X-Wallora-Work-Id",
+      "Access-Control-Max-Age": "86400",
+      "Vary": "Origin"
+    };
+
+    if (url.pathname === "/media/upload" && request.method === "OPTIONS") {
+      return new Response(null, { status: corsOrigin ? 204 : 403, headers: mediaCors });
+    }
+
+    async function creatorRequest(payload, authorization) {
+      const upstream = new URL("/api/creator", String(env.WALLORA_API_ORIGIN || ""));
+      const headers = new Headers({
+        "content-type": "application/json",
+        "origin": mediaOrigin
+      });
+      if (authorization) headers.set("authorization", authorization);
+      const response = await fetch(upstream, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      return { response, data };
+    }
+
+    if (url.pathname === "/media/upload" && request.method === "POST") {
+      if (!env.WALLORA_MEDIA) return json(503, { error: "Media storage is not configured." });
+      if (!corsOrigin) return json(403, { error: "This WALLORA address is not authorised for media uploads." });
+      const authorization = request.headers.get("authorization") || "";
+      if (!/^Bearer\s+.+$/i.test(authorization)) return json(401, { error: "Sign in to upload media." });
+      const contentType = String(request.headers.get("content-type") || "").toLowerCase();
+      if (!["image/jpeg", "image/png", "image/webp"].includes(contentType)) {
+        return json(415, { error: "Choose a JPEG, PNG or WebP image." });
+      }
+      const length = Number(request.headers.get("content-length") || 0);
+      const kind = String(request.headers.get("x-wallora-media-kind") || "");
+      const workId = String(request.headers.get("x-wallora-work-id") || "");
+      const maxBytes = kind === "wallpaper" ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
+      if (!length || length < 1 || length > maxBytes) {
+        return json(413, { error: kind === "wallpaper" ? "Wallpaper must be under 15 MB." : "Profile images must be under 5 MB." });
+      }
+
+      let grant;
+      try {
+        const result = await creatorRequest({
+          action: "authorizeMediaUpload", kind, workId, contentType, contentLength: length
+        }, authorization);
+        if (!result.response.ok || !result.data.success) {
+          return json(result.response.status || 403, { error: result.data.error || "This upload is not authorised." });
+        }
+        grant = result.data;
+      } catch (_) {
+        return json(502, { error: "The media authorisation service is temporarily unavailable." });
+      }
+
+      try {
+        const bytes = await request.arrayBuffer();
+        if (bytes.byteLength !== length || bytes.byteLength > maxBytes) {
+          return json(400, { error: "The uploaded file size did not match its request." });
+        }
+        const stored = await env.WALLORA_MEDIA.put(grant.assetPath, bytes, {
+          httpMetadata: { contentType, cacheControl: "public, max-age=300" },
+          customMetadata: { ownerUid: grant.uid, mediaKind: kind }
+        });
+        return new Response(JSON.stringify({
+          success: true,
+          assetPath: grant.assetPath,
+          assetUrl: grant.assetUrl,
+          etag: stored && stored.etag || ""
+        }), { status: 200, headers: { ...JSON_HEADERS, ...mediaCors } });
+      } catch (_) {
+        return new Response(JSON.stringify({ error: "The image could not be saved. Please try again." }), {
+          status: 500, headers: { ...JSON_HEADERS, ...mediaCors }
+        });
+      }
+    }
+
+    if (url.pathname.startsWith("/media/public/") && (request.method === "GET" || request.method === "HEAD")) {
+      if (!env.WALLORA_MEDIA) return new Response("Media storage unavailable.", { status: 503 });
+      let assetPath = "";
+      try {
+        assetPath = url.pathname.slice("/media/public/".length).split("/").map(decodeURIComponent).join("/");
+      } catch (_) {
+        return new Response("Invalid media path.", { status: 400 });
+      }
+      if (!assetPath || assetPath.includes("..") || assetPath.startsWith("/") || assetPath.length > 500) {
+        return new Response("Invalid media path.", { status: 400 });
+      }
+
+      try {
+        const check = await creatorRequest({ action: "checkPublicMedia", assetPath });
+        if (!check.response.ok || !check.data.success || !check.data.public) {
+          return new Response("Media not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
+        }
+        const object = await env.WALLORA_MEDIA.get(assetPath);
+        if (!object) return new Response("Media not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
+        const headers = new Headers({
+          "Content-Type": object.httpMetadata && object.httpMetadata.contentType || "application/octet-stream",
+          "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+          "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff"
+        });
+        if (object.httpEtag) headers.set("ETag", object.httpEtag);
+        if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+        return new Response(object.body, { status: 200, headers });
+      } catch (_) {
+        return new Response("Media service temporarily unavailable.", { status: 502, headers: { "Cache-Control": "no-store" } });
+      }
     }
 
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
