@@ -1,7 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
 window.addEventListener('error',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA script error: '+(e.message||'unknown error')+' ('+(e.filename||'inline')+':'+(e.lineno||0)+')';}catch(_){}});
 window.addEventListener('unhandledrejection',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA startup promise error: '+String(e.reason&&e.reason.message||e.reason||'unknown error');}catch(_){}});
-</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* legibility over pale artwork */
+.wc .shade{background:linear-gradient(0deg,rgba(8,6,4,.92),rgba(8,6,4,.55) 40%,rgba(8,6,4,.05) 75%)}
+.wc .nm,.vtop .t,.vw .clk,.era b,.era small,.hcol b,.hcol small{text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.45)}
+</style></head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -795,6 +798,8 @@ const SCENE_ASSETS=Object.freeze({
   noir:'assets/scenes/noir-lamplit-street.jpg'
 });
 const SCENE_IMAGE_CACHE=Object.create(null);
+/* vertical focal point (%) so wide thumbnails keep the subject in frame; image files are not modified */
+const SCENE_FOCUS=Object.freeze({h_vanta:51,h_meridian:49,h_quill:56,h_ember:36,h_storm:40,h_pip:62,h_regent:38,h_hollow:58,h_kestrel:42,h_solstice:35,h_prism:53,h_lantern:55,h_fates:56,h_long:55,h_dawn:62,p_sig:72,p_mid:72,p_neon:70,p_orange:72,p_min:85,peaks:55,aurora:35,islands:55,lotus:70,arena:70,luxe:65,noir:65});
 /* build every scene (async in chunks so the splash can paint), then inject CSS classes */
 async function paintAll(onStep){
   const ids=Object.keys(SCN);let css='';
@@ -802,7 +807,7 @@ async function paintAll(onStep){
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
     try{SCN[ids[i]](c)}catch(e){console.error('scene',ids[i],e);c.fillStyle='#2a1a1a';c.fillRect(0,0,W,H)}
     SC[ids[i]]=cv;const fallback=cv.toDataURL('image/jpeg',.82),asset=SCENE_ASSETS[ids[i]];
-    css+=`.sc-${ids[i]}{background-image:${asset?`url("${asset}"),`:''}url("${fallback}")}`;
+    css+=(SCENE_FOCUS[ids[i]]?`.wimg.wimg.sc-${ids[i]}{background-position:50% ${SCENE_FOCUS[ids[i]]}%}`:'')+`.sc-${ids[i]}{background-image:${asset?`url("${asset}"),`:''}url("${fallback}")}`;
     onStep&&onStep((i+1)/ids.length);await new Promise(r=>setTimeout(r,0));
   }
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -881,18 +886,18 @@ const catIc={Nature:'mountain',Futuristic:'city',Abstract:'sparkle'};
 /* ---------- V1.2 content: categories, metadata, heroes, pulse, collections, creators ----------
    Prototype catalogue. Scenes listed in SCENE_ASSETS use supplied artwork; code-painted versions are the fallback. [BACKEND] When a catalogue service exists, WALLS/CR/FEAT/HCOLS are the shapes it should return. */
 const CATS=['Abstract','Nature','Minimal','Dark','Futuristic','Art','Living','Cinematic','Luxury','Gaming','Superheroes','Blockchain'];
-const CAT_LABEL={Blockchain:'Web3'};const catName=c=>CAT_LABEL[c]||c;
+const CAT_LABEL={Blockchain:'Web3',Superheroes:'Heroes'};const catName=c=>CAT_LABEL[c]||c;
 const MOODS2=['Calm','Epic','Dreamy','Vibrant','Mysterious','Powerful','Nostalgic','Dark'];
 const COLS=[['orange','#e2792a'],['red','#c8362c'],['pink','#d6567a'],['purple','#8a4de0'],['blue','#3a6ad8'],['teal','#1f9aa0'],['green','#4aa860'],['gold','#e8b04a'],['mono','#8a8a8a']];
-const HCATS=['Classic Superheroes','Comic Book Heroes','Modern Superheroes','Cinematic Heroes','Animated Heroes','Supervillains','Dark Heroes','Antiheroes','Futuristic Heroes','Cosmic Heroes','Multiverse','Apocalyptic Worlds','Hero Battles','Legendary Moments'];
-const ERAS=['Golden Age','Classic Comic','Retro','Modern Comic','Cinematic','Futuristic','Dark & Gritty','Apocalyptic','Cosmic'];
-const ERA_NOTE={'Golden Age':'Bold flat colour, halftone and a hand-inked look.','Classic Comic':'Print-style panels and heroic poses.','Retro':'Warm, faded paper and old-poster palettes.','Modern Comic':'Dynamic poses with energy and fire.','Cinematic':'Wide light, rain and big skies.','Futuristic':'Armour, HUD lines and neon.','Dark & Gritty':'Rooftops, rain and long shadows.','Apocalyptic':'Ash skies and ruined skylines.','Cosmic':'Star-bodied heroes and nebulae.'};
-const ERA_SC={'Golden Age':'h_meridian','Classic Comic':'h_quill','Retro':'h_dawn','Modern Comic':'h_ember','Cinematic':'h_storm','Futuristic':'h_kestrel','Dark & Gritty':'h_vanta','Apocalyptic':'h_lantern','Cosmic':'h_solstice'};
+const HCATS=['Warriors','Spellcasters','Scholars & Makers','Travellers','Mythic Beings','Royalty'];
+const ERAS=['Celestial','Elemental','Wild','Mythic','Guardians','Scholars & Makers','Shadow']; // visual themes (hero.era)
+const ERA_NOTE={'Celestial':'Orreries, starlight and open sky.','Elemental':'Lava and lightning.','Wild':'Old forest and high mountain ledges.','Mythic':'A dragon sage and a weaver of golden threads.','Guardians':'Armour, swords, spears and crystal.','Scholars & Makers':'Books, brass and workshops.','Shadow':'Hoods, ruins and a single source of light.'};
+const ERA_SC={'Celestial':'h_meridian','Elemental':'h_storm','Wild':'h_hollow','Mythic':'h_long','Guardians':'h_dawn','Scholars & Makers':'h_quill','Shadow':'h_vanta'};
 /* creators (demo profiles, not connected accounts) */
 Object.assign(CR,{
- vex:{id:'vex',n:'VexStudio',f:21300,sc:'h_vanta',bio:'Rooftops, rain and long shadows. Dark heroes drawn from the quiet side.',st:['Noir','Dark heroes','Villains']},
- lumen:{id:'lumen',n:'LumenInk',f:15700,sc:'h_meridian',bio:'Bold colour, halftone and old-comic energy with a modern twist.',st:['Comic','Retro','Animated']},
- rook:{id:'rook',n:'RookFrame',f:12900,sc:'h_solstice',bio:'Cinematic frames, cosmic power and the occasional end of the world.',st:['Cinematic','Cosmic','Epic']},
+ vex:{id:'vex',n:'VexStudio',f:21300,sc:'h_vanta',bio:'Shadow, ruins and dark scenes with room to breathe.',st:['Noir','Dark fantasy','Architecture']},
+ lumen:{id:'lumen',n:'LumenInk',f:15700,sc:'h_meridian',bio:'Warm light, painterly detail and storybook characters.',st:['Fantasy','Illustration','Characters']},
+ rook:{id:'rook',n:'RookFrame',f:12900,sc:'h_solstice',bio:'Cinematic frames, wide skies and elemental light.',st:['Cinematic','Cosmic','Epic']},
  pulselab:{id:'pulselab',n:'PulseLab',f:9400,sc:'p_sig',bio:'Network art and calendar wallpapers: concept work for the SOLANA PULSE line.',st:['Web3','Calendar','Minimal']}});
 Object.assign(CR.astra,{st:['Landscape','Golden hour','Aerial']});Object.assign(CR.neo,{st:['Futuristic','Space','Cityscape']});Object.assign(CR.kuro,{st:['Night colour','Soft scenes','Art']});
 /* metadata for the original 19 wallpapers: c=categories, m=mood, s=style, k=colour families, ft=featured */
@@ -909,27 +914,27 @@ const META={
  celest:{c:['Futuristic','Cinematic'],m:'Epic',s:'Space',k:['orange','purple'],ft:1}};
 WALLS.forEach(w=>Object.assign(w,META[w.id]||{c:[w.cat],m:'Calm',s:w.tag,k:['orange']}));
 /* new library items: extra categories, heroes (original characters), Pulse concepts */
-const hw=(id,n,cr,sv,age,hc,ch,un,era,m,s,k,st,extra={})=>({id,n,cat:'Superheroes',tag:'Hero',sc:id,cr,sv,age,am:1,st,c:['Superheroes','Cinematic',...(extra.c||[])],m,s,k,hero:{hc,ch,un,era},orig:1});
+const hw=(id,n,cr,sv,age,hc,ch,un,era,m,s,k,st,extra={})=>({id,n,cat:'Superheroes',tag:'Hero',sc:id,cr,sv,age,am:extra.am||0,st,c:['Superheroes','Cinematic',...(extra.c||[])],m,s,k,hero:{hc,ch,un,era},orig:1});
 WALLS.push(
  {id:'luxe',n:'Travertine Calm',cat:'Luxury',tag:'Luxury',sc:'luxe',cr:'kuro',sv:5200,age:6,am:1,st:'Curved travertine, soft daylight and still water. Quiet and warm.',c:['Luxury','Minimal','Dark'],m:'Powerful',s:'Marble',k:['gold','mono']},
  {id:'arena',n:'Night Arena',cat:'Gaming',tag:'Gaming',sc:'arena',cr:'neo',sv:6100,age:3,am:1,st:'A full stadium under an open roof at dusk, ringed with light.',c:['Gaming','Futuristic','Dark'],m:'Vibrant',s:'Synthwave',k:['pink','blue']},
  {id:'brush',n:'Earth Strokes',cat:'Art',tag:'Art',sc:'brush',cr:'kuro',sv:3600,age:13,am:0,st:'Thick strokes of umber, ink blue and gold under a pale wash.',c:['Art','Abstract'],m:'Dreamy',s:'Painterly',k:['blue','gold']},
  {id:'noir',n:'Lamplit Street',cat:'Dark',tag:'Dark',sc:'noir',cr:'vex',sv:4100,age:8,am:1,st:'A lone figure on a wet street at night, under old stone and lamplight.',c:['Dark','Minimal','Cinematic'],m:'Mysterious',s:'Architecture',k:['mono','orange']},
- hw('h_vanta','Vanta After Midnight','vex',9800,2,['Dark Heroes'],'Vanta','Gloamfall','Dark & Gritty','Mysterious','Shadow sorcerer',['purple','mono'],'A hooded, masked figure drawing violet light between gauntleted hands in a ruined hall.',{c:['Dark']}),
- hw('h_meridian','Meridian','lumen',8300,4,['Classic Superheroes','Legendary Moments'],'Meridian','Meridian League','Golden Age','Nostalgic','Celestial astronomer',['blue','gold'],'An astronomer in blue and brass turning an armillary sphere above the clouds.'),
- hw('h_quill','Crimson Quill','lumen',7100,9,['Comic Book Heroes'],'Crimson Quill','Quillverse','Classic Comic','Powerful','Fantasy scholar',['green','gold'],'A scribe writing with a shining quill while runes lift from the page.'),
- hw('h_ember','Ember Warden','rook',8900,3,['Modern Superheroes'],'Ember Warden','Cinder Coast','Modern Comic','Epic','Fire warrior',['orange','red'],'An armoured warrior holding her ground on black rock among rivers of lava.'),
- hw('h_storm','Stormcaller','rook',9300,1,['Cinematic Heroes'],'Stormcaller','Skyreach','Cinematic','Powerful','Storm mage',['blue','mono'],'Lightning gathers around a staff on a sea cliff as the weather turns.'),
- hw('h_pip','Pip\'s Workshop','lumen',5400,7,['Animated Heroes'],'Pip','Brightside','Retro','Vibrant','Clockwork inventor',['gold','orange'],'A young tinkerer, a brass owl and a glowing orrery in a sunlit workshop.'),
- hw('h_regent','Regent Null','vex',7600,5,['Supervillains','Dark Heroes'],'Regent Null','Gloamfall','Dark & Gritty','Dark','Sea king',['blue','teal'],'A crowned, armoured king with sword and lantern above a breaking sea.'),
- hw('h_hollow','The Hollow Warden','vex',6800,6,['Antiheroes'],'The Hollow Warden','Gloamfall','Dark & Gritty','Mysterious','Forest spirit',['green','teal'],'A spirit of bark and moss with a green light at its heart, deep in an old forest.'),
- hw('h_kestrel','Kestrel','neo',8100,2,['Futuristic Heroes'],'Kestrel','Circuit District','Futuristic','Powerful','Falconer ranger',['orange','blue'],'A ranger on a high ledge with a falcon on her glove and mountains behind.',{c:['Futuristic']}),
- hw('h_solstice','Solstice','rook',9700,1,['Cosmic Heroes'],'Solstice','Starlit Reach','Cosmic','Epic','Sun and moon',['gold','purple'],'Half daylight, half night, holding a small turning model of the sky.',{c:['Abstract']}),
- hw('h_prism','Prism Walker','rook',7400,4,['Multiverse'],'Prism Walker','The Shardlands','Cosmic','Mysterious','Crystal guardian',['mono','teal'],'A figure in white armour among tall iridescent crystals.',{c:['Abstract']}),
- hw('h_lantern','Last Lantern','vex',8800,3,['Apocalyptic Worlds','Legendary Moments'],'The Lamplighter','Ashfall','Apocalyptic','Nostalgic','Lantern bearer',['orange','blue'],'A hooded traveller carrying one light across a broken path among floating ruins.'),
- hw('h_fates','The Fateweaver','rook',7900,5,['Hero Battles'],'The Fateweaver','Skyreach','Cinematic','Powerful','Mythic weaver',['purple','gold'],'A weaver drawing golden threads across a loom beneath the constellations.'),
- hw('h_long','Jade Long','rook',8500,2,['Legendary Moments'],'The Jade Long','Skyreach','Cinematic','Epic','Dragon sage',['green','gold'],'A horned sage in jade and gold, with a pale dragon coiling behind him.'),
- hw('h_dawn','Dawn Sentinel','lumen',5900,12,['Classic Superheroes'],'Dawn Sentinel','Meridian League','Retro','Nostalgic','Winged guardian',['gold','pink'],'A winged guardian with a sun spear, looking out over the valley at first light.'),
+ hw('h_vanta','Vanta','vex',9800,2,['Spellcasters'],'Vanta','Halls','Shadow','Mysterious','Shadow sorcery',['purple','mono'],'A hooded, masked figure drawing violet light between gauntleted hands in a ruined hall.',{c:['Dark'],am:1}),
+ hw('h_meridian','Meridian','lumen',8300,4,['Scholars & Makers'],'Meridian','Sky','Celestial','Dreamy','Celestial fantasy',['blue','gold'],'An astronomer in blue and brass turning an armillary sphere above the clouds.',{c:['Dark'],am:1}),
+ hw('h_quill','The Scribe','lumen',7100,9,['Scholars & Makers'],'The Scribe','Halls','Scholars & Makers','Calm','Library fantasy',['green','gold'],'A grey-bearded scribe writing with a shining quill while runes lift from the page.'),
+ hw('h_ember','Ember Warden','rook',8900,3,['Warriors'],'Ember Warden','Lava Fields','Elemental','Powerful','Volcanic fantasy',['orange','red'],'An armoured warrior with a burning staff, standing on black rock among rivers of lava.'),
+ hw('h_storm','Stormcaller','rook',9300,1,['Spellcasters'],'Stormcaller','Coast','Elemental','Powerful','Storm fantasy',['blue','mono'],'Lightning gathers around a crystal staff on a sea cliff under heavy cloud.'),
+ hw('h_pip','Pip\'s Workshop','lumen',5400,7,['Scholars & Makers'],'Pip','Workshop','Scholars & Makers','Calm','Clockwork illustration',['gold','orange'],'A young tinkerer, a brass owl and a glowing armillary sphere in a sunlit workshop.'),
+ hw('h_regent','The Sea King','vex',7600,5,['Royalty','Warriors'],'The Sea King','Coast','Guardians','Powerful','Armoured realism',['blue','teal'],'A crowned, armoured king with a sword and a teal lantern above a breaking sea.'),
+ hw('h_hollow','Forest Warden','vex',6800,6,['Mythic Beings'],'Forest Warden','Forest','Wild','Mysterious','Forest fantasy',['green','teal'],'A spirit of bark and moss with a green light at its heart, deep in an old forest.'),
+ hw('h_kestrel','The Falconer','neo',8100,2,['Travellers'],'The Falconer','Mountains','Wild','Epic','Mountain fantasy',['orange','blue'],'A ranger with bow and quiver on a high ledge, a falcon on her glove.'),
+ hw('h_solstice','Solstice','rook',9700,1,['Spellcasters','Mythic Beings'],'Solstice','Sky','Celestial','Dreamy','Sun and moon fantasy',['gold','purple'],'Half golden day, half starry night, with a small ringed model of the heavens between her hands.'),
+ hw('h_prism','Prism Guardian','rook',7400,4,['Warriors'],'Prism Guardian','Crystal Cavern','Guardians','Calm','Crystal fantasy',['mono','teal'],'A figure in white faceted armour among tall iridescent crystals.'),
+ hw('h_lantern','Lantern Bearer','vex',8800,3,['Travellers'],'Lantern Bearer','Ruins','Shadow','Mysterious','Dark fantasy',['orange','blue'],'A hooded traveller carrying a lit lantern along a broken path among floating ruins.',{c:['Dark'],am:1}),
+ hw('h_fates','The Weaver','rook',7900,5,['Spellcasters','Mythic Beings'],'The Weaver','Halls','Mythic','Dreamy','Mythic illustration',['purple','gold'],'A silver-haired weaver drawing golden threads across a loom beneath the constellations.'),
+ hw('h_long','Jade Long','rook',8500,2,['Mythic Beings','Spellcasters'],'The Jade Long','Mountains','Mythic','Epic','Mythic illustration',['green','gold'],'A horned sage in jade and gold, with a pale dragon coiling behind him.'),
+ hw('h_dawn','Dawn Sentinel','lumen',5900,12,['Warriors'],'Dawn Sentinel','Mountains','Guardians','Epic','Light fantasy',['gold','pink'],'A winged guardian with a sun-topped spear on a cliff beneath a warm sky.'),
  {id:'p_sig',n:'Pulse Signature',cat:'Blockchain',tag:'Pulse concept',sc:'p_sig',cr:'pulselab',sv:4800,age:2,am:1,pulse:1,orig:1,st:'Concept art for the calendar line. Violet and green data streams, with the upper half kept calm.',c:['Blockchain','Futuristic','Dark'],m:'Mysterious',s:'Network',k:['purple','green']},
  {id:'p_mid',n:'Midnight Pulse',cat:'Blockchain',tag:'Pulse concept',sc:'p_mid',cr:'pulselab',sv:3900,age:3,am:1,pulse:1,orig:1,st:'A cool blue lattice of glass blocks on near-black.',c:['Blockchain','Dark'],m:'Calm',s:'Network',k:['blue']},
  {id:'p_neon',n:'Neon Ledger',cat:'Blockchain',tag:'Pulse concept',sc:'p_neon',cr:'pulselab',sv:4300,age:4,am:1,pulse:1,orig:1,st:'Cyan and magenta light trails with glass blocks on deep navy.',c:['Blockchain','Gaming','Dark'],m:'Vibrant',s:'Neon',k:['green','pink']},
@@ -937,16 +942,16 @@ WALLS.push(
  {id:'p_min',n:'Quiet Chain',cat:'Blockchain',tag:'Pulse concept',sc:'p_min',cr:'pulselab',sv:3300,age:6,am:1,pulse:1,orig:1,st:'Almost nothing: a few dark glass blocks, thin lines and a lot of black.',c:['Blockchain','Minimal'],m:'Calm',s:'Minimal',k:['mono']});
 const HERO=()=>WALLS.filter(w=>w.hero),PULSE=()=>WALLS.filter(w=>w.pulse);
 const HCOLS=[
- {id:'hc1',t:'Legends Never Die',k:'WALLORA HEROES',b:'The frames people remember.',items:['h_long','h_meridian','h_dawn','h_lantern']},
- {id:'hc2',t:'Darkest Heroes',k:'WALLORA HEROES',b:'Rain, shadow and one light on.',items:['h_vanta','h_hollow','h_storm']},
- {id:'hc3',t:'Rise of the Villains',k:'WALLORA HEROES',b:'The other side of every story.',items:['h_regent','h_hollow','h_fates']},
- {id:'hc4',t:'Cosmic Power',k:'WALLORA HEROES',b:'Energy at the scale of stars.',items:['h_solstice','h_prism','h_ember']},
- {id:'hc5',t:'The Multiverse',k:'WALLORA HEROES',b:'Many worlds, one silhouette.',items:['h_prism','h_solstice','h_quill']},
- {id:'hc6',t:'Last Stand',k:'WALLORA HEROES',b:'Standing when it is the only option.',items:['h_lantern','h_long','h_fates']},
- {id:'hc7',t:'End of the World',k:'WALLORA HEROES',b:'Ash skies and leaning skylines.',items:['h_lantern','h_regent','h_vanta']},
- {id:'hc8',t:'Future Warriors',k:'WALLORA HEROES',b:'Armour, HUD rings and neon.',items:['h_kestrel','h_solstice','h_ember']},
- {id:'hc9',t:'Heroes of the Past',k:'WALLORA HEROES',b:'Halftone, hand-ink and old posters.',items:['h_dawn','h_meridian','h_quill']},
- {id:'hc10',t:'Ultimate Battles',k:'WALLORA HEROES',b:'The second before anyone moves.',items:['h_fates','h_storm','h_regent']}].map(x=>({...x,sc:x.items[0],hero:1}));
+ {id:'hc1',t:'Myths and Legends',k:'WALLORA HEROES',b:'Dragons, golden threads and wings.',items:['h_long','h_fates','h_dawn','h_solstice']},
+ {id:'hc2',t:'Low Light',k:'WALLORA HEROES',b:'Dark scenes lit from a single source.',items:['h_vanta','h_lantern','h_meridian']},
+ {id:'hc3',t:'Wild Places',k:'WALLORA HEROES',b:'Forest, mountain ledges and lava.',items:['h_hollow','h_kestrel','h_ember']},
+ {id:'hc4',t:'Celestial',k:'WALLORA HEROES',b:'Night skies, orreries and constellations.',items:['h_meridian','h_solstice','h_fates']},
+ {id:'hc5',t:'Scholars and Makers',k:'WALLORA HEROES',b:'Books, brass and careful hands.',items:['h_quill','h_pip','h_meridian']},
+ {id:'hc6',t:'Sea and Storm',k:'WALLORA HEROES',b:'Cliffs, surf and lightning.',items:['h_storm','h_regent']},
+ {id:'hc7',t:'Elements',k:'WALLORA HEROES',b:'Fire, lightning and crystal.',items:['h_ember','h_storm','h_prism']},
+ {id:'hc8',t:'In Armour',k:'WALLORA HEROES',b:'Plate armour in very different light.',items:['h_regent','h_prism','h_dawn','h_ember']},
+ {id:'hc9',t:'Open Skies',k:'WALLORA HEROES',b:'Pale skies and soft, wide light.',items:['h_dawn','h_kestrel','h_long']},
+ {id:'hc10',t:'Staff and Spell',k:'WALLORA HEROES',b:'Staffs carried into storm and forest.',items:['h_storm','h_long','h_hollow','h_ember']}].map(x=>({...x,sc:x.items[0],hero:1}));
 FEAT.push(
  {id:'f4',t:'Dark Aesthetics',k:'CURATED',b:'True blacks and quiet colour for OLED screens.',sc:'noir',items:['noir','luxe','nebula','storm','h_vanta']},
  {id:'f5',t:'Pulse Concepts',k:'SOLANA PULSE',b:'Calendar wallpapers for the live Solana ecosystem.',sc:'p_sig',pulse:1,items:['p_sig','p_mid','p_neon','p_orange','p_min']},
@@ -1358,7 +1363,7 @@ function imgCanvas(url){return new Promise((res,rej)=>{const im=new Image();im.o
 
 /* ================= V1.2 UI: discovery, heroes, pulse, drops, community, details ================= */
 const wcats=w=>w.c||[w.cat];
-const hay=w=>[w.n,wcats(w).map(catName).join(' '),w.cat,w.tag,w.s,w.m,CR[w.cr].n,(w.k||[]).join(' '),w.hero?[w.hero.hc.join(' '),w.hero.ch,w.hero.un,w.hero.era,'hero superhero'].join(' '):'',w.pulse?'solana pulse calendar blockchain web3':'',w.live?'living live animated':''].join(' ').toLowerCase();
+const hay=w=>[w.n,wcats(w).map(catName).join(' '),w.cat,w.tag,w.s,w.m,CR[w.cr].n,(w.k||[]).join(' '),w.hero?[w.hero.hc.join(' '),w.hero.ch,w.hero.un,w.hero.era,'hero character fantasy'].join(' '):'',w.pulse?'solana pulse calendar blockchain web3':'',w.live?'living live animated':''].join(' ').toLowerCase();
 const matchQ=(w,q)=>{const h=hay(w);return q.split(/\s+/).filter(Boolean).every(t=>h.includes(t))};
 const nFilters=()=>(S.fcol?1:0)+(S.fmood?1:0)+(S.fam?1:0)+(S.flive?1:0);
 const related=it=>WALLS.filter(w=>w.id!==it.id).map(w=>({w,s:wcats(w).filter(c=>wcats(it).includes(c)).length*2+(w.cr===it.cr?1:0)+(it.hero&&w.hero&&w.hero.un===it.hero.un?3:0)+(w.m===it.m?1:0)+(it.pulse&&w.pulse?3:0)+(it.live&&w.live?1:0)})).sort((a,b)=>b.s-a.s||b.w.sv-a.w.sv).slice(0,5).map(x=>x.w);
@@ -1368,7 +1373,7 @@ function wall(d,o={}){if(d.th&&d.kind&&d.kind!=='wall')return `<div class="wall"
  const img=d.img?`background-image:url('${d.img}');`:'';
  return `<div class="wall"><div class="wimg ${d.img?'':'sc-'+d.scene}" style="${img}filter:${filterOf(d)}${cropCss(d)}"></div><div class="wglow" style="opacity:${(d.glow/100*.9).toFixed(2)};background:radial-gradient(60% 45% at 50% 62%,rgba(255,190,110,.55),transparent 70%)"></div>${fxHTML(d)}${o.clock&&d.clock?clockHTML(d):''}</div>`}
 function wcard(w,mode='h'){const fav=S.favs.includes(w.id),sv=S.saved.includes(w.id);
- const meta=mode==='e'?`<small style="display:flex;align-items:center;gap:5px">${ic(catIc[w.cat]||'sparkle',13)}${esc(catName(w.cat))}</small>`:mode==='x'?`<small>${esc(w.hero?w.hero.ch+' · '+w.hero.era:w.tag)}</small>`:`<small>4K • ${esc(w.tag)}</small>`;
+ const meta=mode==='e'?`<small style="display:flex;align-items:center;gap:5px">${ic(catIc[w.cat]||'sparkle',13)}${esc(catName(w.cat))}</small>`:mode==='x'?`<small>${esc(w.hero?w.hero.era:w.tag)}</small>`:`<small>${esc(w.tag)}</small>`;
  return `<div class="wc" data-a="open" data-id="${w.id}" role="button" tabindex="0" aria-label="Open ${esc(w.n)}"><div class="wimg sc-${w.sc}"></div><div class="shade"></div><button class="hrt ${fav?'on':''}" data-a="fav" data-id="${w.id}" aria-label="${fav?'Remove from favourites':'Add to favourites'}">${ic('heart',16)}</button><div class="nm"><b>${esc(w.n)}</b>${meta}</div><button class="dlb ${sv?'on':''}" data-a="save" data-id="${w.id}" aria-label="${sv?'Saved to library':'Save to library'}">${ic(sv?'check':'dl',16)}</button></div>`}
 const banner2=(sc,i,t,p,btn,at)=>`<div class="banner wl"><div class="wimg sc-${sc}"></div><div class="shade"></div><div class="in"><span class="badge">${ic(i,26)}</span><div style="min-width:0"><h3 style="font-size:24px">${t}</h3><p>${p}</p><button class="btn p" ${at}>${btn} ${ic('chev',16)}</button></div></div></div>`;
 
@@ -1379,7 +1384,7 @@ const dKey=off=>{const n=new Date();n.setDate(n.getDate()+off);return n.getFullY
 const dLabel=off=>{const n=new Date();n.setDate(n.getDate()+off);return n.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
 const featDrop=(off=0)=>WALLS[((dayIdx(off)*7+3)%WALLS.length+WALLS.length)%WALLS.length];
 const dropTheme=w=>w.hero?w.hero.hc[0]:w.pulse?'Pulse concept':catName(wcats(w)[0]);
-const SLOTS=[['Hero of the Day','bolt',()=>HERO().filter(w=>!w.hero.hc.some(h=>/Villain|Anti/.test(h)))],['Villain of the Day','flame',()=>HERO().filter(w=>w.hero.hc.some(h=>/Villain|Anti/.test(h)))],['Dark Universe Drop','moon',()=>WALLS.filter(w=>wcats(w).includes('Dark'))],['Cosmic Collection','orbit',()=>WALLS.filter(w=>/Space|Cosmic/.test((w.s||'')+(w.hero?w.hero.era:'')))],['Apocalyptic Collection','cloud',()=>WALLS.filter(w=>w.id==='storm'||(w.hero&&(w.hero.era==='Apocalyptic'||w.hero.hc.includes('Supervillains'))))],['Original Hero Spotlight','crown',()=>HERO()]];
+const SLOTS=[['Hero of the Day','bolt',()=>HERO()],['Warrior of the Day','flame',()=>HERO().filter(w=>w.hero.hc.includes('Warriors'))],['Dark Drop','moon',()=>WALLS.filter(w=>wcats(w).includes('Dark'))],['Celestial Collection','orbit',()=>WALLS.filter(w=>/Space|Celestial/.test((w.s||'')+(w.hero?w.hero.era:'')))],['Elemental Collection','cloud',()=>WALLS.filter(w=>w.id==='storm'||(w.hero&&w.hero.era==='Elemental'))],['Character Spotlight','crown',()=>HERO()]];
 const slotPick=(si,off=0)=>{const p=SLOTS[si][2]();return p[((dayIdx(off)+si*2)%p.length+p.length)%p.length]};
 const cd=()=>{const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,s=Math.floor(ms/1000);return pad(s/3600)+':'+pad(s%3600/60)+':'+pad(s%60)};
 function dropCard(){const w=featDrop(0);
@@ -1412,7 +1417,7 @@ function featuredBlock(){return `<div id="feat"><div class="car" id="fcar" tabin
  <div class="dots" id="fdots">${FEAT.map((f,i)=>`<button class="${i?'':'on'}" data-a="fslide" data-i="${i}" aria-label="Collection ${i+1}"></button>`).join('')}</div>
  <div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}
  <div class="sech"><h2 class="sec">Browse by Mood</h2></div><div class="chips">${MOODS2.map(m=>`<button class="chip" data-a="fmood" data-id="${m}">${m}</button>`).join('')}</div>
- ${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}</div>`}
+ ${banner2('h_vanta','bolt','WALLORA Heroes','Fantasy and myth-inspired characters.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}</div>`}
 function xDiscover(){return photoCTA()+xDiscover12()}
 function xDiscover12(){const clean=S.cat==='All'&&!nFilters();
  return `<div class="row" style="flex-wrap:nowrap;gap:10px;margin-bottom:12px"><label class="srch" style="flex:1;min-width:0;margin:0">${ic('search',20)}<input id="q" type="search" placeholder="Search title, mood, style, creator…" value="${esc(S.q)}" autocomplete="off" aria-label="Search"></label><button class="ib" data-a="filters" aria-label="Filters" style="width:48px;height:48px;border-radius:16px">${ic('sliders',20)}${nFilters()?'<i class="dot"></i>':''}</button></div>
@@ -1428,12 +1433,12 @@ function sheetFilters(){sheet(`<h3>Filters</h3><p class="sub">Narrow the wallpap
 /* ----- WALLORA HEROES ----- */
 function heroList(){const q=S.hq.trim().toLowerCase();return HERO().filter(w=>(S.hc==='All'||w.hero.hc.includes(S.hc))&&(S.hera==='All'||w.hero.era===S.hera)&&(S.huni==='All'||w.hero.un===S.huni)&&(S.hmood==='All'||w.m===S.hmood)&&(!q||matchQ(w,q))).sort((a,b)=>b.sv-a.sv)}
 function heroRes(){const l=heroList();return l.length?`<div class="g2">${l.map(w=>wcard(w,'x')).join('')}</div>`:`<div class="empty"><span style="color:var(--amber)">${ic('bolt',34)}</span><b>No heroes match</b>Loosen a filter, or reset to see the whole roster.<div style="margin-top:12px"><button class="btn o" data-a="hreset">Reset hero filters</button></div></div>`}
-function xHeroes(){const un=['All',...new Set(HERO().map(w=>w.hero.un))],mo=['All',...new Set(HERO().map(w=>w.m))],sel=(k,l,v)=>`<select class="sel" data-chg="${k}" aria-label="${k}" style="flex:1;min-width:0">${l.map(o=>`<option ${v===o?'selected':''} value="${esc(o)}">${k==='hera'?'Era':k==='huni'?'Universe':'Mood'}: ${esc(o)}</option>`).join('')}</select>`;
- return `<div class="hhero wl"><div class="wimg sc-h_vanta"></div><div class="wimg sc-h_regent" style="clip-path:polygon(60% 0,100% 0,100% 100%,38% 100%)"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(82% 0,100% 0,100% 100%,66% 100%)"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2>HEROES</h2><p>Original heroes, villains and worlds. Every piece is WALLORA artwork, with no studio or publisher characters.</p><span class="tag" style="position:static;display:inline-flex"><i></i>${HERO().length} original wallpapers</span></div></div>
- <label class="srch" style="margin-top:14px">${ic('search',20)}<input id="hq" type="search" placeholder="Search character, universe, era, mood…" value="${esc(S.hq)}" autocomplete="off" aria-label="Search heroes"></label>
+function xHeroes(){if(S.hc!=='All'&&!HCATS.includes(S.hc))S.hc='All';if(S.hera!=='All'&&!ERAS.includes(S.hera))S.hera='All';if(S.huni!=='All'&&!HERO().some(w=>w.hero.un===S.huni))S.huni='All';const un=['All',...new Set(HERO().map(w=>w.hero.un))],mo=['All',...new Set(HERO().map(w=>w.m))],sel=(k,l,v)=>`<select class="sel" data-chg="${k}" aria-label="${k}" style="flex:1;min-width:0">${l.map(o=>`<option ${v===o?'selected':''} value="${esc(o)}">${k==='hera'?'Theme':k==='huni'?'Setting':'Mood'}: ${esc(o)}</option>`).join('')}</select>`;
+ return `<div class="hhero wl"><div class="wimg sc-h_vanta"></div><div class="wimg sc-h_regent" style="clip-path:polygon(60% 0,100% 0,100% 100%,38% 100%)"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(82% 0,100% 0,100% 100%,66% 100%)"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2>HEROES</h2><p>Fantasy and myth-inspired characters. No studio or publisher characters.</p><span class="tag" style="position:static;display:inline-flex"><i></i>${HERO().length} character wallpapers</span></div></div>
+ <label class="srch" style="margin-top:14px">${ic('search',20)}<input id="hq" type="search" placeholder="Search character, setting, theme, mood…" value="${esc(S.hq)}" autocomplete="off" aria-label="Search heroes"></label>
  <div class="chips">${['All',...HCATS].map(c=>`<button class="chip ${S.hc===c?'on':''}" data-a="hcat" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <div class="row" style="flex-wrap:nowrap;margin-top:10px;gap:8px">${sel('hera',['All',...ERAS],S.hera)}${sel('huni',un,S.huni)}${sel('hmood',mo,S.hmood)}</div>
- <div class="sech"><h2 class="sec">Heroes Through the Eras</h2></div><div class="hs">${ERAS.map(e=>`<button class="era ${S.hera===e?'on':''}" data-a="era" data-id="${esc(e)}"><div class="wimg sc-${ERA_SC[e]}"></div><div class="shade b"></div><b>${esc(e)}</b><small>${esc(ERA_NOTE[e])}</small></button>`).join('')}</div>
+ <div class="sech"><h2 class="sec">Heroes by Theme</h2></div><div class="hs">${ERAS.map(e=>`<button class="era ${S.hera===e?'on':''}" data-a="era" data-id="${esc(e)}"><div class="wimg sc-${ERA_SC[e]}"></div><div class="shade b"></div><b>${esc(e)}</b><small>${esc(ERA_NOTE[e])}</small></button>`).join('')}</div>
  <div class="sech"><h2 class="sec">Hero Collections</h2></div><div class="hs">${HCOLS.map(c=>`<button class="hcol" data-a="feat" data-id="${c.id}"><div class="wimg sc-${c.sc}"></div><div class="shade b"></div><b>${esc(c.t)}</b><small>${c.items.length} wallpapers</small></button>`).join('')}</div>
  <div class="sech" id="hdisc"><h2 class="sec">The Roster</h2><span class="more" id="hcount">${heroList().length} of ${HERO().length}</span></div><div id="hres">${heroRes()}</div>
  <div class="msg" style="margin-top:16px"><b>Content rights</b><br><span style="color:var(--mute);font-size:13px">WALLORA Heroes only features original, properly licensed or creator-authorised artwork. This prototype library is entirely original. There is no partnership with any studio, publisher or franchise. A rights and moderation process comes before any public release.</span></div>`}
@@ -1521,12 +1526,12 @@ function xCommunity(){
 /* ----- explore shell ----- */
 const xtabs=()=>`<div class="chips xt" role="tablist">${XTABS.map(([k,n,i])=>`<button class="chip ${S.xtab===k?'on':''}" role="tab" aria-selected="${S.xtab===k}" data-a="xt" data-t="${k}">${ic(i,16)}${n}</button>`).join('')}</div>`;
 function rExplore(){return hdr('Explore','Discover visual worlds for your screen.')+xtabs()+({discover:xDiscover,heroes:xHeroes,pulse:xPulse,drops:xDrops,community:xCommunity,universe:xUniverse}[S.xtab]||xDiscover)()}
-function homeExtras(){return `<div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}${banner2('h_vanta','bolt','WALLORA Heroes','Original heroes, villains and worlds.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}`}
+function homeExtras(){return `<div class="sech"><h2 class="sec">Today's Drop</h2><button class="more am" data-a="xt" data-t="drops">All drops ${ic('arrow',14)}</button></div>${dropCard()}${banner2('h_vanta','bolt','WALLORA Heroes','Fantasy and myth-inspired characters.','Explore Heroes','data-a="xt" data-t="heroes"')}${banner2('p_sig','radio','SOLANA PULSE','Live Solana market data and verified ecosystem events.','See concepts','data-a="xt" data-t="pulse"')}`}
 
 /* ----- details inside the full-screen preview ----- */
 function wMeta(it){const c=CR[it.cr];
  return `<p class="story">${esc(it.st)}</p><div class="mt">${wcats(it).map(x=>`<span class="mtg">${esc(catName(x))}</span>`).join('')}<span class="mtg">${esc(it.s||it.tag)}</span>${it.m?`<span class="mtg">${esc(it.m)}</span>`:''}</div>
- ${it.hero?`<p class="foot" style="color:#e8d7c3">Character: <b>${esc(it.hero.ch)}</b> · Universe: ${esc(it.hero.un)} · Era: ${esc(it.hero.era)}</p>`:''}${it.pulse?'<p class="foot" style="color:#e8d7c3">Concept art. The calendar shows today\'s date; the events are samples.</p>':''}
+ ${it.hero?`<p class="foot" style="color:#e8d7c3">Character: <b>${esc(it.hero.ch)}</b> · Setting: ${esc(it.hero.un)} · Theme: ${esc(it.hero.era)}</p>`:''}${it.pulse?'<p class="foot" style="color:#e8d7c3">Concept art. The calendar shows today\'s date; the events are samples.</p>':''}
  <div class="row" style="align-items:center;gap:8px"><button class="chip" data-a="creator" data-id="${c.id}">${ic('user',15)}by ${esc(c.n)}</button><button class="chip" data-a="pers" data-id="${it.id}">${ic('sliders',15)}Personalise</button></div>${it.orig?'<p class="foot">Original WALLORA prototype artwork.</p>':''}
  <span class="lbl" style="margin:2px 0 0;color:#e3d2bd">More like this</span><div class="rels">${related(it).map(w=>`<button class="rel" data-a="open" data-id="${w.id}" aria-label="Open ${esc(w.n)}"><div class="wimg sc-${w.sc}"></div></button>`).join('')}</div>`}
 
@@ -1580,15 +1585,15 @@ function stopV(){if(V){cancelAnimationFrame(V.raf);V=null}}
 function mkBolt(){const pts=[];let x=100+Math.random()*340,y=0;pts.push([x,y]);while(y<CH*.55){x+=(Math.random()-.5)*70;y+=40+Math.random()*50;pts.push([x,y])}return pts}
 async function openViewer(o){
  const isW=!!o.w,item=isW?byId(o.w):o.d;if(!item)return;const scene=isW?item.sc:item.scene;
- let src=SC[scene];if(!isW&&item.img){try{src=await imgCanvas(item.img)}catch(e){toast('Could not read that image')}}
+ let src=SCENE_IMAGE_CACHE[scene]||SC[scene];if(!isW&&item.img){try{src=await imgCanvas(item.img)}catch(e){toast('Could not read that image')}}
  const k=o.fx||(isW?item.live:null);
  const L=$('#layer');stopV();
- V={item,isW,o,src,fx:{time:k==='time',weather:k==='weather',touch:k==='touch'||!k,motion:true},t:null,wx:k==='weather'?'rain':'clear',rip:[],spk:[],drops:[],flash:0,bolt:null,px:0,py:0,tx:0,ty:0,lx:-999,ly:-999,nextFlash:performance.now()+2500,raf:0,stars:Array.from({length:90},()=>({x:Math.random()*CW,y:Math.random()*CH*.6,s:Math.random()*1.4+.3,a:.4+Math.random()*.6}))};
+ V={item,isW,o,src,fx:{time:k==='time',weather:k==='weather',touch:k==='touch'||!k,motion:k==='motion'||!SCENE_ASSETS[scene]},t:null,wx:k==='weather'?'rain':'clear',rip:[],spk:[],drops:[],flash:0,bolt:null,px:0,py:0,tx:0,ty:0,lx:-999,ly:-999,nextFlash:performance.now()+2500,raf:0,stars:Array.from({length:90},()=>({x:Math.random()*CW,y:Math.random()*CH*.6,s:Math.random()*1.4+.3,a:.4+Math.random()*.6}))};
  const gl=isW?0:item.glow/100,showC=isW?S.set.clock:item.clock,name=isW?item.n:item.name||'Preview';
  L.innerHTML=`<div class="vw" id="vw"><canvas id="vc" width="${CW}" height="${CH}" style="${isW?'':'filter:'+filterOf(item)}"></canvas><div class="wglow" style="opacity:${(gl*.9).toFixed(2)};background:radial-gradient(60% 45% at 50% 62%,rgba(255,190,110,.55),transparent 70%)"></div>${isW?'':fxHTML(item)}${showC?clockHTML(isW?(item.pulse?{cpos:'top'}:null):item):''}${isW&&item.pulse?pulseOverlay():''}
  <div class="vtop"><button class="ib" data-a="close" aria-label="Close">${ic('x',18)}</button><div class="t"><b>${esc(name)}</b><small>${isW?esc(CR[item.cr].n+' · '+item.tag):'Your design'}</small></div><button class="ib" data-a="vhide" aria-label="Show or hide controls">${ic('sliders',18)}</button></div><div class="vpanel" id="vpanel"></div></div>`;
  L.classList.add('on');document.body.style.overflow='hidden';
- V.cv=$('#vc');V.c=V.cv.getContext('2d');vPanelRender();
+ V.cv=$('#vc');V.c=V.cv.getContext('2d');if(V.src.naturalWidth){const k=V.src.naturalWidth/CW;V.cv.width=Math.round(CW*k);V.cv.height=Math.round(CH*k);V.c.setTransform(k,0,0,k,0,0);V.c.imageSmoothingQuality='high'}vPanelRender();
  const w=$('#vw');w.addEventListener('pointerdown',vPtr);w.addEventListener('pointermove',vPtr);
  if(S.set.rm)vDraw(performance.now());else{const loop=ts=>{if(!V)return;vDraw(ts);V.raf=requestAnimationFrame(loop)};V.raf=requestAnimationFrame(loop)}}
 function vPanelRender(){if(!V||!$('#vpanel'))return;const it=V.item,fx=V.fx;let acts;
@@ -1604,7 +1609,7 @@ function vPtr(e){if(!V||e.target.closest('.vpanel,.vtop'))return;const rr=V.cv.g
  if(!V.fx.touch||S.set.rm)return;V.tx=-((e.clientX-rr.left)/rr.width-.5)*36;V.ty=-((e.clientY-rr.top)/rr.height-.5)*36;
  if(e.type==='pointerdown'||Math.hypot(x-V.lx,y-V.ly)>34){V.lx=x;V.ly=y;V.rip.push({x,y,t:performance.now()});for(let i=0;i<(e.type==='pointerdown'?10:3);i++){const a=Math.random()*6.28,v=1+Math.random()*3;V.spk.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1})}}}
 function vDraw(ts){if(!V)return;const c=V.c,fx=V.fx;V.px+=(V.tx-V.px)*.08;V.py+=(V.ty-V.py)*.08;
- const s=Math.max(CW/W,CH/H)*1.1,dw=W*s,dh=H*s;c.clearRect(0,0,CW,CH);c.drawImage(V.src,(CW-dw)/2+V.px,(CH-dh)/2+V.py,dw,dh);
+ const iw=V.src.naturalWidth||V.src.width,ih=V.src.naturalHeight||V.src.height,s=Math.max(CW/iw,CH/ih)*(V.src.naturalWidth?1.04:1.1),dw=iw*s,dh=ih*s,mx=(dw-CW)/2,my=(dh-CH)/2;c.clearRect(0,0,CW,CH);c.drawImage(V.src,-mx+Math.max(-mx,Math.min(mx,V.px)),-my+Math.max(-my,Math.min(my,V.py)),dw,dh);
  if(fx.motion){for(let i=0;i<6;i++){const sp=10+i*6,x=((i*190+ts/1000*sp)%(CW+400))-200,y=CH*(.55+i*.07)+Math.sin(ts/2600+i)*14,rx=150+i*20;c.save();c.translate(x,y);c.scale(rx/40,1);c.fillStyle=rad(c,0,0,40,[[0,'rgba(255,200,160,.15)'],[1,'rgba(255,200,160,0)']]);c.fillRect(-40,-40,80,80);c.restore()}}
  if(fx.time){const t=V.t==null?hoursNow():V.t,e=Math.sin((t-6)/12*Math.PI);
   if(e<0){const n=Math.min(1,-e*2.2);c.fillStyle=`rgba(5,9,38,${.12+.62*n})`;c.fillRect(0,0,CW,CH);for(const st of V.stars){c.fillStyle=`rgba(255,240,220,${st.a*n})`;c.beginPath();c.arc(st.x,st.y,st.s,0,7);c.fill()}}
@@ -1640,8 +1645,8 @@ document.addEventListener('change',e=>{const t=e.target,k=t.dataset.chg;
    there is no server, no email verification and no OAuth. [BACKEND] Replace AUTH below with a real provider
    (Google OAuth, email with verification, Solana wallet signature + server nonce). */
 const AKEY='wallora.auth.v1';
-const INTERESTS=[['Dark','moon'],['Minimal','layers'],['Abstract','wave'],['Nature','leaf'],['Futuristic','city'],['Art','palette'],['Cyberpunk','bolt'],['Living','play'],['Luxury','crown'],['Cinematic','image'],['Neon','sparkle'],['Superheroes','flame'],['Classic comics','pencil'],['Villains and antiheroes','half'],['Cosmic and multiverse','orbit'],['Gaming','hand'],['Blockchain and Web3','radio'],['Solana','pin']];
-const INT_TEST={Dark:w=>wcats(w).includes('Dark'),Minimal:w=>wcats(w).includes('Minimal'),Abstract:w=>wcats(w).includes('Abstract'),Nature:w=>wcats(w).includes('Nature'),Futuristic:w=>wcats(w).includes('Futuristic'),Art:w=>wcats(w).includes('Art'),Cyberpunk:w=>/Cyberpunk|Synthwave|Neon|Armour/.test(w.s||''),Living:w=>!!w.live||wcats(w).includes('Living'),Luxury:w=>wcats(w).includes('Luxury'),Cinematic:w=>wcats(w).includes('Cinematic'),Neon:w=>/Neon|Cyberpunk|Synthwave/.test(w.s||'')||(w.k||[]).includes('pink'),Superheroes:w=>!!w.hero,'Classic comics':w=>!!w.hero&&/Golden|Classic|Retro/.test(w.hero.era),'Villains and antiheroes':w=>!!w.hero&&w.hero.hc.some(h=>/Villain|Anti/.test(h)),'Cosmic and multiverse':w=>/Space/.test(w.s||'')||(w.hero&&w.hero.era==='Cosmic'),Gaming:w=>wcats(w).includes('Gaming'),'Blockchain and Web3':w=>!!w.pulse,Solana:w=>!!w.pulse};
+const INTERESTS=[['Dark','moon'],['Minimal','layers'],['Abstract','wave'],['Nature','leaf'],['Futuristic','city'],['Art','palette'],['Cyberpunk','bolt'],['Living','play'],['Luxury','crown'],['Cinematic','image'],['Neon','sparkle'],['Superheroes','flame'],['Cosmic and multiverse','orbit'],['Gaming','hand'],['Blockchain and Web3','radio'],['Solana','pin']];
+const INT_TEST={Dark:w=>wcats(w).includes('Dark'),Minimal:w=>wcats(w).includes('Minimal'),Abstract:w=>wcats(w).includes('Abstract'),Nature:w=>wcats(w).includes('Nature'),Futuristic:w=>wcats(w).includes('Futuristic'),Art:w=>wcats(w).includes('Art'),Cyberpunk:w=>/Cyberpunk|Synthwave|Neon|Armour/.test(w.s||''),Living:w=>!!w.live||wcats(w).includes('Living'),Luxury:w=>wcats(w).includes('Luxury'),Cinematic:w=>wcats(w).includes('Cinematic'),Neon:w=>/Neon|Cyberpunk|Synthwave/.test(w.s||'')||(w.k||[]).includes('pink'),Superheroes:w=>!!w.hero,'Cosmic and multiverse':w=>/Space/.test(w.s||'')||(w.hero&&w.hero.era==='Celestial'),Gaming:w=>wcats(w).includes('Gaming'),'Blockchain and Web3':w=>!!w.pulse,Solana:w=>!!w.pulse};
 const interestScore=w=>(S.interests||[]).reduce((n,i)=>n+((INT_TEST[i]&&INT_TEST[i](w))?1:0),0);
 let AUTH={accounts:[],session:null,fails:0,lock:0};
 function authLoad(){const g=store.get(AKEY);if(g.ok&&g.v){try{const j=JSON.parse(g.v);if(j&&j.v===1){AUTH.accounts=Array.isArray(j.accounts)?j.accounts.filter(a=>a&&a.email&&a.hash):[];AUTH.session=j.session&&typeof j.session==='object'?j.session:null}}catch(e){store.set(AKEY+'.corrupt',g.v)}}}
@@ -2185,7 +2190,7 @@ function gateHTML(){
  if(GV==='forgot'&&(SB.on||FB.on))return `<div class="gin"><button class="glink" data-a="gview" data-id="signin" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Forgot password','We will email you a reset link.')}
   <label class="lbl" for="fgE">Email</label><div class="txt"><input id="fgE" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div><p class="errm" id="gerr" role="alert" hidden></p><button class="btn p" data-a="gforgot" style="width:100%;margin-top:12px">Send reset link</button></div>`;
  if(GV==='onboard')return `<div class="gin">${gHead('What do you love?','Pick as many as you like. We use this to shape what you see first. You can change it any time.')}
-  <div class="seg" id="intg" style="gap:8px">${INTERESTS.map(([n,i])=>`<button class="chip ${(S.interests||[]).includes(n)?'on':''}" data-a="gint" data-id="${esc(n)}" aria-pressed="${(S.interests||[]).includes(n)}">${ic(i,15)}${esc(n)}</button>`).join('')}</div>
+  <div class="seg" id="intg" style="gap:8px">${INTERESTS.map(([n,i])=>`<button class="chip ${(S.interests||[]).includes(n)?'on':''}" data-a="gint" data-id="${esc(n)}" aria-pressed="${(S.interests||[]).includes(n)}">${ic(i,15)}${esc(catName(n))}</button>`).join('')}</div>
   <div class="gacts" style="margin-top:22px"><button class="btn p" data-a="gdone">Continue</button><button class="btn g" data-a="gskip">Skip for now</button></div></div>`;
  return ''}
 function gAlt(){const w=walletProvider();return `<div class="gor"><i></i><span>or</span><i></i></div>
@@ -2819,7 +2824,7 @@ function sheetCh(id){const c=chOf(id);if(!c)return;const key=centKey(id),mine=(S
  <span class="lbl">Enter one of your creations</span>${S.designs.length?S.designs.slice().reverse().map(d=>`<button class="li" data-a="chen" data-id="${id}" data-d="${d.id}"><span class="th wl">${wall(d)}</span><span class="tx"><b>${esc(d.name)}</b><small>${mine.includes(d.id)?'Entered · tap to withdraw':KIND_LABEL[kindOf(d)]}</small></span>${mine.includes(d.id)?`<span style="color:var(--amber)">${ic('check',20)}</span>`:''}</button>`).join(''):`<div class="empty"><b>No creations yet</b>Make something in Create first.<div style="margin-top:12px"><button class="btn p" data-a="go" data-t="create">Go to Create</button></div></div>`}
  <span class="lbl">Leaderboard (sample)</span>${board.map(e=>`<div class="li"><span class="th wl">${e.th}</span><span class="tx"><b>${esc(e.n)}</b><small>${esc(e.by)}</small></span><button class="chip ${S.votes[e.vid]?'on':''}" data-a="chvote" data-id="${id}" data-v="${e.vid}" style="min-height:34px;padding:6px 11px" aria-pressed="${!!S.votes[e.vid]}">${ic('heart',15)}${e.v}</button></div>`).join('')}
  <div class="acts"><button class="btn g" data-a="close" style="grid-column:1/-1">Close</button></div>`)}
-const SEEK=()=>{const nonH=WALLS.filter(w=>!w.hero&&!w.pulse),cr=Object.keys(CR);return[['gen','Seeker Genesis','A founding set of WALLORA wallpapers framed for tall phone screens.',nonH.slice(0,6)],['mid','Solana Midnight','Dark, deep and AMOLED-friendly.',WALLS.filter(w=>wcats(w).includes('Dark')||w.pulse).slice(0,8)],['her','WALLORA Original Heroes','Original heroes and villains made for WALLORA.',HERO().slice(0,8)],['cyb','Cyberpunk Seeker','Neon, rain and glowing cities.',WALLS.filter(w=>/neon|skyline|city/i.test(w.id+(w.s||''))||wcats(w).includes('Futuristic')).slice(0,8)],['wk','Weekly Creator Exclusives','One creator\'s picks each week, rotating.',(()=>{const c=cr[wkNo()%cr.length];return WALLS.filter(w=>w.cr===c).slice(0,8)})()]]};
+const SEEK=()=>{const nonH=WALLS.filter(w=>!w.hero&&!w.pulse),cr=Object.keys(CR);return[['gen','Seeker Genesis','A founding set of WALLORA wallpapers framed for tall phone screens.',nonH.slice(0,6)],['mid','Solana Midnight','Dark, deep and AMOLED-friendly.',WALLS.filter(w=>wcats(w).includes('Dark')||w.pulse).slice(0,8)],['her','WALLORA Original Heroes','Fantasy and myth-inspired characters.',HERO().slice(0,8)],['cyb','Cyberpunk Seeker','Neon, rain and glowing cities.',WALLS.filter(w=>/neon|skyline|city/i.test(w.id+(w.s||''))||wcats(w).includes('Futuristic')).slice(0,8)],['wk','Weekly Creator Exclusives','One creator\'s picks each week, rotating.',(()=>{const c=cr[wkNo()%cr.length];return WALLS.filter(w=>w.cr===c).slice(0,8)})()]]};
 function sheetSeek(id){const c=SEEK().find(x=>x[0]===id);if(!c)return;sheet(`<h3>${esc(c[1])}</h3><p class="sub">${esc(c[2])}</p>${c[3].map(row).join('')||'<p class="note">Nothing here yet.</p>'}<div class="msg"><b>Open to everyone</b><br><span style="color:var(--mute);font-size:13px">No wallet is needed to see or save these. Collections that need a verified digital collectible are planned only after real ownership verification exists (V1.4). WALLORA is not affiliated with or endorsed by Solana Mobile.</span></div><div class="acts"><button class="btn g" data-a="close" style="grid-column:1/-1">Close</button></div>`)}
 function xUniverse(){
  setTimeout(()=>loadCommunityShowcase(),0);
