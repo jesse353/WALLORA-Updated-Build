@@ -27,13 +27,14 @@ Use a strong store password and key password. Keep an offline backup. Then conve
 - macOS/Linux: `base64 -w 0 wallora-release.jks`
 - PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("wallora-release.jks"))`
 
-Add these GitHub Actions repository secrets (Settings → Secrets and variables → Actions):
+For the first build, add these two GitHub Actions repository secrets (Settings → Secrets and variables → Actions):
 
-- `WALLORA_ANDROID_KEYSTORE_BASE64`: Base64 contents of the permanent JKS file.
-- `SOLANA_MOBILE_KEYSTORE_PASSWORD`: keystore password.
-- `SOLANA_MOBILE_KEY_PASSWORD`: key password (may be the same).
+- `SOLANA_MOBILE_KEYSTORE_PASSWORD`: choose a strong, unique keystore password.
+- `SOLANA_MOBILE_KEY_PASSWORD`: choose a strong, unique key password (it may be the same).
 
-Do not paste the keystore, Base64 value, or passwords into chat or commit them to the repository.
+If `WALLORA_ANDROID_KEYSTORE_BASE64` is not present, the workflow creates the permanent JKS keystore, signs the APK, and uploads a separate `wallora-release-keystore-backup` artifact. Download that backup immediately and keep at least two secure copies. It is the permanent signing identity for every future WALLORA Android update. Then, when possible, encode that same file as Base64 and add it as `WALLORA_ANDROID_KEYSTORE_BASE64` so later builds can restore it directly.
+
+Do not paste the keystore, Base64 value, or passwords into chat or commit them to the repository. Never lose the keystore: a different key cannot update the published app.
 
 ## Build
 
