@@ -147,6 +147,22 @@ module.exports = async function handler(req, res) {
       workRows.sort((a,b)=>b.likes-a.likes);
       return json(res,200,{success:true,creators:creatorRows.slice(0,24),popular:workRows.slice(0,8),gallery:workRows.slice(0,36)});
     }
+    if (action==="checkPublicMedia") {
+      const assetPath=clean(body.assetPath,500);
+      const profileMatch=assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
+      const workMatch=assetPath.match(/^publishedWallpapers\/([A-Za-z0-9_-]{6,128})\/([A-Za-z0-9_-]{8,80})\/original\.(jpg|png|webp)$/);
+      if (profileMatch) {
+        const snap=await db.collection("publicProfiles").doc(profileMatch[1]).get();
+        const field=profileMatch[2]==="avatar"?"avatarPath":"bannerPath";
+        return json(res,200,{success:true,public:!!(snap.exists && snap.data()[field]===assetPath)});
+      }
+      if (workMatch) {
+        const snap=await db.collection("publishedWallpapers").doc(workMatch[2]).get();
+        const value=snap.exists?snap.data():{};
+        return json(res,200,{success:true,public:!!(snap.exists && value.ownerUid===workMatch[1] && value.assetPath===assetPath && value.storageProvider==="r2" && value.visibility==="public")});
+      }
+      return json(res,200,{success:true,public:false});
+    }
     const user=await identity(req,auth), uid=user.uid;
     const profileRef=db.collection("publicProfiles").doc(uid);
     const profileSnap=await profileRef.get();
@@ -169,22 +185,6 @@ module.exports = async function handler(req, res) {
         return json(res,400,{error:"Unsupported media type."});
       }
       return json(res,200,{success:true,uid,assetPath,assetUrl:mediaPublicUrl(assetPath)});
-    }
-    if (action==="checkPublicMedia") {
-      const assetPath=clean(body.assetPath,500);
-      const profileMatch=assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
-      const workMatch=assetPath.match(/^publishedWallpapers\/([A-Za-z0-9_-]{6,128})\/([A-Za-z0-9_-]{8,80})\/original\.(jpg|png|webp)$/);
-      if (profileMatch) {
-        const snap=await db.collection("publicProfiles").doc(profileMatch[1]).get();
-        const field=profileMatch[2]==="avatar"?"avatarPath":"bannerPath";
-        return json(res,200,{success:true,public:!!(snap.exists && snap.data()[field]===assetPath)});
-      }
-      if (workMatch) {
-        const snap=await db.collection("publishedWallpapers").doc(workMatch[2]).get();
-        const value=snap.exists?snap.data():{};
-        return json(res,200,{success:true,public:!!(snap.exists && value.ownerUid===workMatch[1] && value.assetPath===assetPath && value.storageProvider==="r2" && value.visibility==="public")});
-      }
-      return json(res,200,{success:true,public:false});
     }
     if (action==="setCreatorMode") {
       if (typeof body.enabled !== "boolean") return json(res,400,{error:"Choose whether Creator Mode should be enabled."});
