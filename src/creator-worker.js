@@ -93,6 +93,51 @@ async function list(env, parent, collectionId, limit = 100, where = null) {
 
 async function handleKnown(request, env, body) {
   const action = clean(body.action, 40);
+  if (action === "community") {
+    const [allWorks, profileRows] = await Promise.all([
+      list(env, "", "publishedWallpapers", 300),
+      list(env, "", "publicProfiles", 300)
+    ]);
+    const profiles = new Map(profileRows.map(row => [row.id, { uid: row.id, ...row.data }]));
+    const works = allWorks.map(row => ({ id: row.id, ...row.data }))
+      .filter(work => work.ownerUid && work.assetUrl && work.title && work.visibility === "public")
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+      .slice(0, 36);
+    const ownerIds = [...new Set(works.map(work => work.ownerUid))];
+    await Promise.all(ownerIds.map(async id => {
+      if (!profiles.has(id)) {
+        const profile = await getDocument(env, "publicProfiles", id);
+        if (profile.exists) profiles.set(id, { uid: id, ...profile.data });
+      }
+    }));
+    const creatorRows = await Promise.all(profileRows
+      .filter(row => row.data.creatorEnabled)
+      .map(async row => {
+        const followers = await list(env, "publicProfiles/" + row.id, "followers", 1000);
+        const p = row.data || {};
+        return {
+          uid: row.id, displayName: clean(p.displayName, 60), username: clean(p.username, 24),
+          bio: clean(p.bio, 160), avatarUrl: clean(p.avatarUrl, 2048), followers: followers.length
+        };
+      }));
+    const workRows = await Promise.all(works.map(async work => {
+      const p = profiles.get(work.ownerUid) || {};
+      const likes = await list(env, "publishedWallpapers/" + work.id, "likes", 1000);
+      return {
+        id: work.id, title: clean(work.title, 80), description: clean(work.description, 240),
+        assetUrl: work.assetUrl, ownerUid: work.ownerUid,
+        ownerName: clean(p.displayName, 60) || "WALLORA member",
+        ownerUsername: clean(p.username, 24), ownerAvatarUrl: clean(p.avatarUrl, 2048),
+        likes: likes.length, featured: !!work.featured, createdAt: work.createdAt || null
+      };
+    }));
+    creatorRows.sort((a, b) => b.followers - a.followers);
+    workRows.sort((a, b) => b.likes - a.likes);
+    return reply(200, {
+      success: true, creators: creatorRows.slice(0, 24),
+      popular: workRows.slice(0, 8), gallery: workRows.slice(0, 36)
+    });
+  }
   if (action === "checkPublicMedia") {
     const assetPath = clean(body.assetPath, 500);
     const profileMatch = assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
