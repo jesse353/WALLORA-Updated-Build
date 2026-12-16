@@ -16,11 +16,16 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.webkit.WebViewClient.*
 import android.widget.Toast
 import java.net.URI
 
-class MainActivity : Activity() {\n    companion object {\n        @Volatile private var active: MainActivity? = null\n        fun deliverFcmToken(token: String) {\n            active?.runOnUiThread {\n                val activity = active ?: return@runOnUiThread\n                if (::activity.webView.isInitialized) {\n                    val safe = org.json.JSONObject.quote(token)\n                    activity.webView.evaluateJavascript("window.WalloraPush && window.WalloraPush.registerNativeToken($safe).catch(function(e){console.warn(e)})", null)\n                }\n            }\n        }\n    }
+class MainActivity : Activity() {
+    companion object {
+        @Volatile private var active: MainActivity? = null
+        fun deliverFcmToken(token: String) {
+            active?.runOnUiThread { active?.pushTokenToWeb(token) }
+        }
+    }
     private lateinit var webView: WebView
     private val allowedHost: String by lazy { URI(BuildConfig.WALLORA_URL).host ?: "" }
 
@@ -32,7 +37,8 @@ class MainActivity : Activity() {\n    companion object {\n        @Volatile pri
             return
         }
 
-        active = this\n        webView = WebView(this)
+        active = this
+        webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
         webView.settings.allowFileAccess = false
@@ -52,11 +58,28 @@ class MainActivity : Activity() {\n    companion object {\n        @Volatile pri
                 return uri.scheme != "https" || uri.host != allowedHost
             }
         }
-        createNotificationChannel()\n        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {\n            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 701)\n        }\n        setContentView(webView)
+        createNotificationChannel()
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 701)
+        }
+        setContentView(webView)
         webView.loadUrl(BuildConfig.WALLORA_URL)
     }
 
-    private fun createNotificationChannel() {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n            val channel = NotificationChannel("wallora_updates", "WALLORA updates", NotificationManager.IMPORTANCE_DEFAULT)\n            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)\n        }\n    }\n\n    inner class WallpaperBridge {
+    private fun pushTokenToWeb(token: String) {
+        if (!::webView.isInitialized) return
+        val safe = org.json.JSONObject.quote(token)
+        webView.evaluateJavascript("window.WalloraPush && window.WalloraPush.registerNativeToken($safe).catch(function(e){console.warn(e)})", null)
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel("wallora_updates", "WALLORA updates", NotificationManager.IMPORTANCE_DEFAULT)
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    inner class WallpaperBridge {
         @JavascriptInterface
         fun setWallpaper(base64: String, mimeType: String, fileName: String): String {
             return try {
@@ -86,7 +109,8 @@ class MainActivity : Activity() {\n    companion object {\n        @Volatile pri
     }
 
     override fun onDestroy() {
-        if (active === this) active = null\n        if (::webView.isInitialized) webView.destroy()
+        if (active === this) active = null
+        if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
 }
