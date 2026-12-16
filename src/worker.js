@@ -1,5 +1,6 @@
 import { handlePokemonMarket } from "./pokemon-market.js";
 import { handleCreator } from "./creator-worker.js";
+import { handleWalletAuth } from "./wallet-auth-worker.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -96,6 +97,10 @@ export default {
     // Safe readiness check: confirms the private R2 bucket binding exists.
     if (url.pathname === "/api/pokemon-market") {
       return handlePokemonMarket(request, env);
+    }
+
+    if (url.pathname === "/api/wallet-auth") {
+      return handleWalletAuth(request, env);
     }
 
     if (url.pathname === "/media/_health") {
