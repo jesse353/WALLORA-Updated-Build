@@ -106,11 +106,13 @@ function encodeFields(fields) {
 }
 
 function documentPath(collection, id) {
-  if (!/^[A-Za-z0-9_-]{1,150}$/.test(String(collection)) || !String(id)) {
+  const collectionParts = String(collection).split("/");
+  if (!collectionParts.length || collectionParts.some(part => !/^[A-Za-z0-9_-]{1,150}$/.test(part)) ||
+      !/^[A-Za-z0-9_-]{1,150}$/.test(String(id))) {
     throw new Error("Invalid Firestore document path.");
   }
   return "projects/" + PROJECT_ID + "/databases/(default)/documents/" +
-    encodeURIComponent(collection) + "/" + encodeURIComponent(String(id));
+    collectionParts.map(encodeURIComponent).join("/") + "/" + encodeURIComponent(String(id));
 }
 
 async function firestoreRequest(env, path, options = {}) {
