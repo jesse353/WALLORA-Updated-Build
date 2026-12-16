@@ -16,18 +16,7 @@ The web app already registers Solana Mobile Wallet Adapter through `@solana-mobi
 
 The release keystore is permanent. Every future APK update must use the exact same keystore and alias. Never commit the keystore or its passwords to Git.
 
-Create a new keystore once on a trusted computer, outside the repository:
-
-```bash
-keytool -genkeypair -v -keystore wallora-release.jks -alias android -keyalg RSA -keysize 2048 -validity 10000
-```
-
-Use a strong store password and key password. Keep an offline backup. Then convert the keystore to a single-line Base64 value:
-
-- macOS/Linux: `base64 -w 0 wallora-release.jks`
-- PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("wallora-release.jks"))`
-
-For the first build, add these two GitHub Actions repository secrets (Settings → Secrets and variables → Actions):
+The first-build workflow can generate the JKS keystore inside the isolated GitHub Actions runner, so a computer with Android Studio is not required. For the first build, add these two GitHub Actions repository secrets (Settings → Secrets and variables → Actions):
 
 - `SOLANA_MOBILE_KEYSTORE_PASSWORD`: choose a strong, unique keystore password.
 - `SOLANA_MOBILE_KEY_PASSWORD`: choose a strong, unique key password (it may be the same).
@@ -38,7 +27,7 @@ Do not paste the keystore, Base64 value, or passwords into chat or commit them t
 
 ## Build
 
-After adding all three secrets, open Actions → **WALLORA Seeker release APK** → Run workflow. The workflow uses Solana Mobile's official `webshell init` and `webshell build` commands, verifies the APK signature, and uploads `wallora-seeker-release-apk`.
+After adding the two password secrets, open Actions → **WALLORA Seeker release APK** → Run workflow. The workflow uses Solana Mobile's official `webshell init` and `webshell build` commands, verifies the APK signature, and uploads `wallora-seeker-release-apk`.
 
 ## Before submitting
 
