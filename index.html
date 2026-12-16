@@ -761,7 +761,38 @@ const SCENE_ASSETS=Object.freeze({
   lonepine:'assets/scenes/IMG_2177.jpeg',
   dunes:'assets/scenes/IMG_2178.jpeg',
   waterfall:'assets/scenes/IMG_2179.jpeg',
-  surf:'assets/scenes/IMG_2180.jpeg'
+  surf:'assets/scenes/IMG_2180.jpeg',
+  peaks:'assets/scenes/nature-peaks.jpg',
+  autumn:'assets/scenes/nature-autumn.jpg',
+  islands:'assets/scenes/nature-islands.jpg',
+  aurora:'assets/scenes/nature-aurora.jpg',
+  storm:'assets/scenes/nature-storm.jpg',
+  lotus:'assets/scenes/nature-lotus.jpg',
+  flow:'assets/scenes/nature-flow.jpg',
+  h_vanta:'assets/scenes/hero-vanta.jpg',
+  h_meridian:'assets/scenes/hero-meridian.jpg',
+  h_quill:'assets/scenes/hero-quill.jpg',
+  h_ember:'assets/scenes/hero-ember.jpg',
+  h_storm:'assets/scenes/hero-storm.jpg',
+  h_pip:'assets/scenes/hero-pip.jpg',
+  h_regent:'assets/scenes/hero-regent.jpg',
+  h_hollow:'assets/scenes/hero-hollow.jpg',
+  h_kestrel:'assets/scenes/hero-kestrel.jpg',
+  h_solstice:'assets/scenes/hero-solstice.jpg',
+  h_prism:'assets/scenes/hero-prism.jpg',
+  h_lantern:'assets/scenes/hero-lantern.jpg',
+  h_fates:'assets/scenes/hero-fates.jpg',
+  h_long:'assets/scenes/hero-long.jpg',
+  h_dawn:'assets/scenes/hero-dawn.jpg',
+  p_sig:'assets/scenes/pulse-signature.jpg',
+  p_mid:'assets/scenes/pulse-midnight.jpg',
+  p_neon:'assets/scenes/pulse-neon.jpg',
+  p_orange:'assets/scenes/pulse-orange.jpg',
+  p_min:'assets/scenes/pulse-minimal.jpg',
+  luxe:'assets/scenes/luxe-travertine-spa.jpg',
+  arena:'assets/scenes/arena-stadium.jpg',
+  brush:'assets/scenes/brush-earth-strokes.jpg',
+  noir:'assets/scenes/noir-lamplit-street.jpg'
 });
 const SCENE_IMAGE_CACHE=Object.create(null);
 /* build every scene (async in chunks so the splash can paint), then inject CSS classes */
@@ -812,23 +843,23 @@ const LOGO=`<svg width="30" height="30" viewBox="0 0 32 32" style="fill:none;str
 
 const CR={astra:{id:'astra',n:'AstraVisuals',f:42600,sc:'peaks',bio:'High-altitude light and long exposures.'},neo:{id:'neo',n:'NeoScapes',f:28900,sc:'cosmos',bio:'Cities, space and everything lit from within.'},kuro:{id:'kuro',n:'KuroArt',f:18400,sc:'sakura',bio:'Quiet scenes, night colour, soft edges.'}};
 const WALLS=[
-{id:'peaks',n:'Alpine Glow',cat:'Nature',tag:'Nature',sc:'peaks',cr:'astra',sv:9120,age:3,am:0,st:'The last stripe of sun on a high ridge, painted from the cold side of the valley.'},
+{id:'peaks',n:'Alpine Glow',cat:'Nature',tag:'Nature',sc:'peaks',cr:'astra',sv:9120,age:3,am:0,st:'Late light on a snowbound massif, with mist filling the valley below.'},
 {id:'neon',n:'Neon Metropolis',cat:'Futuristic',tag:'Futuristic',sc:'neon',cr:'neo',sv:8420,age:5,am:0,st:'A city imagined at the exact minute the sign lights win over the sky.'},
-{id:'autumn',n:'Autumn Serenity',cat:'Nature',tag:'Nature',sc:'autumn',cr:'kuro',sv:7300,age:9,am:0,st:'A temple across still water, lit from inside as the leaves go red.'},
+{id:'autumn',n:'Autumn Serenity',cat:'Nature',tag:'Nature',sc:'autumn',cr:'kuro',sv:7300,age:9,am:0,st:'A leaf-covered path through an autumn wood, lit by low hazy sun.'},
 {id:'nebula',n:'Stellar Nebula',cat:'Abstract',tag:'Abstract',sc:'nebula',cr:'neo',sv:8010,age:7,am:1,st:'Gas clouds layered like oil on water. Dark enough for AMOLED screens.'},
 {id:'surf',n:'Golden Surf',cat:'Nature',tag:'Nature',sc:'surf',cr:'astra',sv:6900,age:12,am:0,st:'One wave held at the moment it curls, with the sun behind it.'},
-{id:'islands',n:'Sky Islands',cat:'Futuristic',tag:'Futuristic',sc:'islands',cr:'neo',sv:6400,age:4,am:0,st:'Floating land above a cloud sea, a place made up to be gently out of reach.'},
+{id:'islands',n:'Sky Islands',cat:'Futuristic',tag:'Futuristic',sc:'islands',cr:'neo',sv:6400,age:4,am:0,st:'Limestone islands, small beaches and clear turquoise water in evening light.'},
 {id:'sakura',n:'Sakura Moon',cat:'Nature',tag:'Nature',sc:'sakura',cr:'kuro',sv:7900,age:2,am:1,st:'Blossom branches framing a full moon over a calm lake.'},
 {id:'coast',n:'Emerald Coast',cat:'Nature',tag:'Aerial',sc:'coast',cr:'astra',sv:5800,age:15,am:0,st:'A shoreline seen from straight above, where surf draws the edge of the land.'},
 {id:'skyline',n:'Sunset Skyline',cat:'Futuristic',tag:'Futuristic',sc:'skyline',cr:'neo',sv:7100,age:6,am:0,st:'Someone sitting on a cliff, looking at a city that sits in the clouds.'},
 {id:'evolve',n:'Evolving Peaks',cat:'Nature',tag:'Time Sync',sc:'peaksB',cr:'astra',sv:6200,age:1,am:0,live:'time',st:'The same mountain through a full day: sunrise, bright noon, dusk, and stars.'},
-{id:'storm',n:'Storm Shift',cat:'Nature',tag:'Weather',sc:'storm',cr:'neo',sv:5100,age:8,am:1,live:'weather',st:'A valley that changes with the sky: clear, cloudy, rain, then lightning.'},
+{id:'storm',n:'Storm Shift',cat:'Nature',tag:'Weather',sc:'storm',cr:'neo',sv:5100,age:8,am:1,live:'weather',st:'A storm cell over red canyon country: clear, cloudy, rain, then lightning.'},
 {id:'aurora',n:'Aurora Flow',cat:'Nature',tag:'Motion',sc:'aurora',cr:'kuro',sv:6800,age:10,am:1,live:'motion',st:'Green and violet ribbons over a frozen lake, slowly drifting.'},
-{id:'lotus',n:'Touch Bloom',cat:'Abstract',tag:'Interactive',sc:'lotus',cr:'kuro',sv:7600,age:2,am:1,live:'touch',st:'A lotus on dark water. Touch the screen and the ripples answer.'},
+{id:'lotus',n:'Touch Bloom',cat:'Abstract',tag:'Interactive',sc:'lotus',cr:'kuro',sv:7600,age:2,am:1,live:'touch',st:'Lotus blooms and wet lily pads on a misty morning pond.'},
 {id:'falls',n:'Misty Falls',cat:'Nature',tag:'Nature',sc:'waterfall',cr:'astra',sv:4800,age:20,am:0,st:'A long fall into green shade, with the mist doing most of the work.'},
 {id:'pine',n:'Lone Pine',cat:'Nature',tag:'Nature',sc:'lonepine',cr:'astra',sv:4300,age:18,am:0,st:'One tree on one cliff, with the whole evening behind it.'},
 {id:'dunes',n:'Soft Dunes',cat:'Abstract',tag:'Minimal',sc:'dunes',cr:'kuro',sv:3900,age:25,am:0,st:'Warm sand shapes with nothing else in the frame. Good under a clock.'},
-{id:'flow',n:'Ember Flow',cat:'Abstract',tag:'Abstract',sc:'flow',cr:'neo',sv:4600,age:11,am:0,st:'Glowing ribbons of amber and magenta that never settle on one shape.'},
+{id:'flow',n:'River Flow',cat:'Nature',tag:'Aerial',sc:'flow',cr:'neo',sv:4600,age:11,am:0,st:'A braided river winding across dark sand into open water, seen from above.'},
 {id:'cosmos',n:'Distant Worlds',cat:'Abstract',tag:'Space',sc:'cosmos',cr:'neo',sv:5300,age:14,am:1,st:'A gas giant, a small moon and a lot of dark.'},
 {id:'celest',n:'Celestial Horizons',cat:'Futuristic',tag:'Space',sc:'celestial',cr:'neo',sv:5600,age:1,am:0,st:'A peak under a planet too close to be real.'}];
 const byId=id=>WALLS.find(w=>w.id===id);
@@ -848,8 +879,7 @@ const TONES=[{id:'amber',f:'',g:'linear-gradient(135deg,#f0a04d,#a64a2a)'},{id:'
 const LIVE=[{k:'time',n:'Time Sync',i:'sun'},{k:'weather',n:'Weather',i:'cloud'},{k:'touch',n:'Interactive',i:'hand'},{k:'motion',n:'Motion',i:'wind'}];
 const catIc={Nature:'mountain',Futuristic:'city',Abstract:'sparkle'};
 /* ---------- V1.2 content: categories, metadata, heroes, pulse, collections, creators ----------
-   Everything below is prototype content painted in code by WALLORA. Nothing is a real third-party artwork,
-   character or person. [BACKEND] When a catalogue service exists, WALLS/CR/FEAT/HCOLS are the shapes it should return. */
+   Prototype catalogue. Scenes listed in SCENE_ASSETS use supplied artwork; code-painted versions are the fallback. [BACKEND] When a catalogue service exists, WALLS/CR/FEAT/HCOLS are the shapes it should return. */
 const CATS=['Abstract','Nature','Minimal','Dark','Futuristic','Art','Living','Cinematic','Luxury','Gaming','Superheroes','Blockchain'];
 const CAT_LABEL={Blockchain:'Web3'};const catName=c=>CAT_LABEL[c]||c;
 const MOODS2=['Calm','Epic','Dreamy','Vibrant','Mysterious','Powerful','Nostalgic','Dark'];
@@ -869,42 +899,42 @@ Object.assign(CR.astra,{st:['Landscape','Golden hour','Aerial']});Object.assign(
 const META={
  peaks:{c:['Nature','Cinematic'],m:'Epic',s:'Landscape',k:['orange','blue'],ft:1},neon:{c:['Futuristic','Gaming','Dark'],m:'Vibrant',s:'Cyberpunk',k:['pink','purple']},
  autumn:{c:['Nature','Art'],m:'Calm',s:'Serene scene',k:['red','orange']},nebula:{c:['Abstract','Dark'],m:'Mysterious',s:'Space',k:['purple','pink'],ft:1},
- surf:{c:['Nature','Cinematic'],m:'Epic',s:'Seascape',k:['gold','teal']},islands:{c:['Futuristic','Art'],m:'Dreamy',s:'Fantasy',k:['gold','blue']},
+ surf:{c:['Nature','Cinematic'],m:'Epic',s:'Seascape',k:['gold','teal']},islands:{c:['Futuristic','Art','Nature'],m:'Dreamy',s:'Fantasy',k:['gold','blue']},
  sakura:{c:['Nature','Art'],m:'Dreamy',s:'Illustrative',k:['pink','purple'],ft:1},coast:{c:['Nature'],m:'Calm',s:'Aerial',k:['teal','green']},
  skyline:{c:['Futuristic','Cinematic'],m:'Nostalgic',s:'Cityscape',k:['orange','purple']},evolve:{c:['Living','Nature'],m:'Epic',s:'Time sync',k:['orange','blue']},
- storm:{c:['Living','Dark','Cinematic'],m:'Mysterious',s:'Weather',k:['blue','mono']},aurora:{c:['Living','Nature','Dark'],m:'Calm',s:'Motion',k:['green','teal']},
- lotus:{c:['Living','Art','Abstract'],m:'Dreamy',s:'Interactive',k:['purple','pink']},falls:{c:['Nature'],m:'Calm',s:'Landscape',k:['green','teal']},
+ storm:{c:['Living','Dark','Cinematic','Nature'],m:'Mysterious',s:'Weather',k:['blue','mono']},aurora:{c:['Living','Nature','Dark'],m:'Calm',s:'Motion',k:['green','teal']},
+ lotus:{c:['Living','Art','Abstract','Nature'],m:'Dreamy',s:'Interactive',k:['purple','pink']},falls:{c:['Nature'],m:'Calm',s:'Landscape',k:['green','teal']},
  pine:{c:['Nature','Minimal'],m:'Nostalgic',s:'Silhouette',k:['orange','gold']},dunes:{c:['Minimal','Abstract'],m:'Calm',s:'Minimal',k:['orange','gold']},
- flow:{c:['Abstract','Art','Luxury'],m:'Vibrant',s:'Fluid',k:['orange','pink']},cosmos:{c:['Abstract','Dark','Futuristic'],m:'Mysterious',s:'Space',k:['purple','blue']},
+ flow:{c:['Abstract','Art','Luxury','Nature'],m:'Vibrant',s:'Fluid',k:['orange','pink']},cosmos:{c:['Abstract','Dark','Futuristic'],m:'Mysterious',s:'Space',k:['purple','blue']},
  celest:{c:['Futuristic','Cinematic'],m:'Epic',s:'Space',k:['orange','purple'],ft:1}};
 WALLS.forEach(w=>Object.assign(w,META[w.id]||{c:[w.cat],m:'Calm',s:w.tag,k:['orange']}));
 /* new library items: extra categories, heroes (original characters), Pulse concepts */
 const hw=(id,n,cr,sv,age,hc,ch,un,era,m,s,k,st,extra={})=>({id,n,cat:'Superheroes',tag:'Hero',sc:id,cr,sv,age,am:1,st,c:['Superheroes','Cinematic',...(extra.c||[])],m,s,k,hero:{hc,ch,un,era},orig:1});
 WALLS.push(
- {id:'luxe',n:'Black Marble',cat:'Luxury',tag:'Luxury',sc:'luxe',cr:'kuro',sv:5200,age:6,am:1,st:'Gold veins running through black stone. Quiet, heavy and expensive-looking.',c:['Luxury','Minimal','Dark'],m:'Powerful',s:'Marble',k:['gold','mono']},
- {id:'arena',n:'Grid Runner',cat:'Gaming',tag:'Gaming',sc:'arena',cr:'neo',sv:6100,age:3,am:1,st:'A neon sun over an endless grid. Made for people who like their menus dark.',c:['Gaming','Futuristic','Dark'],m:'Vibrant',s:'Synthwave',k:['pink','blue']},
- {id:'brush',n:'Midnight Brush',cat:'Art',tag:'Art',sc:'brush',cr:'kuro',sv:3600,age:13,am:0,st:'Wide strokes of blue and gold, as if the night were painted by hand.',c:['Art','Abstract'],m:'Dreamy',s:'Painterly',k:['blue','gold']},
- {id:'noir',n:'Concrete Noir',cat:'Dark',tag:'Dark',sc:'noir',cr:'vex',sv:4100,age:8,am:1,st:'Concrete shafts and slivers of warm light. Dark architecture with room for a clock.',c:['Dark','Minimal','Cinematic'],m:'Mysterious',s:'Architecture',k:['mono','orange']},
- hw('h_vanta','Vanta After Midnight','vex',9800,2,['Dark Heroes'],'Vanta','Gloamfall','Dark & Gritty','Mysterious','Noir rooftop',['mono','blue'],'A watcher on a wet rooftop. The city keeps its lights on so someone can keep an eye on it.',{c:['Dark']}),
- hw('h_meridian','Captain Meridian','lumen',8300,4,['Classic Superheroes','Legendary Moments'],'Captain Meridian','Meridian League','Golden Age','Nostalgic','Golden Age comic',['teal','gold'],'A golden-age style hero with a hand-inked look, halftone sky and a cape that never stops moving.'),
- hw('h_quill','Crimson Quill','lumen',7100,9,['Comic Book Heroes'],'Crimson Quill','Quillverse','Classic Comic','Powerful','Print comic',['red','pink'],'Issue one of a story that does not exist yet. Heavy halftone, hot colours and one fist in the air.'),
- hw('h_ember','Ember Warden','rook',8900,3,['Modern Superheroes'],'Ember Warden','Cinder Coast','Modern Comic','Epic','Energy and fire',['orange','gold'],'A hero in flight through a sky made of sparks. Dark enough to keep icons readable.'),
- hw('h_storm','Stormcaller Ione','rook',9300,1,['Cinematic Heroes'],'Stormcaller Ione','Skyreach','Cinematic','Powerful','Storm rooftop',['blue','mono'],'Lightning on both sides, rain from above and one raised hand that is not asking the weather for permission.'),
- hw('h_pip','Pip and the Rocket Sky','lumen',5400,7,['Animated Heroes'],'Pip','Brightside','Retro','Vibrant','Flat animated',['blue','gold'],'A friendlier kind of hero: bright sky, flat colour and a rocket pack that is mostly flame.'),
- hw('h_regent','Regent Null','vex',7600,5,['Supervillains','Dark Heroes'],'Regent Null','Gloamfall','Dark & Gritty','Dark','Villain portrait',['red','mono'],'A towering figure under a red sky. Do not look directly at the eyes.'),
- hw('h_hollow','The Hollow Saint','vex',6800,6,['Antiheroes'],'The Hollow Saint','Gloamfall','Dark & Gritty','Mysterious','Crimson noir',['red','orange'],'Right for the wrong reasons, standing over a city that has not decided whether to be grateful.'),
- hw('h_kestrel','Kestrel-9','neo',8100,2,['Futuristic Heroes'],'Kestrel-9','Circuit District','Futuristic','Powerful','Armour and HUD',['teal','mono'],'A suit with a glowing core, HUD rings and a city that is mostly neon.',{c:['Futuristic']}),
- hw('h_solstice','Solstice','rook',9700,1,['Cosmic Heroes'],'Solstice','Starlit Reach','Cosmic','Epic','Star-bodied',['gold','purple'],'A being of light crossing a nebula, orbiting rings in her wake.',{c:['Abstract']}),
- hw('h_prism','Prism Walker','rook',7400,4,['Multiverse'],'Prism Walker','The Shardlands','Cosmic','Mysterious','Fractured worlds',['purple','teal','orange'],'One silhouette standing in five different worlds at once.',{c:['Abstract']}),
- hw('h_lantern','Last Lantern','vex',8800,3,['Apocalyptic Worlds','Legendary Moments'],'The Lamplighter','Ashfall','Apocalyptic','Nostalgic','Ruined skyline',['orange','red'],'A single light in a leaning city. It is the only thing still on.'),
- hw('h_fates','Twin Fates','rook',7900,5,['Hero Battles'],'Ember and Frost','Skyreach','Cinematic','Powerful','Face-off',['orange','blue'],'Two powers, one street, and the exact second before anyone moves.'),
- hw('h_long','The Long Night Falls','rook',8500,2,['Legendary Moments'],'The Sentinel','Skyreach','Cinematic','Epic','Legend frame',['orange','gold'],'The last frame of a story everyone will tell differently. One figure, one peak, one sun.'),
- hw('h_dawn','Dawn Sentinel','lumen',5900,12,['Classic Superheroes'],'Dawn Sentinel','Meridian League','Retro','Nostalgic','Retro poster',['orange','gold'],'A retro poster look: warm paper tones and a hero from an era of simpler plots.'),
- {id:'p_sig',n:'Pulse Signature',cat:'Blockchain',tag:'Pulse concept',sc:'p_sig',cr:'pulselab',sv:4800,age:2,am:1,pulse:1,orig:1,st:'Concept art for the calendar line. A violet and green network, with the lower half kept calm for a calendar.',c:['Blockchain','Futuristic','Dark'],m:'Mysterious',s:'Network',k:['purple','green']},
- {id:'p_mid',n:'Midnight Pulse',cat:'Blockchain',tag:'Pulse concept',sc:'p_mid',cr:'pulselab',sv:3900,age:3,am:1,pulse:1,orig:1,st:'A cool blue network on near-black. Quiet enough to live under a month grid.',c:['Blockchain','Dark'],m:'Calm',s:'Network',k:['blue']},
- {id:'p_neon',n:'Neon Ledger',cat:'Blockchain',tag:'Pulse concept',sc:'p_neon',cr:'pulselab',sv:4300,age:4,am:1,pulse:1,orig:1,st:'Green and magenta nodes on pure black. The loudest of the Pulse concepts.',c:['Blockchain','Gaming','Dark'],m:'Vibrant',s:'Neon',k:['green','pink']},
- {id:'p_orange',n:'Ember Network',cat:'Blockchain',tag:'Pulse concept',sc:'p_orange',cr:'pulselab',sv:4600,age:1,am:1,pulse:1,orig:1,st:'The WALLORA orange and black treatment of the same idea.',c:['Blockchain','Dark','Luxury'],m:'Powerful',s:'Network',k:['orange','gold']},
- {id:'p_min',n:'Quiet Chain',cat:'Blockchain',tag:'Pulse concept',sc:'p_min',cr:'pulselab',sv:3300,age:6,am:1,pulse:1,orig:1,st:'Almost nothing: a few white nodes and a lot of dark. Minimal blockchain.',c:['Blockchain','Minimal'],m:'Calm',s:'Minimal',k:['mono']});
+ {id:'luxe',n:'Travertine Calm',cat:'Luxury',tag:'Luxury',sc:'luxe',cr:'kuro',sv:5200,age:6,am:1,st:'Curved travertine, soft daylight and still water. Quiet and warm.',c:['Luxury','Minimal','Dark'],m:'Powerful',s:'Marble',k:['gold','mono']},
+ {id:'arena',n:'Night Arena',cat:'Gaming',tag:'Gaming',sc:'arena',cr:'neo',sv:6100,age:3,am:1,st:'A full stadium under an open roof at dusk, ringed with light.',c:['Gaming','Futuristic','Dark'],m:'Vibrant',s:'Synthwave',k:['pink','blue']},
+ {id:'brush',n:'Earth Strokes',cat:'Art',tag:'Art',sc:'brush',cr:'kuro',sv:3600,age:13,am:0,st:'Thick strokes of umber, ink blue and gold under a pale wash.',c:['Art','Abstract'],m:'Dreamy',s:'Painterly',k:['blue','gold']},
+ {id:'noir',n:'Lamplit Street',cat:'Dark',tag:'Dark',sc:'noir',cr:'vex',sv:4100,age:8,am:1,st:'A lone figure on a wet street at night, under old stone and lamplight.',c:['Dark','Minimal','Cinematic'],m:'Mysterious',s:'Architecture',k:['mono','orange']},
+ hw('h_vanta','Vanta After Midnight','vex',9800,2,['Dark Heroes'],'Vanta','Gloamfall','Dark & Gritty','Mysterious','Shadow sorcerer',['purple','mono'],'A hooded, masked figure drawing violet light between gauntleted hands in a ruined hall.',{c:['Dark']}),
+ hw('h_meridian','Meridian','lumen',8300,4,['Classic Superheroes','Legendary Moments'],'Meridian','Meridian League','Golden Age','Nostalgic','Celestial astronomer',['blue','gold'],'An astronomer in blue and brass turning an armillary sphere above the clouds.'),
+ hw('h_quill','Crimson Quill','lumen',7100,9,['Comic Book Heroes'],'Crimson Quill','Quillverse','Classic Comic','Powerful','Fantasy scholar',['green','gold'],'A scribe writing with a shining quill while runes lift from the page.'),
+ hw('h_ember','Ember Warden','rook',8900,3,['Modern Superheroes'],'Ember Warden','Cinder Coast','Modern Comic','Epic','Fire warrior',['orange','red'],'An armoured warrior holding her ground on black rock among rivers of lava.'),
+ hw('h_storm','Stormcaller','rook',9300,1,['Cinematic Heroes'],'Stormcaller','Skyreach','Cinematic','Powerful','Storm mage',['blue','mono'],'Lightning gathers around a staff on a sea cliff as the weather turns.'),
+ hw('h_pip','Pip\'s Workshop','lumen',5400,7,['Animated Heroes'],'Pip','Brightside','Retro','Vibrant','Clockwork inventor',['gold','orange'],'A young tinkerer, a brass owl and a glowing orrery in a sunlit workshop.'),
+ hw('h_regent','Regent Null','vex',7600,5,['Supervillains','Dark Heroes'],'Regent Null','Gloamfall','Dark & Gritty','Dark','Sea king',['blue','teal'],'A crowned, armoured king with sword and lantern above a breaking sea.'),
+ hw('h_hollow','The Hollow Warden','vex',6800,6,['Antiheroes'],'The Hollow Warden','Gloamfall','Dark & Gritty','Mysterious','Forest spirit',['green','teal'],'A spirit of bark and moss with a green light at its heart, deep in an old forest.'),
+ hw('h_kestrel','Kestrel','neo',8100,2,['Futuristic Heroes'],'Kestrel','Circuit District','Futuristic','Powerful','Falconer ranger',['orange','blue'],'A ranger on a high ledge with a falcon on her glove and mountains behind.',{c:['Futuristic']}),
+ hw('h_solstice','Solstice','rook',9700,1,['Cosmic Heroes'],'Solstice','Starlit Reach','Cosmic','Epic','Sun and moon',['gold','purple'],'Half daylight, half night, holding a small turning model of the sky.',{c:['Abstract']}),
+ hw('h_prism','Prism Walker','rook',7400,4,['Multiverse'],'Prism Walker','The Shardlands','Cosmic','Mysterious','Crystal guardian',['mono','teal'],'A figure in white armour among tall iridescent crystals.',{c:['Abstract']}),
+ hw('h_lantern','Last Lantern','vex',8800,3,['Apocalyptic Worlds','Legendary Moments'],'The Lamplighter','Ashfall','Apocalyptic','Nostalgic','Lantern bearer',['orange','blue'],'A hooded traveller carrying one light across a broken path among floating ruins.'),
+ hw('h_fates','The Fateweaver','rook',7900,5,['Hero Battles'],'The Fateweaver','Skyreach','Cinematic','Powerful','Mythic weaver',['purple','gold'],'A weaver drawing golden threads across a loom beneath the constellations.'),
+ hw('h_long','Jade Long','rook',8500,2,['Legendary Moments'],'The Jade Long','Skyreach','Cinematic','Epic','Dragon sage',['green','gold'],'A horned sage in jade and gold, with a pale dragon coiling behind him.'),
+ hw('h_dawn','Dawn Sentinel','lumen',5900,12,['Classic Superheroes'],'Dawn Sentinel','Meridian League','Retro','Nostalgic','Winged guardian',['gold','pink'],'A winged guardian with a sun spear, looking out over the valley at first light.'),
+ {id:'p_sig',n:'Pulse Signature',cat:'Blockchain',tag:'Pulse concept',sc:'p_sig',cr:'pulselab',sv:4800,age:2,am:1,pulse:1,orig:1,st:'Concept art for the calendar line. Violet and green data streams, with the upper half kept calm.',c:['Blockchain','Futuristic','Dark'],m:'Mysterious',s:'Network',k:['purple','green']},
+ {id:'p_mid',n:'Midnight Pulse',cat:'Blockchain',tag:'Pulse concept',sc:'p_mid',cr:'pulselab',sv:3900,age:3,am:1,pulse:1,orig:1,st:'A cool blue lattice of glass blocks on near-black.',c:['Blockchain','Dark'],m:'Calm',s:'Network',k:['blue']},
+ {id:'p_neon',n:'Neon Ledger',cat:'Blockchain',tag:'Pulse concept',sc:'p_neon',cr:'pulselab',sv:4300,age:4,am:1,pulse:1,orig:1,st:'Cyan and magenta light trails with glass blocks on deep navy.',c:['Blockchain','Gaming','Dark'],m:'Vibrant',s:'Neon',k:['green','pink']},
+ {id:'p_orange',n:'Ember Network',cat:'Blockchain',tag:'Pulse concept',sc:'p_orange',cr:'pulselab',sv:4600,age:1,am:1,pulse:1,orig:1,st:'Amber light trails across a dark circuit landscape.',c:['Blockchain','Dark','Luxury'],m:'Powerful',s:'Network',k:['orange','gold']},
+ {id:'p_min',n:'Quiet Chain',cat:'Blockchain',tag:'Pulse concept',sc:'p_min',cr:'pulselab',sv:3300,age:6,am:1,pulse:1,orig:1,st:'Almost nothing: a few dark glass blocks, thin lines and a lot of black.',c:['Blockchain','Minimal'],m:'Calm',s:'Minimal',k:['mono']});
 const HERO=()=>WALLS.filter(w=>w.hero),PULSE=()=>WALLS.filter(w=>w.pulse);
 const HCOLS=[
  {id:'hc1',t:'Legends Never Die',k:'WALLORA HEROES',b:'The frames people remember.',items:['h_long','h_meridian','h_dawn','h_lantern']},
@@ -2255,20 +2285,20 @@ document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(f){e.pre
 const FIGREC={cur:null,map:{}};
 (function(){const f0=fig;fig=function(c,x,y,h,o){if(FIGREC.cur&&o&&o.eye&&!o.flat)(FIGREC.map[FIGREC.cur]=FIGREC.map[FIGREC.cur]||[]).push({x,y,h,dir:o.dir||1,rot:o.rot||0,eye:o.eye,aura:o.aura||o.eye,core:o.core||''});return f0.apply(this,arguments)};
  Object.keys(SCN).forEach(id=>{const f=SCN[id];SCN[id]=c=>{FIGREC.cur=id;FIGREC.map[id]=[];try{return f(c)}finally{FIGREC.cur=null}}})})();
-function heroAnchors(id){return(FIGREC.map[id]||[]).map(r=>{const s=r.h/100,cs=Math.cos(r.rot),sn=Math.sin(r.rot),pt=(px,py)=>[r.x+s*r.dir*(px*cs-py*sn),r.y+s*(px*sn+py*cs)];return{e:[pt(-3.3,-92.4),pt(3.3,-92.4)],er:Math.max(1.6,2.6*s),c:r.eye,aura:r.aura,body:pt(0,-50),head:pt(0,-92),core:r.core?pt(0,-71):null,s,h:r.h}})}
+function heroAnchors(id){return(SCENE_ASSETS[id]?[]:FIGREC.map[id]||[]).map(r=>{const s=r.h/100,cs=Math.cos(r.rot),sn=Math.sin(r.rot),pt=(px,py)=>[r.x+s*r.dir*(px*cs-py*sn),r.y+s*(px*sn+py*cs)];return{e:[pt(-3.3,-92.4),pt(3.3,-92.4)],er:Math.max(1.6,2.6*s),c:r.eye,aura:r.aura,body:pt(0,-50),head:pt(0,-92),core:r.core?pt(0,-71):null,s,h:r.h}})}
 const FILTER_OK=typeof CanvasRenderingContext2D!=='undefined'&&'filter' in CanvasRenderingContext2D.prototype;
 const slug=s=>(String(s||'wallpaper').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40))||'wallpaper';
 const loadImg=url=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('image'));im.src=url});
 async function loadSceneAssets(){
- for(const [scene,src] of Object.entries(SCENE_ASSETS)){
-  if(!SC[scene]||!SCN[scene]){console.error(`Artwork manifest refers to unknown scene "${scene}"`);continue}
+ await Promise.all(Object.entries(SCENE_ASSETS).map(async([scene,src])=>{
+  if(!SC[scene]||!SCN[scene]){console.error(`Artwork manifest refers to unknown scene "${scene}"`);return}
   try{
    const im=await loadImg(src);if(!im.naturalWidth||!im.naturalHeight)throw new Error('image has no dimensions');
    if(im.naturalWidth<756||im.naturalHeight<1344)throw new Error(`expected at least 756×1344 px, got ${im.naturalWidth}×${im.naturalHeight} px`);
    SCENE_IMAGE_CACHE[scene]=im;const c=SC[scene].getContext('2d'),scale=Math.max(W/im.naturalWidth,H/im.naturalHeight);
    c.clearRect(0,0,W,H);c.imageSmoothingQuality='high';c.drawImage(im,(W-im.naturalWidth*scale)/2,(H-im.naturalHeight*scale)/2,im.naturalWidth*scale,im.naturalHeight*scale);
   }catch(e){console.error(`Artwork "${scene}" failed to load from ${src}; temporary fallback remains active.`,e);toast(`Artwork for ${scene} is unavailable; using the temporary preview.`)}
- }
+ }))
 }
 
 /* ----- original hero painter (own characters only) ----- */
