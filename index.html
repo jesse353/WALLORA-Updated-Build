@@ -1590,7 +1590,7 @@ function vDraw(ts){if(!V)return;const c=V.c,fx=V.fx;V.px+=(V.tx-V.px)*.08;V.py+=
  if(fx.time&&V.t==null)vLab()}
 
 /* ---------- Events ---------- */
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=act[el.dataset.a];if(f){e.preventDefault();try{f(el,e)}catch(err){console.error(err);toast('Something went wrong. Try again.')}}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=act[el.dataset.a];if(f){e.preventDefault();try{Promise.resolve(f(el,e)).catch(err=>{console.error('[WALLORA action]',el.dataset.a,err);toast(String(err&&err.message||'Something went wrong. Try again.'))})}catch(err){console.error('[WALLORA action]',el.dataset.a,err);toast(String(err&&err.message||'Something went wrong. Try again.'))}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer.on')){closeL();return}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}
  if(e.target.id==='fcar'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const c=e.target;c.scrollBy({left:(e.key==='ArrowRight'?1:-1)*c.clientWidth,behavior:'smooth'})}});
