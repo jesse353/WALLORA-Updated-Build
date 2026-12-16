@@ -69,6 +69,10 @@ export default {
         "content-type": "application/json",
         "origin": mediaOrigin
       });
+      // Vercel preview deployments may be protected. Keep the bypass token
+      // only as a Cloudflare Worker secret; never expose it to browser clients.
+      const vercelBypass = String(env.WALLORA_VERCEL_BYPASS_SECRET || "").trim();
+      if (vercelBypass) headers.set("x-vercel-protection-bypass", vercelBypass);
       if (authorization) headers.set("authorization", authorization);
       const response = await fetch(upstream, {
         method: "POST",
