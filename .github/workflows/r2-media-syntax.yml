@@ -22,6 +22,8 @@ jobs:
         run: node --check src/firestore-rest.js
       - name: Check Cloudflare Creator API module syntax
         run: node --check src/creator-worker.js
+      - name: Check Cloudflare wallet auth module syntax
+        run: node --check src/wallet-auth-worker.js
       - name: Check creator API syntax
         run: node --check api/creator.js
       - name: Check inline app JavaScript syntax
