@@ -100,7 +100,7 @@ export default {
         method: request.method,
         headers: proxyHeaders,
         body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
-        redirect: "manual"
+        redirect: "follow"
       });
       try {
         return await fetch(proxyRequest);
