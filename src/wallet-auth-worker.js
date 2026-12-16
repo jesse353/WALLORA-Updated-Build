@@ -158,10 +158,10 @@ async function createFirebaseCustomToken(env, uid, address) {
   const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(unsigned));
   return unsigned + "." + bytesToBase64Url(new Uint8Array(signature));
 }
-async function verifyWalletSignature(address, message, signature) {
+async function verifyWalletSignature(address, message, signatureBytes) {
   const publicKey = decodeBase58(address);
   const key = await crypto.subtle.importKey("raw", publicKey, { name: "Ed25519" }, false, ["verify"]);
-  return crypto.subtle.verify("Ed25519", key, decodeSignature(signature), new TextEncoder().encode(message));
+  return crypto.subtle.verify("Ed25519", key, signatureBytes, new TextEncoder().encode(message));
 }
 async function handle(request, env) {
   const origin = acceptedOrigin(request, env);
@@ -202,7 +202,7 @@ async function handle(request, env) {
           !Number.isFinite(expiry) || expiry < Date.now()) {
         return response(401, { error: "That sign-in request has expired or was already used. Please try again." }, origin);
       }
-      const valid = await verifyWalletSignature(address, challenge.message, body.signature);
+      const valid = await verifyWalletSignature(address, challenge.message, signature);
       if (!valid) return response(401, { error: "The wallet signature could not be verified. No account was signed in." }, origin);
 
       const walletHash = await sha256(address);
