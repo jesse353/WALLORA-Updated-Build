@@ -98,7 +98,7 @@ async function handleKnown(request, env, body) {
       const field = profileMatch[2] === "avatar" ? "avatarPath" : "bannerPath";
       return reply(200, { success: true, public: !!(profile.exists && profile.data[field] === assetPath) });
     }
-    const workMatch = assetPath.match(/^publishedWallpapers\\/([A-Za-z0-9_-]{6,128})\\/([A-Za-z0-9_-]{8,80})\\/original\\.(jpg|png|webp)$/);
+    const workMatch = assetPath.match(/^publishedWallpapers\/([A-Za-z0-9_-]{6,128})\/([A-Za-z0-9_-]{8,80})\/original\.(jpg|png|webp)$/);
     if (workMatch) {
       const work = await getDocument(env, "publishedWallpapers", workMatch[2]);
       return reply(200, { success: true, public: !!(work.exists && work.data.ownerUid === workMatch[1] &&
