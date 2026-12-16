@@ -158,11 +158,19 @@ export default {
       if (!["image/jpeg", "image/png", "image/webp"].includes(contentType)) {
         return mediaJson(415, { error: "Choose a JPEG, PNG or WebP image." });
       }
-      const length = Number(request.headers.get("content-length") || 0);
       const kind = String(request.headers.get("x-wallora-media-kind") || "");
       const workId = String(request.headers.get("x-wallora-work-id") || "");
       const maxBytes = kind === "wallpaper" ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
-      if (!length || length < 1 || length > maxBytes) {
+      let bytes;
+      try {
+        // Browsers may omit Content-Length for file uploads. Validate the
+        // actual request body rather than treating a missing header as empty.
+        bytes = await request.arrayBuffer();
+      } catch (_) {
+        return mediaJson(400, { error: "The uploaded image could not be read. Please try again." });
+      }
+      const length = bytes.byteLength;
+      if (length < 1 || length > maxBytes) {
         return mediaJson(413, { error: kind === "wallpaper" ? "Wallpaper must be under 15 MB." : "Profile images must be under 5 MB." });
       }
 
@@ -192,10 +200,6 @@ export default {
       }
 
       try {
-        const bytes = await request.arrayBuffer();
-        if (bytes.byteLength !== length || bytes.byteLength > maxBytes) {
-          return mediaJson(400, { error: "The uploaded file size did not match its request." });
-        }
         const stored = await env.WALLORA_MEDIA.put(grant.assetPath, bytes, {
           httpMetadata: { contentType, cacheControl: "public, max-age=300" },
           customMetadata: { ownerUid: grant.uid, mediaKind: kind }
