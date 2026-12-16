@@ -2018,9 +2018,9 @@ function diffOps(M,C,cloudExists){
  const userSame=cloudExists&&C.prof.name===M.prof.name&&C.prof.bio===M.prof.bio&&C.prof.av===M.prof.av&&JSON.stringify(C.interests)===JSON.stringify(M.interests)&&C.onboarded===M.onboarded;
  if(!userSame)ops.push({t:'user'});
  const cf=new Set(C.favs),mf=new Set(M.favs);
- M.favs.forEach(i=>{if(!cf.has(i))ops.push({t:'favset',id:i})});C.favs.forEach(i=>{if(!mf.has(i))ops.push({t:'favdel',id:i)});
+ M.favs.forEach(i=>{if(!cf.has(i))ops.push({t:'favset',id:i})});C.favs.forEach(i=>{if(!mf.has(i))ops.push({t:'favdel',id:i})});
  const cs=new Set(C.saved||[]),ms=new Set(M.saved||[]);
- (M.saved||[]).forEach(i=>{if(!cs.has(i))ops.push({t:'savedset',id:i})});(C.saved||[]).forEach(i=>{if(!ms.has(i))ops.push({t:'saveddel',id:i)});
+ (M.saved||[]).forEach(i=>{if(!cs.has(i))ops.push({t:'savedset',id:i})});(C.saved||[]).forEach(i=>{if(!ms.has(i))ops.push({t:'saveddel',id:i})});
  Object.keys(M.designs||{}).forEach(id=>{const d=M.designs[id],c=C.designs&&C.designs[id];if(!c||JSON.stringify(c)!==JSON.stringify(d))ops.push({t:'designset',id,data:d})});
  for(const id of Object.keys(M.cols)){const m=M.cols[id],c=C.cols[id];
   if(!c){ops.push({t:'colset',id,n:m.n});m.items.forEach((x,p)=>ops.push({t:'itemset',col:id,id:x,pos:p}))}
@@ -2056,7 +2056,7 @@ async function fbPull(uid){
  const favRows=[];fav.docs.forEach(d=>{raw.favs[d.id]=d.data();favRows.push([d.id,tsOf(d.data().addedAt)])});
  favRows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));
  saved.docs.forEach(d=>{raw.saved[d.id]=d.data()});
- designsSnap.docs.forEach(d=>{raw.designs[d.id]=d.data()});
+ designsSnap.docs.forEach(d=>{const v=d.data()||{};raw.designs[d.id]=v.design||v});
  const cols={};
  const parts=await Promise.all(col.docs.map(async d=>{raw.cols[d.id]=d.data();const it=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections',d.id,'items')));return [d,it]}));
  parts.forEach(([d,it])=>{const rows=it.docs.map(x=>{raw.items[d.id+'/'+x.id]=x.data();return [x.id,+x.data().pos||0]});rows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));cols[d.id]={n:String(d.data().name||''),items:rows.map(r=>r[0])}});
@@ -2070,7 +2070,7 @@ async function fbPush(uid,ops,M,raw,exists){
   else if(o.t==='favdel')W.push({t:'del',ref:ref('favorites',o.id)});
   else if(o.t==='savedset')W.push({t:'set',ref:ref('savedWallpapers',o.id),data:{id:o.id,addedAt:(raw.saved[o.id]&&raw.saved[o.id].addedAt)||ts()}});
   else if(o.t==='saveddel')W.push({t:'del',ref:ref('savedWallpapers',o.id)});
-  else if(o.t==='designset')W.push({t:'set',ref:ref('designs',o.id),data:{...o.data,syncedAt:ts()}});
+  else if(o.t==='designset')W.push({t:'set',ref:ref('designs',o.id),data:{design:o.data,syncedAt:ts()}});
   else if(o.t==='designdel')W.push({t:'del',ref:ref('designs',o.id)});
   else if(o.t==='colset')W.push({t:'set',ref:ref('collections',o.id),data:{name:o.n,createdAt:(raw.cols[o.id]&&raw.cols[o.id].createdAt)||ts(),updatedAt:ts()}});
   else if(o.t==='itemset'){const k=raw.items[o.col+'/'+o.id];W.push({t:'set',ref:ref('collections',o.col,'items',o.id),data:{id:o.id,pos:o.pos,addedAt:(k&&k.addedAt)||ts()}})}
