@@ -88,3 +88,7 @@ The first Cloudflare preview hostname must be added to the existing Vercel `WALL
 5. Complete mobile/Seeker wallet-webview tests, then plan a separate production cutover with rollback.
 
 No production deployment, DNS, Firebase configuration, or user data has been changed by these commits.
+
+## Git-triggered build verification
+
+This commit is intentionally limited to migration documentation. Its purpose is to trigger the connected Cloudflare Git build from the configured production branch, `migration/cloudflare-workers`. It does not alter application code, Firebase data, API behavior, or DNS.
