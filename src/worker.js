@@ -89,7 +89,7 @@ export default {
       return json(200, {
         ok: true,
         service: "WALLORA Cloudflare edge",
-        apiMode: "cloudflare-media; legacy-api-bridge",
+        apiMode: "cloudflare-media; cloudflare-creator-core; cloudflare-wallet-auth; cloudflare-pokemon-market; legacy-api-bridge",
         checkedAt: new Date().toISOString()
       });
     }
