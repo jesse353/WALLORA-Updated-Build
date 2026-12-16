@@ -70,7 +70,9 @@ jobs:
         run: |
           APK="wallora-seeker/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"\n          PACKAGE=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -o "package: name=\x27[^\x27]*\x27" | cut -d "\x27" -f2)\n          test "$PACKAGE" = "com.wallora.app"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          PACKAGE=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | awk -F"'" '/^package: name=/{print $2}')
+          test "$PACKAGE" = "com.wallora.app"
 
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
