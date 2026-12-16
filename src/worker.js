@@ -157,6 +157,7 @@ export default {
     }
 
     if (url.pathname === "/api/creator") {
+      const fallbackRequest = request.clone();
       const result = await handleCreator(request, env);
       if (result) {
         const headers = new Headers(result.headers);
@@ -171,7 +172,7 @@ export default {
       // Actions not yet migrated remain on the legacy API until their Worker
       // implementations are complete and tested.
       try {
-        const fallback = await creatorRequest(await request.clone().json(), request.headers.get("authorization") || "");
+        const fallback = await creatorRequest(await fallbackRequest.json(), request.headers.get("authorization") || "");
         return new Response(JSON.stringify(fallback.data), {
           status: fallback.response.status,
           headers: { ...JSON_HEADERS, ...(corsOrigin ? {
