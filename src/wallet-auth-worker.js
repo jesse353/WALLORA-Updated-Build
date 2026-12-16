@@ -123,7 +123,11 @@ async function rateLimit(env, request) {
       currentDocument: snap.exists ? { updateTime: snap.updateTime } : { exists: false }
     };
     try { await commitWrites(env, [write]); return; }
-    catch (error) { if (attempt === 2 || (error.status !== 409 && error.status !== 412)) throw error; }
+    catch (error) {
+      const retryable = error.status === 409 || error.status === 412 ||
+        (error.status === 400 && /precondition|already exists|conflict/i.test(String(error.message || "")));
+      if (attempt === 2 || !retryable) throw error;
+    }
   }
 }
 async function serviceAccount(env) {
