@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wallora",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "vars": {
+    "WALLORA_API_ORIGIN": "https://wallora-pink.vercel.app"
+  }
+}
