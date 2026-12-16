@@ -71,6 +71,9 @@ function encodeValue(value) {
   if (typeof value === "object" && value.__serverTimestamp) {
     return { timestampValue: new Date().toISOString() };
   }
+  if (typeof value === "object" && value.__timestampValue) {
+    return { timestampValue: String(value.__timestampValue) };
+  }
   if (typeof value === "object") {
     const fields = {};
     for (const [key, item] of Object.entries(value)) fields[key] = encodeValue(item);
