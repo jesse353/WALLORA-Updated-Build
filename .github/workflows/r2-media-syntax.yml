@@ -24,6 +24,10 @@ jobs:
         run: node --check src/creator-worker.js
       - name: Check Cloudflare wallet auth module syntax
         run: node --check src/wallet-auth-worker.js
+      - name: Check CoinGecko Worker module syntax
+        run: node --check src/coingecko.js
+      - name: Check Solana events Worker module syntax
+        run: node --check src/solana-events.js
       - name: Check creator API syntax
         run: node --check api/creator.js
       - name: Check inline app JavaScript syntax
