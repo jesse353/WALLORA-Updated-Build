@@ -33,6 +33,7 @@ export default {
     const allowedMediaOrigins = [
       "https://wallora-pink.vercel.app",
       "https://wallora-git-migration-cloudflare-workers-jesse353s-projects.vercel.app",
+      "https://wallora-1dmc03m3j-jesse353s-projects.vercel.app",
       "https://wallora.jesseessej049.workers.dev"
     ];
     const requestOrigin = request.headers.get("origin") || "";
