@@ -1,0 +1,14 @@
+# Keep server code, project metadata, and internal documentation out of public assets.
+api/
+android/
+docs/
+firebase/
+scripts/
+.github/
+src/
+.env.example
+.gitignore
+package.json
+README.md
+SECURITY.md
+wrangler.jsonc
