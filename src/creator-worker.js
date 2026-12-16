@@ -138,7 +138,8 @@ async function recordAnalytics(env, ownerUid, type, target, actorUid, workId = "
     await commitWrites(env, writes);
     return true;
   } catch (error) {
-    if (error.status === 409 || error.status === 412 || error.status === 400) return false;
+    if (error.status === 409 || error.status === 412 ||
+        (error.status === 400 && /precondition|already exists|conflict/i.test(String(error.message || "")))) return false;
     throw error;
   }
 }
