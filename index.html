@@ -2097,8 +2097,8 @@ async function syncDesignMedia(uid,M,raw){
   if(local&&local.photo){try{rec=await IDB.get(local.photo)}catch(e){throw new Error('Could not read the original photo for creation '+id+': '+(e.message||'local photo storage unavailable'))}}
   if(rec&&rec.blob){
    const type=rec.type||rec.blob.type||'image/jpeg',ext=mediaExt(type),path=privateCreationPath(uid,id,ext);
-   const meta={sourcePath:path,sourceName:String(rec.name||local.pname||'creation-photo').slice(0,120),sourceType:type,sourceW:+rec.w||0,sourceH:+rec.h||0,sourceBytes:+rec.blob.size||0};
-   let exists=!!(cloud&&cloud.sourcePath===path&&cloud.sourceBytes===meta.sourceBytes&&cloud.sourceType===type);
+   const meta={sourcePath:path,sourceName:String(rec.name||local.pname||'creation-photo').slice(0,120),sourceType:type,sourceW:+rec.w||0,sourceH:+rec.h||0,sourceBytes:+rec.blob.size||0,sourceAdded:+rec.added||0};
+   let exists=!!(cloud&&cloud.sourcePath===path&&cloud.sourceBytes===meta.sourceBytes&&cloud.sourceType===type&&cloud.sourceAdded===meta.sourceAdded);
    if(exists){try{await tmo(sdk.getMetadata(sdk.ref(FB.storage,path)));}catch(e){exists=false}}
    if(!exists)await tmo(sdk.uploadBytes(sdk.ref(FB.storage,path),rec.blob,{contentType:type,customMetadata:{ownerUid:uid,designId:id,sourceName:meta.sourceName}}),60000);
    raw.designMedia[id]=meta;expected[id]=meta;
@@ -2147,7 +2147,7 @@ async function fbSyncOnce(){
  if(ops.length)await fbPush(uid,ops,M,cl.raw,cl.exists);
  meta.base={favs:M.favs,saved:M.saved,designs:M.designs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
  const v=await fbPull(uid),miss=verifySnap(M,v.snap);
- Object.keys(media.expected).forEach(id=>{const got=v.raw.designMedia[id],want=media.expected[id];if(!got||got.sourcePath!==want.sourcePath||got.sourceBytes!==want.sourceBytes||got.sourceType!==want.sourceType)miss.push('private-photo:'+id)});
+ Object.keys(media.expected).forEach(id=>{const got=v.raw.designMedia[id],want=media.expected[id];if(!got||got.sourcePath!==want.sourcePath||got.sourceBytes!==want.sourceBytes||got.sourceType!==want.sourceType||got.sourceAdded!==want.sourceAdded)miss.push('private-photo:'+id)});
  if(miss.length){meta.cm='partial';syncPut(uid,meta);throw Object.assign(new Error('unverified: '+miss.slice(0,5).join(', ')),{code:'migration-unverified'})}
  const n=Object.keys(M.cols).length,k=Object.values(M.cols).reduce((a,c)=>a+c.items.length,0);
  await tmo(sdk.setDoc(sdk.doc(FB.db,'users',uid),{cm:{state:'verified',cols:n,items:k,saved:M.saved.length,designs:Object.keys(M.designs||{}).length},updatedAt:sdk.serverTimestamp()},{merge:true}));
