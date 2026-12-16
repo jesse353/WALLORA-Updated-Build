@@ -1,6 +1,6 @@
 const PROJECT_ID = "wallora-9c038";
 const TOKEN_URI = "https://oauth2.googleapis.com/token";
-const SCOPE = "https://www.googleapis.com/auth/datastore";
+const SCOPE = "https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/devstorage.read_only";
 
 let tokenCache = { value: "", expiresAt: 0 };
 
@@ -194,3 +194,5 @@ export async function commitWrites(env, writes) {
 }
 
 export { encodeValue, decodeValue, encodeFields, decodeFields };
+
+export async function getServiceAccessToken(env) { return accessToken(env); }
