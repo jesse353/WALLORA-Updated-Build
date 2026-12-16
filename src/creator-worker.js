@@ -164,6 +164,66 @@ async function handleKnown(request, env, body) {
       return reply(200, { success: true, works });
     }
 
+    if (action === "publish") {
+      if (!profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode before publishing." });
+      const workId = clean(body.workId, 80), title = clean(body.title, 80);
+      const description = clean(body.description, 240), assetPath = clean(body.assetPath, 300);
+      if (!/^[A-Za-z0-9_-]{8,80}$/.test(workId) || title.length < 2) return reply(400, { error: "Add a title and try publishing again." });
+      const expected = new RegExp("^publishedWallpapers/" + uid + "/" + workId + "/original\\.(jpg|png|webp)$");
+      if (!expected.test(assetPath)) return reply(400, { error: "Invalid wallpaper upload path." });
+      const assetUrl = mediaUrl(assetPath);
+      if (String(body.assetUrl || "") !== assetUrl) return reply(400, { error: "The R2 wallpaper upload was not found. Upload it again." });
+      const ref = await getDocument(env, "publishedWallpapers", workId);
+      if (ref.exists && ref.data.ownerUid !== uid) return reply(409, { error: "That publication ID is already in use." });
+      const fields = {
+        ownerUid: uid, title, description, assetPath, assetUrl, storageProvider: "r2",
+        mimeType: assetPath.endsWith(".png") ? "image/png" : assetPath.endsWith(".webp") ? "image/webp" : "image/jpeg",
+        size: Number(body.size || 0), visibility: "public", featured: ref.exists ? !!ref.data.featured : false,
+        updatedAt: { __serverTimestamp: true }
+      };
+      if (!ref.exists || !ref.data.createdAt) fields.createdAt = { __serverTimestamp: true };
+      await setDocument(env, "publishedWallpapers", workId, fields, { merge: true });
+      return reply(200, { success: true, work: { id: workId, title, description, assetUrl, featured: fields.featured } });
+    }
+
+    if (action === "republish" || action === "unpublish" || action === "feature") {
+      const workId = clean(body.workId, 80);
+      if (!/^[A-Za-z0-9_-]{8,80}$/.test(workId)) return reply(400, { error: "Published wallpaper ID is required." });
+      const work = await getDocument(env, "publishedWallpapers", workId);
+      if (!work.exists || work.data.ownerUid !== uid) return reply(404, { error: "Published wallpaper not found." });
+      if (action === "republish") {
+        if (!profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode to republish work." });
+        const path = String(work.data.assetPath || "");
+        if (work.data.storageProvider !== "r2") return null;
+        if (!/^publishedWallpapers\/[A-Za-z0-9_-]{6,128}\/[A-Za-z0-9_-]{8,80}\/original\.(jpg|png|webp)$/.test(path)) {
+          return reply(404, { error: "The original wallpaper file is missing. Upload it again." });
+        }
+        const object = await env.WALLORA_MEDIA.head(path);
+        if (!object) return reply(404, { error: "The original wallpaper file is missing. Upload it again." });
+        await setDocument(env, "publishedWallpapers", workId, {
+          visibility: "public", updatedAt: { __serverTimestamp: true }
+        }, { merge: true });
+        return reply(200, { success: true });
+      }
+      if (action === "unpublish") {
+        await setDocument(env, "publishedWallpapers", workId, {
+          visibility: "private", featured: false, updatedAt: { __serverTimestamp: true }
+        }, { merge: true });
+        return reply(200, { success: true });
+      }
+      if (!profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode to manage featured work." });
+      const featured = !!body.featured;
+      if (featured) {
+        const current = await list(env, "", "publishedWallpapers", 300, { field: "ownerUid", value: uid });
+        const count = current.filter(row => row.data.visibility === "public" && row.data.featured).length;
+        if (!work.data.featured && count >= 3) return reply(400, { error: "You can feature up to three wallpapers." });
+      }
+      await setDocument(env, "publishedWallpapers", workId, {
+        featured, updatedAt: { __serverTimestamp: true }
+      }, { merge: true });
+      return reply(200, { success: true, featured });
+    }
+
     if (action === "searchUser") {
       const username = clean(body.username, 24).replace(/^@/, "").toLowerCase();
       if (!/^[a-z0-9_]{3,20}$/.test(username)) return reply(400, { error: "Enter a valid username." });
