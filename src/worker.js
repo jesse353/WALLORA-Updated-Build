@@ -87,6 +87,31 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Firebase Auth redirect helper proxy.
+    // Serving these endpoints on the same origin as WALLORA avoids Safari's
+    // cross-site storage partitioning between workers.dev and firebaseapp.com.
+    if (url.pathname.startsWith("/__/auth/") || url.pathname === "/__/firebase/init.json") {
+      const firebaseAuthUrl = new URL(url.pathname + url.search, "https://wallora-9c038.firebaseapp.com");
+      const proxyHeaders = new Headers(request.headers);
+      proxyHeaders.delete("host");
+      proxyHeaders.delete("cf-connecting-ip");
+      proxyHeaders.delete("x-forwarded-for");
+      const proxyRequest = new Request(firebaseAuthUrl.toString(), {
+        method: request.method,
+        headers: proxyHeaders,
+        body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
+        redirect: "manual"
+      });
+      try {
+        return await fetch(proxyRequest);
+      } catch (_) {
+        return new Response("Firebase sign-in helper is temporarily unavailable.", {
+          status: 502,
+          headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+    }
+
     if (url.pathname === "/api/_cloudflare-health") {
       return json(200, {
         ok: true,
