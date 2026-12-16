@@ -141,15 +141,23 @@ export default {
     }
 
     async function creatorRequest(payload, authorization) {
-      const upstream = new URL("/api/creator", String(env.WALLORA_MEDIA_API_ORIGIN || env.WALLORA_API_ORIGIN || ""));
-      const headers = new Headers({
+      const localHeaders = new Headers({
         "content-type": "application/json",
         "origin": mediaOrigin
       });
-      if (authorization) headers.set("authorization", authorization);
+      if (authorization) localHeaders.set("authorization", authorization);
+      const localRequest = new Request(mediaOrigin + "/api/creator", {
+        method: "POST", headers: localHeaders, body: JSON.stringify(payload)
+      });
+      const localResponse = await handleCreator(localRequest, env);
+      if (localResponse) {
+        const data = await localResponse.json().catch(() => ({}));
+        return { response: localResponse, data };
+      }
+      const upstream = new URL("/api/creator", String(env.WALLORA_MEDIA_API_ORIGIN || env.WALLORA_API_ORIGIN || ""));
       const response = await fetch(upstream, {
         method: "POST",
-        headers,
+        headers: localHeaders,
         body: JSON.stringify(payload)
       });
       const data = await response.json().catch(() => ({}));
