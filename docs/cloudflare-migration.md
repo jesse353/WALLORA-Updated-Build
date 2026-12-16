@@ -1,6 +1,6 @@
 # WALLORA Cloudflare Migration
 
-Status: planning and compatibility audit. This document does not change production hosting.
+Status: Phase 1 Worker scaffold committed on the migration branch. This does not change production hosting. The first preview uses a fixed-origin API bridge to the existing Vercel backend so Firebase and wallet behavior can be tested without prematurely porting the sensitive services.
 
 ## Safety rules
 
@@ -65,8 +65,26 @@ Set secrets only through Cloudflare's secret/configuration controls. Do not copy
 9. Mobile browser and Android/Seeker wallet-webview flows pass.
 10. Production domain is switched only after all gates pass; Vercel remains available for rollback.
 
-## Initial migration branch
+## Phase 1: Cloudflare Worker scaffold
 
-Branch: `migration/cloudflare-workers`
+The migration branch now contains:
 
-No production deployment, DNS, Firebase configuration, or user data has been changed by creating this branch.
+- `wrangler.jsonc`: Workers Static Assets configuration, SPA fallback, and API-first routing.
+- `.assetsignore`: excludes server code, internal docs, Android source, and project metadata from public static asset uploads.
+- `src/worker.js`: serves the existing SPA through the Assets binding and forwards only same-path `/api/*` requests to the fixed HTTPS Vercel API origin. It also exposes `/api/_cloudflare-health` to identify the preview and its current API mode.
+
+This is deliberately a bridge, not the completed backend migration. The existing Vercel API remains responsible for all five API routes in Phase 1. This avoids silently disabling wallet authentication, Creator Mode, publishing, follows, analytics, Pokémon data, CoinGecko, or Solana events while the Worker backend is being ported and tested.
+
+### Preview origin allowlist requirement
+
+The first Cloudflare preview hostname must be added to the existing Vercel `WALLORA_ALLOWED_ORIGINS` environment variable before wallet-auth and creator API calls can succeed through the preview. Preserve the existing entries and append the exact HTTPS Workers preview origin; then redeploy the Vercel backend so the setting takes effect. Do not replace the allowlist with only the new hostname. Do not share service-account JSON or API keys in chat.
+
+### Next phases
+
+1. Deploy the scaffold only to a Cloudflare `workers.dev` preview and confirm the SPA assets and health endpoint.
+2. Add the exact preview hostname to Vercel's allowed-origin list and test all existing API routes through the bridge.
+3. Port and test the three public GET routes to Workers.
+4. Port wallet authentication and creator services with equivalent Firebase Auth, Firestore transaction, Storage metadata, and security behavior. Do not remove the bridge fallback until each route passes its tests.
+5. Complete mobile/Seeker wallet-webview tests, then plan a separate production cutover with rollback.
+
+No production deployment, DNS, Firebase configuration, or user data has been changed by these commits.
