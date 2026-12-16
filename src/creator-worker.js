@@ -1,4 +1,4 @@
-import { getDocument, setDocument, runQuery, commitWrites, encodeFields } from "./firestore-rest.js";
+import { getDocument, setDocument, runQuery, commitWrites, encodeFields, getServiceAccessToken } from "./firestore-rest.js";
 
 const MEDIA_ORIGIN = "https://wallora.jesseessej049.workers.dev";
 let certCache = null;
@@ -441,12 +441,21 @@ async function handleKnown(request, env, body) {
       if (action === "republish") {
         if (!profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode to republish work." });
         const path = String(work.data.assetPath || "");
-        if (work.data.storageProvider !== "r2") return null;
         if (!/^publishedWallpapers\/[A-Za-z0-9_-]{6,128}\/[A-Za-z0-9_-]{8,80}\/original\.(jpg|png|webp)$/.test(path)) {
           return reply(404, { error: "The original wallpaper file is missing. Upload it again." });
         }
-        const object = await env.WALLORA_MEDIA.head(path);
-        if (!object) return reply(404, { error: "The original wallpaper file is missing. Upload it again." });
+        if (work.data.storageProvider === "r2") {
+          const object = await env.WALLORA_MEDIA.head(path);
+          if (!object) return reply(404, { error: "The original wallpaper file is missing. Upload it again." });
+        } else {
+          const token = await getServiceAccessToken(env);
+          const bucket = String(env.FIREBASE_STORAGE_BUCKET || "wallora-9c038.firebasestorage.app");
+          const url = "https://storage.googleapis.com/storage/v1/b/" + encodeURIComponent(bucket) +
+            "/o/" + encodeURIComponent(path);
+          const response = await fetch(url, { headers: { authorization: "Bearer " + token } });
+          if (response.status === 404) return reply(404, { error: "The original wallpaper file is missing. Upload it again." });
+          if (!response.ok) throw new Error("Legacy wallpaper storage could not be checked.");
+        }
         await setDocument(env, "publishedWallpapers", workId, {
           visibility: "public", updatedAt: { __serverTimestamp: true }
         }, { merge: true });
