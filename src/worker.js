@@ -1,3 +1,5 @@
+import { handlePokemonMarket } from "./pokemon-market.js";
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store"
@@ -91,6 +93,10 @@ export default {
     }
 
     // Safe readiness check: confirms the private R2 bucket binding exists.
+    if (url.pathname === "/api/pokemon-market") {
+      return handlePokemonMarket(request, env);
+    }
+
     if (url.pathname === "/media/_health") {
       return json(env.WALLORA_MEDIA ? 200 : 503, {
         ok: !!env.WALLORA_MEDIA,
