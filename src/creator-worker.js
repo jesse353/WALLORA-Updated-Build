@@ -327,9 +327,9 @@ async function handleKnown(request, env, body) {
         username: clean(profile.username, 24), bio: clean(profile.bio, 160),
         avatarUrl: clean(profile.avatarUrl, 2048), bannerUrl: clean(profile.bannerUrl, 2048),
         creatorEnabled: body.enabled,
-        createdAt: profile.createdAt || new Date().toISOString(),
-        updatedAt: new Date().toISOString()
+        updatedAt: { __serverTimestamp: true }
       };
+      if (!profile.createdAt) next.createdAt = { __serverTimestamp: true };
       await setDocument(env, "publicProfiles", uid, next, { merge: true });
       return reply(200, { success: true, creatorEnabled: body.enabled });
     }
