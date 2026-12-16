@@ -94,7 +94,7 @@ module.exports = async function handler(req, res) {
     if (![accountId, bucket, accessKey, secretKey, publicBase].every(Boolean)) {
       return json(res, 503, { error: "Cloudflare image storage is not configured yet." });
     }
-    if (!/^\d{32}$/.test(accountId)) return json(res, 503, { error: "Cloudflare storage account configuration is invalid." });
+    if (!/^[a-f0-9]{32}$/i.test(accountId)) return json(res, 503, { error: "Cloudflare storage account configuration is invalid." });
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const kind = String(body.kind || "");
     const contentType = String(body.contentType || "").toLowerCase();
