@@ -2104,7 +2104,7 @@ async function syncDesignMedia(uid,M,raw){
    raw.designMedia[id]=meta;expected[id]=meta;
    continue;
   }
-  if(local&&local.photo&&!rec)throw new Error('The original photo for creation '+id+' is missing from this device. WALLORA will not mark this sync as complete.');
+  if(local&&local.photo&&!rec&&!(cloud&&cloud.sourcePath))throw new Error('The original photo for creation '+id+' is missing from this device. WALLORA will not mark this sync as complete.');
   if(cloud&&cloud.sourcePath){
    try{
     const bytes=await tmo(sdk.getBytes(sdk.ref(FB.storage,cloud.sourcePath),60*1048576),60000);
