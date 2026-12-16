@@ -20,6 +20,16 @@ export default {
       });
     }
 
+    // Safe readiness check: confirms the private R2 bucket binding exists
+    // without exposing bucket contents, credentials, or object names.
+    if (url.pathname === "/media/_health") {
+      return json(env.WALLORA_MEDIA ? 200 : 503, {
+        ok: !!env.WALLORA_MEDIA,
+        service: "WALLORA media storage",
+        storage: env.WALLORA_MEDIA ? "r2-bound" : "not-configured"
+      });
+    }
+
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
       const configuredOrigin = String(env.WALLORA_API_ORIGIN || "").trim();
       let upstream;
