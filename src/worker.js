@@ -7,6 +7,49 @@ function json(status, body) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
+
+let firebaseJwksCache = null;
+let firebaseJwksExpiry = 0;
+function decodeBase64Url(value) {
+  const text = String(value);
+  const padded = text.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((text.length + 3) % 4);
+  const raw = atob(padded);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
+async function verifyFirebaseIdToken(request) {
+  const match = String(request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
+  if (!match) throw new Error("Sign in to upload media.");
+  const parts = match[1].split(".");
+  if (parts.length !== 3) throw new Error("Your session is invalid. Sign in again.");
+  let header, claims;
+  try {
+    header = JSON.parse(new TextDecoder().decode(decodeBase64Url(parts[0])));
+    claims = JSON.parse(new TextDecoder().decode(decodeBase64Url(parts[1])));
+  } catch (_) { throw new Error("Your session is invalid. Sign in again."); }
+  const now = Math.floor(Date.now() / 1000);
+  if (header.alg !== "RS256" || !header.kid || claims.aud !== "wallora-9c038" ||
+      claims.iss !== "https://securetoken.google.com/wallora-9c038" ||
+      typeof claims.sub !== "string" || !claims.sub || Number(claims.exp) <= now ||
+      Number(claims.iat) > now + 60) throw new Error("Your session has expired. Sign in again.");
+  if (!firebaseJwksCache || Date.now() >= firebaseJwksExpiry) {
+    const response = await fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com");
+    if (!response.ok) throw new Error("Sign-in verification is temporarily unavailable.");
+    const data = await response.json();
+    firebaseJwksCache = Array.isArray(data.keys) ? data.keys : [];
+    firebaseJwksExpiry = Date.now() + 50 * 60 * 1000;
+  }
+  const jwk = firebaseJwksCache.find(key => key.kid === header.kid);
+  if (!jwk) { firebaseJwksExpiry = 0; throw new Error("Your sign-in key has expired. Sign in again."); }
+  const key = await crypto.subtle.importKey("jwk", jwk,
+    {name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"}, false, ["verify"]);
+  const signed = new TextEncoder().encode(parts[0] + "." + parts[1]);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, decodeBase64Url(parts[2]), signed);
+  if (!valid) throw new Error("Your session could not be verified. Sign in again.");
+  return {uid:claims.sub};
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -15,7 +58,7 @@ export default {
       return json(200, {
         ok: true,
         service: "WALLORA Cloudflare edge",
-        apiMode: "vercel-bridge",
+        apiMode: "cloudflare-media; legacy-api-bridge",
         checkedAt: new Date().toISOString()
       });
     }
@@ -69,10 +112,6 @@ export default {
         "content-type": "application/json",
         "origin": mediaOrigin
       });
-      // Vercel preview deployments may be protected. Keep the bypass token
-      // only as a Cloudflare Worker secret; never expose it to browser clients.
-      const vercelBypass = String(env.WALLORA_VERCEL_BYPASS_SECRET || "").trim();
-      if (vercelBypass) headers.set("x-vercel-protection-bypass", vercelBypass);
       if (authorization) headers.set("authorization", authorization);
       const response = await fetch(upstream, {
         method: "POST",
@@ -101,16 +140,28 @@ export default {
       }
 
       let grant;
-      try {
-        const result = await creatorRequest({
-          action: "authorizeMediaUpload", kind, workId, contentType, contentLength: length
-        }, authorization);
-        if (!result.response.ok || !result.data.success) {
-          return mediaJson(result.response.status || 403, { error: result.data.error || "This upload is not authorised." });
+      if (kind === "avatar" || kind === "banner") {
+        try {
+          const identity = await verifyFirebaseIdToken(request);
+          const ext = contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg";
+          const assetPath = "profileMedia/" + identity.uid + "/" + kind + "." + ext;
+          grant = { uid: identity.uid, assetPath,
+            assetUrl: mediaOrigin + "/media/public/" + assetPath.split("/").map(encodeURIComponent).join("/") };
+        } catch (error) {
+          return mediaJson(401, { error: error.message || "Your session could not be verified." });
         }
-        grant = result.data;
-      } catch (_) {
-        return mediaJson(502, { error: "The media authorisation service is temporarily unavailable." });
+      } else {
+        try {
+          const result = await creatorRequest({
+            action: "authorizeMediaUpload", kind, workId, contentType, contentLength: length
+          }, authorization);
+          if (!result.response.ok || !result.data.success) {
+            return mediaJson(result.response.status || 403, { error: result.data.error || "This upload is not authorised." });
+          }
+          grant = result.data;
+        } catch (_) {
+          return mediaJson(502, { error: "The media authorisation service is temporarily unavailable." });
+        }
       }
 
       try {
@@ -148,6 +199,24 @@ export default {
       }
 
       try {
+        const profileAsset = assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
+        if (profileAsset) {
+          const object = await env.WALLORA_MEDIA.get(assetPath);
+          if (!object || !object.customMetadata ||
+              object.customMetadata.ownerUid !== profileAsset[1] ||
+              object.customMetadata.mediaKind !== profileAsset[2]) {
+            return new Response("Media not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
+          }
+          const headers = new Headers({
+            "Content-Type": object.httpMetadata && object.httpMetadata.contentType || "application/octet-stream",
+            "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+            "Access-Control-Allow-Origin": "*",
+            "X-Content-Type-Options": "nosniff"
+          });
+          if (object.httpEtag) headers.set("ETag", object.httpEtag);
+          if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+          return new Response(object.body, { status: 200, headers });
+        }
         const check = await creatorRequest({ action: "checkPublicMedia", assetPath });
         if (!check.response.ok || !check.data.success || !check.data.public) {
           return new Response("Media not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
