@@ -2031,11 +2031,15 @@ function diffOps(M,C,cloudExists){
    const ms=new Set(m.items);c.items.forEach(x=>{if(!ms.has(x))ops.push({t:'itemdel',col:id,id:x})})}}
  for(const id of Object.keys(C.cols)){if(!M.cols[id]){C.cols[id].items.forEach(x=>ops.push({t:'itemdel',col:id,id:x}));ops.push({t:'coldel',id})}}
  return ops}
-/* verification: every merged favourite/collection/item exists in the cloud snapshot */
+/* verification: confirm saved order and complete portable creation data, not just document existence */
 function verifySnap(M,C){
  const miss=[];const cf=new Set(C.favs);M.favs.forEach(i=>{if(!cf.has(i))miss.push('fav:'+i)});
- const cs=new Set(C.saved||[]);(M.saved||[]).forEach(i=>{if(!cs.has(i))miss.push('saved:'+i)});
- for(const id of Object.keys(M.designs||{})){if(!C.designs||!C.designs[id])miss.push('design:'+id)}
+ (M.saved||[]).forEach((i,p)=>{if(!C.saved||C.saved[p]!==i)miss.push('saved-order:'+i)});
+ for(const id of Object.keys(M.designs||{})){
+  const cloud=C.designs&&C.designs[id];
+  if(!cloud)miss.push('design:'+id);
+  else if(stableJSON(cloud)!==stableJSON(M.designs[id]))miss.push('design-data:'+id)
+ }
  for(const id of Object.keys(M.cols)){const c=C.cols[id];if(!c){miss.push('col:'+id);continue}if(c.n!==M.cols[id].n)miss.push('name:'+id);const z=new Set(c.items);M.cols[id].items.forEach(x=>{if(!z.has(x))miss.push('item:'+id+'/'+x)})}
  return miss}
 if(typeof module!=='undefined')module.exports={fsIdOk,snapOf,mergeSet,mergeCols,mergeSnap,diffOps,verifySnap};

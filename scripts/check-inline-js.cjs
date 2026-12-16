@@ -32,5 +32,18 @@ if (!ops.some(op => op.t === 'savedset' && op.id === 'sakura')) throw new Error(
 if (!ops.some(op => op.t === 'designset' && op.id === 'd123')) throw new Error('Created design was not queued for cloud upload.');
 const verified = sync.verifySnap(merged, { ...cloud, saved: ['sakura'], designs: { d123: merged.designs.d123 } });
 if (verified.length) throw new Error('Cloud sync verification failed: ' + verified.join(', '));
-console.log('Cloud sync logic OK (saved wallpapers + creations).');
+const orderedLocal = sync.snapOf({
+  saved: ['sakura', 'cosmos'], favs: [],
+  designs: [{ id: 'd123', name: 'Test creation', scene: 'peaks', photo: 'local-photo-id', img: 'data:image/jpeg;base64,AA==' }],
+  cols: [], prof: { name: 'Test', bio: '', av: 0 }, interests: [], onboarded: true
+});
+const orderedOps = sync.diffOps(orderedLocal, cloud, true);
+if (!orderedOps.some(op => op.t === 'savedset' && op.id === 'sakura' && op.pos === 0)) throw new Error('First saved wallpaper order was not preserved.');
+if (!orderedOps.some(op => op.t === 'savedset' && op.id === 'cosmos' && op.pos === 1)) throw new Error('Second saved wallpaper order was not preserved.');
+if (orderedLocal.designs.d123.photo !== '' || !orderedLocal.designs.d123.img) throw new Error('Portable creation preview was not prepared correctly.');
+const wrongOrder = sync.verifySnap(orderedLocal, { ...cloud, saved: ['cosmos', 'sakura'], designs: orderedLocal.designs });
+if (!wrongOrder.some(x => x.startsWith('saved-order:'))) throw new Error('Verification did not detect a saved-order mismatch.');
+const wrongDesign = sync.verifySnap(orderedLocal, { ...cloud, saved: ['sakura', 'cosmos'], designs: { d123: { ...orderedLocal.designs.d123, name: 'Corrupted' } } });
+if (!wrongDesign.some(x => x.startsWith('design-data:'))) throw new Error('Verification did not detect incomplete creation data.');
+console.log('Cloud sync logic OK (saved order + complete creation data + verification).');
 
