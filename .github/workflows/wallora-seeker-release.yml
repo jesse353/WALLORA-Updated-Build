@@ -92,7 +92,6 @@ jobs:
           test "$PACKAGE" = "com.wallora.app"
 
       - name: Back up the permanent signing keystore
-        if: ${{ !secrets.WALLORA_ANDROID_KEYSTORE_BASE64 }}
         uses: actions/upload-artifact@v4
         with:
           name: wallora-release-keystore-backup
