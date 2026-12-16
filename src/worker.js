@@ -29,7 +29,7 @@ function readDerTlv(bytes, offset) {
   return {tag, start:offset, contentStart:cursor, end:cursor + length, next:cursor + length};
 }
 function certificateSpki(pem) {
-  const base64 = String(pem).replace(/-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----|\\s/g, "");
+  const base64 = String(pem).replace(/-----BEGIN CERTIFICATE-----|-----END CERTIFICATE-----|\s/g, "");
   const der = decodeBase64Url(base64);
   const outer = readDerTlv(der, 0);
   const tbs = readDerTlv(der, outer.contentStart);
@@ -41,7 +41,7 @@ function certificateSpki(pem) {
   return der.slice(field.start, field.end);
 }
 async function verifyFirebaseIdToken(request) {
-  const match = String(request.headers.get("authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const match = String(request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) throw new Error("Sign in to upload media.");
   const parts = match[1].split(".");
   if (parts.length !== 3) throw new Error("Your session is invalid. Sign in again.");
@@ -62,7 +62,7 @@ async function verifyFirebaseIdToken(request) {
     if (!response.ok) throw new Error("Sign-in verification is temporarily unavailable.");
     firebaseCertsCache = await response.json();
     const cacheControl = response.headers.get("cache-control") || "";
-    const maxAge = Number((cacheControl.match(/max-age=(\\d+)/i) || [])[1] || 3000);
+    const maxAge = Number((cacheControl.match(/max-age=(\d+)/i) || [])[1] || 3000);
     firebaseCertsExpiry = Date.now() + Math.max(60, Math.min(maxAge, 21600)) * 1000;
   }
   const certificate = firebaseCertsCache[header.kid];
