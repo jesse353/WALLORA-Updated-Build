@@ -2,6 +2,9 @@ name: WALLORA Seeker release APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feat/seeker-webshell-release
 
 permissions:
   contents: read
@@ -27,6 +30,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36"
 
       - name: Restore or create the permanent release keystore
         env:
