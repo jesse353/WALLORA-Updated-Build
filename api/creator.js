@@ -1,5 +1,6 @@
 const crypto = require("node:crypto");
 const admin = require("firebase-admin");
+const { sendToUser } = require("../lib/wallora-notifications");
 
 function json(res, status, body) {
   return res.status(status).setHeader("Cache-Control", "no-store").json(body);
@@ -228,6 +229,15 @@ module.exports = async function handler(req, res) {
       const ref=db.collection("publishedWallpapers").doc(workId), old=await ref.get();
       if (old.exists && old.data().ownerUid!==uid) return json(res,409,{error:"That publication ID is already in use."});
       await ref.set({ownerUid:uid,title,description,assetPath,assetUrl,mimeType:type,size,visibility:"public",featured:old.exists?!!old.data().featured:false,createdAt:old.exists && old.data().createdAt ? old.data().createdAt : admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+      if (!old.exists) {
+        const followers = await db.collection("publicProfiles").doc(uid).collection("followers").limit(200).get();
+        const sender = await db.collection("publicProfiles").doc(uid).get();
+        const creatorName = clean((sender.data()||{}).displayName,60) || "A WALLORA creator";
+        await Promise.all(followers.docs.map(edge => sendToUser({admin,db,uid:edge.id,notification:{
+          id:"publish_"+hash(uid+"_"+workId+"_"+edge.id),title:"New wallpaper from "+creatorName,
+          body:title+" is now available.",type:"new_wallpaper",url:"/?wallora=creators"
+        }}).catch(err=>console.warn("[WALLORA publish notification]",err&&err.message))));
+      }
       return json(res,200,{success:true,work:{id:workId,title,description,assetUrl,featured:old.exists?!!old.data().featured:false}});
     }
     if (action==="republish") {
@@ -336,6 +346,14 @@ module.exports = async function handler(req, res) {
         }
         if(!uniqueSnap.exists)tx.create(uniqueRef,{ownerUid,actorHash:actor,type,target,day,createdAt:admin.firestore.FieldValue.serverTimestamp()});
       });
+      if (type==="follow") {
+        const actorSnap=await db.collection("publicProfiles").doc(uid).get();
+        const actorName=clean((actorSnap.data()||{}).displayName,60) || "Someone";
+        await sendToUser({admin,db,uid:ownerUid,notification:{
+          id:"follow_"+hash(uid+"_"+ownerUid),title:"New follower",
+          body:actorName+" started following you.",type:"new_follower",url:"/?wallora=profile"
+        }}).catch(err=>console.warn("[WALLORA follow notification]",err&&err.message));
+      }
       return json(res,200,{success:true,recorded:true});
     }
     return json(res,400,{error:"Unsupported creator action."});
