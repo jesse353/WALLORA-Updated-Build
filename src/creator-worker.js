@@ -91,6 +91,77 @@ async function list(env, parent, collectionId, limit = 100, where = null) {
   return rows;
 }
 
+async function listSavedForWork(env, ownerUid, workId) {
+  const parent = "projects/wallora-9c038/databases/(default)/documents";
+  const structuredQuery = {
+    from: [{ collectionId: "savedPublished", allDescendants: true }],
+    where: { compositeFilter: {
+      op: "AND",
+      filters: [
+        { fieldFilter: { field: { fieldPath: "ownerUid" }, op: "EQUAL", value: { stringValue: ownerUid } } },
+        { fieldFilter: { field: { fieldPath: "workId" }, op: "EQUAL", value: { stringValue: workId } } }
+      ]
+    }},
+    limit: 1000
+  };
+  return runQuery(env, structuredQuery, parent);
+}
+
+async function creatorDashboard(env, uid) {
+  const profile = await getDocument(env, "publicProfiles", uid);
+  if (!profile.exists || !profile.data.creatorEnabled) {
+    return reply(403, { error: "Enable Creator Mode to open your private dashboard." });
+  }
+  const [analytics, followers, following, workRows] = await Promise.all([
+    list(env, "users/" + uid, "privateAnalytics", 1000),
+    list(env, "publicProfiles/" + uid, "followers", 1000),
+    list(env, "publicProfiles/" + uid, "following", 1000),
+    list(env, "", "publishedWallpapers", 300, { field: "ownerUid", value: uid })
+  ]);
+  const keys = ["profileViews","uniqueProfileViews","wallpaperViews","uniqueWallpaperViews",
+    "downloads","uniqueDownloads","likes","saves","follows","unfollows"];
+  const totals = Object.fromEntries(keys.map(key => [key, 0]));
+  const byWork = new Map(), daily = new Map();
+  for (const row of analytics) {
+    const data = row.data || {};
+    if (row.id.startsWith("d_")) {
+      for (const key of keys) totals[key] += Number(data[key] || 0);
+      daily.set(row.id.slice(2), Object.fromEntries(keys.map(key => [key, Number(data[key] || 0)])));
+    } else if (row.id.startsWith("w_")) {
+      const workId = clean(data.workId || row.id.split("_")[1], 80);
+      const current = byWork.get(workId) || { views:0, uniqueViews:0, downloads:0, uniqueDownloads:0, likes:0, saves:0 };
+      for (const key of Object.keys(current)) current[key] += Number(data[key] || 0);
+      byWork.set(workId, current);
+    }
+  }
+  const works = await Promise.all(workRows.map(async row => {
+    const data = row.data || {};
+    const metrics = byWork.get(row.id) || { views:0, uniqueViews:0, downloads:0, uniqueDownloads:0, likes:0, saves:0 };
+    const [likes, saves] = await Promise.all([
+      list(env, "publishedWallpapers/" + row.id, "likes", 1000),
+      listSavedForWork(env, uid, row.id)
+    ]);
+    metrics.likes = likes.length;
+    metrics.saves = saves.length;
+    return {
+      id: row.id, title: clean(data.title, 80), assetUrl: data.assetUrl || "",
+      visibility: data.visibility || "private", featured: !!data.featured,
+      createdAt: data.createdAt || null, metrics
+    };
+  }));
+  works.sort((a, b) => (b.metrics.views + b.metrics.downloads) - (a.metrics.views + a.metrics.downloads));
+  totals.likes = works.reduce((sum, work) => sum + work.metrics.likes, 0);
+  totals.saves = works.reduce((sum, work) => sum + work.metrics.saves, 0);
+  return reply(200, { success: true, data: {
+    totals, followers: followers.length, following: following.length,
+    publishedCount: works.filter(work => work.visibility === "public").length,
+    works,
+    spotlight: { status: "not_assessed", message: "Creator Spotlight eligibility criteria have not been published yet." },
+    daily: Array.from(daily, ([date, values]) => ({ date, ...values }))
+      .sort((a, b) => a.date.localeCompare(b.date)).slice(-30)
+  }});
+}
+
 async function handleKnown(request, env, body) {
   const action = clean(body.action, 40);
   if (action === "community") {
@@ -193,6 +264,8 @@ async function handleKnown(request, env, body) {
       await setDocument(env, "publicProfiles", uid, next, { merge: true });
       return reply(200, { success: true, creatorEnabled: body.enabled });
     }
+
+    if (action === "dashboard") return await creatorDashboard(env, uid);
 
     if (action === "myWorks" || action === "publicWorks") {
       const ownerUid = action === "myWorks" ? uid : clean(body.ownerUid, 128);
