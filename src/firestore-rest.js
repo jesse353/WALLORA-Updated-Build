@@ -166,8 +166,8 @@ export async function deleteDocument(env, collection, id) {
   return firestoreRequest(env, documentPath(collection, id), { method: "DELETE" });
 }
 
-export async function runQuery(env, structuredQuery) {
-  const path = "projects/" + PROJECT_ID + "/databases/(default)/documents:runQuery";
+export async function runQuery(env, structuredQuery, parentPath = "projects/" + PROJECT_ID + "/databases/(default)/documents") {
+  const path = parentPath + ":runQuery";
   const rows = await firestoreRequest(env, path, {
     method: "POST",
     body: JSON.stringify({ structuredQuery })
