@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "WALLORA",
+  "short_name": "WALLORA",
+  "description": "A premium wallpaper universe: discover, create, save and share wallpapers, with optional Solana wallet features.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0907",
+  "theme_color": "#0b0907",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon",
+      "purpose": "any"
+    }
+  ]
+}
