@@ -1855,20 +1855,15 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
  return sdk}
 async function fbRestoreMemoryProfile(uid){
  /* Storage-blocked wallet browsers still have a verified Firebase identity.
-    Read the existing cloud profile directly; never merge or write blank local
-    state in this mode, because that could overwrite the user's saved profile. */
+    Pull the existing cloud snapshot read-only, including favorites and
+    collections. Never run the local/cloud merge or push from this fallback:
+    blank in-memory state must never overwrite an established account. */
  try{
-  const sdk=FB.sdk,db=FB.db;
-  const snap=await tmo(sdk.getDoc(sdk.doc(db,'users',uid)));
-  if(!snap.exists())return false;
-  const p=snap.data()||{};
-  S.prof=Object.assign({},S.prof,{
-   name:String(p.name||S.prof.name||'').slice(0,60),
-   bio:String(p.bio||'').slice(0,300),
-   av:Math.max(0,Math.min(99,+p.av||0))
-  });
-  S.interests=Array.isArray(p.interests)?p.interests.map(String).filter(x=>x.length<=40).slice(0,40):[];
-  S.onboarded=!!p.onboarded;
+  const cloud=await fbPull(uid);
+  const hasCloudData=cloud.exists||Object.keys(cloud.raw.favs||{}).length>0||Object.keys(cloud.raw.cols||{}).length>0;
+  if(!hasCloudData)return false;
+  applyMerged(cloud.snap);
+  S.onboarded=!!cloud.snap.onboarded;
   S.skipOb=false;
   return true;
  }catch(e){
@@ -1876,7 +1871,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(!FB.memoryOnly)await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function fbSavePublicProfile(files={}){
  const u=FB.user,sdk=FB.sdk,db=FB.db;if(!u||!sdk||!db)throw new Error('Sign in to save your public profile.');
  const uid=u.uid,profRef=sdk.doc(db,'publicProfiles',uid),username=String(S.prof.username||'').toLowerCase();
