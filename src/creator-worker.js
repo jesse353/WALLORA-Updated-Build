@@ -75,6 +75,73 @@ function firestoreName(collection, id) {
   return "projects/wallora-9c038/databases/(default)/documents/" +
     String(collection).split("/").map(encodeURIComponent).join("/") + "/" + encodeURIComponent(String(id));
 }
+async function digestHex(value) {
+  const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value))));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+function transformWrite(collection, id, transforms) {
+  return {
+    transform: {
+      document: firestoreName(collection, id),
+      fieldTransforms: transforms
+    }
+  };
+}
+async function recordAnalytics(env, ownerUid, type, target, actorUid, workId = "") {
+  const day = new Date().toISOString().slice(0, 10);
+  const bucketNo = Math.floor(Date.now() / 1800000);
+  const actorHash = await digestHex(actorUid);
+  const eventId = await digestHex([ownerUid, type, target, actorHash, day, bucketNo].join("|"));
+  const uniqueId = await digestHex([ownerUid, type, target, actorHash, day].join("|"));
+  const event = await getDocument(env, "privateAnalyticsEvents", eventId);
+  if (event.exists) return false;
+  const unique = await getDocument(env, "privateAnalyticsUnique", uniqueId);
+  const eventFields = encodeFields({
+    ownerUid, actorHash, type, target, day, createdAt: { __serverTimestamp: true }
+  });
+  const writes = [{
+    update: { name: firestoreName("privateAnalyticsEvents", eventId), fields: eventFields },
+    currentDocument: { exists: false }
+  }];
+  if (!unique.exists) {
+    writes.push({
+      update: {
+        name: firestoreName("privateAnalyticsUnique", uniqueId),
+        fields: encodeFields({ ownerUid, actorHash, type, target, day, createdAt: { __serverTimestamp: true } })
+      },
+      currentDocument: { exists: false }
+    });
+  }
+  const field = {
+    profile_view: "profileViews", wallpaper_view: "wallpaperViews",
+    download: "downloads", like: "likes", save: "saves",
+    follow: "follows", unfollow: "unfollows"
+  }[type];
+  const uniqueField = {
+    profile_view: "uniqueProfileViews",
+    wallpaper_view: "uniqueWallpaperViews",
+    download: "uniqueDownloads"
+  }[type];
+  const dailyTransforms = [{ fieldPath: field, increment: { integerValue: "1" } },
+    { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }];
+  if (uniqueField && !unique.exists) dailyTransforms.push({ fieldPath: uniqueField, increment: { integerValue: "1" } });
+  writes.push(transformWrite("users/" + ownerUid + "/privateAnalytics", "d_" + day, dailyTransforms));
+  if (workId && ["wallpaper_view", "download", "like", "save"].includes(type)) {
+    const workField = type === "wallpaper_view" ? "views" : type === "download" ? "downloads" : type === "like" ? "likes" : "saves";
+    const workUnique = type === "wallpaper_view" ? "uniqueViews" : type === "download" ? "uniqueDownloads" : "";
+    const workTransforms = [{ fieldPath: workField, increment: { integerValue: "1" } },
+      { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }];
+    if (workUnique && !unique.exists) workTransforms.push({ fieldPath: workUnique, increment: { integerValue: "1" } });
+    writes.push(transformWrite("users/" + ownerUid + "/privateAnalytics", "w_" + workId + "_" + day, workTransforms));
+  }
+  try {
+    await commitWrites(env, writes);
+    return true;
+  } catch (error) {
+    if (error.status === 409 || error.status === 412 || error.status === 400) return false;
+    throw error;
+  }
+}
 const profileFields = p => ({
   displayName: clean(p.displayName, 60), username: clean(p.username, 24),
   bio: clean(p.bio, 160), avatarUrl: clean(p.avatarUrl, 2048),
@@ -279,6 +346,27 @@ async function handleKnown(request, env, body) {
       return reply(200, { success: true, liked: like.exists, saved: save.exists, ownWork: work.data.ownerUid === uid });
     }
 
+    if (action === "event") {
+      const type = clean(body.type, 32);
+      const allowed = ["profile_view", "wallpaper_view", "download", "follow", "unfollow"];
+      if (!allowed.includes(type)) return reply(400, { error: "Unsupported analytics event." });
+      let ownerUid = clean(body.ownerUid, 128), workId = clean(body.workId, 80);
+      if (type === "profile_view" || type === "follow" || type === "unfollow") {
+        if (!ownerUid || ownerUid === uid) return reply(200, { success: true, recorded: false });
+        const targetProfile = await getDocument(env, "publicProfiles", ownerUid);
+        if (!targetProfile.exists) return reply(404, { error: "Public profile not found." });
+      } else {
+        if (!workId) return reply(400, { error: "Published wallpaper ID is required." });
+        const work = await getDocument(env, "publishedWallpapers", workId);
+        if (!work.exists || work.data.visibility !== "public") return reply(404, { error: "Published wallpaper not found." });
+        ownerUid = clean(work.data.ownerUid, 128);
+        if (ownerUid === uid) return reply(200, { success: true, recorded: false });
+      }
+      const target = workId || ownerUid;
+      const recorded = await recordAnalytics(env, ownerUid, type, target, uid, workId);
+      return reply(200, { success: true, recorded });
+    }
+
     if (action === "engage") {
       const type = clean(body.type, 12), workId = clean(body.workId, 80);
       if (type !== "like" && type !== "save") return reply(400, { error: "Unsupported engagement type." });
@@ -302,6 +390,8 @@ async function handleKnown(request, env, body) {
         update: { name, fields },
         currentDocument: { exists: false }
       }]);
+      try { await recordAnalytics(env, ownerUid, type, workId, uid, workId); }
+      catch (error) { console.warn("[WALLORA engagement analytics]", error && error.message); }
       return reply(200, { success: true, active: true });
     }
 
