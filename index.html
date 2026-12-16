@@ -1972,12 +1972,25 @@ Object.assign(act,{chpw:()=>sheet(`<h3>Change password</h3><p class="sub">Enter 
 const FS_ID=/^[A-Za-z0-9_:.-]{1,100}$/;
 const fsIdOk=i=>typeof i==='string'&&FS_ID.test(i)&&i!=='.'&&i!=='..'&&!i.startsWith('__');
 const uniq=a=>[...new Set(a)];
+function cloudDesign(d){
+ const x=JSON.parse(JSON.stringify(d||{}));
+ x.photo=''; // The original photo blob stays in this device's IndexedDB; sync the portable preview.
+ if(typeof x.img==='string'&&x.img.length>850000)x.img='';
+ return x;
+}
+const stableJSON=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,key)=>(o[key]=x[key],o),{}):x);
+function mergeDesigns(L,C){
+ const out={};Object.keys(C||{}).forEach(id=>{out[id]=C[id]});
+ Object.keys(L||{}).forEach(id=>{out[id]=L[id]});return out;
+}
 function snapOf(S0){
  const cols={};let skipped=0;
  (S0.cols||[]).forEach(c=>{if(!c||!fsIdOk(c.id)){skipped++;return}const items=uniq((c.items||[]).filter(i=>{const k=fsIdOk(i);if(!k)skipped++;return k}));cols[c.id]={n:String(c.n==null?'':c.n).slice(0,60),items}});
  const favs=uniq((S0.favs||[]).filter(i=>{const k=fsIdOk(i);if(!k)skipped++;return k}));
+ const saved=uniq((S0.saved||[]).filter(i=>{const k=fsIdOk(i);if(!k)skipped++;return k}));
+ const designs={};(S0.designs||[]).forEach(d=>{if(!d||!fsIdOk(d.id)){skipped++;return}designs[d.id]=cloudDesign(d)});
  const p=S0.prof||{};
- return {favs,cols,prof:{name:String(p.name||'').slice(0,60),bio:String(p.bio||'').slice(0,300),av:Math.max(0,Math.min(99,+p.av||0))},interests:uniq((S0.interests||[]).map(String).filter(x=>x.length<=40)).slice(0,40),onboarded:!!S0.onboarded,skipped};
+ return {favs,saved,designs,cols,prof:{name:String(p.name||'').slice(0,60),bio:String(p.bio||'').slice(0,300),av:Math.max(0,Math.min(99,+p.av||0))},interests:uniq((S0.interests||[]).map(String).filter(x=>x.length<=40)).slice(0,40),onboarded:!!S0.onboarded,skipped};
 }
 function mergeSet(L,C,B){
  if(!B)return uniq([...L,...C]);
@@ -2001,13 +2014,16 @@ function mergeSnap(L,C,B,cloudExists){
  const b=B||null;
  const prof={name:pick(L.prof.name,C.prof.name,b&&b.prof.name,'cloud'),bio:pick(L.prof.bio,C.prof.bio,b&&b.prof.bio,'cloud'),av:pick(L.prof.av,C.prof.av,b&&b.prof.av,'cloud')};
  if(!cloudExists)Object.assign(prof,L.prof);
- return {favs:mergeSet(L.favs,C.favs,b&&b.favs),cols:mergeCols(L.cols,C.cols,b&&b.cols),prof,interests:mergeSet(L.interests,C.interests,b&&b.interests),onboarded:L.onboarded||C.onboarded,skipped:L.skipped}}
+ return {favs:mergeSet(L.favs,C.favs,b&&b.favs),saved:mergeSet(L.saved||[],C.saved||[],b&&b.saved),designs:mergeDesigns(L.designs||{},C.designs||{}),cols:mergeCols(L.cols,C.cols,b&&b.cols),prof,interests:mergeSet(L.interests,C.interests,b&&b.interests),onboarded:L.onboarded||C.onboarded,skipped:L.skipped}}
 function diffOps(M,C,cloudExists){
  const ops=[];
  const userSame=cloudExists&&C.prof.name===M.prof.name&&C.prof.bio===M.prof.bio&&C.prof.av===M.prof.av&&JSON.stringify(C.interests)===JSON.stringify(M.interests)&&C.onboarded===M.onboarded;
  if(!userSame)ops.push({t:'user'});
  const cf=new Set(C.favs),mf=new Set(M.favs);
  M.favs.forEach(i=>{if(!cf.has(i))ops.push({t:'favset',id:i})});C.favs.forEach(i=>{if(!mf.has(i))ops.push({t:'favdel',id:i})});
+ const cs=new Set(C.saved||[]),ms=new Set(M.saved||[]);
+ (M.saved||[]).forEach((i,p)=>{if(C.saved[p]!==i)ops.push({t:'savedset',id:i,pos:p})});(C.saved||[]).forEach(i=>{if(!ms.has(i))ops.push({t:'saveddel',id:i})});
+ Object.keys(M.designs||{}).forEach(id=>{const d=M.designs[id],c=C.designs&&C.designs[id];if(!c||stableJSON(c)!==stableJSON(d))ops.push({t:'designset',id,data:d})});
  for(const id of Object.keys(M.cols)){const m=M.cols[id],c=C.cols[id];
   if(!c){ops.push({t:'colset',id,n:m.n});m.items.forEach((x,p)=>ops.push({t:'itemset',col:id,id:x,pos:p}))}
   else{if(c.n!==m.n)ops.push({t:'colset',id,n:m.n});
@@ -2015,10 +2031,16 @@ function diffOps(M,C,cloudExists){
    const ms=new Set(m.items);c.items.forEach(x=>{if(!ms.has(x))ops.push({t:'itemdel',col:id,id:x})})}}
  for(const id of Object.keys(C.cols)){if(!M.cols[id]){C.cols[id].items.forEach(x=>ops.push({t:'itemdel',col:id,id:x}));ops.push({t:'coldel',id})}}
  return ops}
-/* verification: every merged favourite/collection/item exists in the cloud snapshot */
+/* verification: confirm saved order and complete portable creation data, not just document existence */
 function verifySnap(M,C){
  const miss=[];const cf=new Set(C.favs);M.favs.forEach(i=>{if(!cf.has(i))miss.push('fav:'+i)});
- for(const id of Object.keys(M.cols)){const c=C.cols[id];if(!c){miss.push('col:'+id);continue}if(c.n!==M.cols[id].n)miss.push('name:'+id);const s=new Set(c.items);M.cols[id].items.forEach(x=>{if(!s.has(x))miss.push('item:'+id+'/'+x)})}
+ (M.saved||[]).forEach((i,p)=>{if(!C.saved||C.saved[p]!==i)miss.push('saved-order:'+i)});
+ for(const id of Object.keys(M.designs||{})){
+  const cloud=C.designs&&C.designs[id];
+  if(!cloud)miss.push('design:'+id);
+  else if(stableJSON(cloud)!==stableJSON(M.designs[id]))miss.push('design-data:'+id)
+ }
+ for(const id of Object.keys(M.cols)){const c=C.cols[id];if(!c){miss.push('col:'+id);continue}if(c.n!==M.cols[id].n)miss.push('name:'+id);const z=new Set(c.items);M.cols[id].items.forEach(x=>{if(!z.has(x))miss.push('item:'+id+'/'+x)})}
  return miss}
 if(typeof module!=='undefined')module.exports={fsIdOk,snapOf,mergeSet,mergeCols,mergeSnap,diffOps,verifySnap};
 
@@ -2033,21 +2055,30 @@ async function fbPull(uid){
  const sdk=FB.sdk,db=FB.db;
  const ud=await tmo(sdk.getDoc(sdk.doc(db,'users',uid)));
  const fav=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'favorites')));
+ const saved=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'savedWallpapers')));
+ const designsSnap=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'designs')));
  const col=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections')));
- const raw={user:ud.exists()?ud.data():null,favs:{},cols:{},items:{}};
+ const raw={user:ud.exists()?ud.data():null,favs:{},saved:{},designs:{},cols:{},items:{}};
  const favRows=[];fav.docs.forEach(d=>{raw.favs[d.id]=d.data();favRows.push([d.id,tsOf(d.data().addedAt)])});
  favRows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));
+ const savedRows=[];saved.docs.forEach(d=>{raw.saved[d.id]=d.data();savedRows.push([d.id,+d.data().pos||0,tsOf(d.data().addedAt)])});
+ savedRows.sort((a,b)=>a[1]-b[1]||a[2]-b[2]||(a[0]<b[0]?-1:1));
+ designsSnap.docs.forEach(d=>{const v=d.data()||{};raw.designs[d.id]=v.design||v});
  const cols={};
  const parts=await Promise.all(col.docs.map(async d=>{raw.cols[d.id]=d.data();const it=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections',d.id,'items')));return [d,it]}));
  parts.forEach(([d,it])=>{const rows=it.docs.map(x=>{raw.items[d.id+'/'+x.id]=x.data();return [x.id,+x.data().pos||0]});rows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));cols[d.id]={n:String(d.data().name||''),items:rows.map(r=>r[0])}});
  const u=raw.user||{};
- return {exists:!!raw.user,raw,snap:{favs:favRows.map(r=>r[0]),cols,prof:{name:String(u.name||''),bio:String(u.bio||''),av:+u.av||0},interests:Array.isArray(u.interests)?u.interests.map(String):[],onboarded:!!u.onboarded,skipped:0}}}
+ return {exists:!!raw.user,raw,snap:{favs:favRows.map(r=>r[0]),saved:savedRows.map(r=>r[0]),designs:raw.designs,cols,prof:{name:String(u.name||''),bio:String(u.bio||''),av:+u.av||0},interests:Array.isArray(u.interests)?u.interests.map(String):[],onboarded:!!u.onboarded,skipped:0}}}
 async function fbPush(uid,ops,M,raw,exists){
  const sdk=FB.sdk,db=FB.db,ref=(...p)=>sdk.doc(db,'users',uid,...p),ts=()=>sdk.serverTimestamp(),W=[];
  for(const o of ops){
   if(o.t==='user'){const d={v:1,name:M.prof.name,bio:M.prof.bio,av:M.prof.av,interests:M.interests,onboarded:!!M.onboarded,updatedAt:ts()};if(!exists)d.createdAt=ts();W.push({t:'set',ref:ref(),data:d,merge:true})}
   else if(o.t==='favset')W.push({t:'set',ref:ref('favorites',o.id),data:{id:o.id,addedAt:(raw.favs[o.id]&&raw.favs[o.id].addedAt)||ts()}});
   else if(o.t==='favdel')W.push({t:'del',ref:ref('favorites',o.id)});
+  else if(o.t==='savedset')W.push({t:'set',ref:ref('savedWallpapers',o.id),data:{id:o.id,pos:o.pos,addedAt:(raw.saved[o.id]&&raw.saved[o.id].addedAt)||ts()}});
+  else if(o.t==='saveddel')W.push({t:'del',ref:ref('savedWallpapers',o.id)});
+  else if(o.t==='designset')W.push({t:'set',ref:ref('designs',o.id),data:{design:o.data,syncedAt:ts()}});
+  else if(o.t==='designdel')W.push({t:'del',ref:ref('designs',o.id)});
   else if(o.t==='colset')W.push({t:'set',ref:ref('collections',o.id),data:{name:o.n,createdAt:(raw.cols[o.id]&&raw.cols[o.id].createdAt)||ts(),updatedAt:ts()}});
   else if(o.t==='itemset'){const k=raw.items[o.col+'/'+o.id];W.push({t:'set',ref:ref('collections',o.col,'items',o.id),data:{id:o.id,pos:o.pos,addedAt:(k&&k.addedAt)||ts()}})}
   else if(o.t==='itemdel')W.push({t:'del',ref:ref('collections',o.col,'items',o.id)});
@@ -2055,13 +2086,18 @@ async function fbPush(uid,ops,M,raw,exists){
  for(let i=0;i<W.length;i+=400){const b=sdk.writeBatch(db);W.slice(i,i+400).forEach(w=>w.t==='set'?(w.merge?b.set(w.ref,w.data,{merge:true}):b.set(w.ref,w.data)):b.delete(w.ref));await tmo(b.commit(),30000)}}
 function applyMerged(M){
  const cur=snapOf(S);
- if(JSON.stringify([cur.favs,cur.cols,cur.prof,cur.interests])===JSON.stringify([M.favs,M.cols,M.prof,M.interests])&&(!M.onboarded||S.onboarded))return false;
+ if(stableJSON([cur.favs,cur.saved,cur.designs,cur.cols,cur.prof,cur.interests])===stableJSON([M.favs,M.saved,M.designs,M.cols,M.prof,M.interests])&&(!M.onboarded||S.onboarded))return false;
  FBS.applying=true;
- try{const keepF=(S.favs||[]).filter(x=>!fsIdOk(x));S.favs=[...M.favs,...keepF];
+ try{
+  const keepF=(S.favs||[]).filter(x=>!fsIdOk(x));S.favs=[...M.favs,...keepF];
+  const keepS=(S.saved||[]).filter(x=>!fsIdOk(x));S.saved=[...M.saved,...keepS];
+  const oldD=new Map((S.designs||[]).filter(d=>d&&fsIdOk(d.id)).map(d=>[d.id,d])),badD=(S.designs||[]).filter(d=>!d||!fsIdOk(d.id));
+  S.designs=Object.keys(M.designs||{}).map(id=>{const remote=M.designs[id],local=oldD.get(id);return local&&local.photo?Object.assign({},remote,{photo:local.photo}):remote}).concat(badD);
   const old=new Map((S.cols||[]).filter(c=>c&&fsIdOk(c.id)).map(c=>[c.id,c])),bad=(S.cols||[]).filter(c=>!c||!fsIdOk(c.id));
   S.cols=Object.keys(M.cols).map(id=>{const o=old.get(id)||{id},bi=(o.items||[]).filter(x=>!fsIdOk(x));return Object.assign(o,{id,n:M.cols[id].n,items:[...M.cols[id].items,...bi]})}).concat(bad);
   S.prof=Object.assign({},S.prof,{name:M.prof.name,bio:M.prof.bio,av:M.prof.av});S.interests=M.interests;if(M.onboarded)S.onboarded=true;
-  _saveOrig()}finally{FBS.applying=false}
+  _saveOrig()
+ }finally{FBS.applying=false}
  try{if(!$('#layer').classList.contains('on')&&!$('#gate'))render()}catch(e){}
  return true}
 async function fbSyncOnce(){
@@ -2073,13 +2109,12 @@ async function fbSyncOnce(){
  applyMerged(M);
  const ops=diffOps(M,cl.snap,cl.exists);
  if(ops.length)await fbPush(uid,ops,M,cl.raw,cl.exists);
- meta.base={favs:M.favs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
- if(meta.cm!=='verified'){
-  const v=await fbPull(uid),miss=verifySnap(M,v.snap);
-  if(miss.length){meta.cm='partial';syncPut(uid,meta);throw Object.assign(new Error('unverified'),{code:'migration-unverified'})}
-  const n=Object.keys(M.cols).length,k=Object.values(M.cols).reduce((a,c)=>a+c.items.length,0);
-  await tmo(sdk.setDoc(sdk.doc(FB.db,'users',uid),{cm:{state:'verified',cols:n,items:k},updatedAt:sdk.serverTimestamp()},{merge:true}));
-  meta.cm='verified';meta.cmAt=Date.now()}
+ meta.base={favs:M.favs,saved:M.saved,designs:M.designs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
+ const v=await fbPull(uid),miss=verifySnap(M,v.snap);
+ if(miss.length){meta.cm='partial';syncPut(uid,meta);throw Object.assign(new Error('unverified: '+miss.slice(0,5).join(', ')),{code:'migration-unverified'})}
+ const n=Object.keys(M.cols).length,k=Object.values(M.cols).reduce((a,c)=>a+c.items.length,0);
+ await tmo(sdk.setDoc(sdk.doc(FB.db,'users',uid),{cm:{state:'verified',cols:n,items:k,saved:M.saved.length,designs:Object.keys(M.designs||{}).length},updatedAt:sdk.serverTimestamp()},{merge:true}));
+ meta.cm='verified';meta.cmAt=Date.now();
  meta.lastOk=Date.now();syncPut(uid,meta)}
 function fbSyncRun(){
  if(FBS.running){FBS.again=true;return FBS.p}
