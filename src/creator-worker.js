@@ -99,16 +99,13 @@ async function listSavedForWork(env, ownerUid, workId) {
   const parent = "projects/wallora-9c038/databases/(default)/documents";
   const structuredQuery = {
     from: [{ collectionId: "savedPublished", allDescendants: true }],
-    where: { compositeFilter: {
-      op: "AND",
-      filters: [
-        { fieldFilter: { field: { fieldPath: "ownerUid" }, op: "EQUAL", value: { stringValue: ownerUid } } },
-        { fieldFilter: { field: { fieldPath: "workId" }, op: "EQUAL", value: { stringValue: workId } } }
-      ]
+    where: { fieldFilter: {
+      field: { fieldPath: "ownerUid" }, op: "EQUAL", value: { stringValue: ownerUid }
     }},
     limit: 1000
   };
-  return runQuery(env, structuredQuery, parent);
+  const rows = await runQuery(env, structuredQuery, parent);
+  return rows.filter(row => row.data.workId === workId);
 }
 
 async function creatorDashboard(env, uid) {
