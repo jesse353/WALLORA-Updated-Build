@@ -2,6 +2,7 @@
    This file contains client-side project identifiers only. Never add service-account keys here. */
 window.WALLORA_CONFIG = {
   AUTH_PROVIDER: 'firebase',
+  FIREBASE_VAPID_KEY: '',
   FIREBASE_CONFIG: {
     apiKey: 'AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU',
     authDomain: 'wallora-9c038.firebaseapp.com',
