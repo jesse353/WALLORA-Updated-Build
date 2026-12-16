@@ -16,6 +16,8 @@ jobs:
           node-version: 20
       - name: Check Cloudflare Worker syntax
         run: node --check src/worker.js
+      - name: Check Pokémon market Worker module syntax
+        run: node --check src/pokemon-market.js
       - name: Check creator API syntax
         run: node --check api/creator.js
       - name: Check inline app JavaScript syntax
