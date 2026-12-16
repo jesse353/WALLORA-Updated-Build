@@ -54,7 +54,7 @@ export default {
     }
 
     async function creatorRequest(payload, authorization) {
-      const upstream = new URL("/api/creator", String(env.WALLORA_API_ORIGIN || ""));
+      const upstream = new URL("/api/creator", String(env.WALLORA_MEDIA_API_ORIGIN || env.WALLORA_API_ORIGIN || ""));
       const headers = new Headers({
         "content-type": "application/json",
         "origin": mediaOrigin
