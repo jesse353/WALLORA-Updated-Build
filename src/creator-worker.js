@@ -43,7 +43,7 @@ async function identity(request) {
   const now = Math.floor(Date.now() / 1000);
   if (header.alg !== "RS256" || !header.kid || claims.aud !== "wallora-9c038" ||
       claims.iss !== "https://securetoken.google.com/wallora-9c038" ||
-      typeof claims.sub !== "string" || !claims.sub || Number(claims.exp) <= now ||
+      typeof claims.sub !== "string" || !claims.sub || !Number.isFinite(Number(claims.exp)) || Number(claims.exp) <= now ||
       !Number.isFinite(Number(claims.iat)) || Number(claims.iat) > now ||
       !Number.isFinite(Number(claims.auth_time)) || Number(claims.auth_time) > now) {
     throw Object.assign(new Error("Your session has expired. Sign in again."), { status: 401 });
