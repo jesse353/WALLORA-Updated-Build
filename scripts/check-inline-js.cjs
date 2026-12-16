@@ -41,6 +41,7 @@ const orderedOps = sync.diffOps(orderedLocal, cloud, true);
 if (!orderedOps.some(op => op.t === 'savedset' && op.id === 'sakura' && op.pos === 0)) throw new Error('First saved wallpaper order was not preserved.');
 if (!orderedOps.some(op => op.t === 'savedset' && op.id === 'cosmos' && op.pos === 1)) throw new Error('Second saved wallpaper order was not preserved.');
 if (orderedLocal.designs.d123.photo !== '' || !orderedLocal.designs.d123.img) throw new Error('Portable creation preview was not prepared correctly.');
+if (!sync.privateMediaRequired({ photo: 'local-photo-id' }) || sync.privateMediaRequired({ photo: '' })) throw new Error('Private original-photo requirement detection failed.');
 const wrongOrder = sync.verifySnap(orderedLocal, { ...cloud, saved: ['cosmos', 'sakura'], designs: orderedLocal.designs });
 if (!wrongOrder.some(x => x.startsWith('saved-order:'))) throw new Error('Verification did not detect a saved-order mismatch.');
 const wrongDesign = sync.verifySnap(orderedLocal, { ...cloud, saved: ['sakura', 'cosmos'], designs: { d123: { ...orderedLocal.designs.d123, name: 'Corrupted' } } });

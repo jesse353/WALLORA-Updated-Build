@@ -1972,6 +1972,7 @@ Object.assign(act,{chpw:()=>sheet(`<h3>Change password</h3><p class="sub">Enter 
 const FS_ID=/^[A-Za-z0-9_:.-]{1,100}$/;
 const fsIdOk=i=>typeof i==='string'&&FS_ID.test(i)&&i!=='.'&&i!=='..'&&!i.startsWith('__');
 const uniq=a=>[...new Set(a)];
+const privateMediaRequired=d=>!!(d&&d.photo);
 function cloudDesign(d){
  const x=JSON.parse(JSON.stringify(d||{}));
  x.photo=''; // The original photo blob stays in this device's IndexedDB; sync the portable preview.
@@ -2042,7 +2043,7 @@ function verifySnap(M,C){
  }
  for(const id of Object.keys(M.cols)){const c=C.cols[id];if(!c){miss.push('col:'+id);continue}if(c.n!==M.cols[id].n)miss.push('name:'+id);const z=new Set(c.items);M.cols[id].items.forEach(x=>{if(!z.has(x))miss.push('item:'+id+'/'+x)})}
  return miss}
-if(typeof module!=='undefined')module.exports={fsIdOk,snapOf,mergeSet,mergeCols,mergeSnap,diffOps,verifySnap};
+if(typeof module!=='undefined')module.exports={fsIdOk,snapOf,mergeSet,mergeCols,mergeSnap,diffOps,verifySnap,privateMediaRequired};
 
 /* ===== Cloud sync with Firestore (local-first) ===== */
 const FBSK=uid=>'wallora.sync.v1.'+uid;
@@ -2058,12 +2059,12 @@ async function fbPull(uid){
  const saved=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'savedWallpapers')));
  const designsSnap=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'designs')));
  const col=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections')));
- const raw={user:ud.exists()?ud.data():null,favs:{},saved:{},designs:{},cols:{},items:{}};
+ const raw={user:ud.exists()?ud.data():null,favs:{},saved:{},designs:{},designMedia:{},cols:{},items:{}};
  const favRows=[];fav.docs.forEach(d=>{raw.favs[d.id]=d.data();favRows.push([d.id,tsOf(d.data().addedAt)])});
  favRows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));
  const savedRows=[];saved.docs.forEach(d=>{raw.saved[d.id]=d.data();savedRows.push([d.id,+d.data().pos||0,tsOf(d.data().addedAt)])});
  savedRows.sort((a,b)=>a[1]-b[1]||a[2]-b[2]||(a[0]<b[0]?-1:1));
- designsSnap.docs.forEach(d=>{const v=d.data()||{};raw.designs[d.id]=v.design||v});
+ designsSnap.docs.forEach(d=>{const v=d.data()||{};raw.designs[d.id]=v.design||v;if(v.media&&typeof v.media==='object')raw.designMedia[d.id]=v.media});
  const cols={};
  const parts=await Promise.all(col.docs.map(async d=>{raw.cols[d.id]=d.data();const it=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections',d.id,'items')));return [d,it]}));
  parts.forEach(([d,it])=>{const rows=it.docs.map(x=>{raw.items[d.id+'/'+x.id]=x.data();return [x.id,+x.data().pos||0]});rows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));cols[d.id]={n:String(d.data().name||''),items:rows.map(r=>r[0])}});
@@ -2077,22 +2078,55 @@ async function fbPush(uid,ops,M,raw,exists){
   else if(o.t==='favdel')W.push({t:'del',ref:ref('favorites',o.id)});
   else if(o.t==='savedset')W.push({t:'set',ref:ref('savedWallpapers',o.id),data:{id:o.id,pos:o.pos,addedAt:(raw.saved[o.id]&&raw.saved[o.id].addedAt)||ts()}});
   else if(o.t==='saveddel')W.push({t:'del',ref:ref('savedWallpapers',o.id)});
-  else if(o.t==='designset')W.push({t:'set',ref:ref('designs',o.id),data:{design:o.data,syncedAt:ts()}});
+  else if(o.t==='designset')W.push({t:'set',ref:ref('designs',o.id),data:{design:o.data,media:raw.designMedia[o.id]||null,syncedAt:ts()}});
   else if(o.t==='designdel')W.push({t:'del',ref:ref('designs',o.id)});
   else if(o.t==='colset')W.push({t:'set',ref:ref('collections',o.id),data:{name:o.n,createdAt:(raw.cols[o.id]&&raw.cols[o.id].createdAt)||ts(),updatedAt:ts()}});
   else if(o.t==='itemset'){const k=raw.items[o.col+'/'+o.id];W.push({t:'set',ref:ref('collections',o.col,'items',o.id),data:{id:o.id,pos:o.pos,addedAt:(k&&k.addedAt)||ts()}})}
   else if(o.t==='itemdel')W.push({t:'del',ref:ref('collections',o.col,'items',o.id)});
   else if(o.t==='coldel')W.push({t:'del',ref:ref('collections',o.id)})}
  for(let i=0;i<W.length;i+=400){const b=sdk.writeBatch(db);W.slice(i,i+400).forEach(w=>w.t==='set'?(w.merge?b.set(w.ref,w.data,{merge:true}):b.set(w.ref,w.data)):b.delete(w.ref));await tmo(b.commit(),30000)}}
-function applyMerged(M){
- const cur=snapOf(S);
- if(stableJSON([cur.favs,cur.saved,cur.designs,cur.cols,cur.prof,cur.interests])===stableJSON([M.favs,M.saved,M.designs,M.cols,M.prof,M.interests])&&(!M.onboarded||S.onboarded))return false;
+
+/* Private original-photo transfer. Source images never receive public download URLs. */
+const privateCreationPath=(uid,id,ext)=>'users/'+uid+'/privateCreations/'+id+'/source.'+ext;
+const mediaExt=t=>t==='image/png'?'png':t==='image/webp'?'webp':'jpg';
+async function syncDesignMedia(uid,M,raw){
+ const sdk=FB.sdk,restored={},expected={},localById=new Map((S.designs||[]).filter(d=>d&&d.id).map(d=>[d.id,d]));
+ for(const id of Object.keys(M.designs||{})){
+  const local=localById.get(id),cloud=raw.designMedia[id]||null;
+  let rec=null;
+  if(local&&local.photo){try{rec=await IDB.get(local.photo)}catch(e){throw new Error('Could not read the original photo for creation '+id+': '+(e.message||'local photo storage unavailable'))}}
+  if(rec&&rec.blob){
+   const type=rec.type||rec.blob.type||'image/jpeg',ext=mediaExt(type),path=privateCreationPath(uid,id,ext);
+   const meta={sourcePath:path,sourceName:String(rec.name||local.pname||'creation-photo').slice(0,120),sourceType:type,sourceW:+rec.w||0,sourceH:+rec.h||0,sourceBytes:+rec.blob.size||0};
+   let exists=!!(cloud&&cloud.sourcePath===path&&cloud.sourceBytes===meta.sourceBytes&&cloud.sourceType===type);
+   if(exists){try{await tmo(sdk.getMetadata(sdk.ref(FB.storage,path)));}catch(e){exists=false}}
+   if(!exists)await tmo(sdk.uploadBytes(sdk.ref(FB.storage,path),rec.blob,{contentType:type,customMetadata:{ownerUid:uid,designId:id,sourceName:meta.sourceName}}),60000);
+   raw.designMedia[id]=meta;expected[id]=meta;
+   continue;
+  }
+  if(local&&local.photo&&!rec)throw new Error('The original photo for creation '+id+' is missing from this device. WALLORA will not mark this sync as complete.');
+  if(cloud&&cloud.sourcePath){
+   try{
+    const bytes=await tmo(sdk.getBytes(sdk.ref(FB.storage,cloud.sourcePath),60*1048576),60000);
+    const type=cloud.sourceType||'image/jpeg',blob=new Blob([bytes],{type});
+    const photoId='phsync'+(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):Date.now().toString(36)+Math.random().toString(36).slice(2));
+    await IDB.put({id:photoId,blob,name:cloud.sourceName||'WALLORA creation photo',type,w:+cloud.sourceW||0,h:+cloud.sourceH||0,added:Date.now()});
+    restored[id]=photoId;expected[id]=cloud;
+   }catch(e){throw new Error('Could not restore the private original photo for creation '+id+': '+(e.message||'download failed'))}
+  }
+ }
+ return {restored,expected};
+}
+
+function applyMerged(M,restoredPhotos={}){
+ const cur=snapOf(S),mediaPending=Object.keys(restoredPhotos).some(id=>{const d=(S.designs||[]).find(x=>x&&x.id===id);return !d||!d.photo});
+ if(!mediaPending&&stableJSON([cur.favs,cur.saved,cur.designs,cur.cols,cur.prof,cur.interests])===stableJSON([M.favs,M.saved,M.designs,M.cols,M.prof,M.interests])&&(!M.onboarded||S.onboarded))return false;
  FBS.applying=true;
  try{
   const keepF=(S.favs||[]).filter(x=>!fsIdOk(x));S.favs=[...M.favs,...keepF];
   const keepS=(S.saved||[]).filter(x=>!fsIdOk(x));S.saved=[...M.saved,...keepS];
   const oldD=new Map((S.designs||[]).filter(d=>d&&fsIdOk(d.id)).map(d=>[d.id,d])),badD=(S.designs||[]).filter(d=>!d||!fsIdOk(d.id));
-  S.designs=Object.keys(M.designs||{}).map(id=>{const remote=M.designs[id],local=oldD.get(id);return local&&local.photo?Object.assign({},remote,{photo:local.photo}):remote}).concat(badD);
+  S.designs=Object.keys(M.designs||{}).map(id=>{const remote=M.designs[id],local=oldD.get(id),photo=(local&&local.photo)||restoredPhotos[id]||'';return photo?Object.assign({},remote,{photo}):remote}).concat(badD);
   const old=new Map((S.cols||[]).filter(c=>c&&fsIdOk(c.id)).map(c=>[c.id,c])),bad=(S.cols||[]).filter(c=>!c||!fsIdOk(c.id));
   S.cols=Object.keys(M.cols).map(id=>{const o=old.get(id)||{id},bi=(o.items||[]).filter(x=>!fsIdOk(x));return Object.assign(o,{id,n:M.cols[id].n,items:[...M.cols[id].items,...bi]})}).concat(bad);
   S.prof=Object.assign({},S.prof,{name:M.prof.name,bio:M.prof.bio,av:M.prof.av});S.interests=M.interests;if(M.onboarded)S.onboarded=true;
@@ -2106,11 +2140,14 @@ async function fbSyncOnce(){
  const cl=await fbPull(uid);
  if(NS!=='fb.'+uid||!FB.user||FB.user.uid!==uid)return;
  const M=mergeSnap(snapOf(S),cl.snap,meta.base||null,cl.exists);
- applyMerged(M);
+ const media=await syncDesignMedia(uid,M,cl.raw);
+ applyMerged(M,media.restored);
  const ops=diffOps(M,cl.snap,cl.exists);
+ Object.keys(media.expected).forEach(id=>{if(!ops.some(o=>o.t==='designset'&&o.id===id))ops.push({t:'designset',id,data:M.designs[id]})});
  if(ops.length)await fbPush(uid,ops,M,cl.raw,cl.exists);
  meta.base={favs:M.favs,saved:M.saved,designs:M.designs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
  const v=await fbPull(uid),miss=verifySnap(M,v.snap);
+ Object.keys(media.expected).forEach(id=>{const got=v.raw.designMedia[id],want=media.expected[id];if(!got||got.sourcePath!==want.sourcePath||got.sourceBytes!==want.sourceBytes||got.sourceType!==want.sourceType)miss.push('private-photo:'+id)});
  if(miss.length){meta.cm='partial';syncPut(uid,meta);throw Object.assign(new Error('unverified: '+miss.slice(0,5).join(', ')),{code:'migration-unverified'})}
  const n=Object.keys(M.cols).length,k=Object.values(M.cols).reduce((a,c)=>a+c.items.length,0);
  await tmo(sdk.setDoc(sdk.doc(FB.db,'users',uid),{cm:{state:'verified',cols:n,items:k,saved:M.saved.length,designs:Object.keys(M.designs||{}).length},updatedAt:sdk.serverTimestamp()},{merge:true}));
