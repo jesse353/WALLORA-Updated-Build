@@ -1,6 +1,8 @@
 import { handlePokemonMarket } from "./pokemon-market.js";
 import { handleCreator } from "./creator-worker.js";
 import { handleWalletAuth } from "./wallet-auth-worker.js";
+import { handleCoinGecko } from "./coingecko.js";
+import { handleSolanaEvents } from "./solana-events.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -101,6 +103,14 @@ export default {
 
     if (url.pathname === "/api/wallet-auth") {
       return handleWalletAuth(request, env);
+    }
+
+    if (url.pathname === "/api/coingecko") {
+      return handleCoinGecko(request, env);
+    }
+
+    if (url.pathname === "/api/solana-events") {
+      return handleSolanaEvents(request);
     }
 
     if (url.pathname === "/media/_health") {
