@@ -169,7 +169,7 @@ async function handleKnown(request, env, body) {
       if (!targetUid) return reply(200, { success: true, person: null });
       if (targetUid === uid) return reply(200, { success: true, self: true });
       target = target || await getDocument(env, "publicProfiles", targetUid);
-      if (!target.exists && !target.data) return reply(200, { success: true, person: null });
+      if (!target || target.exists === false) return reply(200, { success: true, person: null });
       const following = await getDocument(env, "users/" + uid + "/following", targetUid);
       const followers = await list(env, "publicProfiles/" + targetUid, "followers", 1000);
       return reply(200, { success: true, person: {
