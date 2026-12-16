@@ -25,7 +25,7 @@ function allowedOrigin(req) {
   return "";
 }
 async function identity(req, auth) {
-  const match = String(req.headers.authorization || "").match(/^Bearer\\s+(.+)$/i);
+  const match = String(req.headers.authorization || "").match(/^Bearer\s+(.+)$/i);
   if (!match) { const e = new Error("Sign in to manage notifications."); e.status = 401; throw e; }
   try { return await auth.verifyIdToken(match[1], true); }
   catch (_) { const e = new Error("Your session has expired. Sign in again."); e.status = 401; throw e; }
