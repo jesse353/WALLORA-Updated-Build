@@ -56,6 +56,10 @@ jobs:
           fi
           test -s "$KEYSTORE"
           keytool -list -keystore "$KEYSTORE" -storepass "$SOLANA_MOBILE_KEYSTORE_PASSWORD" -alias android >/dev/null
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 600000 \
+            -in "$KEYSTORE" \
+            -out "$KEYSTORE.enc" \
+            -pass env:SOLANA_MOBILE_KEYSTORE_PASSWORD
 
       - name: Generate the official Solana Mobile WebView shell
         env:
@@ -91,11 +95,12 @@ jobs:
           PACKAGE=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | awk -F"'" '/^package: name=/{print $2}')
           test "$PACKAGE" = "com.wallora.app"
 
-      - name: Back up the permanent signing keystore
+      - name: Back up the encrypted permanent signing keystore
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: wallora-release-keystore-backup
-          path: ${{ runner.temp }}/wallora-signing/wallora-release.jks
+          path: ${{ runner.temp }}/wallora-signing/wallora-release.jks.enc
           if-no-files-found: error
           retention-days: 90
 
