@@ -4,7 +4,7 @@ plugins {
 }
 
 val walloraUrl = providers.gradleProperty("WALLORA_URL")
-    .orElse("https://YOUR-WALLORA-DOMAIN")
+    .orElse("https://wallora-pink.vercel.app")
     .get()
 
 android {
