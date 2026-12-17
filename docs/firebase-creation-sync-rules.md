@@ -32,8 +32,9 @@ No new R2 bucket or secret is required. The code reuses the existing
 variables already used for profile media. Creation uploads are limited to
 60 MB and are placed under the user's `creationMedia/{uid}/` prefix.
 
-The existing R2 CORS policy must allow the WALLORA production origin and PUT
-requests with the Content-Type header, as it already does for profile uploads.
+The existing R2 CORS policy must allow the WALLORA production origin, GET and PUT methods, and the
+Content-Type request header. GET is required so full-resolution artwork can be
+loaded into the editor canvas without tainting it; PUT is required for uploads.
 
 ## Before enabling this in production
 
