@@ -2148,7 +2148,7 @@ function applyMerged(M){
  try{if(!$('#layer').classList.contains('on')&&!$('#gate'))render()}catch(e){}
  return true}
 async function fbSyncDesignsOnce(uid){
- const sdk=FB.sdk,db=FB.db,storage=FB.storage;
+ const sdk=FB.sdk,db=FB.db;
  if(!sdk||!db||!storage)return;
  const col=sdk.collection(db,'users',uid,'designs');
  const snap=await tmo(sdk.getDocs(col),30000),remote=new Map();
@@ -2158,25 +2158,28 @@ async function fbSyncDesignsOnce(uid){
  let changed=false;
  const uploadImage=async(d)=>{
   const raw=String(d.img||'');
-  if(!raw.startsWith('data:'))return d.imgPath||'';
-  const mime=(raw.match(/^data:([^;,]+)/)||[])[1]||'image/jpeg';
-  const ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg';
-  const path='users/'+uid+'/creations/'+d.id+'.'+ext;
-  const fileRef=sdk.ref(storage,path);
-  await tmo(sdk.uploadString(fileRef,raw,'data_url',{contentType:mime}),60000);
-  return path;
+  if(!raw.startsWith('data:'))return d.imgUrl||'';
+  const blob=await (await fetch(raw)).blob(),mime=blob.type||((raw.match(/^data:([^;,]+)/)||[])[1]||'image/jpeg');
+  if(blob.size>15*1024*1024)throw new Error('Creation artwork must be 15 MB or smaller to sync.');
+  const token=await FB.user.getIdToken();
+  const signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind:'creation',contentType:mime,size:blob.size})});
+  let signed={};try{signed=await signedRes.json()}catch(e){}
+  if(!signedRes.ok||!signed.success||!signed.uploadUrl||!signed.publicUrl)throw new Error(String(signed.error||'Could not prepare secure artwork upload.'));
+  const putRes=await fetch(signed.uploadUrl,{method:'PUT',mode:'cors',headers:{'Content-Type':mime},body:blob});
+  if(!putRes.ok)throw new Error('Artwork upload to cloud storage failed (HTTP '+putRes.status+').');
+  return signed.publicUrl;
  };
  for(const [id,cloud] of remote){
   const here=byId.get(id),cloudTime=Number(cloud.updated)||tsOf(cloud.updatedAt)||0;
   if(!here){
    const d={...cloud};
-   if(d.imgPath)d.img=await tmo(sdk.getDownloadURL(sdk.ref(storage,d.imgPath)),30000);else if(d.imgUrl)d.img=d.imgUrl;
+   if(d.imgUrl)d.img=d.imgUrl;
    delete d.updatedAt;S.designs.push(d);byId.set(id,d);changed=true;continue;
   }
   const localTime=Number(here.updated||here.created||0);
   if(cloudTime>localTime){
    const d={...cloud};
-   if(d.imgPath){d.img=await tmo(sdk.getDownloadURL(sdk.ref(storage,d.imgPath)),30000)}else if(d.imgUrl)d.img=d.imgUrl;
+   if(d.imgUrl)d.img=d.imgUrl;
    delete d.updatedAt;const at=S.designs.findIndex(x=>x&&x.id===id);if(at>=0)S.designs[at]=d;byId.set(id,d);changed=true;
   }
  }
@@ -2185,7 +2188,7 @@ async function fbSyncDesignsOnce(uid){
   const cloud=remote.get(d.id),cloudTime=cloud?(Number(cloud.updated)||tsOf(cloud.updatedAt)||0):0;
   if(cloud&&cloudTime>=Number(d.updated||d.created||0))continue;
   const record=JSON.parse(JSON.stringify(d));
-  if(String(record.img||'').startsWith('data:'))record.imgPath=await uploadImage(record);else if(/^https:\/\//i.test(String(record.img||'')))record.imgUrl=record.img;
+  if(String(record.img||'').startsWith('data:'))record.imgUrl=await uploadImage(record);else if(/^https:\/\//i.test(String(record.img||'')))record.imgUrl=record.img;
   delete record.img;
   record.updated=Number(d.updated||d.created||Date.now());
   record.updatedAt=sdk.serverTimestamp();
