@@ -2149,7 +2149,7 @@ function applyMerged(M){
  return true}
 async function fbSyncDesignsOnce(uid){
  const sdk=FB.sdk,db=FB.db;
- if(!sdk||!db||!storage)return;
+ if(!sdk||!db)return;
  const col=sdk.collection(db,'users',uid,'designs');
  const snap=await tmo(sdk.getDocs(col),30000),remote=new Map();
  snap.docs.forEach(doc=>remote.set(doc.id,{id:doc.id,...(doc.data()||{})}));
