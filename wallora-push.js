@@ -59,6 +59,8 @@ async function loadInbox(){
 
 async function enable(){
  if(window.WalloraWallpaper){
+  if(typeof window.WalloraWallpaper.notificationsEnabled==="function"&&!window.WalloraWallpaper.notificationsEnabled())
+   throw Error("Allow WALLORA notifications in Android settings, then try again.");
   if(!nativeToken)throw Error("Android notifications are still starting. Please try again in a moment.");
   await call("register",{token:nativeToken,platform:"android",userAgent:"WALLORA Android"});
   registeredToken=nativeToken;
