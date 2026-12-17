@@ -1,16 +1,17 @@
-# Firebase rules for WALLORA Studio creation sync
+# Firebase and R2 rules for WALLORA Studio creation sync
 
-The web app stores each signed-in user's Studio design records in Firestore at
-`users/{uid}/designs/{designId}`. User-uploaded artwork is stored in Firebase
-Storage at `users/{uid}/creations/{fileName}`.
+WALLORA stores each signed-in user's Studio design metadata in Firestore at
+`users/{uid}/designs/{designId}`. User-uploaded creation artwork is uploaded
+to the existing Cloudflare R2 bucket through the authenticated
+`/api/profile-media` signer and referenced by its public URL.
 
-Add these match blocks to the existing rules. Do not replace the current rules:
-WALLORA also uses `users/{uid}`, `favorites`, `collections`, collection
-`items`, `publicProfiles`, and `usernames`.
+This deliberately reuses WALLORA's existing R2 media path instead of requiring
+Firebase Storage or a Firebase billing-plan change.
 
 ## Firestore
 
-Inside the existing `match /databases/{database}/documents` block:
+Add this match block inside the existing
+`match /databases/{database}/documents` block:
 
 ```rules
 match /users/{userId}/designs/{designId} {
@@ -19,27 +20,26 @@ match /users/{userId}/designs/{designId} {
 }
 ```
 
-## Firebase Storage
+Do not replace the current rules. WALLORA also uses `users/{uid}`,
+`favorites`, `collections`, collection `items`, `publicProfiles`, and
+`usernames`.
 
-Inside `service firebase.storage { match /b/{bucket}/o { ... } }`:
+## Cloudflare R2
 
-```rules
-match /users/{userId}/creations/{fileName} {
-  allow read, write:
-    if request.auth != null && request.auth.uid == userId;
-}
-```
+No new R2 bucket or secret is required. The code reuses the existing
+`R2_ACCOUNT_ID`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY`, and `R2_PUBLIC_BASE_URL` Vercel environment
+variables already used for profile media. Creation uploads are limited to
+15 MB and are placed under the user's `creationMedia/{uid}/` prefix.
 
-These rules scope access to the owning Firebase account. Do not make this path
-public. The app resolves Storage download URLs only after the owner is signed in.
+The existing R2 CORS policy must allow the WALLORA production origin and PUT
+requests with the Content-Type header, as it already does for profile uploads.
 
 ## Before enabling this in production
 
-1. Merge the code change.
-2. Add the two match blocks to the existing Firestore and Storage rules in the
-   Firebase console, preserving all current rules.
-3. Publish both rule sets.
-4. Sign in to the same WALLORA account on two devices. Create a Studio design
+1. Add the Firestore match block to the existing rules and publish it.
+2. Confirm the R2 CORS policy includes the production WALLORA origin and PUT.
+3. Sign in to the same WALLORA account on two devices. Create a Studio design
    with an uploaded image on device A, then confirm the design and artwork load
    on device B. Edit it on B and confirm the newer version returns to A.
 
