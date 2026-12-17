@@ -58,6 +58,12 @@ async function loadInbox(){
 }
 
 async function enable(){
+ if(window.WalloraWallpaper){
+  if(!nativeToken)throw Error("Android notifications are still starting. Please try again in a moment.");
+  await call("register",{token:nativeToken,platform:"android",userAgent:"WALLORA Android"});
+  registeredToken=nativeToken;
+  return "android";
+ }
  if(!("Notification"in window)||!("serviceWorker"in navigator))
   throw Error("This browser does not support web push.");
  const key=String(C.FIREBASE_VAPID_KEY||"").trim();
@@ -80,7 +86,7 @@ async function enable(){
   });
   foregroundReady=true;
  }
- return true;
+ return "web";
 }
 
 document.addEventListener("click",async e=>{
