@@ -1467,10 +1467,33 @@ function xPulse(){const adv=S.pm==='advanced';
 /* ----- live community showcase ----- */
 let COMMUNITY_DATA=null,COMMUNITY_LOADING=false;
 async function communityApi(payload){
- const res=await fetch('/api/creator',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const headers={'Content-Type':'application/json'};
+ if(FB.user)headers.Authorization='Bearer '+await FB.user.getIdToken();
+ const res=await fetch('/api/creator',{method:'POST',headers,body:JSON.stringify(payload)});
  const data=await res.json().catch(()=>({}));
- if(!res.ok||!data.success)throw new Error(data.error||'Community showcase is temporarily unavailable.');
+ if(!res.ok||!data.success)throw new Error(data.error||'Community service is temporarily unavailable.');
  return data;
+}
+let COMMUNITY_DIRECTORY=[],MY_COMMUNITY_DATA=null,COMMUNITY_JOINED=new Set();
+async function loadCommunityDirectory(){
+ try{
+  const [list,mine]=await Promise.all([communityApi({action:'communities'}),FB.user?communityApi({action:'myCommunity'}):Promise.resolve(null)]);
+  COMMUNITY_DIRECTORY=list.communities||[];MY_COMMUNITY_DATA=mine;
+  renderCommunityDirectory();
+ }catch(e){const el=document.getElementById('community-directory');if(el)el.innerHTML='<div class="empty">Community spaces could not be loaded. Try refreshing.</div>';}
+}
+function renderCommunityDirectory(){
+ const owner=document.getElementById('community-hub-owner'),list=document.getElementById('community-directory');
+ if(owner){
+  if(!FB.user)owner.innerHTML='<div class="empty">Sign in to create or join a community.</div>';
+  else if(MY_COMMUNITY_DATA?.community)owner.innerHTML='<div class="li"><span class="tx"><b>'+esc(MY_COMMUNITY_DATA.community.name)+'</b><small>Your community · '+Number(MY_COMMUNITY_DATA.community.memberCount||1)+' members</small></span><span class="chip">Owner</span></div>';
+  else if(MY_COMMUNITY_DATA?.eligible&&S.prof.creatorEnabled)owner.innerHTML='<p class="note">You have '+MY_COMMUNITY_DATA.collectionCount+' collections. Your community is unlocked.</p><button class="btn p" data-a="openCommunityCreate">Create your community</button>';
+  else owner.innerHTML='<p class="note">'+(S.prof.creatorEnabled?'Create '+Math.max(0,10-Number(MY_COMMUNITY_DATA?.collectionCount||0))+' more collections to unlock community creation.':'Enable Creator Mode to start a creator community.')+'</p>';
+ }
+ if(list)list.innerHTML=COMMUNITY_DIRECTORY.length?COMMUNITY_DIRECTORY.map(x=>'<div class="li"><span class="tx"><b>'+esc(x.name)+'</b><small>by '+esc(x.creatorName)+' · '+Number(x.memberCount||0)+' members</small><small>'+esc(x.description||'')+'</small></span>'+(x.ownerUid===FB.user?.uid?'<span class="chip">Your space</span>':'<button class="btn g" data-a="joinCommunity" data-uid="'+esc(x.ownerUid)+'">Join</button>')+'</div>').join(''):'<div class="empty">No creator communities yet. Be the first.</div>';
+}
+function sheetCommunityCreate(){
+ sheet('<h3>Create your community</h3><p class="sub">Your existing collections count, including private ones. Their names and contents remain private.</p><label class="lbl" for="communityName">Community name</label><div class="txt"><input id="communityName" maxlength="48" placeholder="Give your community a name"></div><label class="lbl" for="communityDescription">Description</label><div class="txt"><textarea id="communityDescription" maxlength="180" rows="3" placeholder="What brings your members together?"></textarea></div><div class="acts"><button class="btn p" data-a="createCommunity">Create community</button><button class="btn g" data-a="close">Cancel</button></div>');
 }
 function communityCreatorCard(p){
  const avatar=p.avatarUrl?'<img src="'+esc(p.avatarUrl)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">':'<div class="wimg sc-falls"></div>';
@@ -1510,8 +1533,9 @@ function sheetCommunityProfile(uid){
  sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">'+avatar+'<div><h3>'+esc(p.displayName||'WALLORA creator')+'</h3><p class="sub">'+(p.username?'@'+esc(p.username)+' · ':'')+Number(p.followers||0).toLocaleString()+' followers</p></div></div><p class="note">'+esc(p.bio||'')+'</p><div class="sech"><h2 class="sec">Published wallpapers</h2></div>'+(works.length?'<div class="g2">'+works.map(w=>communityWorkCard(w)).join('')+'</div>':'<div class="empty">No public wallpapers yet.</div>')+'<div class="acts">'+(FB.user?'<button class="btn p" data-a="communityFollow" data-uid="'+esc(uid)+'">'+(S.follow.includes(uid)?'Following · Unfollow':'Follow creator')+'</button>':'<button class="btn p" data-a="communitySignIn">Sign in to follow</button>')+'<button class="btn g" data-a="close">Close</button></div>');
 }
 function xCommunity(){
- setTimeout(()=>loadCommunityShowcase(),0);
+ setTimeout(()=>{loadCommunityShowcase();loadCommunityDirectory()},0);
  return `<div class="hhero wl" style="min-height:170px"><div class="wimg sc-falls"></div><div class="wimg sc-h_solstice" style="clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%)"></div><div class="shade"></div><div class="in"><small class="k">COMMUNITY SHOWCASE</small><h2 style="font-size:28px">Made by people</h2><p>Discover the people and wallpapers shaping WALLORA.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live community</span></div></div>
+ <div class="sech"><h2 class="sec">Creator Communities</h2><button class="more am" data-a="communityRefresh">Refresh</button></div><div id="community-hub-owner" class="opt" style="display:block;padding:14px"><div class="empty">Loading your community status…</div></div><div id="community-directory"><div class="empty">Loading communities…</div></div>
  <div class="sech"><h2 class="sec">Featured Creators</h2><button class="more am" data-a="communityRefresh">Refresh ${ic('arrow',14)}</button></div><div class="hs" id="community-creators"><div class="empty">Loading creators…</div></div>
  <div class="sech"><h2 class="sec">Popular Designs</h2></div><div id="community-popular"><div class="empty">Loading published wallpapers…</div></div>
  <div class="sech"><h2 class="sec">Community Gallery</h2></div><div class="g2" id="community-gallery"><div class="empty">Loading gallery…</div></div>
@@ -1553,7 +1577,10 @@ Object.assign(act,{
  vdet:()=>{V.det=!V.det;vPanelRender()},
  pm:el=>{S.pm=el.dataset.id;save();render()},
  dropopen:el=>{const id=el.dataset.id;S.seen[dKey(0)]=id;const ks=Object.keys(S.seen).sort();while(ks.length>60)delete S.seen[ks.shift()];keep();openViewer({w:id});render()},
- communityRefresh:()=>{COMMUNITY_DATA=null;loadCommunityShowcase(true)},
+ communityRefresh:()=>{COMMUNITY_DATA=null;loadCommunityShowcase(true);loadCommunityDirectory()},
+ openCommunityCreate:()=>{if(!FB.user){toast('Sign in to create a community.');return}sheetCommunityCreate()},
+ createCommunity:async()=>{const name=$('#communityName')?.value.trim()||'',description=$('#communityDescription')?.value.trim()||'';try{const r=await communityApi({action:'createCommunity',name,description});MY_COMMUNITY_DATA={...(MY_COMMUNITY_DATA||{}),community:r.community,eligible:true,collectionCount:r.collectionCount};closeL();renderCommunityDirectory();toast('Your community is live.')}catch(e){toast(e.message||'Could not create your community.');}},
+ joinCommunity:async el=>{try{const r=await communityApi({action:'joinCommunity',ownerUid:el.dataset.uid});COMMUNITY_JOINED.add(el.dataset.uid);const item=COMMUNITY_DIRECTORY.find(x=>x.ownerUid===el.dataset.uid);if(item)item.memberCount=r.memberCount;renderCommunityDirectory();toast('You joined the community.')}catch(e){toast(e.message||'Could not join this community.');}},
  communityWork:el=>sheetCommunityWork(el.dataset.id),
  communityProfile:el=>sheetCommunityProfile(el.dataset.uid),
  communitySignIn:()=>{go('profile');toast('Sign in to your WALLORA account to like or follow creators.')},
