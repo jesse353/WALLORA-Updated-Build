@@ -83,10 +83,10 @@ class MainActivity : Activity() {
         }
     }
 
-    override fun onNewIntent(intent: android.content.Intent?) {
+    override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        val target = intent?.getStringExtra("wallora_notification_url") ?: return
+        val target = intent.getStringExtra("wallora_notification_url") ?: return
         if (::webView.isInitialized) {
             val safeTarget = org.json.JSONObject.quote(target)
             webView.evaluateJavascript("window.location.href = new URL($safeTarget, window.location.origin).href", null)
