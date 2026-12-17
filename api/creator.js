@@ -140,10 +140,73 @@ module.exports = async function handler(req, res) {
       workRows.sort((a,b)=>b.likes-a.likes);
       return json(res,200,{success:true,creators:creatorRows.slice(0,24),popular:workRows.slice(0,8),gallery:workRows.slice(0,36)});
     }
+    if (action==="communityForProfile") {
+      const ownerUid=clean(body.ownerUid,128);
+      if(!ownerUid)return json(res,400,{error:"Profile ID is required."});
+      const ref=db.collection("communities").doc(ownerUid),snap=await ref.get();
+      if(!snap.exists||snap.data().status!=="active")return json(res,200,{success:true,community:null});
+      const [p,members]=await Promise.all([db.collection("publicProfiles").doc(ownerUid).get(),ref.collection("members").count().get()]);
+      const profile=p.exists?p.data():{},v=snap.data()||{};
+      return json(res,200,{success:true,community:{id:ownerUid,ownerUid,name:clean(v.name,48),description:clean(v.description,180),creatorName:clean(profile.displayName,60),creatorUsername:clean(profile.username,24),avatarUrl:clean(profile.avatarUrl,2048),memberCount:members.data().count}});
+    }
+    if (action==="communities") {
+      const snap=await db.collection("communities").where("status","==","active").limit(60).get();
+      const rows=await Promise.all(snap.docs.map(async d=>{
+        const v=d.data()||{}, ownerUid=d.id;
+        const [p,members]=await Promise.all([
+          db.collection("publicProfiles").doc(ownerUid).get(),
+          d.ref.collection("members").count().get()
+        ]);
+        const profile=p.exists?p.data():{};
+        return {id:d.id,ownerUid,name:clean(v.name,48),description:clean(v.description,180),
+          creatorName:clean(profile.displayName,60)||"WALLORA creator",
+          creatorUsername:clean(profile.username,24),avatarUrl:clean(profile.avatarUrl,2048),
+          memberCount:members.data().count,createdAt:v.createdAt&&v.createdAt.toDate?v.createdAt.toDate().toISOString():null};
+      }));
+      rows.sort((a,b)=>b.memberCount-a.memberCount);
+      return json(res,200,{success:true,communities:rows});
+    }
     const user=await identity(req,auth), uid=user.uid;
     const profileRef=db.collection("publicProfiles").doc(uid);
     const profileSnap=await profileRef.get();
     const profile=profileSnap.exists ? profileSnap.data() : {};
+    if (action==="myCommunity") {
+      const ref=db.collection("communities").doc(uid), snap=await ref.get();
+      const [collectionSnap,edge]=await Promise.all([db.collection("users").doc(uid).collection("collections").count().get(),ref.collection("members").doc(uid).get()]);
+      const collectionCount=collectionSnap.data().count;
+      if(!snap.exists)return json(res,200,{success:true,community:null,eligible:collectionCount>=10,collectionCount,joined:false});
+      const members=await ref.collection("members").count().get();
+      const v=snap.data()||{};
+      return json(res,200,{success:true,eligible:collectionCount>=10,collectionCount,joined:edge.exists,
+        community:{id:uid,ownerUid:uid,name:clean(v.name,48),description:clean(v.description,180),memberCount:members.data().count}});
+    }
+    if (action==="createCommunity") {
+      if(!profile.creatorEnabled)return json(res,403,{error:"Enable Creator Mode before creating a community."});
+      const name=clean(body.name,48),description=clean(body.description,180);
+      if(name.length<3)return json(res,400,{error:"Community name must be at least 3 characters."});
+      const [collections,existing]=await Promise.all([
+        db.collection("users").doc(uid).collection("collections").count().get(),
+        db.collection("communities").doc(uid).get()
+      ]);
+      const collectionCount=collections.data().count;
+      if(collectionCount<10)return json(res,403,{error:"Create 10 collections first to unlock your community.",collectionCount,required:10});
+      if(existing.exists)return json(res,409,{error:"You already have a community."});
+      const ref=db.collection("communities").doc(uid),now=admin.firestore.FieldValue.serverTimestamp();
+      await ref.create({ownerUid:uid,name,description,status:"active",createdAt:now,updatedAt:now});
+      await ref.collection("members").doc(uid).create({uid,role:"owner",joinedAt:now});
+      return json(res,200,{success:true,community:{id:uid,ownerUid:uid,name,description,memberCount:1},collectionCount});
+    }
+    if (action==="joinCommunity" || action==="leaveCommunity") {
+      const ownerUid=clean(body.ownerUid,128);
+      if(!ownerUid || ownerUid===uid)return json(res,400,{error:"Choose a community to join."});
+      const ref=db.collection("communities").doc(ownerUid), snap=await ref.get();
+      if(!snap.exists || snap.data().status!=="active")return json(res,404,{error:"Community not found."});
+      const edge=ref.collection("members").doc(uid);
+      if(action==="joinCommunity")await edge.set({uid,role:"member",joinedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
+      else await edge.delete();
+      const count=await ref.collection("members").count().get();
+      return json(res,200,{success:true,joined:action==="joinCommunity",memberCount:count.data().count});
+    }
     if (action==="setCreatorMode") {
       if (typeof body.enabled !== "boolean") return json(res,400,{error:"Choose whether Creator Mode should be enabled."});
       const existing = profile || {};
