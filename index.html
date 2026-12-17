@@ -2176,7 +2176,7 @@ async function fbSyncDesignsOnce(uid){
   const localTime=Number(here.updated||here.created||0);
   if(cloudTime>localTime){
    const d={...cloud};
-   if(d.imgPath){try{d.img=await tmo(sdk.getDownloadURL(sdk.ref(storage,d.imgPath)),30000)}catch(e){console.warn('[WALLORA creation sync] Image unavailable',id,String(e&&e.code||e))}}
+   if(d.imgPath){d.img=await tmo(sdk.getDownloadURL(sdk.ref(storage,d.imgPath)),30000)}else if(d.imgUrl)d.img=d.imgUrl;
    delete d.updatedAt;const at=S.designs.findIndex(x=>x&&x.id===id);if(at>=0)S.designs[at]=d;byId.set(id,d);changed=true;
   }
  }
