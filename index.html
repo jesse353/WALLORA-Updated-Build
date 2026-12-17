@@ -2384,7 +2384,7 @@ const FIGREC={cur:null,map:{}};
 function heroAnchors(id){return(SCENE_ASSETS[id]?[]:FIGREC.map[id]||[]).map(r=>{const s=r.h/100,cs=Math.cos(r.rot),sn=Math.sin(r.rot),pt=(px,py)=>[r.x+s*r.dir*(px*cs-py*sn),r.y+s*(px*sn+py*cs)];return{e:[pt(-3.3,-92.4),pt(3.3,-92.4)],er:Math.max(1.6,2.6*s),c:r.eye,aura:r.aura,body:pt(0,-50),head:pt(0,-92),core:r.core?pt(0,-71):null,s,h:r.h}})}
 const FILTER_OK=typeof CanvasRenderingContext2D!=='undefined'&&'filter' in CanvasRenderingContext2D.prototype;
 const slug=s=>(String(s||'wallpaper').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40))||'wallpaper';
-const loadImg=url=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('image'));im.src=url});
+const loadImg=url=>new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>rej(new Error('image'));im.src=url});
 async function loadSceneAssets(){
  await Promise.all(Object.entries(SCENE_ASSETS).map(async([scene,src])=>{
   if(!SC[scene]||!SCN[scene]){console.error(`Artwork manifest refers to unknown scene "${scene}"`);return}
