@@ -74,8 +74,9 @@ function readFav(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return 
 function saved(id){return readFav().some(function(x){return x.id===id;});}
 function toggle(item){var a=readFav(),i=a.findIndex(function(x){return x.id===item.id;});if(i>=0)a.splice(i,1);else a.unshift(item);try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,200)));return true;}catch(e){return false;}}
 function dateLabel(d){return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}).toUpperCase();}
+var lastRenderedId="";
 function homeCard(){
- var x=getItem(),d=new Date(x.date+"T12:00:00");
+ var x=getItem(),d=new Date(x.date+"T12:00:00");lastRenderedId=x.id;
  return '<section class="daily-card wl" aria-label="WALLORA Daily"><div class="daily-art wimg sc-'+esc(x.scene)+'"></div><div class="daily-shade"></div><div class="daily-inner"><div class="daily-top"><span class="daily-kicker">✦ WALLORA DAILY</span><span class="daily-date">'+dateLabel(d)+'</span></div><div class="daily-period">'+esc(x.label)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><div class="daily-foot"><span><b>TODAY\'S REMINDER</b><em>'+esc(x.reminder)+'</em></span><button class="daily-save" data-daily-action="save">'+(saved(x.id)?"♥ Saved":"♡ Save")+'</button></div><button class="daily-open" data-daily-action="open">Read today\'s affirmation ›</button></div></section>';
 }
 function close(){var l=document.getElementById("layer");if(l){l.classList.remove("on");l.innerHTML="";}document.body.style.overflow="";}
@@ -87,6 +88,7 @@ function open(tab){
 }
 function share(x){var t=x.title+"\n\n"+x.body+"\n\n"+x.reminder+"\n\n— WALLORA DAILY";if(navigator.share){navigator.share({title:"WALLORA DAILY",text:t}).catch(function(e){if(e.name!=="AbortError"&&navigator.clipboard)navigator.clipboard.writeText(t);});}else if(navigator.clipboard){navigator.clipboard.writeText(t);toast("Affirmation copied");}else toast("Sharing is unavailable here");}
 function toast(m){var t=document.getElementById("toastbox");if(t){t.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';setTimeout(function(){t.innerHTML="";},2500);}}
+function refreshHomeCard(force){var host=document.querySelector(".daily-card"),x=getItem();if(host&&(force||x.id!==lastRenderedId))host.outerHTML=homeCard();}
 function wallpaper(x){
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var g=c.getContext("2d"),bg=g.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,"#17100b");bg.addColorStop(.52,"#382317");bg.addColorStop(1,"#090807");g.fillStyle=bg;g.fillRect(0,0,1080,1920);
  var glow=g.createRadialGradient(820,390,20,820,390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,1080,1200);
@@ -101,10 +103,12 @@ document.addEventListener("click",function(e){
  if(a==="close"){e.preventDefault();close();}
  else if(a==="open"||a==="today"){e.preventDefault();open("today");}
  else if(a==="saved"){e.preventDefault();open("saved");}
- else if(a==="save"){e.preventDefault();toggle(x);open("today");}
+ else if(a==="save"){e.preventDefault();toggle(x);refreshHomeCard(true);open("today");}
  else if(a==="share"){e.preventDefault();share(x);}
  else if(a==="wallpaper"){e.preventDefault();wallpaper(x);}
- else if(a==="remove"||a==="share-saved"||a==="wallpaper-saved"){e.preventDefault();var v=readFav().find(function(z){return z.id===b.dataset.dailyId;});if(!v)return;if(a==="remove"){toggle(v);open("saved");}else if(a==="share-saved")share(v);else wallpaper(v);}
+ else if(a==="remove"||a==="share-saved"||a==="wallpaper-saved"){e.preventDefault();var v=readFav().find(function(z){return z.id===b.dataset.dailyId;});if(!v)return;if(a==="remove"){toggle(v);refreshHomeCard(true);open("saved");}else if(a==="share-saved")share(v);else wallpaper(v);}
 });
 window.WalloraDaily={homeCard:homeCard,open:open,current:getItem,period:getPeriod};
+setInterval(function(){refreshHomeCard(false);},30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshHomeCard(false);});
 })();
