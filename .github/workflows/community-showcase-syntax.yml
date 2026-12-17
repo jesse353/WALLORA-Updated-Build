@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - feat/wallora-push-notifications-v2
 jobs:
   syntax:
     runs-on: ubuntu-latest
