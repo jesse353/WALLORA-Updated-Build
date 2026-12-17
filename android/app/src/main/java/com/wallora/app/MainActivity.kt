@@ -95,6 +95,15 @@ class MainActivity : Activity() {
 
     inner class WallpaperBridge {
         @JavascriptInterface
+        fun notificationsEnabled(): Boolean {
+            return if (Build.VERSION.SDK_INT >= 33) {
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            } else {
+                getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+            }
+        }
+
+        @JavascriptInterface
         fun setWallpaper(base64: String, mimeType: String, fileName: String): String {
             return try {
                 if (mimeType !in listOf("image/jpeg", "image/png")) return "Unsupported image format"
