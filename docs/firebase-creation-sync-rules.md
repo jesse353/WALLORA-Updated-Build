@@ -1,7 +1,7 @@
 # Firebase and R2 rules for WALLORA Studio creation sync
 
 WALLORA stores each signed-in user's Studio design metadata in Firestore at
-`users/{uid}/designs/{designId}`. User-uploaded creation artwork is uploaded
+`users/{uid}/designs/{designId}`. User-uploaded creation artwork, including the original full-resolution photo when available, is uploaded
 to the existing Cloudflare R2 bucket through the authenticated
 `/api/profile-media` signer and referenced by its public URL.
 
@@ -30,7 +30,7 @@ No new R2 bucket or secret is required. The code reuses the existing
 `R2_ACCOUNT_ID`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`,
 `R2_SECRET_ACCESS_KEY`, and `R2_PUBLIC_BASE_URL` Vercel environment
 variables already used for profile media. Creation uploads are limited to
-15 MB and are placed under the user's `creationMedia/{uid}/` prefix.
+60 MB and are placed under the user's `creationMedia/{uid}/` prefix.
 
 The existing R2 CORS policy must allow the WALLORA production origin and PUT
 requests with the Content-Type header, as it already does for profile uploads.
