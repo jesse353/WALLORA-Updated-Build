@@ -49,6 +49,12 @@ class MainActivity : Activity() {
                 FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
                     val safe = org.json.JSONObject.quote(token)
                     view.evaluateJavascript("window.WalloraPush && window.WalloraPush.registerNativeToken($safe).catch(function(e){console.warn(e)})", null)
+                    val target = intent?.getStringExtra("wallora_notification_url")
+                    if (!target.isNullOrBlank()) {
+                        val safeTarget = org.json.JSONObject.quote(target)
+                        view.evaluateJavascript("window.location.href = new URL($safeTarget, window.location.origin).href", null)
+                        intent.removeExtra("wallora_notification_url")
+                    }
                 }
             }
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -74,6 +80,16 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel("wallora_updates", "WALLORA updates", NotificationManager.IMPORTANCE_DEFAULT)
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val target = intent?.getStringExtra("wallora_notification_url") ?: return
+        if (::webView.isInitialized) {
+            val safeTarget = org.json.JSONObject.quote(target)
+            webView.evaluateJavascript("window.location.href = new URL($safeTarget, window.location.origin).href", null)
         }
     }
 
