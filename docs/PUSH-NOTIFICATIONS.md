@@ -23,10 +23,10 @@
 
 ## Still required before production release
 
-- Add a proper WALLORA notification icon asset for Android and web.
+- Android now uses a dedicated monochrome WALLORA notification vector; browser notifications use the platform default icon until a public web icon asset is added.
 - Review logout/device-token cleanup and notification preferences.
 - Test browser permission, token refresh, foreground/background delivery, iOS Home Screen web push where supported, Android 13+ permission, notification taps, force-stop limitations, and cross-device read-state.
-- Run a real Android Gradle build after the Firebase Android config file is supplied.
+- Run a real Android Gradle build with the included Firebase Android config.
 - Run production smoke tests after Vercel deployment. A Vercel Free daily deployment cap may prevent preview builds from being created immediately.
 
 ## Delivery behaviour and limits
