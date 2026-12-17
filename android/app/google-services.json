@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "900030106226",
+    "project_id": "wallora-9c038",
+    "storage_bucket": "wallora-9c038.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900030106226:android:5b9e248dfd31eb60bd50eb",
+        "android_client_info": {
+          "package_name": "com.wallora.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "900030106226-tede4rdg5tc2jjijko3bt12u3c0s4ftj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCehlLKUx4ZrFfFhLgkMZ5cs6JP0kyFiB0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "900030106226-tede4rdg5tc2jjijko3bt12u3c0s4ftj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
