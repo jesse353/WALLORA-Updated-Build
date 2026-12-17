@@ -4,6 +4,7 @@ on:
     branches:
       - feat/community-showcase-live
       - feat/wallora-push-notifications-v2
+      - feat/wallora-daily-affirmations
   pull_request:
     branches:
       - main
@@ -21,6 +22,8 @@ jobs:
         run: node --check api/notifications.js
       - name: Check browser push module syntax
         run: node --check wallora-push.js
+      - name: Check WALLORA Daily module syntax
+        run: node --check wallora-daily.js
       - name: Check service worker syntax
         run: node --check firebase-messaging-sw.js
       - name: Check inline app JavaScript syntax
