@@ -15,11 +15,11 @@
 
 ## Required project setup before push can work
 
-1. Firebase Console → Project settings → Cloud Messaging → Web Push certificates: generate a key pair and copy the **public VAPID key** into `FIREBASE_VAPID_KEY` in `wallora-config.js`. The private key must never be committed or placed in browser code.
-2. Firebase Console → Project settings → Your apps: register an Android app with package ID `com.wallora.app`, download its `google-services.json`, and place it at `android/app/google-services.json`. Do not replace it with a guessed or sample file.
-3. Confirm the existing Vercel `FIREBASE_SERVICE_ACCOUNT_JSON` service account can send Firebase Cloud Messaging messages.
-4. For preview deployments, set `WALLORA_ALLOWED_ORIGINS` to a comma-separated list containing the exact approved preview origin(s). The production origin `https://wallora-pink.vercel.app` is allowed by default.
-5. Set the Android build property `WALLORA_URL=https://wallora-pink.vercel.app` before building.
+1. The public Web Push VAPID key is already populated in `wallora-config.js`. Confirm it matches the active key pair in Firebase Console → Project settings → Cloud Messaging → Web Push certificates. Never commit or expose the private key.
+2. `android/app/google-services.json` is included for Firebase project `wallora-9c038` and package `com.wallora.app`; confirm the Android app registration in Firebase Console matches those identifiers before release.
+3. The Vercel `FIREBASE_SERVICE_ACCOUNT_JSON` variable exists in Production and Preview. Confirm its service account has Firebase Cloud Messaging send permission; the presence of the variable alone does not prove that permission.
+4. The push PR Preview branch has a branch-scoped `WALLORA_ALLOWED_ORIGINS` entry for the approved preview origin. Production defaults to `https://wallora-pink.vercel.app`.
+5. The Android build defaults to `https://wallora-pink.vercel.app` through `WALLORA_URL` in `android/app/build.gradle.kts`.
 
 ## Still required before production release
 
