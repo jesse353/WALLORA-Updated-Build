@@ -2170,7 +2170,7 @@ async function fbSyncDesignsOnce(uid){
   const here=byId.get(id),cloudTime=tsOf(cloud.updatedAt)||Number(cloud.updated)||0;
   if(!here){
    const d={...cloud};
-   if(d.imgPath){try{d.img=await tmo(sdk.getDownloadURL(sdk.ref(storage,d.imgPath)),30000)}catch(e){console.warn('[WALLORA creation sync] Image unavailable',id,String(e&&e.code||e))}}
+   if(d.imgPath){try{d.img=await tmo(sdk.getDownloadURL(sdk.ref(storage,d.imgPath)),30000)}catch(e){console.warn('[WALLORA creation sync] Image unavailable',id,String(e&&e.code||e))}}else if(d.imgUrl)d.img=d.imgUrl
    delete d.updatedAt;S.designs.push(d);byId.set(id,d);changed=true;continue;
   }
   const localTime=Number(here.updated||here.created||0);
@@ -2185,7 +2185,7 @@ async function fbSyncDesignsOnce(uid){
   const cloud=remote.get(d.id),cloudTime=cloud?(tsOf(cloud.updatedAt)||Number(cloud.updated)||0):0;
   if(cloud&&cloudTime>=Number(d.updated||d.created||0))continue;
   const record=JSON.parse(JSON.stringify(d));
-  if(String(record.img||'').startsWith('data:'))record.imgPath=await uploadImage(record);
+  if(String(record.img||'').startsWith('data:'))record.imgPath=await uploadImage(record);else if(/^https:\/\//i.test(String(record.img||'')))record.imgUrl=record.img;
   delete record.img;
   record.updated=Number(d.updated||d.created||Date.now());
   record.updatedAt=sdk.serverTimestamp();
