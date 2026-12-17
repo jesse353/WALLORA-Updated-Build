@@ -140,6 +140,15 @@ module.exports = async function handler(req, res) {
       workRows.sort((a,b)=>b.likes-a.likes);
       return json(res,200,{success:true,creators:creatorRows.slice(0,24),popular:workRows.slice(0,8),gallery:workRows.slice(0,36)});
     }
+    if (action==="communityForProfile") {
+      const ownerUid=clean(body.ownerUid,128);
+      if(!ownerUid)return json(res,400,{error:"Profile ID is required."});
+      const ref=db.collection("communities").doc(ownerUid),snap=await ref.get();
+      if(!snap.exists||snap.data().status!=="active")return json(res,200,{success:true,community:null});
+      const [p,members]=await Promise.all([db.collection("publicProfiles").doc(ownerUid).get(),ref.collection("members").count().get()]);
+      const profile=p.exists?p.data():{},v=snap.data()||{};
+      return json(res,200,{success:true,community:{id:ownerUid,ownerUid,name:clean(v.name,48),description:clean(v.description,180),creatorName:clean(profile.displayName,60),creatorUsername:clean(profile.username,24),avatarUrl:clean(profile.avatarUrl,2048),memberCount:members.data().count}});
+    }
     if (action==="communities") {
       const snap=await db.collection("communities").where("status","==","active").limit(60).get();
       const rows=await Promise.all(snap.docs.map(async d=>{
@@ -163,10 +172,12 @@ module.exports = async function handler(req, res) {
     const profile=profileSnap.exists ? profileSnap.data() : {};
     if (action==="myCommunity") {
       const ref=db.collection("communities").doc(uid), snap=await ref.get();
-      if(!snap.exists)return json(res,200,{success:true,community:null,eligible:false,collectionCount:0,joined:false});
-      const [members,edge]=await Promise.all([ref.collection("members").count().get(),ref.collection("members").doc(uid).get()]);
+      const [collectionSnap,edge]=await Promise.all([db.collection("users").doc(uid).collection("collections").count().get(),ref.collection("members").doc(uid).get()]);
+      const collectionCount=collectionSnap.data().count;
+      if(!snap.exists)return json(res,200,{success:true,community:null,eligible:collectionCount>=10,collectionCount,joined:false});
+      const members=await ref.collection("members").count().get();
       const v=snap.data()||{};
-      return json(res,200,{success:true,eligible:true,collectionCount:10,joined:edge.exists,
+      return json(res,200,{success:true,eligible:collectionCount>=10,collectionCount,joined:edge.exists,
         community:{id:uid,ownerUid:uid,name:clean(v.name,48),description:clean(v.description,180),memberCount:members.data().count}});
     }
     if (action==="createCommunity") {
