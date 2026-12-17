@@ -2156,11 +2156,10 @@ async function fbSyncDesignsOnce(uid){
  const local=Array.isArray(S.designs)?S.designs:[];
  const byId=new Map(local.filter(d=>d&&typeof d.id==='string').map(d=>[d.id,d]));
  let changed=false;
- const uploadImage=async(d)=>{
-  const raw=String(d.img||'');
-  if(!raw.startsWith('data:'))return d.imgUrl||'';
-  const blob=await (await fetch(raw)).blob(),mime=blob.type||((raw.match(/^data:([^;,]+)/)||[])[1]||'image/jpeg');
-  if(blob.size>15*1024*1024)throw new Error('Creation artwork must be 15 MB or smaller to sync.');
+ const uploadBlob=async(blob,mime)=>{
+  if(!blob||!blob.size)return '';
+  if(blob.size>60*1024*1024)throw new Error('Original photo must be 60 MB or smaller to sync.');
+  mime=mime||blob.type||'image/jpeg';
   const token=await FB.user.getIdToken();
   const signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind:'creation',contentType:mime,size:blob.size})});
   let signed={};try{signed=await signedRes.json()}catch(e){}
@@ -2169,17 +2168,27 @@ async function fbSyncDesignsOnce(uid){
   if(!putRes.ok)throw new Error('Artwork upload to cloud storage failed (HTTP '+putRes.status+').');
   return signed.publicUrl;
  };
+ const uploadImage=async(d)=>{
+  const raw=String(d.img||'');if(!raw.startsWith('data:'))return d.imgUrl||(/^https:\/\//i.test(raw)?raw:'');
+  const blob=await (await fetch(raw)).blob(),mime=blob.type||((raw.match(/^data:([^;,]+)/)||[])[1]||'image/jpeg');
+  return uploadBlob(blob,mime);
+ };
+ const uploadOriginal=async(d)=>{
+  const p=String(d.photo||'');if(/^https:\/\//i.test(p))return p;if(!p)return d.photoUrl||'';
+  try{const rec=await IDB.get(p);if(rec&&rec.blob)return await uploadBlob(rec.blob,rec.type||rec.blob.type||'image/jpeg')}catch(e){console.warn('[WALLORA photo sync] Original unavailable',String(e&&e.message||e))}
+  return d.photoUrl||'';
+ };
  for(const [id,cloud] of remote){
   const here=byId.get(id),cloudTime=Number(cloud.updated)||tsOf(cloud.updatedAt)||0;
   if(!here){
    const d={...cloud};
-   if(d.imgUrl)d.img=d.imgUrl;
+   if(d.imgUrl)d.img=d.imgUrl;if(d.photoUrl)d.photo=d.photoUrl;
    delete d.updatedAt;S.designs.push(d);byId.set(id,d);changed=true;continue;
   }
   const localTime=Number(here.updated||here.created||0);
   if(cloudTime>localTime){
    const d={...cloud};
-   if(d.imgUrl)d.img=d.imgUrl;
+   if(d.imgUrl)d.img=d.imgUrl;if(d.photoUrl)d.photo=d.photoUrl;
    delete d.updatedAt;const at=S.designs.findIndex(x=>x&&x.id===id);if(at>=0)S.designs[at]=d;byId.set(id,d);changed=true;
   }
  }
@@ -2188,8 +2197,8 @@ async function fbSyncDesignsOnce(uid){
   const cloud=remote.get(d.id),cloudTime=cloud?(Number(cloud.updated)||tsOf(cloud.updatedAt)||0):0;
   if(cloud&&cloudTime>=Number(d.updated||d.created||0))continue;
   const record=JSON.parse(JSON.stringify(d));
-  if(String(record.img||'').startsWith('data:'))record.imgUrl=await uploadImage(record);else if(/^https:\/\//i.test(String(record.img||'')))record.imgUrl=record.img;
-  delete record.img;
+  record.imgUrl=await uploadImage(record);record.photoUrl=await uploadOriginal(record);
+  delete record.img;delete record.photo;
   record.updated=Number(d.updated||d.created||Date.now());
   record.updatedAt=sdk.serverTimestamp();
   await tmo(sdk.setDoc(sdk.doc(col,d.id),record,{merge:true}),30000);
@@ -3068,7 +3077,7 @@ const IDB={db:null,err:'',open(){return new Promise(res=>{if(!window.indexedDB){
  put(rec){return this.tx('readwrite',s=>s.put(rec))},get(id){return this.tx('readonly',s=>s.get(id))},del(id){return this.tx('readwrite',s=>s.delete(id))},keys(){return this.tx('readonly',s=>s.getAllKeys())}};
 const idbErr=e=>e&&(e.name==='QuotaExceededError'||/quota/i.test(e.message||''))?'storage is full':(e&&e.message)||'storage error';
 const PCACHE={};const PORDER=[];
-async function photoImg(id){if(PCACHE[id])return PCACHE[id];let rec;try{rec=await IDB.get(id)}catch(e){return null}if(!rec||!rec.blob)return null;
+async function photoImg(id){if(PCACHE[id])return PCACHE[id];if(/^https?:\\/\\//i.test(String(id||''))){try{const im=await loadImg(String(id)),o={im,url:null,w:im.naturalWidth,h:im.naturalHeight,name:'WALLORA photo'};PCACHE[id]=o;PORDER.push(id);while(PORDER.length>3){const k=PORDER.shift(),x=PCACHE[k];if(x){if(x.url)URL.revokeObjectURL(x.url);delete PCACHE[k]}}return o}catch(e){return null}}let rec;try{rec=await IDB.get(id)}catch(e){return null}if(!rec||!rec.blob)return null;
  const url=URL.createObjectURL(rec.blob);try{const im=await loadImg(url);const o={im,url,w:im.naturalWidth,h:im.naturalHeight,name:rec.name};PCACHE[id]=o;PORDER.push(id);while(PORDER.length>3){const k=PORDER.shift();const x=PCACHE[k];if(x){URL.revokeObjectURL(x.url);delete PCACHE[k]}}return o}catch(e){URL.revokeObjectURL(url);return null}}
 async function makePreview(im,max=640){const s=Math.min(1,max/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round((im.naturalWidth||im.width)*s));cv.height=Math.max(1,Math.round((im.naturalHeight||im.height)*s));const c=cv.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.82)}
 const qualityNote=(w,h)=>{const s=Math.min(w,h);return s>=2160?'High resolution: sharp for 4K-class portrait screens.':s>=1080?'Full-HD class: sharp on most phones. It is not 4K.':'Low resolution: it may look soft when exported at phone size.'};
