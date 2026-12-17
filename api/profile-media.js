@@ -100,11 +100,13 @@ module.exports = async function handler(req, res) {
     const contentType = String(body.contentType || "").toLowerCase();
     const size = Number(body.size || 0);
     const extByType = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-    if (!["avatar", "banner"].includes(kind) || !extByType[contentType] || !Number.isSafeInteger(size) || size < 1 || size > 5 * 1024 * 1024) {
-      return json(res, 400, { error: "Choose a PNG, JPEG or WebP image under 5 MB." });
+    const maxSize = kind === "creation" ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
+    if (!["avatar", "banner", "creation"].includes(kind) || !extByType[contentType] || !Number.isSafeInteger(size) || size < 1 || size > maxSize) {
+      return json(res, 400, { error: kind === "creation" ? "Choose a PNG, JPEG or WebP creation image under 15 MB." : "Choose a PNG, JPEG or WebP image under 5 MB." });
     }
     const random = crypto.randomBytes(12).toString("hex");
-    const key = "profileMedia/" + user.uid + "/" + kind + "-" + Date.now() + "-" + random + "." + extByType[contentType];
+    const prefix = kind === "creation" ? "creationMedia/" : "profileMedia/";
+    const key = prefix + user.uid + "/" + kind + "-" + Date.now() + "-" + random + "." + extByType[contentType];
     const uploadUrl = presignPut({ accountId, bucket, accessKey, secretKey, key, contentType });
     const publicUrl = publicBase + "/" + key.split("/").map(awsEncode).join("/");
     return json(res, 200, { success: true, uploadUrl, publicUrl, key, expiresIn: 300 });
