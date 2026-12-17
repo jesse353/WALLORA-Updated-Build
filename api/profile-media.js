@@ -100,9 +100,9 @@ module.exports = async function handler(req, res) {
     const contentType = String(body.contentType || "").toLowerCase();
     const size = Number(body.size || 0);
     const extByType = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-    const maxSize = kind === "creation" ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
+    const maxSize = kind === "creation" ? 60 * 1024 * 1024 : 5 * 1024 * 1024;
     if (!["avatar", "banner", "creation"].includes(kind) || !extByType[contentType] || !Number.isSafeInteger(size) || size < 1 || size > maxSize) {
-      return json(res, 400, { error: kind === "creation" ? "Choose a PNG, JPEG or WebP creation image under 15 MB." : "Choose a PNG, JPEG or WebP image under 5 MB." });
+      return json(res, 400, { error: kind === "creation" ? "Choose a PNG, JPEG or WebP creation image under 60 MB." : "Choose a PNG, JPEG or WebP image under 5 MB." });
     }
     const random = crypto.randomBytes(12).toString("hex");
     const prefix = kind === "creation" ? "creationMedia/" : "profileMedia/";
