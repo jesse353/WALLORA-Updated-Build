@@ -2,6 +2,12 @@ package com.wallora.app
 
 import android.app.Activity
 import android.app.WallpaperManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
+import android.content.pm.PackageManager
+import android.Manifest
+import com.google.firebase.messaging.FirebaseMessaging
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Base64
@@ -14,6 +20,10 @@ import android.widget.Toast
 import java.net.URI
 
 class MainActivity : Activity() {
+    companion object {
+        @Volatile private var active: MainActivity? = null
+        fun deliverFcmToken(token: String) { active?.runOnUiThread { active?.pushTokenToWeb(token) } }
+    }
     private lateinit var webView: WebView
     private val allowedHost: String by lazy { URI(BuildConfig.WALLORA_URL).host ?: "" }
 
@@ -25,6 +35,7 @@ class MainActivity : Activity() {
             return
         }
 
+        active = this
         webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
@@ -33,13 +44,37 @@ class MainActivity : Activity() {
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(WallpaperBridge(), "WalloraWallpaper")
         webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                    val safe = org.json.JSONObject.quote(token)
+                    view.evaluateJavascript("window.WalloraPush && window.WalloraPush.registerNativeToken($safe).catch(function(e){console.warn(e)})", null)
+                }
+            }
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 return uri.scheme != "https" || uri.host != allowedHost
             }
         }
+        createNotificationChannel()
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 701)
+        }
         setContentView(webView)
         webView.loadUrl(BuildConfig.WALLORA_URL)
+    }
+
+    private fun pushTokenToWeb(token: String) {
+        if (!::webView.isInitialized) return
+        val safe = org.json.JSONObject.quote(token)
+        webView.evaluateJavascript("window.WalloraPush && window.WalloraPush.registerNativeToken($safe).catch(function(e){console.warn(e)})", null)
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel("wallora_updates", "WALLORA updates", NotificationManager.IMPORTANCE_DEFAULT)
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
     }
 
     inner class WallpaperBridge {
@@ -72,6 +107,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (active === this) active = null
         if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
