@@ -52,6 +52,10 @@ module.exports = async function handler(req, res) {
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const action = String(body.action || "");
     const tokensRef = db.collection("users").doc(uid).collection("pushTokens");
+    if (action === "status") {
+      const snap = await tokensRef.limit(1).get();
+      return json(res, 200, { success: true, enabled: !snap.empty, platform: snap.empty ? null : String(snap.docs[0].data().platform || "") });
+    }
     if (action === "register") {
       const token = String(body.token || "").trim();
       const platform = String(body.platform || "");
