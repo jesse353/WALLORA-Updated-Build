@@ -118,6 +118,7 @@ async function registerNativeToken(token){
 
 async function getDailyPreferences(){return call("dailyPreferences");}
 async function setDailyReminders(enabled){if(enabled)await enable();return call("dailyPreferences",{enabled:!!enabled});}
+async function saveDailyPreferences(preferences){return call("dailyPreferences",preferences||{});}
 
 async function unregisterCurrentToken(){
  const s=await sdk();
@@ -156,5 +157,5 @@ async function getStatus(){
  const t=await currentToken();
  return call("status",{token:t});
 }
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,sendTest,getDailyPreferences,setDailyReminders};
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,sendTest,getDailyPreferences,setDailyReminders,saveDailyPreferences};
 window.addEventListener("wallora:notifications-open",loadInbox);
