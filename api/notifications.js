@@ -100,11 +100,17 @@ module.exports = async function handler(req, res) {
       const current = snap.exists ? (snap.data().dailyReminders || {}) : {};
       const timezone = String(body.timezone || current.timezone || "UTC").slice(0, 80);
       try { new Intl.DateTimeFormat("en", { timeZone: timezone }); } catch (_) { return json(res, 400, { error: "A valid timezone is required." }); }
-      if (typeof body.enabled !== "boolean") return json(res, 200, { success: true, enabled: !!current.enabled, timezone: current.timezone || timezone, morningTime: current.morningTime || "08:00", eveningTime: current.eveningTime || "20:00" });
-      if (body.enabled) { const tokens = await tokensRef.limit(1).get(); if (tokens.empty) return json(res, 400, { error: "Enable push notifications on this device before turning on Daily reminders." }); }
-      const preferences = { enabled: body.enabled, timezone, morningTime: "08:00", eveningTime: "20:00", updatedAt: admin.firestore.FieldValue.serverTimestamp() };
+      const validTime = value => typeof value === "string" && /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(value) && Number(value.slice(3, 5)) % 5 === 0;
+      const morningTime = body.morningTime === undefined ? String(current.morningTime || "08:00") : body.morningTime;
+      const eveningTime = body.eveningTime === undefined ? String(current.eveningTime || "20:00") : body.eveningTime;
+      if (!validTime(morningTime) || !validTime(eveningTime)) return json(res, 400, { error: "Choose valid reminder times in five-minute increments." });
+      const hasChanges = typeof body.enabled === "boolean" || body.morningTime !== undefined || body.eveningTime !== undefined;
+      if (!hasChanges) return json(res, 200, { success: true, enabled: !!current.enabled, timezone: current.timezone || timezone, morningTime, eveningTime });
+      const enabled = typeof body.enabled === "boolean" ? body.enabled : !!current.enabled;
+      if (enabled) { const tokens = await tokensRef.limit(1).get(); if (tokens.empty) return json(res, 400, { error: "Enable push notifications on this device before turning on Daily reminders." }); }
+      const preferences = { enabled, timezone, morningTime, eveningTime, updatedAt: admin.firestore.FieldValue.serverTimestamp() };
       await userRef.set({ dailyReminders: preferences }, { merge: true });
-      return json(res, 200, { success: true, enabled: body.enabled, timezone, morningTime: "08:00", eveningTime: "20:00" });
+      return json(res, 200, { success: true, enabled, timezone, morningTime, eveningTime });
     }
     if (action === "unregister") {
       const token = String(body.token || "").trim();
