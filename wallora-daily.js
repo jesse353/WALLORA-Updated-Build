@@ -62,7 +62,7 @@ function wallpaperCanvas(x,format){
    if(total<=500){layout={tf:tf,bf:bf,rf:rf,titleLines:titleLines,bodyLines:bodyLines,remLines:remLines,titleH:titleH,bodyH:bodyH,remH:remH,total:total};break;}
   }
   if(!layout){var tf=25,bf=19,rf=18;layout={tf:tf,bf:bf,rf:rf,titleLines:linesFor(x.title,"bold "+tf+"px Georgia"),bodyLines:linesFor(x.body,bf+"px Arial"),remLines:linesFor(x.reminder,"italic "+rf+"px Georgia"),titleH:29,bodyH:25,remH:23};}
-  var y=Math.max(190,Math.round((760-layout.total)/2));
+  var y=Math.max(235,Math.round((760-layout.total)/2));
   function drawCardLines(arr,font,color,lineH){g.font=font;g.fillStyle=color;arr.forEach(function(t){g.fillText(t,left,y);y+=lineH;});}
   drawCardLines(layout.titleLines,"bold "+layout.tf+"px Georgia","#f7eee4",layout.titleH);
   y+=24;drawCardLines(layout.bodyLines,layout.bf+"px Arial","#e7d8c9",layout.bodyH);
