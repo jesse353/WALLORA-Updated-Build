@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
       }
       const { sendToUser } = require("../lib/wallora-notifications");
       const result = await sendToUser({
-        admin, db, uid, onlyToken: token,
+        admin, db, uid, onlyToken: token, storeInbox: false,
         notification: {
           title: "WALLORA is connected",
           body: "This is a test notification for this device.",
