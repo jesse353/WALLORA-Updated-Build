@@ -15,15 +15,16 @@
 
 ## Required project setup before push can work
 
-1. The public Web Push VAPID key is already populated in `wallora-config.js`. Confirm it matches the active key pair in Firebase Console → Project settings → Cloud Messaging → Web Push certificates. Never commit or expose the private key.
+1. The public Web Push VAPID key is populated in `wallora-config.js`. Confirm it matches the active key pair in Firebase Console → Project settings → Cloud Messaging → Web Push certificates. Never commit or expose the private key.
 2. `android/app/google-services.json` is included for Firebase project `wallora-9c038` and package `com.wallora.app`; confirm the Android app registration in Firebase Console matches those identifiers before release.
 3. The Vercel `FIREBASE_SERVICE_ACCOUNT_JSON` variable exists in Production and Preview. Confirm its service account has Firebase Cloud Messaging send permission; the presence of the variable alone does not prove that permission.
-4. The push PR Preview branch has a branch-scoped `WALLORA_ALLOWED_ORIGINS` entry for the approved preview origin. Production defaults to `https://wallora-pink.vercel.app`.
+4. The push PR Preview branch has a branch-scoped `WALLORA_ALLOWED_ORIGINS` entry for the approved preview origin. The API fallback allows `https://wallorawall.com` and `https://www.wallorawall.com`; set `WALLORA_ALLOWED_ORIGINS` explicitly in Vercel for production and preview environments.
 5. The Android build defaults to `https://wallora-pink.vercel.app` through `WALLORA_URL` in `android/app/build.gradle.kts`.
 
 ## Still required before production release
 
 - Android now uses a dedicated monochrome WALLORA notification vector; browser notifications use the platform default icon until a public web icon asset is added.
+- The user-facing Send Test control and test-only API action have been removed; old test-type inbox records are filtered and cleaned during inbox loading.
 - Review logout/device-token cleanup and notification preferences.
 - Test browser permission, token refresh, foreground/background delivery, iOS Home Screen web push where supported, Android 13+ permission, notification taps, force-stop limitations, and cross-device read-state.
 - Run a real Android Gradle build with the included Firebase Android config.
