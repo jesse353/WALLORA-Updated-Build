@@ -135,5 +135,6 @@ async function unregisterCurrentToken(){
  return true;
 }
 
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getDailyPreferences,setDailyReminders};
+async function getStatus(){return call("status");}
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);
