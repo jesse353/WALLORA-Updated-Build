@@ -3,8 +3,11 @@ importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-com
 firebase.initializeApp({apiKey:"AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU",authDomain:"wallora-9c038.firebaseapp.com",projectId:"wallora-9c038",storageBucket:"wallora-9c038.firebasestorage.app",messagingSenderId:"900030106226",appId:"1:900030106226:web:363bb580bd5fbea0bd50eb",measurementId:"G-JEHWG4EXNE"});
 const messaging=firebase.messaging();
 messaging.onBackgroundMessage(p=>{
- const data=p.data||{}, title=data.title||p.notification?.title||"WALLORA";
- const body=data.body||p.notification?.body||"You have a new update.";
+ // FCM automatically displays messages that contain a notification payload.
+ // Only manually display data-only messages to avoid duplicate alerts.
+ if(p.notification)return;
+ const data=p.data||{}, title=data.title||"WALLORA";
+ const body=data.body||"You have a new update.";
  return self.registration.showNotification(title,{
   body,
   icon:"/apple-touch-icon.png",
