@@ -68,7 +68,7 @@ async function enable(){
  }
  const ua=String(navigator.userAgent||"");
  const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- const iosVersion=(ua.match(/OS (\\d+)[._](\\d+)/i)||[]);
+ const iosVersion=(ua.match(/OS (\d+)[._](\d+)/i)||[]);
  const iosMajor=Number(iosVersion[1]||0),iosMinor=Number(iosVersion[2]||0);
  const standalone=!!navigator.standalone||window.matchMedia("(display-mode: standalone)").matches;
  if(ios&&!standalone)
