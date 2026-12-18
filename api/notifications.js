@@ -19,8 +19,13 @@ function allowedOrigin(req) {
   }).filter(Boolean);
   const supplied = String(req.headers.origin || "").trim();
   if (supplied && supplied.toLowerCase() !== "null") {
-    try { const origin = new URL(supplied).origin; return allowed.includes(origin) ? origin : ""; }
-    catch (_) { return ""; }
+    try {
+      const parsed = new URL(supplied), origin = parsed.origin;
+      const previewHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
+        .map(x => String(x || "").toLowerCase()).filter(Boolean);
+      const currentPreview = process.env.VERCEL_ENV === "preview" && previewHosts.includes(parsed.host.toLowerCase());
+      return allowed.includes(origin) || currentPreview ? origin : "";
+    } catch (_) { return ""; }
   }
   return "";
 }
