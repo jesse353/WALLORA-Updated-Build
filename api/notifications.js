@@ -104,6 +104,7 @@ module.exports = async function handler(req, res) {
       const morningTime = body.morningTime === undefined ? String(current.morningTime || "08:00") : body.morningTime;
       const eveningTime = body.eveningTime === undefined ? String(current.eveningTime || "20:00") : body.eveningTime;
       if (!validTime(morningTime) || !validTime(eveningTime)) return json(res, 400, { error: "Choose valid reminder times in five-minute increments." });
+      if (morningTime === eveningTime) return json(res, 400, { error: "Choose different times for morning and evening reminders." });
       const hasChanges = typeof body.enabled === "boolean" || body.morningTime !== undefined || body.eveningTime !== undefined;
       if (!hasChanges) return json(res, 200, { success: true, enabled: !!current.enabled, timezone: current.timezone || timezone, morningTime, eveningTime });
       const enabled = typeof body.enabled === "boolean" ? body.enabled : !!current.enabled;
