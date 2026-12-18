@@ -49,19 +49,35 @@ function wallpaperCanvas(x,format){
  var g=c.getContext("2d"),bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#17100b");bg.addColorStop(.52,"#382317");bg.addColorStop(1,"#090807");g.fillStyle=bg;g.fillRect(0,0,w,h);
  var glow=g.createRadialGradient(820,square?250:390,20,820,square?250:390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,w,h);
  var left=96,max=888;
- g.fillStyle="#f2a24d";g.font="600 30px Georgia";g.fillText("✦ WALLORA DAILY",left,square?112:190);
- g.fillStyle="#c6ad96";g.font="26px Arial";g.fillText(x.label,left,square?166:260);
- function wrap(text,font,maxWidth,lineHeight,startY,color,family){
-  g.font=font;g.fillStyle=color;var lines=[],line="";
-  String(text||"").split(/\\s+/).forEach(function(word){var test=line?line+" "+word:word;if(g.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});
-  if(line)lines.push(line);var y=startY;lines.forEach(function(t){g.fillText(t,left,y);y+=lineHeight;});return y;
+ g.fillStyle="#f2a24d";g.font="600 30px Georgia";g.fillText("✦ WALLORA DAILY",left,square?92:190);
+ g.fillStyle="#c6ad96";g.font="26px Arial";g.fillText(x.label,left,square?140:260);
+ function linesFor(text,font){g.font=font;var out=[],line="";String(text||"").trim().split(/\s+/).filter(Boolean).forEach(function(word){var test=line?line+" "+word:word;if(line&&g.measureText(test).width>max){out.push(line);line=word;}else line=test;});if(line)out.push(line);return out;}
+ if(square){
+  var scale=1,layout;
+  for(;scale>=.35;scale-=.025){
+   var tf=Math.round(58*scale),bf=Math.round(32*scale),rf=Math.round(29*scale);
+   var titleLines=linesFor(x.title,"bold "+tf+"px Georgia"),bodyLines=linesFor(x.body,bf+"px Arial"),remLines=linesFor(x.reminder,"italic "+rf+"px Georgia");
+   var titleH=tf*1.18,bodyH=bf*1.34,remH=rf*1.28;
+   var total=titleLines.length*titleH+28+bodyLines.length*bodyH+34+44+28+remLines.length*remH;
+   if(total<=650){layout={tf:tf,bf:bf,rf:rf,titleLines:titleLines,bodyLines:bodyLines,remLines:remLines,titleH:titleH,bodyH:bodyH,remH:remH,total:total};break;}
+  }
+  if(!layout){var tf=20,bf=16,rf=15;layout={tf:tf,bf:bf,rf:rf,titleLines:linesFor(x.title,"bold "+tf+"px Georgia"),bodyLines:linesFor(x.body,bf+"px Arial"),remLines:linesFor(x.reminder,"italic "+rf+"px Georgia"),titleH:24,bodyH:21,remH:19};}
+  var y=Math.max(205,Math.round((920-layout.total)/2));
+  function drawLines(arr,font,color,lineH){g.font=font;g.fillStyle=color;arr.forEach(function(t){g.fillText(t,left,y);y+=lineH;});}
+  drawLines(layout.titleLines,"bold "+layout.tf+"px Georgia","#f7eee4",layout.titleH);
+  y+=28;drawLines(layout.bodyLines,layout.bf+"px Arial","#e7d8c9",layout.bodyH);
+  y+=34;var ruleY=y;g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(left,ruleY);g.lineTo(984,ruleY);g.stroke();
+  y=ruleY+42;g.fillStyle="#f2a24d";g.font="600 22px Arial";g.fillText("TODAY'S REMINDER",left,y);y+=36;
+  drawLines(layout.remLines,"italic "+layout.rf+"px Georgia","#f7eee4",layout.remH);
+ }else{
+  function wrap(text,font,lineHeight,startY,color){var arr=linesFor(text,font);g.font=font;g.fillStyle=color;var y=startY;arr.forEach(function(t){g.fillText(t,left,y);y+=lineHeight;});return y;}
+  var y=wrap(x.title,"bold 76px Georgia",94,560,"#f7eee4");
+  y+=80;y=wrap(x.body,"38px Arial",58,y,"#e7d8c9");
+  var ruleY=Math.max(1480,Math.min(h-360,y+55));
+  g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(left,ruleY);g.lineTo(984,ruleY);g.stroke();
+  g.fillStyle="#f2a24d";g.font="600 25px Arial";g.fillText("TODAY'S REMINDER",left,ruleY+65);
+  wrap(x.reminder,"italic 38px Georgia",48,ruleY+120,"#f7eee4");
  }
- var y=wrap(x.title,square?"bold 62px Georgia":"bold 76px Georgia",max,square?76:94,square?310:560,"#f7eee4","Georgia");
- y+=square?34:80;y=wrap(x.body,square?"34px Arial":"38px Arial",max,square?46:58,y,"#e7d8c9","Arial");
- var ruleY=square?820:1480;if(y>ruleY-100)ruleY=Math.min(h-220,y+55);
- g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(left,ruleY);g.lineTo(984,ruleY);g.stroke();
- g.fillStyle="#f2a24d";g.font="600 25px Arial";g.fillText("TODAY'S REMINDER",left,ruleY+65);
- wrap(x.reminder,square?"italic 30px Georgia":"italic 38px Georgia",max,square?38:48,ruleY+120,"#f7eee4","Georgia");
  g.fillStyle="#a99580";g.font="22px Arial";g.fillText(dateLabel(new Date(x.date+"T12:00:00")),left,h-86);
  g.fillStyle="#f2a24d";g.font="italic 26px Georgia";g.fillText("— WALLORA",left,h-42);
  return c;
