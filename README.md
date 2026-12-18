@@ -5,6 +5,10 @@ WALLORA is a mobile-first wallpaper and personalisation web app with a dark, war
 
 **Live app:** https://wallora-pink.vercel.app
 
+## CoinGecko Long Tail hackathon scope (1–15 December 2026)
+
+WALLORA is an existing project. The separately scoped feature built for this hackathon is the CoinGecko-powered Solana Pulse market panel: it retrieves SOL/USD market data and a seven-day SOL price history through the `/api/coingecko` server route. The server reads the Demo API key from `COINGECKO_DEMO_API_KEY`, keeps the key out of browser code, and briefly caches responses. The Solana Pulse interface identifies CoinGecko as the market-data provider. This is the hackathon-specific addition; the wider wallpaper and personalisation product predates the event.
+
 ## Features
 
 - Browse, preview, save, and organise wallpapers; create and customise designs.
