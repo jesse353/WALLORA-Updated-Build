@@ -59,8 +59,9 @@ module.exports = async function handler(req,res) {
         if (!claimed) { skipped++; continue; }
         try {
           const item=dailyItem(local.date,period);
-          await sendToUser({admin,db,uid:userDoc.id,notification:{id:"daily_"+sendId,title:period==="morning"?"WALLORA Daily · Morning":"WALLORA Daily · Evening",body:item.title+" — "+item.body,type:"daily",url:"/"}});
-          await lockRef.set({status:"sent",sentAt:admin.firestore.FieldValue.serverTimestamp(),title:item.title},{merge:true});
+          const delivery=await sendToUser({admin,db,uid:userDoc.id,notification:{id:"daily_"+sendId,title:period==="morning"?"WALLORA Daily · Morning":"WALLORA Daily · Evening",body:item.title+" — "+item.body,type:"daily",url:"/"}});
+          if (!delivery || Number(delivery.delivered || 0) < 1) throw new Error("No registered device accepted the reminder.");
+          await lockRef.set({status:"sent",sentAt:admin.firestore.FieldValue.serverTimestamp(),title:item.title,delivered:delivery.delivered},{merge:true});
           sent++;
         } catch (error) {
           await lockRef.set({status:"failed",error:String(error.message||"send failed").slice(0,240),failedAt:admin.firestore.FieldValue.serverTimestamp()},{merge:true});
