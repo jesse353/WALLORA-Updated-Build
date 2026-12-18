@@ -19,7 +19,7 @@ jobs:
           TARGET_URL: ${{ github.event_name == 'schedule' && 'https://wallora-pink.vercel.app' || inputs.target_url || 'https://wallora-pink.vercel.app' }}
         run: |
           test -n "$REMINDER_SECRET" || { echo "Missing WALLORA_DAILY_REMINDER_SECRET repository secret"; exit 1; }
-          node -e 'const u=new URL(process.env.TARGET_URL); const ok=u.protocol==="https:" && (u.hostname==="wallora-pink.vercel.app" || /^wallora-[a-z0-9-]+-jesse353s-projects\\.vercel\\.app$/i.test(u.hostname)); if(!ok){console.error("TARGET_URL must be the WALLORA production or Vercel preview deployment.");process.exit(1)}'
+          node -e 'const u=new URL(process.env.TARGET_URL); const ok=u.protocol==="https:" && (u.hostname==="wallora-pink.vercel.app" || /^wallora-[a-z0-9-]+-jesse353s-projects\.vercel\.app$/i.test(u.hostname)); if(!ok){console.error("TARGET_URL must be the WALLORA production or Vercel preview deployment.");process.exit(1)}'
           curl --fail-with-body --silent --show-error \
             -X POST "$TARGET_URL/api/daily-reminders" \
             -H "Authorization: Bearer $REMINDER_SECRET" \
