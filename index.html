@@ -2514,7 +2514,7 @@ async function prepareShare(){
  const[w,h]=exSize();EX.busy=true;EX.err='';EX.res&&EX.res.url&&URL.revokeObjectURL(EX.res.url);EX.res=null;exSheet();
  try{
   const blob=await exportBlob(EX.it,{w,h,zoom:EX.zoom,ox:EX.ox,oy:EX.oy,fmt:'png',q:92,clock:EX.clock});
-  const name=exFile().replace(/\\.(jpg|jpeg)$/i,'.png'),url=URL.createObjectURL(blob);
+  const name=exFile().replace(/\.(jpg|jpeg)$/i,'.png'),url=URL.createObjectURL(blob);
   EX.fmt='png';EX.res={url,name,w,h,fmt:'png',size:blob.size,blob,info:blob.__info||{}};
   EX.busy=false;S.exp={preset:EX.preset,fmt:'png',q:92};keep();exSheet();
  }catch(e){console.error(e);EX.busy=false;EX.err=e.message||'Could not prepare the wallpaper image';exSheet();toast(EX.err)}
