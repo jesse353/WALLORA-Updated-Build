@@ -132,5 +132,6 @@ async function unregisterCurrentToken(){
  return true;
 }
 
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken};
+async function getStatus(){return call("status");}
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus};
 window.addEventListener("wallora:notifications-open",loadInbox);
