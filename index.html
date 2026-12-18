@@ -4,6 +4,47 @@ window.addEventListener('unhandledrejection',function(e){try{var b=document.quer
 </script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* legibility over pale artwork */
 .wc .shade{background:linear-gradient(0deg,rgba(8,6,4,.92),rgba(8,6,4,.55) 40%,rgba(8,6,4,.05) 75%)}
 .wc .nm,.vtop .t,.vw .clk,.era b,.era small,.hcol b,.hcol small{text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.45)}
+
+/* WALLORA DAILY */
+.daily-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:22px;min-height:232px;margin:18px 0 22px;background:#17100b;color:#fff}
+.daily-art{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.daily-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,6,4,.94),rgba(8,6,4,.72) 52%,rgba(8,6,4,.2)),linear-gradient(0deg,rgba(8,6,4,.7),transparent 65%)}
+.daily-inner{position:relative;padding:17px;display:flex;flex-direction:column;align-items:flex-start;min-height:232px}
+.daily-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.daily-kicker{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--amber)}
+.daily-date{font-size:11px;color:#e7d8c9;white-space:nowrap}
+.daily-period{font-size:9px;letter-spacing:.14em;color:#e8d7c3;margin-top:13px}
+.daily-inner h3{font:600 25px/1.12 var(--disp);max-width:90%;margin:5px 0 7px;color:#fff}
+.daily-inner>p{font-size:12.5px;line-height:1.45;color:#f0e5d8;margin:0;max-width:94%}
+.daily-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:13px;border-top:1px solid rgba(255,255,255,.2)}
+.daily-foot>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.daily-foot b{font-size:9px;letter-spacing:.13em;color:var(--amber)}
+.daily-foot em{font:italic 13px var(--disp);color:#fff}
+.daily-save{flex:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 12px;color:#fff;background:rgba(0,0,0,.25);font-size:12px}
+.daily-signature{display:block;margin-top:8px;color:var(--amber);font:italic 12px var(--disp);letter-spacing:.08em}.daily-open{margin-top:11px;color:var(--amber);font-size:12px;font-weight:600}
+.daily-sheet{max-height:min(86dvh,760px);overflow:auto}
+.daily-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.daily-modal-head h3{font:600 24px var(--disp);margin:4px 0 0}
+.daily-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;font-size:24px;color:var(--mute)}
+.daily-tabs{display:flex;gap:8px;margin:16px 0}
+.daily-tabs button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:13px}
+.daily-tabs button.on{background:rgba(242,162,77,.16);border-color:var(--amber);color:var(--amber)}
+.daily-detail{position:relative;isolation:isolate;overflow:hidden;min-height:290px;border:1px solid var(--line);border-radius:18px;padding:20px;color:#fff}
+.daily-detail-content{position:relative;display:flex;flex-direction:column;min-height:248px;justify-content:center}
+.daily-detail-content h2{font:600 29px/1.12 var(--disp);margin:12px 0}
+.daily-detail-content p{font-size:14px;line-height:1.55;color:#f0e5d8}
+.daily-detail-content em{font:italic 15px var(--disp);color:#fff;margin-top:12px}
+.daily-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.daily-actions .btn{flex:1;min-width:105px}
+.daily-note,.daily-empty{font-size:12px;color:var(--mute);line-height:1.5;margin:12px 0 0}
+.daily-saved-list{display:flex;flex-direction:column;gap:8px}
+.daily-saved-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.daily-saved-row>div{flex:1 1 100%;min-width:0}
+.daily-saved-row b{display:block;font:600 16px var(--disp)}
+.daily-saved-row small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.daily-saved-row p{color:var(--mute);font-size:12px;margin:7px 0 0}
+.daily-saved-row button{font-size:12px;color:var(--amber);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
+
 </style></head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
@@ -498,6 +539,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <script src="./wallora-config.js"></script>
 <script src="./wallora-market.js"></script>
 <script src="./wallora-events.js"></script>
+<script src="./wallora-daily.js"></script>
 <script type="module" src="./wallora-push.js"></script>
 <script type="module" src="./wallora-wallets.js"></script>
 <script>
@@ -1075,6 +1117,7 @@ function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  <div class="qa">${qa.map(([t,i,n,s,sc,a])=>`<button class="qc" data-a="${a}" data-t="${t}"><div class="wimg sc-${sc}"></div><div class="shade"></div><span class="qi">${ic(i,24)}</span><b>${n}</b><small>${s}</small><span class="ch">${ic('chev',14)}</span></button>`).join('')}</div>
  <div class="sech"><h2 class="sec">Made for You</h2><button class="more" data-a="go" data-t="explore">Handpicked wallpapers just for you ${ic('chev',13)}</button></div>
  <div class="g3">${forYou().map(w=>wcard(w,'h')).join('')}</div>
+ ${window.WalloraDaily.homeCard()}
  <div class="banner wl"><div class="wimg sc-lonepine"></div><div class="shade"></div><div class="in"><span class="badge">${ic('trophy',26)}</span><div style="min-width:0"><h3>Daily Canvas</h3><p>A new wallpaper challenge every day</p><div class="row" style="align-items:center;justify-content:space-between"><span class="chip" style="cursor:default">${ic('cal',16)}<span style="color:var(--amber)">Today's Challenge:</span> ${esc(ch.n)}</span><button class="btn p" data-a="challenge">${jn?'Joined':'Join Today'} ${ic('chev',16)}</button></div></div></div></div>`+homeExtras()}
 
 function prevHTML(){const d=S.draft;return wall(d,{clock:true})+`<span class="tag" style="left:12px;top:12px"><i></i>Live Preview</span><button class="xb" data-a="vdraft" aria-label="Open full-screen preview">${ic('expand',18)}</button><span class="tag" style="right:12px;bottom:12px">${ic('radio',15)}Live Wallpaper</span>`}
