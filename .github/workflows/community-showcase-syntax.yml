@@ -23,6 +23,10 @@ jobs:
         run: node --check api/notifications.js
       - name: Check browser push module syntax
         run: node --check wallora-push.js
+      - name: Check WALLORA Daily reminders API syntax
+        run: node --check api/daily-reminders.js
+      - name: Check shared WALLORA Daily content syntax
+        run: node --check lib/wallora-daily-content.js
       - name: Check WALLORA Daily module syntax
         run: node --check wallora-daily.js
       - name: Check service worker syntax
