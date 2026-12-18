@@ -26,18 +26,28 @@ function open(tab){
  l.classList.add("on");document.body.style.overflow="hidden";
  if(tab!=="saved"&&window.WalloraPush&&window.WalloraPush.getDailyPreferences){window.WalloraPush.getDailyPreferences().then(function(v){var b=l.querySelector("[data-daily-action=reminders]");if(b)b.textContent=v.enabled?"Daily reminders: On":"Enable daily reminders";}).catch(function(){});}
 }
-function share(x){var t=x.title+"\n\n"+x.body+"\n\n"+x.reminder+"\n\n— WALLORA DAILY";if(navigator.share){navigator.share({title:"WALLORA DAILY",text:t}).catch(function(e){if(e.name!=="AbortError"&&navigator.clipboard)navigator.clipboard.writeText(t);});}else if(navigator.clipboard){navigator.clipboard.writeText(t);toast("Affirmation copied");}else toast("Sharing is unavailable here");}
+function share(x){
+ var c=wallpaperCanvas(x),url=c.toDataURL("image/png"),parts=url.split(","),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
+ for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ var file=new File([bytes],"wallora-daily-"+x.date+".png",{type:"image/png"});
+ if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+  navigator.share({files:[file],title:"WALLORA DAILY"}).then(function(){toast("WALLORA Daily image shared");}).catch(function(e){if(e.name!=="AbortError"){downloadDailyImage(url,x.date);toast("Image saved. Attach the PNG in your chosen app.");}});
+ }else{downloadDailyImage(url,x.date);toast("Image saved. Attach the PNG in your chosen app.");}
+}
+function downloadDailyImage(url,date){var a=document.createElement("a");a.download="wallora-daily-"+date+".png";a.href=url;a.click();}
+
 function toast(m){var t=document.getElementById("toastbox");if(t){t.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';setTimeout(function(){t.innerHTML="";},2500);}}
 function refreshHomeCard(force){var host=document.querySelector(".daily-card"),x=getItem();if(host&&(force||x.id!==lastRenderedId))host.outerHTML=homeCard();}
-function wallpaper(x){
+function wallpaperCanvas(x){
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var g=c.getContext("2d"),bg=g.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,"#17100b");bg.addColorStop(.52,"#382317");bg.addColorStop(1,"#090807");g.fillStyle=bg;g.fillRect(0,0,1080,1920);
  var glow=g.createRadialGradient(820,390,20,820,390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,1080,1200);
  g.fillStyle="#f2a24d";g.font="600 34px Georgia";g.fillText("✦ WALLORA DAILY",96,190);g.fillStyle="#c6ad96";g.font="28px Arial";g.fillText(x.label,96,260);
  g.fillStyle="#f7eee4";g.font="bold 76px Georgia";var lines=[],line="";x.title.split(" ").forEach(function(w){var t=line?line+" "+w:w;if(g.measureText(t).width>880&&line){lines.push(line);line=w;}else line=t;});if(line)lines.push(line);var y=560;lines.forEach(function(t){g.fillText(t,96,y);y+=94;});
  g.fillStyle="#e7d8c9";g.font="38px Arial";var bl=[],bline="";x.body.split(" ").forEach(function(w){var t=bline?bline+" "+w:w;if(g.measureText(t).width>860&&bline){bl.push(bline);bline=w;}else bline=t;});if(bline)bl.push(bline);y+=80;bl.forEach(function(t){g.fillText(t,96,y);y+=58;});
  g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(96,1480);g.lineTo(984,1480);g.stroke();g.fillStyle="#f2a24d";g.font="600 28px Arial";g.fillText("TODAY'S REMINDER",96,1550);g.fillStyle="#f7eee4";g.font="italic 38px Georgia";g.fillText(x.reminder,96,1625);g.fillStyle="#a99580";g.font="24px Arial";g.fillText(dateLabel(new Date(x.date+"T12:00:00")),96,1780);g.fillStyle="#f2a24d";g.font="italic 28px Georgia";g.fillText("— WALLORA",96,1840);
- var a=document.createElement("a");a.download="wallora-daily-"+x.date+".png";a.href=c.toDataURL("image/png");a.click();toast("Your affirmation wallpaper is ready");
+ return c;
 }
+function wallpaper(x){var c=wallpaperCanvas(x);downloadDailyImage(c.toDataURL("image/png"),x.date);toast("Your affirmation wallpaper is ready");}
 document.addEventListener("click",function(e){
  var b=e.target.closest("[data-daily-action]");if(!b)return;var a=b.dataset.dailyAction,x=getItem();
  if(a==="close"){e.preventDefault();close();}
