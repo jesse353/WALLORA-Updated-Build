@@ -32,7 +32,7 @@ async function call(action,extra={}){
  const r=await fetch("/api/notifications",{
   method:"POST",
   headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},
-  body:JSON.stringify({action,...extra})
+  body:JSON.stringify({action,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC",...extra})
  });
  const d=await r.json().catch(()=>({}));
  if(!r.ok)throw Error(d.error||"Notifications unavailable.");
@@ -107,6 +107,9 @@ async function registerNativeToken(token){
  return true;
 }
 
+async function getDailyPreferences(){return call("dailyPreferences");}
+async function setDailyReminders(enabled){if(enabled)await enable();return call("dailyPreferences",{enabled:!!enabled});}
+
 async function unregisterCurrentToken(){
  const s=await sdk();
  let t=registeredToken||nativeToken;
@@ -123,5 +126,5 @@ async function unregisterCurrentToken(){
  return true;
 }
 
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken};
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getDailyPreferences,setDailyReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);
