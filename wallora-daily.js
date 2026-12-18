@@ -8,7 +8,24 @@ function esc(v){return String(v||"").replace(/[&<>"']/g,function(c){return {"&":
 function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function dayNumber(d){return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,0))/86400000);}
 function getPeriod(d){return d.getHours()>=17||d.getHours()<5?"evening":"morning";}
-function getItem(d,p){d=d||new Date();p=p||getPeriod(d);var pool=p==="evening"?evening:morning;var v=pool[(dayNumber(d)-1)%pool.length];return {id:dateKey(d)+":"+p,date:dateKey(d),period:p,label:p==="evening"?"EVENING REFLECTION":"MORNING AFFIRMATION",title:v[0],body:v[1],reminder:v[2],scene:v[3]};}
+var MONTHLY_KEY="wallora.daily.monthly-editions.v1";
+function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+function monthSeed(key){var h=2166136261;for(var i=0;i<key.length;i++){h^=key.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function monthlyEdition(d){
+ var key=monthKey(d),store={};try{store=JSON.parse(localStorage.getItem(MONTHLY_KEY)||"{}")||{};}catch(e){}
+ if(store[key])return store[key];
+ var seed=monthSeed(key),make=function(pool,period){
+  var a=pool.map(function(v,i){return {i:i,v:v};});
+  for(var i=a.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;var j=seed%(i+1),t=a[i];a[i]=a[j];a[j]=t;}
+  return a.map(function(x,n){return {id:key+":"+period+":"+n,sourceIndex:x.i,title:x.v[0],body:x.v[1],reminder:x.v[2],scene:x.v[3]};});
+ };
+ var edition={key:key,label:d.toLocaleDateString(undefined,{month:"long",year:"numeric"}),createdAt:new Date().toISOString(),morning:make(morning,"morning"),evening:make(evening,"evening")};
+ store[key]=edition;
+ try{var keys=Object.keys(store).sort();while(keys.length>24){delete store[keys.shift()];}localStorage.setItem(MONTHLY_KEY,JSON.stringify(store));}catch(e){}
+ return edition;
+}
+function getMonthlyArchive(){try{var s=JSON.parse(localStorage.getItem(MONTHLY_KEY)||"{}")||{};return Object.keys(s).sort().reverse().map(function(k){return s[k];});}catch(e){return [];}}
+function getItem(d,p){d=d||new Date();p=p||getPeriod(d);var edition=monthlyEdition(d),pool=p==="evening"?edition.evening:edition.morning;var v=pool[(d.getDate()-1)%pool.length]||pool[0];return {id:dateKey(d)+":"+p,date:dateKey(d),period:p,edition:edition.key,editionLabel:edition.label,label:p==="evening"?"EVENING REFLECTION":"MORNING AFFIRMATION",title:v.title,body:v.body,reminder:v.reminder,scene:v.scene};}
 function readFav(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
 function saved(id){return readFav().some(function(x){return x.id===id;});}
 function toggle(item){var a=readFav(),i=a.findIndex(function(x){return x.id===item.id;});if(i>=0)a.splice(i,1);else a.unshift(item);try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,200)));return true;}catch(e){return false;}}
@@ -96,7 +113,7 @@ document.addEventListener("click",function(e){
  else if(a==="wallpaper"){e.preventDefault();wallpaper(x);}
  else if(a==="remove"||a==="share-saved"||a==="wallpaper-saved"){e.preventDefault();var v=readFav().find(function(z){return z.id===b.dataset.dailyId;});if(!v)return;if(a==="remove"){toggle(v);refreshHomeCard(true);open("saved");}else if(a==="share-saved")chooseShare(b,v);else wallpaper(v);}
 });
-window.WalloraDaily={homeCard:homeCard,open:open,current:getItem,period:getPeriod};
+window.WalloraDaily={homeCard:homeCard,open:open,current:getItem,period:getPeriod,monthlyEdition:monthlyEdition,monthlyArchive:getMonthlyArchive};
 setInterval(function(){refreshHomeCard(false);},30000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshHomeCard(false);});
 })();
