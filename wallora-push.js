@@ -66,8 +66,17 @@ async function enable(){
   registeredToken=nativeToken;
   return "android";
  }
- if(!("Notification"in window)||!("serviceWorker"in navigator))
-  throw Error("This browser does not support web push.");
+ const ua=String(navigator.userAgent||"");
+ const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const iosVersion=(ua.match(/OS (\\d+)[._](\\d+)/i)||[]);
+ const iosMajor=Number(iosVersion[1]||0),iosMinor=Number(iosVersion[2]||0);
+ const standalone=!!navigator.standalone||window.matchMedia("(display-mode: standalone)").matches;
+ if(ios&&!standalone)
+  throw Error("On iPhone, web push works after you install WALLORA: open it in Safari, tap Share, choose Add to Home Screen, then open WALLORA from its new Home Screen icon and enable notifications there.");
+ if(ios&&(iosMajor<16||(iosMajor===16&&iosMinor<4)))
+  throw Error("WALLORA web push requires iOS 16.4 or later. Update iOS, add WALLORA to your Home Screen, then enable notifications from the installed app.");
+ if(!("Notification"in window)||!("serviceWorker"in navigator)||!("PushManager"in window))
+  throw Error("Web push is unavailable in this browser. On iPhone, use iOS 16.4 or later and open WALLORA from its Home Screen icon.");
  const key=String(C.FIREBASE_VAPID_KEY||"").trim();
  if(!key)throw Error("Firebase Web Push VAPID public key has not been configured yet.");
  if(await Notification.requestPermission()!=="granted")
