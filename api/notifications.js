@@ -100,7 +100,7 @@ module.exports = async function handler(req, res) {
       const current = snap.exists ? (snap.data().dailyReminders || {}) : {};
       const timezone = String(body.timezone || current.timezone || "UTC").slice(0, 80);
       try { new Intl.DateTimeFormat("en", { timeZone: timezone }); } catch (_) { return json(res, 400, { error: "A valid timezone is required." }); }
-      const validTime = value => typeof value === "string" && /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(value) && Number(value.slice(3, 5)) % 5 === 0;
+      const validTime = value => typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) && Number(value.slice(3, 5)) % 5 === 0;
       const morningTime = body.morningTime === undefined ? String(current.morningTime || "08:00") : body.morningTime;
       const eveningTime = body.eveningTime === undefined ? String(current.eveningTime || "20:00") : body.eveningTime;
       if (!validTime(morningTime) || !validTime(eveningTime)) return json(res, 400, { error: "Choose valid reminder times in five-minute increments." });
