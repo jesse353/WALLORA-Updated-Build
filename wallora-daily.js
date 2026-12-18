@@ -30,45 +30,45 @@ var pendingShare=null;
 function chooseShare(anchor,x){
  pendingShare=x;
  document.querySelectorAll(".daily-share-choices").forEach(function(n){n.remove();});
- anchor.insertAdjacentHTML("afterend",'<div class="daily-share-choices" role="group" aria-label="Choose image format"><span>Choose image format</span><button class="btn o" data-daily-action="share-format" data-daily-format="portrait">Portrait · 9:16</button><button class="btn g" data-daily-action="share-format" data-daily-format="square">Square · 1:1</button></div>');
+ anchor.insertAdjacentHTML("afterend",'<div class="daily-share-choices" role="group" aria-label="Choose image format"><span>Choose image format</span><button class="btn o" data-daily-action="share-format" data-daily-format="card">WALLORA Daily Card · Web</button><button class="btn g" data-daily-action="share-format" data-daily-format="portrait">Portrait Wallpaper · 9:16</button></div>');
 }
 function share(x,format){
  var c=wallpaperCanvas(x,format),url=c.toDataURL("image/png"),parts=url.split(","),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
  for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
- var file=new File([bytes],"wallora-daily-"+(format==="square"?"square":"portrait")+"-"+x.date+".png",{type:"image/png"});
+ var file=new File([bytes],"wallora-daily-"+(format==="card"?"web-card":"portrait")+"-"+x.date+".png",{type:"image/png"});
  if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare({files:[file]}))){
   navigator.share({files:[file],title:"WALLORA DAILY"}).then(function(){toast("WALLORA Daily image shared");}).catch(function(e){if(e.name!=="AbortError"){downloadDailyImage(url,x.date,format);toast("Image saved. Attach the PNG in your chosen app.");}});
  }else{downloadDailyImage(url,x.date,format);toast("Image saved. Attach the PNG in your chosen app.");}
 }
-function downloadDailyImage(url,date,format){var a=document.createElement("a");a.download="wallora-daily-"+(format==="square"?"square":"portrait")+"-"+date+".png";a.href=url;a.click();}
+function downloadDailyImage(url,date,format){var a=document.createElement("a");a.download="wallora-daily-"+(format==="card"?"web-card":"portrait")+"-"+date+".png";a.href=url;a.click();}
 
 function toast(m){var t=document.getElementById("toastbox");if(t){t.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';setTimeout(function(){t.innerHTML="";},2500);}}
 function refreshHomeCard(force){var host=document.querySelector(".daily-card"),x=getItem();if(host&&(force||x.id!==lastRenderedId))host.outerHTML=homeCard();}
 function wallpaperCanvas(x,format){
- var square=format==="square",w=1080,h=square?1080:1920,c=document.createElement("canvas");c.width=w;c.height=h;
+ var card=format==="card",w=card?1600:1080,h=card?900:1920,c=document.createElement("canvas");c.width=w;c.height=h;
  var g=c.getContext("2d"),bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#17100b");bg.addColorStop(.52,"#382317");bg.addColorStop(1,"#090807");g.fillStyle=bg;g.fillRect(0,0,w,h);
- var glow=g.createRadialGradient(820,square?250:390,20,820,square?250:390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,w,h);
- var left=96,max=888;
- g.fillStyle="#f2a24d";g.font="600 30px Georgia";g.fillText("✦ WALLORA DAILY",left,square?92:190);
- g.fillStyle="#c6ad96";g.font="26px Arial";g.fillText(x.label,left,square?140:260);
+ var glow=g.createRadialGradient(card?1220:820,card?210:390,20,card?1220:820,card?210:390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,w,h);
+ var left=card?112:96,max=card?1376:888;
+ g.fillStyle="#f2a24d";g.font=card?"600 34px Georgia":"600 30px Georgia";g.fillText("✦ WALLORA DAILY",left,card?86:190);
+ g.fillStyle="#c6ad96";g.font=card?"27px Arial":"26px Arial";g.fillText(x.label,left,card?132:260);
  function linesFor(text,font){g.font=font;var out=[],line="";String(text||"").trim().split(/\s+/).filter(Boolean).forEach(function(word){var test=line?line+" "+word:word;if(line&&g.measureText(test).width>max){out.push(line);line=word;}else line=test;});if(line)out.push(line);return out;}
- if(square){
+ if(card){
   var scale=1,layout;
-  for(;scale>=.35;scale-=.025){
-   var tf=Math.round(58*scale),bf=Math.round(32*scale),rf=Math.round(29*scale);
+  for(;scale>=.38;scale-=.02){
+   var tf=Math.round(72*scale),bf=Math.round(38*scale),rf=Math.round(31*scale);
    var titleLines=linesFor(x.title,"bold "+tf+"px Georgia"),bodyLines=linesFor(x.body,bf+"px Arial"),remLines=linesFor(x.reminder,"italic "+rf+"px Georgia");
-   var titleH=tf*1.18,bodyH=bf*1.34,remH=rf*1.28;
-   var total=titleLines.length*titleH+28+bodyLines.length*bodyH+34+44+28+remLines.length*remH;
-   if(total<=650){layout={tf:tf,bf:bf,rf:rf,titleLines:titleLines,bodyLines:bodyLines,remLines:remLines,titleH:titleH,bodyH:bodyH,remH:remH,total:total};break;}
+   var titleH=tf*1.16,bodyH=bf*1.38,remH=rf*1.3;
+   var total=titleLines.length*titleH+24+bodyLines.length*bodyH+26+38+24+remLines.length*remH;
+   if(total<=500){layout={tf:tf,bf:bf,rf:rf,titleLines:titleLines,bodyLines:bodyLines,remLines:remLines,titleH:titleH,bodyH:bodyH,remH:remH,total:total};break;}
   }
-  if(!layout){var tf=20,bf=16,rf=15;layout={tf:tf,bf:bf,rf:rf,titleLines:linesFor(x.title,"bold "+tf+"px Georgia"),bodyLines:linesFor(x.body,bf+"px Arial"),remLines:linesFor(x.reminder,"italic "+rf+"px Georgia"),titleH:24,bodyH:21,remH:19};}
-  var y=Math.max(205,Math.round((920-layout.total)/2));
-  function drawLines(arr,font,color,lineH){g.font=font;g.fillStyle=color;arr.forEach(function(t){g.fillText(t,left,y);y+=lineH;});}
-  drawLines(layout.titleLines,"bold "+layout.tf+"px Georgia","#f7eee4",layout.titleH);
-  y+=28;drawLines(layout.bodyLines,layout.bf+"px Arial","#e7d8c9",layout.bodyH);
-  y+=34;var ruleY=y;g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(left,ruleY);g.lineTo(984,ruleY);g.stroke();
-  y=ruleY+42;g.fillStyle="#f2a24d";g.font="600 22px Arial";g.fillText("TODAY'S REMINDER",left,y);y+=36;
-  drawLines(layout.remLines,"italic "+layout.rf+"px Georgia","#f7eee4",layout.remH);
+  if(!layout){var tf=25,bf=19,rf=18;layout={tf:tf,bf:bf,rf:rf,titleLines:linesFor(x.title,"bold "+tf+"px Georgia"),bodyLines:linesFor(x.body,bf+"px Arial"),remLines:linesFor(x.reminder,"italic "+rf+"px Georgia"),titleH:29,bodyH:25,remH:23};}
+  var y=Math.max(190,Math.round((760-layout.total)/2));
+  function drawCardLines(arr,font,color,lineH){g.font=font;g.fillStyle=color;arr.forEach(function(t){g.fillText(t,left,y);y+=lineH;});}
+  drawCardLines(layout.titleLines,"bold "+layout.tf+"px Georgia","#f7eee4",layout.titleH);
+  y+=24;drawCardLines(layout.bodyLines,layout.bf+"px Arial","#e7d8c9",layout.bodyH);
+  y+=26;var ruleY=y;g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(left,ruleY);g.lineTo(1488,ruleY);g.stroke();
+  y=ruleY+38;g.fillStyle="#f2a24d";g.font="600 22px Arial";g.fillText("TODAY'S REMINDER",left,y);y+=32;
+  drawCardLines(layout.remLines,"italic "+layout.rf+"px Georgia","#f7eee4",layout.remH);
  }else{
   function wrap(text,font,lineHeight,startY,color){var arr=linesFor(text,font);g.font=font;g.fillStyle=color;var y=startY;arr.forEach(function(t){g.fillText(t,left,y);y+=lineHeight;});return y;}
   var y=wrap(x.title,"bold 76px Georgia",94,560,"#f7eee4");
@@ -78,8 +78,8 @@ function wallpaperCanvas(x,format){
   g.fillStyle="#f2a24d";g.font="600 25px Arial";g.fillText("TODAY'S REMINDER",left,ruleY+65);
   wrap(x.reminder,"italic 38px Georgia",48,ruleY+120,"#f7eee4");
  }
- g.fillStyle="#a99580";g.font="22px Arial";g.fillText(dateLabel(new Date(x.date+"T12:00:00")),left,h-86);
- g.fillStyle="#f2a24d";g.font="italic 26px Georgia";g.fillText("— WALLORA",left,h-42);
+ g.fillStyle="#a99580";g.font=card?"20px Arial":"22px Arial";g.fillText(dateLabel(new Date(x.date+"T12:00:00")),left,h-(card?48:86));
+ g.fillStyle="#f2a24d";g.font=card?"italic 24px Georgia":"italic 26px Georgia";g.fillText("— WALLORA",left,h-(card?18:42));
  return c;
 }
 function wallpaper(x){var c=wallpaperCanvas(x,"portrait");downloadDailyImage(c.toDataURL("image/png"),x.date,"portrait");toast("Your affirmation wallpaper is ready");}
