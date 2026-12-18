@@ -5,10 +5,12 @@ on:
       - feat/community-showcase-live
       - feat/wallora-push-notifications-v2
       - feat/wallora-daily-affirmations
+      - feat/wallora-daily-reminders
   pull_request:
     branches:
       - main
       - feat/wallora-push-notifications-v2
+      - feat/wallora-daily-affirmations
 jobs:
   syntax:
     runs-on: ubuntu-latest
@@ -23,6 +25,10 @@ jobs:
         run: node --check api/notifications.js
       - name: Check browser push module syntax
         run: node --check wallora-push.js
+      - name: Check WALLORA Daily reminders API syntax
+        run: node --check api/daily-reminders.js
+      - name: Check shared WALLORA Daily content syntax
+        run: node --check lib/wallora-daily-content.js
       - name: Check WALLORA Daily module syntax
         run: node --check wallora-daily.js
       - name: Check service worker syntax
