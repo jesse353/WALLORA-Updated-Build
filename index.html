@@ -1407,7 +1407,7 @@ vhide:()=>$('#vw').classList.toggle('hp'),
 vfx:el=>{const k=el.dataset.k;V.fx[k]=!V.fx[k];if(k==='weather'&&V.fx[k]&&V.wx==='clear')V.wx='rain';vPanelRender();vDraw(performance.now())},
 vwx:el=>{V.wx=el.dataset.k;V.drops=[];vPanelRender();vDraw(performance.now())},
 vnow:()=>{V.t=null;vPanelRender();vDraw(performance.now())},
-vshare:()=>{const n=V.isW?V.item.n:(V.item.name||'My design');copyText(`${n} on WALLORA`).then(ok=>toast(ok?'Copied to clipboard':'Copy isn\'t available here'))},
+vshare:async()=>{if(!V)return;try{let it;if(V.isW){it={k:'w',id:V.item.id}}else{let d=V.item;if(V.o.draft){d=saveDraft(true);if(!d)return;V.o.draft=false;V.item=d;vPanelRender()}it={k:'d',id:d.id}}const sp=specOf(it);if(!sp)throw new Error('This wallpaper is no longer available');toast('Preparing wallpaper image…');const c=sp.crop||{},blob=await exportBlob(it,{w:1080,h:2400,fmt:'png',q:92,zoom:c.z||1,ox:c.x||0,oy:c.y||0,clock:false});await shareBlob(blob,'wallora-'+slug(sp.name||sp.n||'wallpaper')+'-1080x2400.png')}catch(e){console.error(e);toast(e.message||'Could not prepare the wallpaper image to share')}},
 vsavedraft:()=>{const d=saveDraft(true);if(d){report(LASTSAVE,`Saved "${d.name}"`);V.o.draft=false;V.item=d;vPanelRender();render()}},
 vset:()=>{let k,id;if(V.isW){k='w';id=V.item.id}else{let d=V.item;if(V.o.draft){d=saveDraft(true)}k='d';id=d.id}S.cur={k,id};S.auto.on=false;closeL();render();persist('Set as your current WALLORA wallpaper')}
 };
