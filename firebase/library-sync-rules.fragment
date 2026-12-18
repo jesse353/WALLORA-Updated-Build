@@ -1,0 +1,32 @@
+// WALLORA saved-library and Studio-sync Firestore rules — ADDITIVE FRAGMENT ONLY
+// Merge these matches into the currently deployed firestore.rules after reviewing
+// the existing users/{uid} rules. This is NOT a complete rules file.
+// Do not replace the live rules with this fragment.
+
+match /users/{uid}/savedWallpapers/{wallpaperId} {
+  function ownsAccount() {
+    return request.auth != null && request.auth.uid == uid;
+  }
+
+  allow read, delete: if ownsAccount();
+
+  allow create, update: if ownsAccount()
+    && request.resource.data.keys().hasOnly(['id', 'addedAt'])
+    && request.resource.data.id == wallpaperId
+    && request.resource.data.addedAt is timestamp;
+}
+
+match /users/{uid}/designs/{designId} {
+  function ownsAccount() {
+    return request.auth != null && request.auth.uid == uid;
+  }
+
+  allow read, delete: if ownsAccount();
+
+  allow create, update: if ownsAccount()
+    && request.resource.data.keys().hasOnly(['id', 'data', 'updatedAt'])
+    && request.resource.data.id == designId
+    && request.resource.data.data is map
+    && request.resource.data.data.id == designId
+    && request.resource.data.updatedAt is timestamp;
+}
