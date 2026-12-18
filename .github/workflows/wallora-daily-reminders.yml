@@ -1,0 +1,19 @@
+name: WALLORA Daily scheduled reminders
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  send-reminders:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deliver due local-time reminders
+        env:
+          REMINDER_SECRET: ${{ secrets.WALLORA_DAILY_REMINDER_SECRET }}
+        run: |
+          test -n "$REMINDER_SECRET" || { echo "Missing WALLORA_DAILY_REMINDER_SECRET repository secret"; exit 1; }
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://wallora-pink.vercel.app/api/daily-reminders" \
+            -H "Authorization: Bearer $REMINDER_SECRET" \
+            -H "Content-Type: application/json" \
+            --data '{}'
