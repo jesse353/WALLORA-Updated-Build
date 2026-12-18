@@ -6,6 +6,9 @@ messaging.onBackgroundMessage(p=>{
  const data=p.data||{};
  self.registration.showNotification(data.title||p.notification?.title||"WALLORA",{
   body:data.body||p.notification?.body||"You have a new update.",
+  icon:"/apple-touch-icon.png",
+  badge:"/apple-touch-icon.png",
+  tag:data.notificationId||undefined,
   data:{...data,url:data.url||"/"}
  });
 });
