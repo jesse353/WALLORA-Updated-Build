@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - feat/seeker-webshell-release
+      - fix/seeker-launcher-branding
 
 permissions:
   contents: read
