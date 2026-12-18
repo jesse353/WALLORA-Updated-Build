@@ -5,10 +5,12 @@ on:
       - feat/community-showcase-live
       - feat/wallora-push-notifications-v2
       - feat/wallora-daily-affirmations
+      - feat/wallora-daily-reminders
   pull_request:
     branches:
       - main
       - feat/wallora-push-notifications-v2
+      - feat/wallora-daily-affirmations
 jobs:
   syntax:
     runs-on: ubuntu-latest
