@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0b0907"/>
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#4a230f" stop-opacity=".48"/><stop offset="1" stop-color="#0b0907" stop-opacity="0"/></radialGradient>
+    <linearGradient id="upper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b48"/><stop offset="1" stop-color="#e56a27"/></linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ad64"/><stop offset="1" stop-color="#a84a1d"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="236" r="220" fill="url(#glow)"/>
+  <path d="M142 132 C235 94 326 122 385 226 C333 201 274 181 224 204 C190 220 163 248 142 270 C123 231 116 181 142 132Z" fill="url(#upper)"/>
+  <path d="M142 132 C223 112 310 137 385 226 C317 188 239 165 172 196 C151 205 135 218 122 231 C125 190 130 157 142 132Z" fill="#ffad61" opacity=".36"/>
+  <path d="M230 319 C293 263 349 215 438 207 C415 255 379 295 331 321 C292 342 250 350 190 350 C204 338 217 328 230 319Z" fill="url(#lower)"/>
+  <path d="M190 350 C259 322 318 267 385 224 C354 278 299 331 235 347 C220 350 205 351 190 350Z" fill="#9f461c" opacity=".5"/>
+  <text x="256" y="438" text-anchor="middle" fill="#f6f4f0" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="500" letter-spacing="7">WALLORA</text>
+</svg>
