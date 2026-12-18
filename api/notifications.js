@@ -113,9 +113,22 @@ module.exports = async function handler(req, res) {
       return json(res, 200, { success: true });
     }
     if (action === "list") {
-      const snap = await db.collection("users").doc(uid).collection("notifications")
-        .orderBy("createdAt", "desc").limit(50).get();
-      const notifications = snap.docs.map(d => {
+      const inbox = db.collection("users").doc(uid).collection("notifications");
+      const snap = await inbox.orderBy("createdAt", "desc").limit(100).get();
+      const legacyTests = snap.docs.filter(d => {
+        const v = d.data() || {};
+        const type = String(v.type || "").toLowerCase();
+        const title = String(v.title || "").trim().toLowerCase();
+        const body = String(v.body || "").trim().toLowerCase();
+        return type === "test" || title === "wallora is connected" ||
+          body === "this is a test notification for this device.";
+      });
+      if (legacyTests.length) {
+        const batch = db.batch();
+        legacyTests.forEach(d => batch.delete(d.ref));
+        await batch.commit();
+      }
+      const notifications = snap.docs.filter(d => !legacyTests.some(t => t.id === d.id)).map(d => {
         const v = d.data() || {};
         return { id: d.id, title: String(v.title || ""), body: String(v.body || ""),
           type: String(v.type || "activity"), url: String(v.url || "/"),
