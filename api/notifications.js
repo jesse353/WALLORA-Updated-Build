@@ -56,6 +56,21 @@ module.exports = async function handler(req, res) {
       const snap = await tokensRef.limit(1).get();
       return json(res, 200, { success: true, enabled: !snap.empty, platform: snap.empty ? null : String(snap.docs[0].data().platform || "") });
     }
+    if (action === "test") {
+      const snap = await tokensRef.get();
+      if (snap.empty) return json(res, 400, { error: "No push device is registered yet. Enable notifications on this device first." });
+      const { sendToUser } = require("../lib/wallora-notifications");
+      const result = await sendToUser({
+        admin, db, uid,
+        notification: {
+          title: "WALLORA is connected",
+          body: "Your notifications are working. You’ll receive important updates here.",
+          type: "test",
+          url: "/"
+        }
+      });
+      return json(res, 200, { success: true, delivered: result.delivered, failed: result.invalid, registered: snap.size });
+    }
     if (action === "register") {
       const token = String(body.token || "").trim();
       const platform = String(body.platform || "");
