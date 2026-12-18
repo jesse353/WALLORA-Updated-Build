@@ -26,28 +26,47 @@ function open(tab){
  l.classList.add("on");document.body.style.overflow="hidden";
  if(tab!=="saved"&&window.WalloraPush&&window.WalloraPush.getDailyPreferences){window.WalloraPush.getDailyPreferences().then(function(v){var b=l.querySelector("[data-daily-action=reminders]");if(b)b.textContent=v.enabled?"Daily reminders: On":"Enable daily reminders";}).catch(function(){});}
 }
-function share(x){
- var c=wallpaperCanvas(x),url=c.toDataURL("image/png"),parts=url.split(","),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
- for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
- var file=new File([bytes],"wallora-daily-"+x.date+".png",{type:"image/png"});
- if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare({files:[file]}))){
-  navigator.share({files:[file],title:"WALLORA DAILY"}).then(function(){toast("WALLORA Daily image shared");}).catch(function(e){if(e.name!=="AbortError"){downloadDailyImage(url,x.date);toast("Image saved. Attach the PNG in your chosen app.");}});
- }else{downloadDailyImage(url,x.date);toast("Image saved. Attach the PNG in your chosen app.");}
+var pendingShare=null;
+function chooseShare(anchor,x){
+ pendingShare=x;
+ document.querySelectorAll(".daily-share-choices").forEach(function(n){n.remove();});
+ anchor.insertAdjacentHTML("afterend",'<div class="daily-share-choices" role="group" aria-label="Choose image format"><span>Choose image format</span><button class="btn o" data-daily-action="share-format" data-daily-format="portrait">Portrait · 9:16</button><button class="btn g" data-daily-action="share-format" data-daily-format="square">Square · 1:1</button></div>');
 }
-function downloadDailyImage(url,date){var a=document.createElement("a");a.download="wallora-daily-"+date+".png";a.href=url;a.click();}
+function share(x,format){
+ var c=wallpaperCanvas(x,format),url=c.toDataURL("image/png"),parts=url.split(","),raw=atob(parts[1]),bytes=new Uint8Array(raw.length);
+ for(var i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ var file=new File([bytes],"wallora-daily-"+(format==="square"?"square":"portrait")+"-"+x.date+".png",{type:"image/png"});
+ if(typeof navigator.share==="function"&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+  navigator.share({files:[file],title:"WALLORA DAILY"}).then(function(){toast("WALLORA Daily image shared");}).catch(function(e){if(e.name!=="AbortError"){downloadDailyImage(url,x.date,format);toast("Image saved. Attach the PNG in your chosen app.");}});
+ }else{downloadDailyImage(url,x.date,format);toast("Image saved. Attach the PNG in your chosen app.");}
+}
+function downloadDailyImage(url,date,format){var a=document.createElement("a");a.download="wallora-daily-"+(format==="square"?"square":"portrait")+"-"+date+".png";a.href=url;a.click();}
 
 function toast(m){var t=document.getElementById("toastbox");if(t){t.innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';setTimeout(function(){t.innerHTML="";},2500);}}
 function refreshHomeCard(force){var host=document.querySelector(".daily-card"),x=getItem();if(host&&(force||x.id!==lastRenderedId))host.outerHTML=homeCard();}
-function wallpaperCanvas(x){
- var c=document.createElement("canvas");c.width=1080;c.height=1920;var g=c.getContext("2d"),bg=g.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,"#17100b");bg.addColorStop(.52,"#382317");bg.addColorStop(1,"#090807");g.fillStyle=bg;g.fillRect(0,0,1080,1920);
- var glow=g.createRadialGradient(820,390,20,820,390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,1080,1200);
- g.fillStyle="#f2a24d";g.font="600 34px Georgia";g.fillText("✦ WALLORA DAILY",96,190);g.fillStyle="#c6ad96";g.font="28px Arial";g.fillText(x.label,96,260);
- g.fillStyle="#f7eee4";g.font="bold 76px Georgia";var lines=[],line="";x.title.split(" ").forEach(function(w){var t=line?line+" "+w:w;if(g.measureText(t).width>880&&line){lines.push(line);line=w;}else line=t;});if(line)lines.push(line);var y=560;lines.forEach(function(t){g.fillText(t,96,y);y+=94;});
- g.fillStyle="#e7d8c9";g.font="38px Arial";var bl=[],bline="";x.body.split(" ").forEach(function(w){var t=bline?bline+" "+w:w;if(g.measureText(t).width>860&&bline){bl.push(bline);bline=w;}else bline=t;});if(bline)bl.push(bline);y+=80;bl.forEach(function(t){g.fillText(t,96,y);y+=58;});
- g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(96,1480);g.lineTo(984,1480);g.stroke();g.fillStyle="#f2a24d";g.font="600 28px Arial";g.fillText("TODAY'S REMINDER",96,1550);g.fillStyle="#f7eee4";g.font="italic 38px Georgia";g.fillText(x.reminder,96,1625);g.fillStyle="#a99580";g.font="24px Arial";g.fillText(dateLabel(new Date(x.date+"T12:00:00")),96,1780);g.fillStyle="#f2a24d";g.font="italic 28px Georgia";g.fillText("— WALLORA",96,1840);
+function wallpaperCanvas(x,format){
+ var square=format==="square",w=1080,h=square?1080:1920,c=document.createElement("canvas");c.width=w;c.height=h;
+ var g=c.getContext("2d"),bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#17100b");bg.addColorStop(.52,"#382317");bg.addColorStop(1,"#090807");g.fillStyle=bg;g.fillRect(0,0,w,h);
+ var glow=g.createRadialGradient(820,square?250:390,20,820,square?250:390,850);glow.addColorStop(0,"rgba(226,121,42,.5)");glow.addColorStop(1,"rgba(226,121,42,0)");g.fillStyle=glow;g.fillRect(0,0,w,h);
+ var left=96,max=888;
+ g.fillStyle="#f2a24d";g.font="600 30px Georgia";g.fillText("✦ WALLORA DAILY",left,square?112:190);
+ g.fillStyle="#c6ad96";g.font="26px Arial";g.fillText(x.label,left,square?166:260);
+ function wrap(text,font,maxWidth,lineHeight,startY,color,family){
+  g.font=font;g.fillStyle=color;var lines=[],line="";
+  String(text||"").split(/\\s+/).forEach(function(word){var test=line?line+" "+word:word;if(g.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});
+  if(line)lines.push(line);var y=startY;lines.forEach(function(t){g.fillText(t,left,y);y+=lineHeight;});return y;
+ }
+ var y=wrap(x.title,square?"bold 62px Georgia":"bold 76px Georgia",max,square?76:94,square?310:560,"#f7eee4","Georgia");
+ y+=square?34:80;y=wrap(x.body,square?"34px Arial":"38px Arial",max,square?46:58,y,"#e7d8c9","Arial");
+ var ruleY=square?820:1480;if(y>ruleY-100)ruleY=Math.min(h-220,y+55);
+ g.strokeStyle="rgba(242,162,77,.5)";g.lineWidth=2;g.beginPath();g.moveTo(left,ruleY);g.lineTo(984,ruleY);g.stroke();
+ g.fillStyle="#f2a24d";g.font="600 25px Arial";g.fillText("TODAY'S REMINDER",left,ruleY+65);
+ wrap(x.reminder,square?"italic 30px Georgia":"italic 38px Georgia",max,square?38:48,ruleY+120,"#f7eee4","Georgia");
+ g.fillStyle="#a99580";g.font="22px Arial";g.fillText(dateLabel(new Date(x.date+"T12:00:00")),left,h-86);
+ g.fillStyle="#f2a24d";g.font="italic 26px Georgia";g.fillText("— WALLORA",left,h-42);
  return c;
 }
-function wallpaper(x){var c=wallpaperCanvas(x);downloadDailyImage(c.toDataURL("image/png"),x.date);toast("Your affirmation wallpaper is ready");}
+function wallpaper(x){var c=wallpaperCanvas(x,"portrait");downloadDailyImage(c.toDataURL("image/png"),x.date,"portrait");toast("Your affirmation wallpaper is ready");}
 document.addEventListener("click",function(e){
  var b=e.target.closest("[data-daily-action]");if(!b)return;var a=b.dataset.dailyAction,x=getItem();
  if(a==="close"){e.preventDefault();close();}
@@ -55,9 +74,10 @@ document.addEventListener("click",function(e){
  else if(a==="saved"){e.preventDefault();open("saved");}
  else if(a==="save"){e.preventDefault();toggle(x);refreshHomeCard(true);open("today");}
  else if(a==="reminders"){e.preventDefault();var rb=b;if(!window.WalloraPush){toast("Notifications are still loading. Try again shortly.");return;}rb.disabled=true;window.WalloraPush.getDailyPreferences().then(function(v){return window.WalloraPush.setDailyReminders(!v.enabled);}).then(function(v){rb.textContent=v.enabled?"Daily reminders: On":"Enable daily reminders";toast(v.enabled?"Daily morning and evening reminders enabled":"Daily reminders paused");}).catch(function(err){toast(err.message||"Could not update reminders");}).finally(function(){rb.disabled=false;});}
- else if(a==="share"){e.preventDefault();share(x);}
+ else if(a==="share"){e.preventDefault();chooseShare(b,x);}
+ else if(a==="share-format"){e.preventDefault();var fmt=b.dataset.dailyFormat||"portrait",item=pendingShare;pendingShare=null;document.querySelectorAll(".daily-share-choices").forEach(function(n){n.remove();});if(item)share(item,fmt);}
  else if(a==="wallpaper"){e.preventDefault();wallpaper(x);}
- else if(a==="remove"||a==="share-saved"||a==="wallpaper-saved"){e.preventDefault();var v=readFav().find(function(z){return z.id===b.dataset.dailyId;});if(!v)return;if(a==="remove"){toggle(v);refreshHomeCard(true);open("saved");}else if(a==="share-saved")share(v);else wallpaper(v);}
+ else if(a==="remove"||a==="share-saved"||a==="wallpaper-saved"){e.preventDefault();var v=readFav().find(function(z){return z.id===b.dataset.dailyId;});if(!v)return;if(a==="remove"){toggle(v);refreshHomeCard(true);open("saved");}else if(a==="share-saved")chooseShare(b,v);else wallpaper(v);}
 });
 window.WalloraDaily={homeCard:homeCard,open:open,current:getItem,period:getPeriod};
 setInterval(function(){refreshHomeCard(false);},30000);
