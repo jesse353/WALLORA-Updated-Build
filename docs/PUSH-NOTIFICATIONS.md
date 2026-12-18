@@ -38,3 +38,12 @@
 - The inbox remains available when the user next signs in, even if an immediate push could not be delivered.
 
 Do not claim push is live until VAPID and Android Firebase configuration are supplied and end-to-end tests pass.
+
+
+## WALLORA Daily scheduled reminders
+
+- Users explicitly enable Daily reminders from the WALLORA Daily detail sheet. Enabling also requests/registers push permission on the current device.
+- The backend stores the user's IANA timezone and sends the morning edition during 08:00 local time and the evening edition during 20:00 local time.
+- A GitHub Actions workflow checks every 15 minutes and calls `/api/daily-reminders`. Configure the same high-entropy `WALLORA_DAILY_REMINDER_SECRET` in GitHub Actions repository secrets and Vercel Production environment variables, then redeploy.
+- The endpoint uses a per-user/date/edition Firestore idempotency record; repeated scheduler runs do not send duplicate editions.
+- Delivery depends on FCM permissions, valid device tokens, and device/browser notification settings.
