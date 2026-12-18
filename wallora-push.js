@@ -135,7 +135,26 @@ async function unregisterCurrentToken(){
  return true;
 }
 
-async function sendTest(){return call("test");}
-async function getStatus(){return call("status");}
+async function currentToken(){
+ if(registeredToken||nativeToken)return registeredToken||nativeToken;
+ if(window.WalloraWallpaper)return nativeToken||"";
+ if(!("Notification"in window)||Notification.permission!=="granted"||!("serviceWorker"in navigator))return "";
+ const key=String(C.FIREBASE_VAPID_KEY||"").trim();
+ if(!key)return "";
+ const s=await sdk();
+ const reg=await navigator.serviceWorker.getRegistration("/");
+ if(!reg)return "";
+ try{return await s.m.getToken(s.m.getMessaging(s.app),{vapidKey:key,serviceWorkerRegistration:reg})||""}
+ catch(e){console.warn("[WALLORA push token lookup]",e);return ""}
+}
+async function sendTest(){
+ const t=await currentToken();
+ if(!t)throw Error("This iPhone has no active push token. Open WALLORA from its Home Screen icon and enable notifications again.");
+ return call("test",{token:t});
+}
+async function getStatus(){
+ const t=await currentToken();
+ return call("status",{token:t});
+}
 window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,sendTest,getDailyPreferences,setDailyReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);
