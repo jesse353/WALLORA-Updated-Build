@@ -44,8 +44,10 @@ module.exports = async function handler(req,res) {
       let local;
       try { local=localParts(now,timezone); } catch (_) { skipped++; continue; }
       const periods=[];
-      if (local.hour===8) periods.push("morning");
-      if (local.hour===20) periods.push("evening");
+      const localMinutes=local.hour*60+local.minute;
+      const due=(value)=>{const parts=String(value||"").split(":").map(Number);if(parts.length!==2||!Number.isFinite(parts[0])||!Number.isFinite(parts[1]))return false;const target=parts[0]*60+parts[1];return localMinutes>=target&&localMinutes<target+30;};
+      if (due(prefs.morningTime||"08:00")) periods.push("morning");
+      if (due(prefs.eveningTime||"20:00")) periods.push("evening");
       for (const period of periods) {
         const sendId=local.date.replace(/-/g,"")+"_"+period;
         const lockRef=userDoc.ref.collection("dailyReminderSends").doc(sendId);
