@@ -14,7 +14,7 @@ function service() {
   return { auth: admin.auth(), db: admin.firestore() };
 }
 function allowedOrigin(req) {
-  const allowed = String(process.env.WALLORA_ALLOWED_ORIGINS || "https://wallora-pink.vercel.app").split(",").map(x => {
+  const allowed = String(process.env.WALLORA_ALLOWED_ORIGINS || "https://wallorawall.com,https://www.wallorawall.com").split(",").map(x => {
     try { return new URL(x.trim()).origin; } catch (_) { return ""; }
   }).filter(Boolean);
   const supplied = String(req.headers.origin || "").trim();
@@ -58,27 +58,6 @@ module.exports = async function handler(req, res) {
       const doc = await tokensRef.doc(tokenId(token)).get();
       const valid = doc.exists && doc.data().token === token;
       return json(res, 200, { success: true, enabled: valid, platform: valid ? String(doc.data().platform || "") : null });
-    }
-    if (action === "test") {
-      const token = String(body.token || "").trim();
-      if (token.length < 20 || token.length > 4096) {
-        return json(res, 400, { error: "This device has no valid push token. Enable notifications on this device first." });
-      }
-      const tokenDoc = await tokensRef.doc(tokenId(token)).get();
-      if (!tokenDoc.exists || tokenDoc.data().token !== token) {
-        return json(res, 400, { error: "This device is not registered. Enable notifications on this device first." });
-      }
-      const { sendToUser } = require("../lib/wallora-notifications");
-      const result = await sendToUser({
-        admin, db, uid, onlyToken: token, storeInbox: false,
-        notification: {
-          title: "WALLORA is connected",
-          body: "This is a test notification for this device.",
-          type: "test",
-          url: "/"
-        }
-      });
-      return json(res, 200, { success: true, acceptedByFcm: result.delivered === 1, delivered: result.delivered, failed: result.invalid, platform: String(tokenDoc.data().platform || "") });
     }
     if (action === "register") {
       const token = String(body.token || "").trim();
