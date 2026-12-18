@@ -53,23 +53,32 @@ module.exports = async function handler(req, res) {
     const action = String(body.action || "");
     const tokensRef = db.collection("users").doc(uid).collection("pushTokens");
     if (action === "status") {
-      const snap = await tokensRef.limit(1).get();
-      return json(res, 200, { success: true, enabled: !snap.empty, platform: snap.empty ? null : String(snap.docs[0].data().platform || "") });
+      const token = String(body.token || "").trim();
+      if (!token) return json(res, 200, { success: true, enabled: false, platform: null });
+      const doc = await tokensRef.doc(tokenId(token)).get();
+      const valid = doc.exists && doc.data().token === token;
+      return json(res, 200, { success: true, enabled: valid, platform: valid ? String(doc.data().platform || "") : null });
     }
     if (action === "test") {
-      const snap = await tokensRef.get();
-      if (snap.empty) return json(res, 400, { error: "No push device is registered yet. Enable notifications on this device first." });
+      const token = String(body.token || "").trim();
+      if (token.length < 20 || token.length > 4096) {
+        return json(res, 400, { error: "This device has no valid push token. Enable notifications on this device first." });
+      }
+      const tokenDoc = await tokensRef.doc(tokenId(token)).get();
+      if (!tokenDoc.exists || tokenDoc.data().token !== token) {
+        return json(res, 400, { error: "This device is not registered. Enable notifications on this device first." });
+      }
       const { sendToUser } = require("../lib/wallora-notifications");
       const result = await sendToUser({
-        admin, db, uid,
+        admin, db, uid, onlyToken: token,
         notification: {
           title: "WALLORA is connected",
-          body: "Your notifications are working. You’ll receive important updates here.",
+          body: "This is a test notification for this device.",
           type: "test",
           url: "/"
         }
       });
-      return json(res, 200, { success: true, delivered: result.delivered, failed: result.invalid, registered: snap.size });
+      return json(res, 200, { success: true, acceptedByFcm: result.delivered === 1, delivered: result.delivered, failed: result.invalid, platform: String(tokenDoc.data().platform || "") });
     }
     if (action === "register") {
       const token = String(body.token || "").trim();
