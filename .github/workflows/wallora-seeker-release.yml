@@ -97,11 +97,11 @@ jobs:
           fi
           npx --yes solana-mobile@latest webshell init wallora-seeker \
             --manifest ./manifest.json \
-            --url https://wallora-git-feat-seeker-webshell-release-jesse353s-projects.vercel.app \
+            --url https://wallora-pink.vercel.app \
             --app-name WALLORA \
             --application-id com.wallora.app \
-            --version-code 4 \
-            --version-name 1.0.1 \
+            --version-code 5 \
+            --version-name 1.0.2 \
             --keystore-path "$RUNNER_TEMP/wallora-signing/wallora-release.jks" \
             --keystore-alias android
 
