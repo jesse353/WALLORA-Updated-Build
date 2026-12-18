@@ -148,14 +148,9 @@ async function currentToken(){
  try{return await s.m.getToken(s.m.getMessaging(s.app),{vapidKey:key,serviceWorkerRegistration:reg})||""}
  catch(e){console.warn("[WALLORA push token lookup]",e);return ""}
 }
-async function sendTest(){
- const t=await currentToken();
- if(!t)throw Error("This iPhone has no active push token. Open WALLORA from its Home Screen icon and enable notifications again.");
- return call("test",{token:t});
-}
 async function getStatus(){
  const t=await currentToken();
  return call("status",{token:t});
 }
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,sendTest,getDailyPreferences,setDailyReminders,saveDailyPreferences};
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences};
 window.addEventListener("wallora:notifications-open",loadInbox);
