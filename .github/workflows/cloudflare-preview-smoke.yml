@@ -12,6 +12,7 @@ on:
       - "wallora-daily.js"
       - "firebase-messaging-sw.js"
       - "wallora-config.js"
+      - "wallora-notification.svg"
       - "wrangler.jsonc"
       - ".assetsignore"
       - ".github/workflows/cloudflare-preview-smoke.yml"
@@ -61,6 +62,9 @@ jobs:
 
           curl --fail --silent --show-error "$BASE_URL/firebase-messaging-sw.js" -o messaging-sw.js
           grep -q 'onBackgroundMessage' messaging-sw.js
+
+          curl --fail --silent --show-error "$BASE_URL/wallora-notification.svg" -o notification-icon.svg
+          grep -q '<svg' notification-icon.svg
 
           notification_status=$(curl --silent --output notification-auth.json --write-out '%{http_code}' --request POST "$BASE_URL/api/notifications" --header 'content-type: application/json' --data '{"action":"status"}')
           test "$notification_status" = "401"
