@@ -116,7 +116,7 @@ export default {
       return json(200, {
         ok: true,
         service: "WALLORA Cloudflare edge",
-        apiMode: "cloudflare-media; cloudflare-creator; cloudflare-wallet-auth; cloudflare-pokemon-market; cloudflare-coingecko; cloudflare-solana-events; legacy-api-bridge",
+        apiMode: "cloudflare-media; cloudflare-creator; cloudflare-wallet-auth; cloudflare-pokemon-market; cloudflare-coingecko; cloudflare-solana-events",
         checkedAt: new Date().toISOString()
       });
     }
@@ -148,9 +148,6 @@ export default {
 
     const mediaOrigin = url.origin;
     const allowedMediaOrigins = [
-      "https://wallora-pink.vercel.app",
-      "https://wallora-git-migration-cloudflare-workers-jesse353s-projects.vercel.app",
-      "https://wallora-1dmc03m3j-jesse353s-projects.vercel.app",
       "https://wallora.walloraapp.workers.dev",
       "https://wallora.jesseessej049.workers.dev"
     ];
@@ -158,11 +155,8 @@ export default {
     let corsOrigin = "";
     try {
       const parsedOrigin = new URL(requestOrigin);
-      const isWALLORAVercelPreview =
-        parsedOrigin.protocol === "https:" &&
-        /^wallora-[a-z0-9-]+-jesse353s-projects\.vercel\.app$/i.test(parsedOrigin.hostname);
       if (parsedOrigin.origin === requestOrigin &&
-          (parsedOrigin.origin === url.origin || allowedMediaOrigins.includes(parsedOrigin.origin) || isWALLORAVercelPreview)) {
+          (parsedOrigin.origin === url.origin || allowedMediaOrigins.includes(parsedOrigin.origin))) {
         corsOrigin = parsedOrigin.origin;
       }
     } catch (_) {}
