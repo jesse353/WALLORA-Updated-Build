@@ -16,7 +16,4 @@
       "bucket_name": "wallora-storage"
     }
   ],
-  "vars": {
-    "WALLORA_API_ORIGIN": "https://wallora-pink.vercel.app"
-  }
 }
