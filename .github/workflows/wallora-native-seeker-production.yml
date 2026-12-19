@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - feat/seeker-native-android-v1
+      - feat/seeker-full-wallora-android
     paths:
       - "android/**"
       - ".github/workflows/wallora-native-seeker-production.yml"
@@ -78,6 +79,13 @@ jobs:
           keytool -list -keystore "$KEYSTORE" -storepass "$SOLANA_MOBILE_KEYSTORE_PASSWORD" -alias android >/dev/null
           echo "WALLORA_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
           echo "WALLORA_KEYSTORE_PASSWORD=$SOLANA_MOBILE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Report signing certificate fingerprint for TWA domain verification
+        env:
+          KEYSTORE: ${{ env.WALLORA_KEYSTORE_PATH }}
+          STOREPASS: ${{ env.WALLORA_KEYSTORE_PASSWORD }}
+        run: |
+          keytool -list -v -keystore "$KEYSTORE" -storepass "$STOREPASS" -alias android | grep "SHA256:" | head -n 1
 
       - name: Build native debug and release APKs
         working-directory: android
