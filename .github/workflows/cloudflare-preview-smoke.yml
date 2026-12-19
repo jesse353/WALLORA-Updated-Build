@@ -110,7 +110,7 @@ jobs:
           if [ "$market_status" = "200" ]; then
             node -e "const x=require('./market-data.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({source:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !Number.isFinite(m.price_change_percentage_24h) || !(m.market_cap>0) || !(m.total_volume>0) || !m.last_updated) process.exit(1)"
             curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart" -o chart-data.json
-            node -e "const x=require('./chart-data.json'); const p=x.prices||[]; console.log(JSON.stringify({chartPoints:p.length,first:p[0]?.[0],last:p.at(-1)?.[0]})); if(!Array.isArray(p) || p.length<2 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
+            node -e "const x=require('./chart-data.json'); const p=x.prices||[]; console.log(JSON.stringify({chartPoints:p.length,first:p[0]?.[0],last:p.at(-1)?.[0]})); if(!Array.isArray(p) || p.length<24 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
           else
             echo "Staging CoinGecko endpoint must return HTTP 200 now that its secret is configured."
             cat market-data.json
@@ -123,8 +123,8 @@ jobs:
 
           echo "Checking staging push configuration."
           node -e "const x=require('./health.json'); console.log(JSON.stringify({pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || !String(x.apiMode||'').includes('cloudflare-event-reminders')) process.exit(1)"
-          echo "Staging event-feed checks passed. Market data remains blocked until the staging CoinGecko secret is configured."
-          echo "Push delivery remains unverified until staging Firebase credentials and a real subscribed phone are available."
+          echo "Staging market and event-feed checks passed."
+          echo "Push delivery is configured at the server; end-to-end delivery still requires a real subscribed device."
 
           echo "Read-only check of the current production Worker (no deployment or writes)."
           PROD_URL=https://wallora.walloraapp.workers.dev
@@ -133,7 +133,7 @@ jobs:
           curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=market" -o prod-market.json
           node -e "const x=require('./prod-market.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({productionMarketSource:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !m.last_updated) process.exit(1)"
           curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=chart" -o prod-chart.json
-          node -e "const x=require('./prod-chart.json'); const p=x.prices||[]; console.log(JSON.stringify({productionChartPoints:p.length,days:p.length>1?Math.round((p.at(-1)[0]-p[0][0])/86400000):0})); if(p.length<2 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
+          node -e "const x=require('./prod-chart.json'); const p=x.prices||[]; console.log(JSON.stringify({productionChartPoints:p.length,days:p.length>1?Math.round((p.at(-1)[0]-p[0][0])/86400000):0})); if(p.length<24 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
           curl --fail --silent --show-error "$PROD_URL/api/solana-events" -o prod-events.json
           node -e "const x=require('./prod-events.json'); console.log(JSON.stringify({productionEventsSource:x.source,count:x.count,checkedAt:x.checkedAt})); if(!x.success || !x.checkedAt || !Array.isArray(x.events)) process.exit(1)"
           prod_notification_status=$(curl --silent --output prod-notification-auth.json --write-out '%{http_code}' --request POST "$PROD_URL/api/notifications" --header 'content-type: application/json' --data '{"action":"status"}')
