@@ -48,6 +48,17 @@ jobs:
         run: |
           set -euxo pipefail
 
+          echo "Inspecting public DNS and the current custom-domain response."
+          for record_type in NS A AAAA CNAME; do
+            echo "wallorawall.com DNS $record_type"
+            curl --fail --silent --show-error "https://dns.google/resolve?name=wallorawall.com&type=$record_type" -o "dns-$record_type.json"
+            node -e "const x=require('./dns-$record_type.json'); console.log(JSON.stringify({status:x.Status,answers:(x.Answer||[]).map(a=>a.data)}))"
+          done
+          domain_status=$(curl --silent --location --output domain-response.html --write-out '%{http_code}' https://wallorawall.com/)
+          echo "Current custom-domain HTTP status: $domain_status"
+          head -c 300 domain-response.html || true
+          echo
+
           ready=0
           for attempt in $(seq 1 45); do
             if curl --fail --silent "$BASE_URL/api/firebase-init" -o firebase.json; then
