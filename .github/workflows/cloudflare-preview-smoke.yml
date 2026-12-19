@@ -20,6 +20,7 @@ on:
       - "android/app/src/main/res/**"
       - "apple-touch-icon.png"
       - "wrangler.preview.jsonc"
+      - "wrangler.jsonc"
       - ".assetsignore"
       - ".github/workflows/cloudflare-preview-smoke.yml"
       - ".github/workflows/cloudflare-production-deploy.yml"
