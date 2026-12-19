@@ -14,10 +14,13 @@
       "destination": "https://wallora-9c038.firebaseapp.com/__/auth/:path*"
     }
   ],
-  "crons": [
-    {
+  "schedules": {
+    "wallora-daily-reminders": {
+      "schedule": "*/15 * * * *",
+      "timezone": "Africa/Lagos",
+      "jitter": 15,
       "path": "/api/daily-reminders",
-      "schedule": "*/5 * * * *"
+      "requestMethod": "GET"
     }
-  ]
+  }
 }
