@@ -534,7 +534,6 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
     <section class="screen" id="s-living" aria-label="Living"></section>
     <section class="screen" id="s-profile" aria-label="Profile"></section>
   </main>
-  <footer class="legal-footer" aria-label="Legal information"><a href="/privacy">Privacy Policy</a></footer>
 </div>
 <nav class="tabs" aria-label="Main"><div class="bar" id="tabbar"></div></nav>
 <div id="layer"></div>
@@ -1114,11 +1113,12 @@ function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  const st=[['dl',S.saved.length,'Saved'],['sparkle',S.designs.length,'Created'],['heart',S.favs.length,'Favorites'],['layers',S.cols.length,'Collections']];
  const qa=[['explore','mountain','Explore','Discover stunning wallpapers','peaks','go'],['create','wand','Create','Turn your ideas into wallpapers','flow','go'],['living','play','Living','Animated & live wallpapers','lotus','go'],['comm','users','Community','Share, get inspired and connect','falls','xt']];
  return hdr('Welcome back','Ready to transform your screen?')+
- `${window.WalloraDaily.homeCard()}`+
+
  `<div class="hero wl"><div class="wall">${c.html}</div><div class="shade"></div><button class="pill" data-a="${c.d?'opend':'open'}" data-id="${c.d?c.d.id:c.id}">${esc(c.name)}${c.note?' · '+esc(c.note):''}</button><div class="in"><h2>Your Current<br>Wallpaper</h2><div class="row"><button class="btn p" data-a="customize">${ic('sliders',18)}Customize</button><button class="btn g" data-a="change">${ic('repeat',18)}Change</button></div></div></div>
  <div class="tiles">${st.map(([i,n,l])=>`<div class="tile"><span class="ico">${ic(i,18)}</span><div style="min-width:0"><b>${n}</b><span>${l}</span></div></div>`).join('')}</div>
  <div class="sech"><h2 class="sec">Quick Actions</h2><span class="more">Take action, create, and explore more</span></div>
  <div class="qa">${qa.map(([t,i,n,s,sc,a])=>`<button class="qc" data-a="${a}" data-t="${t}"><div class="wimg sc-${sc}"></div><div class="shade"></div><span class="qi">${ic(i,24)}</span><b>${n}</b><small>${s}</small><span class="ch">${ic('chev',14)}</span></button>`).join('')}</div>
+ `${window.WalloraDaily.homeCard()}`+
  <div class="sech"><h2 class="sec">Made for You</h2><button class="more" data-a="go" data-t="explore">Handpicked wallpapers just for you ${ic('chev',13)}</button></div>
  <div class="g3">${forYou().map(w=>wcard(w,'h')).join('')}</div>
  <div class="banner wl"><div class="wimg sc-lonepine"></div><div class="shade"></div><div class="in"><span class="badge">${ic('trophy',26)}</span><div style="min-width:0"><h3>Daily Canvas</h3><p>A new wallpaper challenge every day</p><div class="row" style="align-items:center;justify-content:space-between"><span class="chip" style="cursor:default">${ic('cal',16)}<span style="color:var(--amber)">Today's Challenge:</span> ${esc(ch.n)}</span><button class="btn p" data-a="challenge">${jn?'Joined':'Join Today'} ${ic('chev',16)}</button></div></div></div></div>`+homeExtras()}
@@ -1184,7 +1184,7 @@ function rProfile(){const p=S.prof,ini=p.name.trim().split(/\s+/).map(x=>x[0]).s
   </a>
  </div>
  ${storageNote()}<div class="sech"><h2 class="sec">Settings</h2></div>
- <div class="sg">${sets.map(([k,i,n,s])=>`<button class="st" data-a="${k==='acct'||k==='connect'?k:'set'}" data-id="${k}">${ic(i,26)}<span><b>${n}</b><small>${s}</small></span><span class="ch">${ic('chev',14)}</span></button>`).join('')}</div>`}
+ <div class="sg">${sets.map(([k,i,n,s])=>`<button class="st" data-a="${k==='acct'||k==='connect'?k:'set'}" data-id="${k}">${ic(i,26)}<span><b>${n}</b><small>${s}</small></span><span class="ch">${ic('chev',14)}</span></button>`).join('')}<footer class="legal-footer" aria-label="Legal information"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></footer></div>`}
 /* ---------- Shell: tabs, render, sheets, toast ---------- */
 const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Create','wand'],['living','Living','play'],['profile','Profile','user']];
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
