@@ -336,52 +336,19 @@ export default {
       }
     }
 
+    if (url.pathname === "/api/firebase-init" && (request.method === "GET" || request.method === "HEAD")) {
+      return json(200, {
+        apiKey: "AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU",
+        authDomain: "wallorawall.com",
+        databaseURL: "",
+        messagingSenderId: "900030106226",
+        projectId: "wallora-9c038",
+        storageBucket: "wallora-9c038.firebasestorage.app"
+      });
+    }
+
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
-      const configuredOrigin = String(env.WALLORA_API_ORIGIN || "").trim();
-      let upstream;
-      try {
-        upstream = new URL(configuredOrigin);
-      } catch {
-        return json(503, { error: "WALLORA API origin is not configured." });
-      }
-
-      // Only permit a fixed HTTPS origin. Incoming paths and query strings are
-      // preserved, but callers cannot use this Worker as an arbitrary proxy.
-      if (upstream.protocol !== "https:" || upstream.username || upstream.password) {
-        return json(503, { error: "WALLORA API origin configuration is invalid." });
-      }
-
-      const target = new URL(url.pathname + url.search, upstream.origin);
-      const headers = new Headers(request.headers);
-      headers.delete("host");
-      headers.delete("cf-connecting-ip");
-      headers.delete("x-forwarded-for");
-      headers.delete("x-real-ip");
-
-      // Cloudflare supplies this header at the edge. Forward only that value
-      // so the existing Vercel wallet rate limiter sees the visitor IP rather
-      // than treating every request as the same proxy connection.
-      const clientIp = request.headers.get("cf-connecting-ip");
-      if (clientIp) headers.set("x-forwarded-for", clientIp);
-
-      try {
-        const response = await fetch(target, {
-          method: request.method,
-          headers,
-          body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
-          redirect: "manual"
-        });
-        // Preserve upstream cache headers: wallet-auth and creator endpoints
-        // already return no-store, while public market/calendar routes set
-        // their own short-lived caching policy.
-        return new Response(response.body, {
-          status: response.status,
-          statusText: response.statusText,
-          headers: response.headers
-        });
-      } catch {
-        return json(502, { error: "WALLORA API upstream is temporarily unavailable." });
-      }
+      return json(404, { error: "This WALLORA API route is not available on this release." });
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
