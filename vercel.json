@@ -26,5 +26,11 @@
       "path": "/api/daily-reminders",
       "requestMethod": "GET"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/event-reminders",
+      "schedule": "*/5 * * * *"
+    }
+  ]
 }
