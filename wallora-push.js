@@ -182,6 +182,10 @@ async function currentToken(){
 }
 async function getStatus(){
  const t=await currentToken();
+ if(t&&!window.WalloraWallpaper&&t!==registeredToken){
+  await call("register",{token:t,platform:"web",userAgent:navigator.userAgent});
+  registeredToken=t;
+ }
  return call("status",{token:t});
 }
 window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences,saveEventReminder,removeEventReminder,listEventReminders};
