@@ -66,7 +66,7 @@ jobs:
           node -e "const x=require('./firebase-auth-proxy.json'); console.log(JSON.stringify({authProxyProjectId:x.projectId,authProxyAuthDomain:x.authDomain})); if(x.projectId!=='wallora-9c038') process.exit(1)"
 
           curl --fail --silent --show-error "$BASE_URL/api/_cloudflare-health" -o health.json
-          node -e "const x=require('./health.json'); console.log(JSON.stringify({ok:x.ok,pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || x.service!=='WALLORA Cloudflare edge' || !String(x.apiMode||'').includes('cloudflare-notifications')) process.exit(1)"
+          node -e "const x=require('./health.json'); console.log(JSON.stringify({ok:x.ok,pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || !x.pushConfigured || x.service!=='WALLORA Cloudflare edge' || !String(x.apiMode||'').includes('cloudflare-notifications')) process.exit(1)"
           echo "Preview uses the isolated wallora-preview-storage R2 bucket."
 
           curl --fail --silent --show-error "$BASE_URL/media/_health" -o media-health.json
@@ -111,9 +111,8 @@ jobs:
             node -e "const x=require('./market-data.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({source:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !Number.isFinite(m.price_change_percentage_24h) || !(m.market_cap>0) || !(m.total_volume>0) || !m.last_updated) process.exit(1)"
             curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart" -o chart-data.json
             node -e "const x=require('./chart-data.json'); const p=x.prices||[]; console.log(JSON.stringify({chartPoints:p.length,first:p[0]?.[0],last:p.at(-1)?.[0]})); if(!Array.isArray(p) || p.length<2 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
-          elif [ "$market_status" = "503" ]; then
-            echo "BLOCKED: COINGECKO_DEMO_API_KEY is not configured on the isolated staging Worker; production key is not readable or copied automatically."
           else
+            echo "Staging CoinGecko endpoint must return HTTP 200 now that its secret is configured."
             cat market-data.json
             exit 1
           fi
