@@ -36,4 +36,4 @@ The Cloudflare account currently has no `wallorawall.com` zone. The active Worke
 
 ## Validation
 
-The `.github/workflows/cloudflare-worker-syntax.yml` workflow runs `node --check` on every Worker module and passed for commit `629d633d16f00bc1671f63aa9d52ea313168c0e0`. Cloudflare Workers Builds is not yet connected to this GitHub repository. A successful syntax check does not replace deployed integration tests.
+The `.github/workflows/cloudflare-worker-syntax.yml` workflow runs `node --check` on every Worker module and passed for commit `629d633d16f00bc1671f63aa9d52ea313168c0e0`. Cloudflare Workers Builds is connected to this GitHub repository with `main` as the production branch and preview builds enabled for non-production branches. The migration branch is intended to produce a preview only; it is not the production branch. A successful syntax check does not replace deployed integration tests.
