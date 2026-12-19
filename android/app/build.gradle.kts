@@ -4,6 +4,10 @@ plugins {
     id("com.google.gms.google-services")
 }
 
+val releaseKeystore = System.getenv("WALLORA_KEYSTORE_PATH")
+val releaseStorePassword = System.getenv("WALLORA_KEYSTORE_PASSWORD")
+val releaseKeyPassword = System.getenv("WALLORA_KEY_PASSWORD")
+
 android {
     namespace = "com.wallora.app"
     compileSdk = 35
@@ -15,6 +19,26 @@ android {
         versionCode = 6
         versionName = "1.1.0"
         buildConfigField("String", "WALLORA_URL", "\"https://wallorawall.com\"")
+    }
+
+    signingConfigs {
+        create("release") {
+            if (!releaseKeystore.isNullOrBlank()) {
+                storeFile = file(releaseKeystore)
+                storePassword = releaseStorePassword
+                keyAlias = "android"
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            if (!releaseKeystore.isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+            isMinifyEnabled = false
+        }
     }
 
     buildFeatures { buildConfig = true }
