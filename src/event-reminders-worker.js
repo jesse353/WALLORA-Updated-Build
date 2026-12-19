@@ -1,4 +1,4 @@
-import { getDocument, setDocument, deleteDocument, runQuery, getServiceAccessToken } from "./firestore-rest.js";
+import { setDocument, deleteDocument, runQuery, getServiceAccessToken } from "./firestore-rest.js";
 
 const ROOT = "projects/wallora-9c038/databases/(default)/documents";
 const safeId = value => String(value || "").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 120);
@@ -74,7 +74,7 @@ export async function runEventReminders(env) {
       id: "event_" + id,
       title: "WALLORA · Event reminder",
       body: String(row.data.title || "Solana event") + " starts in " + Number(row.data.reminderMinutes || 10) + " minutes.",
-      url: String(row.data.url || "https://luma.com")
+      url: "/"
     };
     let delivered = false;
     for (const token of valid) { try { await sendPush(env, token, notice); delivered = true; } catch (_) {} }
