@@ -5,6 +5,8 @@ WALLORA is a mobile-first wallpaper and personalisation web app with a dark, war
 
 **Live app:** https://wallora-pink.vercel.app
 
+**Privacy policy:** https://wallorawall.com/privacy
+
 ## Features
 
 - Browse, preview, save, and organise wallpapers; create and customise designs.
