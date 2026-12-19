@@ -67,3 +67,10 @@ test("PokéWorld does not require the separate Pokémon TCG API key", () => {
   assert.equal(source.includes("fetchSealedProducts"), false);
   assert.equal(source.includes("TCGDEX_BASE"), true);
 });
+
+test("Vercel PokéWorld route has a public TCGdex fallback", async () => {
+  const route = await readFile(new URL("../api/pokemon-market.js", import.meta.url), "utf8");
+  assert.equal(route.includes("TCGDEX_BASE"), true);
+  assert.equal(route.includes("POKEMON_TCG_API_KEY"), false);
+  assert.match(route, /if \(!details\.length\) details = await tcgdexSearch/);
+});
