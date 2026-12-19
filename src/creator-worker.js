@@ -1,6 +1,6 @@
 import { getDocument, setDocument, runQuery, commitWrites, encodeFields, getServiceAccessToken } from "./firestore-rest.js";
 
-const MEDIA_ORIGIN = "https://wallora.jesseessej049.workers.dev";
+const MEDIA_ORIGIN = "https://wallora.walloraapp.workers.dev";
 let certCache = null;
 let certExpiry = 0;
 
