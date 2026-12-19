@@ -12,6 +12,7 @@ on:
       - ".github/workflows/pokeworld-market-check.yml"
   push:
     branches:
+      - main
       - "fix/**"
     paths:
       - "src/pokemon-market.js"
