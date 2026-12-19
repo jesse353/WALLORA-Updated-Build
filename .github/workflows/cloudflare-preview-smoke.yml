@@ -96,8 +96,14 @@ jobs:
           echo "Event reminder unauthenticated status: $reminder_status"
           test "$reminder_status" = "401"
 
-          echo "Preview checks passed. Now run read-only live-data checks against the existing production hostname."
+          echo "Preview checks passed. Now run read-only live-data and push-readiness checks against the existing production hostname."
           PROD_URL=https://wallorawall.com
+
+          curl --fail --silent --show-error "$PROD_URL/api/_cloudflare-health" -o prod-health.json
+          node -e "const x=require('./prod-health.json'); console.log(JSON.stringify({ok:x.ok,pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || !x.pushConfigured || !String(x.apiMode||'').includes('cloudflare-event-reminders')) process.exit(1)"
+
+          curl --fail --silent --show-error "$PROD_URL/api/firebase-init" -o prod-firebase.json
+          node -e "const x=require('./prod-firebase.json'); console.log(JSON.stringify({projectId:x.projectId,authDomain:x.authDomain,messagingSenderId:x.messagingSenderId,appIdPresent:!!x.appId})); if(x.projectId!=='wallora-9c038' || x.authDomain!=='wallorawall.com' || !x.messagingSenderId || !x.appId) process.exit(1)"
 
           curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=market" -o prod-market.json
           node -e "const x=require('./prod-market.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({source:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !Number.isFinite(m.price_change_percentage_24h) || !(m.market_cap>0) || !(m.total_volume>0) || !m.last_updated) process.exit(1)"
