@@ -57,7 +57,7 @@ export async function handleNotifications(request, env, uid) {
     });
     const enabled = typeof body.enabled === "boolean" ? body.enabled : !!current.enabled;
     if (enabled) {
-      const tokens = await runQuery(env, { from: [{ collectionId: "pushTokens" }], limit: 1 }, ROOT + "/" + tokensPath);
+      const tokens = await runQuery(env, { from: [{ collectionId: "pushTokens" }], limit: 1 }, ROOT + "/users/" + encodeURIComponent(uid));
       if (!tokens.length) return json(400, { error: "Enable push notifications on this device before turning on Daily reminders." });
     }
     await setDocument(env, "users", uid, {
