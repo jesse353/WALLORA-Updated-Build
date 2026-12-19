@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080808"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WALLORA"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/wallora-icon.svg"><link rel="apple-touch-icon" href="/wallora-icon.svg"><script>
 window.addEventListener('error',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA script error: '+(e.message||'unknown error')+' ('+(e.filename||'inline')+':'+(e.lineno||0)+')';}catch(_){}});
 window.addEventListener('unhandledrejection',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA startup promise error: '+String(e.reason&&e.reason.message||e.reason||'unknown error');}catch(_){}});
 </script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* legibility over pale artwork */
@@ -1781,7 +1781,7 @@ async function walletStandardBoot(){
     const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile');
     if(typeof mwa.registerMwa==='function'){
      mwa.registerMwa({
-      appIdentity:{name:'WALLORA',uri:location.origin,icon:'/favicon.ico'},
+      appIdentity:{name:'WALLORA',uri:location.origin,icon:'/wallora-icon.svg'},
       authorizationCache:typeof mwa.createDefaultAuthorizationCache==='function'?mwa.createDefaultAuthorizationCache():undefined,
       chains:['solana:mainnet'],
       chainSelector:typeof mwa.createDefaultChainSelector==='function'?mwa.createDefaultChainSelector():undefined,
