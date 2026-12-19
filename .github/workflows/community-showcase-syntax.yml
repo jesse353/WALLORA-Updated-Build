@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feat/community-showcase-live
+      - feat/wallora-push-notifications-v2
   pull_request:
     branches:
       - main
@@ -16,5 +17,11 @@ jobs:
           node-version: 20
       - name: Check creator API syntax
         run: node --check api/creator.js
+      - name: Check notifications API syntax
+        run: node --check api/notifications.js
+      - name: Check browser push module syntax
+        run: node --check wallora-push.js
+      - name: Check service worker syntax
+        run: node --check firebase-messaging-sw.js
       - name: Check inline app JavaScript syntax
         run: node scripts/check-inline-js.cjs
