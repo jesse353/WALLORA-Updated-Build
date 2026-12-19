@@ -1446,11 +1446,24 @@ function dropCard(){const w=featDrop(0);
  return `<div class="dcard wl" data-a="dropopen" data-id="${w.id}" role="button" tabindex="0" aria-label="Open today's drop, ${esc(w.n)}"><div class="wimg sc-${w.sc}"></div><div class="shade b"></div><div class="dtop"><span class="tag" style="position:static"><i></i>Daily Drop ${dropNo()}</span><span class="tag" style="position:static">Next in <b data-cd>${cd()}</b></span></div><div class="dnm"><small>${esc(dropTheme(w))}</small><b>${esc(w.n)}</b><span>${esc(CR[w.cr].n)}</span></div></div>`}
 /* SOLANA PULSE data is owned by the dedicated market and event modules.
    Keep one renderer per container to prevent competing fetches and DOM overwrites. */
+let pulseStudioFeedLoading=false,pulseStudioFeedLoadedAt=0,pulseStudioFeedError="";
+async function loadPulseStudioFeed(){
+ if(pulseStudioFeedLoading||Date.now()-pulseStudioFeedLoadedAt<900000)return;
+ let cached=null;try{cached=JSON.parse(localStorage.getItem('wallora.solana.events.v1')||'null')}catch(_){}
+ if(cached&&Date.now()-Number(cached.savedAt||0)<900000){pulseStudioFeedLoadedAt=Number(cached.savedAt);return}
+ pulseStudioFeedLoading=true;
+ try{
+  const response=await fetch('/api/solana-events',{cache:'no-store'}),data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw new Error(data.error||'Official Solana events are temporarily unavailable.');
+  localStorage.setItem('wallora.solana.events.v1',JSON.stringify({data,savedAt:Date.now()}));
+  pulseStudioFeedLoadedAt=Date.now();pulseStudioFeedError='';
+  if(S.tab==='create'&&S.ctab==='pulse')render();
+ }catch(error){pulseStudioFeedError=String(error.message||'Official event feed unavailable.')}
+ finally{pulseStudioFeedLoading=false}
+}
 function pulseAfter(){
- if(S.tab==="explore"&&S.xtab==="pulse"){
-  window.WALLORA_MARKET?.mount();
-  window.WALLORA_EVENTS?.mount();
- }
+ if(S.tab==="explore"&&S.xtab==="pulse"){window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();}
+ if(S.tab==="create"&&S.ctab==="pulse")loadPulseStudioFeed();
 }
 Object.assign(act,{pulseRefresh:()=>{
  window.WALLORA_MARKET?.refresh();
@@ -2768,14 +2781,26 @@ async function recordVideo(sp,L,secs,onProg){if(!(window.MediaRecorder&&HTMLCanv
 
 /* ================= V1.3 SOLANA PULSE calendar engine. All ecosystem events are SAMPLE or ESTIMATED, never live. ================= */
 const PCAT={Developer:'#5ad8ff',Community:'#7affc8',Governance:'#ffd166',Token:'#ff8a7a',NFT:'#d9a8ff',Milestone:'#f2a24d',Personal:'#ffffff'};
-const SAMPLE_EV=[{id:'s1',o:3,t:'Hackathon deadline',k:'Developer',s:'Sample'},{id:'s2',o:6,t:'NFT mint window',k:'NFT',s:'Estimated'},{id:'s3',o:9,t:'Community meetup',k:'Community',s:'Sample'},{id:'s4',o:12,t:'Network milestone review',k:'Milestone',s:'Estimated'},{id:'s5',o:16,t:'Governance vote closes',k:'Governance',s:'Sample'},{id:'s6',o:22,t:'Token unlock',k:'Token',s:'Estimated'},{id:'s7',o:27,t:'Developer call',k:'Developer',s:'Sample'}];
+const SAMPLE_EV=[];
 const defCal=()=>({style:'sig',mode:'simple',calPos:'mid',clockPos:'top',showClock:true,showMonth:true,font:'sans',size:100,color:'#f6eadc',accent:'',panel:38,ind:'dot',space:'normal',cdOn:true,cdLay:'big',cdPick:'',cdLabel:'',cdDate:'',cat:{Developer:true,Community:true,Governance:true,Token:true,NFT:true,Milestone:true},own:[],anim:true,name:'',eid:''});
 const dayStart=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 function parseYmd(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getMonth()===+m[2]-1?d:null}
 function calEvents(cal,now){const t0=dayStart(now),out=[];
  (cal.own||[]).forEach(e=>{const d=parseYmd(e.date);if(d)out.push({id:e.id,t:e.t,k:'Personal',s:'Yours',date:d})});
- if(cal.mode==='advanced')SAMPLE_EV.forEach(e=>{if(cal.cat[e.k]){const d=new Date(t0);d.setDate(d.getDate()+e.o);out.push({id:e.id,t:'Sample: '+e.t,k:e.k,s:e.s,date:d})}});
+ if(cal.mode==='advanced'){
+  try{
+   const cached=JSON.parse(localStorage.getItem('wallora.solana.events.v1')||'null');
+   const events=cached&&cached.data&&Array.isArray(cached.data.events)?cached.data.events:[];
+   events.forEach(e=>{
+    const start=e.startAt?new Date(e.startAt):null;
+    if(!start||!Number.isFinite(start.getTime()))return;
+    const category=String(e.category||'Community');
+    const key=category==='Hackathon'||category==='Workshop'?'Developer':category==='Network'?'Milestone':'Community';
+    if(cal.cat&&cal.cat[key])out.push({id:String(e.id||'solana-'+start.getTime()),t:String(e.title||'Solana ecosystem event'),k:key,s:'Verified',date:dayStart(start),place:String(e.place||''),url:String(e.url||'')});
+   });
+  }catch(_){}
+ }
  return out.sort((a,b)=>a.date-b.date)}
 function calCountdown(cal,now,evs){if(!cal.cdOn)return null;let d=null,label='';
  if(cal.cdPick){const e=evs.find(x=>x.id===cal.cdPick);if(e){d=e.date;label=e.t}}
@@ -2812,7 +2837,7 @@ function drawCalendar(c,cal,w,h,now){const u=w/390*(cal.size/100),f=cal.font,col
      else if(cal.ind==='bar'){c.fillRect(cx-7*u,cyy+9.5*u,14*u,2.4*u)}
      else{c.lineWidth=1.5*u;c.beginPath();c.arc(cx,cyy,Math.min(cw,cellH)*.44,0,7);c.stroke()}}}
    y+=rows*cellH}
-  if(upc.length){y+=(cal.showMonth?8:0)*u;c.textAlign='left';c.font=calFont('sans',600,10*u);c.fillStyle=ac;c.letterSpacing='0.08em';c.fillText(cal.mode==='advanced'?'UPCOMING · SAMPLE DATA':'UPCOMING',px+padd,y+10*u);c.letterSpacing='0px';y+=16*u;
+  if(upc.length){y+=(cal.showMonth?8:0)*u;c.textAlign='left';c.font=calFont('sans',600,10*u);c.fillStyle=ac;c.letterSpacing='0.08em';c.fillText(cal.mode==='advanced'?'UPCOMING · VERIFIED EVENTS':'UPCOMING',px+padd,y+10*u);c.letterSpacing='0px';y+=16*u;
    upc.forEach(e=>{const kc=PCAT[e.k]||ac;c.fillStyle=kc;c.beginPath();c.arc(px+padd+4*u,y+8*u,3.2*u,0,7);c.fill();c.fillStyle=col;c.font=calFont('sans',400,12.5*u);const ds=e.date.toLocaleDateString('en-US',{month:'short',day:'numeric'}),tg=e.s==='Estimated'?' · est.':'';c.textAlign='right';c.globalAlpha=.7;c.fillText(ds+tg,px+pw-padd,y+12*u);const dw=c.measureText(ds+tg).width;c.globalAlpha=1;c.textAlign='left';c.fillText(fitText(c,e.t,pw-padd*2-dw-24*u),px+padd+14*u,y+12*u);y+=26*u});y+=6*u}
   if(cd){c.textAlign='center';if(cal.cdLay==='big'){c.fillStyle=ac;c.font=calFont(f,600,34*u);c.fillText(cd.past?'Passed':String(cd.n),px+pw/2,y+34*u);c.fillStyle=col;c.globalAlpha=.8;c.font=calFont('sans',400,11.5*u);c.fillText(fitText(c,(cd.past?'':(cd.n===1?'day until ':'days until '))+cd.label,pw-padd*2),px+pw/2,y+52*u);c.globalAlpha=1}
    else{c.fillStyle=col;c.font=calFont('sans',500,12.5*u);c.fillText(fitText(c,(cd.past?'Passed: ':cd.n===0?'Today: ':cd.n+(cd.n===1?' day · ':' days · '))+cd.label,pw-padd*2),px+pw/2,y+20*u)}}
@@ -2906,7 +2931,7 @@ function rPulseStudio(){const C=S.pdraft,ed=C.eid&&S.designs.find(d=>d.id===C.ei
  return hdr('Create','Solana Pulse calendar studio')+studioTabs()+(ed?`<div class="msg" style="margin-top:0"><b>Editing "${esc(ed.name)}"</b></div>`:'')+prevBox('pvc','Calendar preview')+pauseBtn('pulse')+
  `<div id="pcard" class="msg" hidden></div><p class="foot" style="text-align:center;margin-top:8px">Tap a date on the preview to open its events. The exported file is a still image with the date as of export.</p>
  <div class="seg" style="margin:14px 0 0">${crow([['simple','Simple calendar','cal'],['advanced','Advanced Web3','radio']],C.mode,'pmode')}</div>
- ${adv?'<div class="msg"><b>Sample and estimated data</b><br><span style="color:var(--mute);font-size:13px">Web3 events here are sample or estimated placeholders. They are not live, not verified and not financial advice. Real feeds need an integration planned for V1.4. Your own events are real.</span></div>':''}
+ ${adv?'<div class="msg"><b>Official event feed</b><br><span style="color:var(--mute);font-size:13px">The calendar uses dated listings from the Solana Foundation public event feed when available. If the feed is unavailable, only your own events appear; no sample dates are invented.</span></div>':''}
  ${optb('Visual style','Ten styles',`<div class="chips" style="margin-bottom:2px">${Object.entries(PSTYLES).map(([k,v])=>`<button class="stl ${C.style===k?'on':''}" data-a="pstyle" data-id="${k}" aria-pressed="${C.style===k}" style="background:linear-gradient(135deg,${v.bg[0][1]},${v.g[0].replace(/[\d.]+\)$/,'.9)')} 60%,${v.ac})"><span>${v.n}</span></button>`).join('')}</div>`)}
  ${optb('Layout','Where things sit',`<div class="seg">${crow([['top','Calendar top'],['mid','Calendar middle'],['low','Calendar lower']],C.calPos,'pcalpos')}</div><div class="seg" style="margin-top:8px">${crow([['top','Clock top'],['mid','Clock middle'],['low','Clock lower'],['off','No clock']],C.clockPos,'pclkpos')}</div><div class="seg" style="margin-top:8px">${crow([['compact','Compact'],['normal','Normal'],['airy','Airy']],C.space,'pspace')}</div><div class="seg" style="margin-top:8px"><button class="chip ${C.showMonth?'on':''}" data-a="pmonth" aria-pressed="${C.showMonth}">${ic('cal',15)}Month grid</button></div>`)}
  ${optb('Type and colour','Font, size, colours and panel',`<div class="seg">${crow([['sans','Sans'],['serif','Serif'],['mono','Mono']],C.font,'pfont')}</div>${slid('pcSize','Text size',80,125,C.size)}<div class="sw" style="margin-top:10px" aria-label="Text colour">${CPAL.map(c=>`<button class="${C.color===c?'on':''}" style="background:${c}" data-a="pcolor" data-id="${c}" aria-label="Text colour ${c}"></button>`).join('')}</div><div class="sw" style="margin-top:10px" aria-label="Accent colour"><button class="chip ${!C.accent?'on':''}" data-a="pacc" data-id="" style="min-height:34px">Style accent</button>${HEROCOL.concat([['#14f195','Green'],['#ff4fc0','Pink']]).map(([c])=>`<button class="${C.accent===c?'on':''}" style="background:${c}" data-a="pacc" data-id="${c}" aria-label="Accent ${c}"></button>`).join('')}</div>${slid('pcPanel','Panel transparency',0,80,80-C.panel,'%','Higher shows more of the background')}`)}
@@ -2922,7 +2947,7 @@ function rStudio(){return S.ctab==='live'?rLiveStudio():S.ctab==='hero'?rHeroStu
 async function pulseStart(cv,cal,opts={}){liveStop();const rt={dead:false,paused:opts.inLayer?false:PAUSED.pulse,t:0,prev:0,raf:0,last:0,layer:!!opts.inLayer};LVRT=rt;const w=cv.width,h=cv.height,base=await renderBase({paint:c=>pulseBgPaint(c,cal.style),filter:'',glow:0,fx:{},kind:'pulse'},w,h);if(rt.dead)return;const c=cv.getContext('2d');
  const draw=t=>{c.drawImage(base,0,0);if(cal.anim)pulseNet(c,cal,w,h,t);rt.hit=drawCalendar(c,cal,w,h,new Date())};rt.draw=draw;draw(3);
  cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*w,y=(e.clientY-r.top)/r.height*h,cell=(rt.hit&&rt.hit.cells||[]).find(q=>x>=q.x&&x<q.x+q.w&&y>=q.y&&y<q.y+q.h),box=$('#pcard');if(!box)return;if(!cell){box.hidden=true;return}
-  const evs=cell.evs,ds=cell.date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});box.hidden=false;box.innerHTML=`<b>${ds}</b><br>${evs.length?evs.map(e=>`<div style="margin-top:6px"><i style="width:9px;height:9px;border-radius:50%;background:${PCAT[e.k]};display:inline-block;margin-right:7px"></i>${esc(e.t)} <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">${e.s}</span></div>`).join(''):'<span style="color:var(--mute)">No events on this day.</span>'}${evs.some(e=>e.s!=='Yours')?'<p class="note">Sample or estimated placeholder, not live or verified.</p>':''}`};
+  const evs=cell.evs,ds=cell.date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});box.hidden=false;box.innerHTML=`<b>${ds}</b><br>${evs.length?evs.map(e=>`<div style="margin-top:6px"><i style="width:9px;height:9px;border-radius:50%;background:${PCAT[e.k]};display:inline-block;margin-right:7px"></i>${esc(e.t)} <span class="chip" style="min-height:22px;padding:1px 8px;font-size:11px;cursor:default">${e.s}</span></div>`).join(''):'<span style="color:var(--mute)">No events on this day.</span>'}${evs.some(e=>e.s==='Verified')?'<p class="note">Official Solana Foundation public calendar listing.</p>':''}`};
  if(S.set.rm||!cal.anim){rt.paused=true;return rt}
  const loop=ts=>{if(rt.dead)return;if(!cv.isConnected){rt.dead=true;if(LVRT===rt)LVRT=null;return}rt.raf=requestAnimationFrame(loop);const dt=ts-rt.prev;rt.prev=ts;if(document.hidden||($('#layer.on')&&!opts.inLayer)||rt.paused)return;if(dt<500)rt.t+=dt;if(ts-rt.last<45)return;rt.last=ts;rt.draw(rt.t/1000)};rt.raf=requestAnimationFrame(loop);return rt}
 function v13After(){const lc=$('#lvc'),pc=$('#pvc');
