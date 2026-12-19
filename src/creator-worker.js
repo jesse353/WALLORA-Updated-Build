@@ -388,7 +388,7 @@ async function handleKnown(request, env, body) {
       }, { create: true });
       await setDocument(env, "communities/" + uid + "/members", uid, {
         uid, role: "owner", joinedAt: now
-      }, { create: true });
+      }, { merge: true });
       return reply(200, { success: true, community: { id: uid, ownerUid: uid, name, description, memberCount: 1 }, collectionCount: collections.length });
     }
 
