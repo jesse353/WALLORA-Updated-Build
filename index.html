@@ -2019,8 +2019,18 @@ async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
   let redirectStorage=false;
   try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
-  /* Start with a user-initiated popup on mobile and desktop. Redirects in mobile
-     browsers can return to the auth gate without restoring the app session. */
+  /* iOS Safari and installed web-app browsers are more reliable with a full-page
+     redirect than a scripted popup. The same-site authDomain keeps Firebase's
+     OAuth helper first-party during the redirect round trip. */
+  const ua=String(navigator.userAgent||'');
+  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(isIOS){
+    if(!redirectStorage)throw new Error('Safari is blocking session storage needed to complete Google sign-in. Allow website data for wallorawall.com and try again.');
+    try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}
+    await sdk.signInWithRedirect(FB.auth,pr);
+    return;
+  }
+  /* Desktop and other browsers keep the popup-first flow. */
   try{await sdk.signInWithPopup(FB.auth,pr)}
   catch(x){const c=String(x&&x.code);if(/popup-blocked|operation-not-supported/.test(c)&&redirectStorage){try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}await sdk.signInWithRedirect(FB.auth,pr)}else if(!redirectStorage&&/popup-blocked|operation-not-supported/.test(c)){throw new Error('This browser blocks Google sign-in storage and popups. Open WALLORA in a browser that allows site storage, or enable storage for this site.')}else throw x}
   }catch(x){FB.msg='';gerr(fbMsg(x,'google'))}})}
