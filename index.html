@@ -2225,6 +2225,85 @@ function applyMerged(M){
   _saveOrig()}finally{FBS.applying=false}
  try{if(!$('#layer').classList.contains('on')&&!$('#gate'))render()}catch(e){}
  return true}
+async function fbSyncDesignsOnce(uid){
+ const sdk=FB.sdk,db=FB.db;
+ if(!sdk||!db)return;
+ const col=sdk.collection(db,'users',uid,'designs');
+ const snap=await tmo(sdk.getDocs(col),30000),remote=new Map();
+ snap.docs.forEach(doc=>remote.set(doc.id,{id:doc.id,...(doc.data()||{})}));
+ const local=Array.isArray(S.designs)?S.designs:[];
+ const byId=new Map(local.filter(d=>d&&typeof d.id==='string').map(d=>[d.id,d]));
+ let changed=false;
+ const uploadBlob=async(blob,mime)=>{
+  if(!blob||!blob.size)return '';
+  if(blob.size>60*1024*1024)throw new Error('Original photo must be 60 MB or smaller to sync.');
+  mime=mime||blob.type||'image/jpeg';
+  const token=await FB.user.getIdToken();
+  const signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind:'creation',contentType:mime,size:blob.size})});
+  let signed={};try{signed=await signedRes.json()}catch(e){}
+  if(!signedRes.ok||!signed.success||!signed.uploadUrl||!signed.publicUrl)throw new Error(String(signed.error||'Could not prepare secure artwork upload.'));
+  const putRes=await fetch(signed.uploadUrl,{method:'PUT',mode:'cors',headers:{'Content-Type':mime},body:blob});
+  if(!putRes.ok)throw new Error('Artwork upload to cloud storage failed (HTTP '+putRes.status+').');
+  return signed.publicUrl;
+ };
+ const uploadImage=async(d)=>{
+  const raw=String(d.img||'');if(!raw.startsWith('data:'))return d.imgUrl||(/^https:\/\//i.test(raw)?raw:'');
+  const blob=await (await fetch(raw)).blob(),mime=blob.type||((raw.match(/^data:([^;,]+)/)||[])[1]||'image/jpeg');
+  return uploadBlob(blob,mime);
+ };
+ const uploadOriginal=async(d)=>{
+  const p=String(d.photo||'');if(/^https:\/\//i.test(p))return p;if(!p)return d.photoUrl||'';
+  try{const rec=await IDB.get(p);if(rec&&rec.blob)return await uploadBlob(rec.blob,rec.type||rec.blob.type||'image/jpeg')}catch(e){console.warn('[WALLORA photo sync] Original unavailable',String(e&&e.message||e))}
+  return d.photoUrl||'';
+ };
+ for(const [id,cloud] of remote){
+  const here=byId.get(id),cloudTime=Number(cloud.updated)||tsOf(cloud.updatedAt)||0;
+  if(!here){
+   const d={...cloud};
+   if(d.imgUrl)d.img=d.imgUrl;if(d.photoUrl)d.photo=d.photoUrl;
+   delete d.updatedAt;S.designs.push(d);byId.set(id,d);changed=true;continue;
+  }
+  const localTime=Number(here.updated||here.created||0);
+  if(cloudTime>localTime){
+   const d={...cloud};
+   if(d.imgUrl)d.img=d.imgUrl;if(d.photoUrl)d.photo=d.photoUrl;
+   delete d.updatedAt;const at=S.designs.findIndex(x=>x&&x.id===id);if(at>=0)S.designs[at]=d;byId.set(id,d);changed=true;
+  }
+ }
+ for(const d of local){
+  if(!d||typeof d.id!=='string')continue;
+  const cloud=remote.get(d.id),cloudTime=cloud?(Number(cloud.updated)||tsOf(cloud.updatedAt)||0):0;
+  if(cloud&&cloudTime>=Number(d.updated||d.created||0))continue;
+  const record=JSON.parse(JSON.stringify(d));
+  record.imgUrl=await uploadImage(record);record.photoUrl=await uploadOriginal(record);
+  delete record.img;delete record.photo;
+  record.updated=Number(d.updated||d.created||Date.now());
+  record.updatedAt=sdk.serverTimestamp();
+  await tmo(sdk.setDoc(sdk.doc(col,d.id),record,{merge:true}),30000);
+ }
+ if(changed){
+  FBS.applying=true;
+  try{_saveOrig()}finally{FBS.applying=false}
+  try{if(!$('#layer').classList.contains('on')&&!$('#gate'))render()}catch(e){}
+ }
+}
+async function fbSyncOnce(){
+ const uid=FB.user.uid,sdk=FB.sdk,meta=syncMeta(uid);
+ if(!meta.legacy||(meta.cm!=='verified'&&(S.cols||[]).length>(meta.legacy.cols||[]).length)){meta.legacy={cols:JSON.parse(JSON.stringify(S.cols||[])),at:Date.now()};syncPut(uid,meta)}/* legacy embedded arrays: snapshot kept until the subcollection copy is verified, never deleted automatically */
+ const cl=await fbPull(uid);
+ if(NS!=='fb.'+uid||!FB.user||FB.user.uid!==uid)return;
+ const M=mergeSnap(snapOf(S),cl.snap,meta.base||null,cl.exists);
+ applyMerged(M);
+ const ops=diffOps(M,cl.snap,cl.exists);
+ if(ops.length)await fbPush(uid,ops,M,cl.raw,cl.exists);
+ meta.base={favs:M.favs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
+ if(meta.cm!=='verified'){
+  const v=await fbPull(uid),miss=verifySnap(M,v.snap);
+  if(miss.length){meta.cm='partial';syncPut(uid,meta);throw Object.assign(new Error('unverified'),{code:'migration-unverified'})}
+  const n=Object.keys(M.cols).length,k=Object.values(M.cols).reduce((a,c)=>a+c.items.length,0);
+  await tmo(sdk.setDoc(sdk.doc(FB.db,'users',uid),{cm:{state:'verified',cols:n,items:k},updatedAt:sdk.serverTimestamp()},{merge:true}));
+  meta.cm='verified';meta.cmAt=Date.now()}
+ meta.lastOk=Date.now();syncPut(uid,meta);await fbSyncDesignsOnce(uid)}
 async function fbSyncOnce(){
  const uid=FB.user.uid,sdk=FB.sdk,meta=syncMeta(uid);
  if(!meta.legacy||(meta.cm!=='verified'&&(S.cols||[]).length>(meta.legacy.cols||[]).length)){meta.legacy={cols:JSON.parse(JSON.stringify(S.cols||[])),at:Date.now()};syncPut(uid,meta)}/* legacy embedded arrays: snapshot kept until the subcollection copy is verified, never deleted automatically */
@@ -2241,7 +2320,7 @@ async function fbSyncOnce(){
   const n=Object.keys(M.cols).length,k=Object.values(M.cols).reduce((a,c)=>a+c.items.length,0);
   await tmo(sdk.setDoc(sdk.doc(FB.db,'users',uid),{cm:{state:'verified',cols:n,items:k},updatedAt:sdk.serverTimestamp()},{merge:true}));
   meta.cm='verified';meta.cmAt=Date.now()}
- meta.lastOk=Date.now();syncPut(uid,meta)}
+ meta.lastOk=Date.now();syncPut(uid,meta);await fbSyncDesignsOnce(uid)}
 function fbSyncRun(){
  if(FBS.running){FBS.again=true;return FBS.p}
  if(!FB.on||!FB.user||!FB.sdk||NS!=='fb.'+FB.user.uid)return Promise.resolve();
