@@ -26,7 +26,7 @@
             <span style="min-width:0;flex:1">
               <b>${esc(e.title)}</b>
               <small>${esc(e.category)} · ${esc(e.place||"Location on event page")} · ${esc(dateLabel(e.startAt))}</small>
-              <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:var(--amber);font-size:12px;margin-top:5px">View official event ↗</a>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:7px"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;color:var(--amber);font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:999px">Event details ↗</a><button type="button" data-event-calendar="${esc(e.id||"")}" data-event-title="${esc(e.title)}" data-event-start="${esc(e.startAt||"")}" data-event-end="${esc(e.endAt||"")}" data-event-place="${esc(e.place||"")}" style="display:inline-flex;align-items:center;color:var(--fg);font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:999px">＋ Add to calendar</button></div>
             </span>
           </div>`).join(""):`<div class="empty" style="padding:16px"><b>No ${filter==="All"?"upcoming":filter.toLowerCase()} events found</b>Try another filter or open the official calendar below.</div>`}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -48,6 +48,19 @@
       byDay.forEach((titles,day)=>{const cell=grid.querySelector("[data-cal-day=\""+day+"\"]");if(cell){cell.classList.add("ev");cell.title=titles.join(" · ")}});
     }
   }
+  function calendarText(value){return String(value||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");}
+  function calendarStamp(value){const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");}
+  function addToCalendar(button){
+    const start=calendarStamp(button.dataset.eventStart);if(!start){alert("This event has no confirmed start time yet. Open the organiser’s page for details.");return;}
+    const end=calendarStamp(button.dataset.eventEnd)||new Date(new Date(button.dataset.eventStart).getTime()+3600000).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    const title=calendarText(button.dataset.eventTitle||"Solana ecosystem event"),place=calendarText(button.dataset.eventPlace);
+    const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//WALLORA//Solana Pulse//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:wallora-"+calendarText(button.dataset.eventCalendar||start)+"@wallora","DTSTAMP:"+calendarStamp(new Date().toISOString()),"DTSTART:"+start,"DTEND:"+end,"SUMMARY:"+title];
+    if(place)lines.push("LOCATION:"+place);
+    lines.push("DESCRIPTION:"+calendarText("Solana ecosystem event from the Solana Foundation public calendar."));
+    lines.push("END:VEVENT","END:VCALENDAR");
+    const blob=new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="wallora-"+(button.dataset.eventCalendar||"solana-event")+".ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
   async function refresh(force=false){
     if(busy)return;const cached=read(),root=document.getElementById("solana-events");if(!root)return;
     if(!force&&cached&&Date.now()-cached.savedAt<MAX_AGE){render(cached.data);return}
@@ -63,6 +76,7 @@
     const root=document.getElementById("solana-events");if(!root||root.dataset.bound)return;
     root.dataset.bound="1";
     root.addEventListener("click",e=>{
+      const calendar=e.target.closest("[data-event-calendar]");if(calendar){addToCalendar(calendar);return}
       const f=e.target.closest("[data-event-filter]");if(f){filter=f.dataset.eventFilter;const c=read();render(c?.data||{events:[]});return}
       if(e.target.closest("[data-events-refresh]"))refresh(true);
     });
