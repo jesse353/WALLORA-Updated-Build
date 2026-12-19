@@ -4,10 +4,6 @@ plugins {
     id("com.google.gms.google-services")
 }
 
-val walloraUrl = providers.gradleProperty("WALLORA_URL")
-    .orElse("https://wallora.walloraapp.workers.dev")
-    .get()
-
 android {
     namespace = "com.wallora.app"
     compileSdk = 35
@@ -16,9 +12,8 @@ android {
         applicationId = "com.wallora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
-        buildConfigField("String", "WALLORA_URL", "\"$walloraUrl\"")
+        versionCode = 6
+        versionName = "1.1.0"
     }
 
     buildFeatures { buildConfig = true }
@@ -32,4 +27,10 @@ android {
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-messaging")
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.activity:activity-ktx:1.10.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("com.solanamobile:mobile-wallet-adapter-clientlib-ktx:2.0.0")
+    implementation("io.github.funkatronics:multimult:0.2.0")
 }
