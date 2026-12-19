@@ -63,10 +63,13 @@
         fetch(API+"?type=chart",{headers:{accept:"application/json"}})
       ]);
       if (!m.ok) { const e=await m.json().catch(()=>({})); throw new Error(e.error || "Market request failed ("+m.status+")."); }
-      const markets = await m.json(), chart = c.ok ? await c.json() : null;
+      const markets = await m.json();
+      let chart = null, chartError = "";
+      if (c.ok) { try { chart = await c.json(); } catch (_) { chartError = "The seven-day chart is temporarily unavailable."; } }
+      else chartError = "The seven-day chart is temporarily unavailable.";
       if (!Array.isArray(markets) || !markets[0]) throw new Error("CoinGecko returned no Solana market record.");
       const value = {market:markets[0],chart,savedAt:Date.now()};
-      writeCache(value); lastRun=Date.now(); card(value.market,value.chart,false,c.ok ? "" : "The chart is temporarily unavailable.");
+      writeCache(value); lastRun=Date.now(); card(value.market,value.chart,false,chartError);
     } catch (e) {
       if (cached && cached.market) card(cached.market,cached.chart,true,e.message);
       else card(null,null,false,e.message);
