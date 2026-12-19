@@ -7,6 +7,11 @@ on:
     paths:
       - "src/**"
       - "index.html"
+      - "wallora-push.js"
+      - "wallora-events.js"
+      - "wallora-daily.js"
+      - "firebase-messaging-sw.js"
+      - "wallora-config.js"
       - "wrangler.jsonc"
       - ".assetsignore"
       - ".github/workflows/cloudflare-preview-smoke.yml"
@@ -49,5 +54,17 @@ jobs:
 
           curl --fail --silent --show-error "$BASE_URL/" -o index.html
           grep -qi '<html' index.html
+
+          curl --fail --silent --show-error "$BASE_URL/wallora-push.js" -o push.js
+          grep -q 'function setupForeground' push.js
+          grep -q 'getToken' push.js
+
+          curl --fail --silent --show-error "$BASE_URL/firebase-messaging-sw.js" -o messaging-sw.js
+          grep -q 'onBackgroundMessage' messaging-sw.js
+
+          notification_status=$(curl --silent --output notification-auth.json --write-out '%{http_code}' --request POST "$BASE_URL/api/notifications" --header 'content-type: application/json' --data '{"action":"status"}')
+          test "$notification_status" = "401"
+          reminder_status=$(curl --silent --output reminder-auth.json --write-out '%{http_code}' "$BASE_URL/api/event-reminders")
+          test "$reminder_status" = "401"
 
           echo "WALLORA preview smoke checks passed."
