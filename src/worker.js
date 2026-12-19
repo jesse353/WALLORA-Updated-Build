@@ -134,10 +134,11 @@ export default {
     }
 
     if (url.pathname === "/api/notifications") {
-      try {
-        const identity = await verifyFirebaseIdToken(request);
-        return await handleNotifications(request, env, identity.uid);
-      } catch (error) {
+      let identity;
+      try { identity = await verifyFirebaseIdToken(request); }
+      catch (error) { return json(401, { success: false, error: error.message || "Sign in to manage notifications." }); }
+      try { return await handleNotifications(request, env, identity.uid); }
+      catch (error) {
         return json(Number(error && error.status) || 500, {
           success: false, error: error.message || "Notifications are temporarily unavailable."
         });
@@ -146,11 +147,12 @@ export default {
 
     if (url.pathname === "/api/event-reminders") {
       if (!["GET", "POST"].includes(request.method)) return json(405, { error: "Method not allowed." });
-      try {
-        const identity = await verifyFirebaseIdToken(request);
-        return await handleEventReminders(request, env, identity.uid);
-      } catch (error) {
-        return json(Number(error && error.status) || 401, { success: false, error: error.message || "Sign in to manage event reminders." });
+      let identity;
+      try { identity = await verifyFirebaseIdToken(request); }
+      catch (error) { return json(401, { success: false, error: error.message || "Sign in to manage event reminders." }); }
+      try { return await handleEventReminders(request, env, identity.uid); }
+      catch (error) {
+        return json(Number(error && error.status) || 500, { success: false, error: error.message || "Could not manage event reminders." });
       }
     }
 
