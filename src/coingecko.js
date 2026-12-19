@@ -13,7 +13,7 @@ export async function handleCoinGecko(request, env) {
   const type = String(new URL(request.url).searchParams.get("type") || "market");
   const paths = {
     market: "/coins/markets?vs_currency=usd&ids=solana&price_change_percentage=24h",
-    chart: "/coins/solana/market_chart?vs_currency=usd&days=7&interval=daily"
+    chart: "/coins/solana/market_chart?vs_currency=usd&days=7"
   };
   if (!Object.prototype.hasOwnProperty.call(paths, type)) return reply(400, { error: "Unsupported data type." });
   try {
