@@ -1445,7 +1445,7 @@ const cd=()=>{const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getD
 function dropCard(){const w=featDrop(0);
  return `<div class="dcard wl" data-a="dropopen" data-id="${w.id}" role="button" tabindex="0" aria-label="Open today's drop, ${esc(w.n)}"><div class="wimg sc-${w.sc}"></div><div class="shade b"></div><div class="dtop"><span class="tag" style="position:static"><i></i>Daily Drop ${dropNo()}</span><span class="tag" style="position:static">Next in <b data-cd>${cd()}</b></span></div><div class="dnm"><small>${esc(dropTheme(w))}</small><b>${esc(w.n)}</b><span>${esc(CR[w.cr].n)}</span></div></div>`}
 /* SOLANA PULSE live data: mount the Cloudflare APIs when the Pulse screen is visible. */
-const PULSE_DATA={loaded:false,loading:false,loadedAt:0,market:null,chart:null,events:[],marketError:"",eventsError:""};
+const PULSE_DATA={loaded:false,loading:false,loadedAt:0,market:null,chart:null,events:[],marketError:"",chartError:"",eventsError:""};
 function pulseMoney(value){
  const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?5:2}).format(n):"—";
 }
@@ -1466,7 +1466,7 @@ function pulseRenderMarket(){
  const m=PULSE_DATA.market;
  if(!m){el.innerHTML='<div class="msg">Solana market data is not available yet.</div>';return;}
  const change=Number(m.price_change_percentage_24h||0),sign=change>0?"+":"";
- el.innerHTML='<div class="msg" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:center"><small class="k">SOLANA · LIVE MARKET</small><small style="color:var(--mute)">CoinGecko</small></div><div class="row" style="align-items:baseline;justify-content:space-between;margin:8px 0"><b style="font:600 29px var(--disp);color:var(--fg)">'+pulseMoney(m.current_price)+'</b><span style="color:'+(change>=0?'var(--good)':'var(--bad)')+'">'+sign+change.toFixed(2)+'% · 24h</span></div>'+pulseChart(PULSE_DATA.chart&&PULSE_DATA.chart.prices)+'<div class="row" style="justify-content:space-between;flex-wrap:wrap"><small style="color:var(--mute)">Market cap '+pulseMoney(m.market_cap)+'</small><small style="color:var(--mute)">Volume '+pulseMoney(m.total_volume)+'</small></div><p class="foot">Source: CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></div>';
+ el.innerHTML='<div class="msg" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:center"><small class="k">SOLANA · LIVE MARKET</small><small style="color:var(--mute)">CoinGecko</small></div><div class="row" style="align-items:baseline;justify-content:space-between;margin:8px 0"><b style="font:600 29px var(--disp);color:var(--fg)">'+pulseMoney(m.current_price)+'</b><span style="color:'+(change>=0?'var(--good)':'var(--bad)')+'">'+sign+change.toFixed(2)+'% · 24h</span></div>'+(PULSE_DATA.chartError?'<p class="foot">'+esc(PULSE_DATA.chartError)+'</p>':pulseChart(PULSE_DATA.chart&&PULSE_DATA.chart.prices))+'<div class="row" style="justify-content:space-between;flex-wrap:wrap"><small style="color:var(--mute)">Market cap '+pulseMoney(m.market_cap)+'</small><small style="color:var(--mute)">Volume '+pulseMoney(m.total_volume)+'</small></div><p class="foot">Source: CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></div>';
 }
 function pulseRenderEvents(){
  const el=$("#solana-events");if(!el)return;
@@ -1480,7 +1480,7 @@ function pulseRenderEvents(){
 async function pulseLoad(force){
  if(PULSE_DATA.loading)return;
  if(!force&&PULSE_DATA.loaded&&Date.now()-PULSE_DATA.loadedAt<600000){pulseRenderMarket();pulseRenderEvents();return;}
- PULSE_DATA.loading=true;PULSE_DATA.marketError="";PULSE_DATA.eventsError="";
+ PULSE_DATA.loading=true;PULSE_DATA.marketError="";PULSE_DATA.chartError="";PULSE_DATA.eventsError="";
  pulseRenderMarket();pulseRenderEvents();
  const jobs=await Promise.allSettled([
   fetch("/api/coingecko?type=market",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"CoinGecko market request failed ("+r.status+").");return Array.isArray(d)?d[0]:d;}),
@@ -1488,7 +1488,7 @@ async function pulseLoad(force){
   fetch("/api/solana-events",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw new Error(d.error||"Solana event calendar request failed ("+r.status+").");return Array.isArray(d.events)?d.events:[];})
  ]);
  if(jobs[0].status==="fulfilled")PULSE_DATA.market=jobs[0].value;else PULSE_DATA.marketError=jobs[0].reason?.message||"CoinGecko market data could not load.";
- if(jobs[1].status==="fulfilled")PULSE_DATA.chart=jobs[1].value;else if(!PULSE_DATA.marketError)PULSE_DATA.marketError=jobs[1].reason?.message||"CoinGecko chart data could not load.";
+ if(jobs[1].status==="fulfilled")PULSE_DATA.chart=jobs[1].value;else PULSE_DATA.chartError=jobs[1].reason?.message||"Seven-day chart data could not load.";
  if(jobs[2].status==="fulfilled")PULSE_DATA.events=jobs[2].value;else PULSE_DATA.eventsError=jobs[2].reason?.message||"Solana events could not load.";
  PULSE_DATA.loading=false;PULSE_DATA.loaded=true;PULSE_DATA.loadedAt=Date.now();
  pulseRenderMarket();pulseRenderEvents();
@@ -1562,9 +1562,9 @@ function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justi
 function xPulse(){const adv=S.pm==='advanced';
  return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Live Solana market data, ecosystem events and calendar wallpapers.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · official event listings</span></div></div>
  <div id="cg-market" aria-live="polite"><div class="msg" style="margin-top:14px">Connecting to CoinGecko…</div></div>
- <div class="sech"><h2 class="sec">Calendar</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
- <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 calendar':'Monthly date grid'}</small></h4>${calMonth()}<p class="note" style="margin-bottom:0">The date grid is local to your device. Event dates below are sourced separately and are not guessed or treated as market signals.</p></div>
- <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading verified Solana event listings…</div></div>
+ <div class="sech"><h2 class="sec">Solana Ecosystem Calendar</h2><span class="more">Live listings</span></div>
+ <p class="foot" style="margin:-4px 0 10px">Upcoming events from the connected public calendar. Dates and locations appear only when supplied by the event organiser.</p>
+ <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading upcoming Solana events…</div></div>
  <div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div>
  <div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}
  <div class="sech"><h2 class="sec">Coming next</h2></div>${[['Event reminders','Save an event and get notified before it starts'],['Personal calendar sync','Add confirmed events to your phone calendar'],['Native live calendar','Automatic home-screen refresh in the Android build']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
