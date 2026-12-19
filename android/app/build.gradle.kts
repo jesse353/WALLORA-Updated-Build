@@ -16,8 +16,8 @@ android {
         applicationId = "com.wallora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.1.0"
+        versionCode = 7
+        versionName = "1.2.0"
         buildConfigField("String", "WALLORA_URL", "\"https://wallorawall.com\"")
     }
 
@@ -52,6 +52,7 @@ android {
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-messaging")
+    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.5.0")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.activity:activity-ktx:1.10.0")
     implementation("androidx.fragment:fragment-ktx:1.8.5")
