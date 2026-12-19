@@ -119,7 +119,8 @@ export default {
       return json(200, {
         ok: true,
         service: "WALLORA Cloudflare edge",
-        apiMode: "cloudflare-media; cloudflare-creator; cloudflare-wallet-auth; cloudflare-pokemon-market; cloudflare-coingecko; cloudflare-solana-events; cloudflare-daily-handler",
+        apiMode: "cloudflare-media; cloudflare-creator; cloudflare-wallet-auth; cloudflare-notifications; cloudflare-event-reminders; cloudflare-daily-reminders; cloudflare-solana-events",
+        pushConfigured: !!env.FIREBASE_SERVICE_ACCOUNT_JSON,
         checkedAt: new Date().toISOString()
       });
     }
