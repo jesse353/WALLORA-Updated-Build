@@ -57,6 +57,14 @@ jobs:
             curl --fail --silent --show-error "https://dns.google/resolve?name=$host&type=$record_type" -o "dns-$safe_name-$record_type.json"
             node -e "const x=require('./dns-$safe_name-$record_type.json'); console.log(JSON.stringify({status:x.Status,answers:(x.Answer||[]).map(a=>a.data)}))"
           done
+          for query in "_dmarc.wallorawall.com TXT" "default._domainkey.wallorawall.com TXT" "selector1._domainkey.wallorawall.com TXT" "selector2._domainkey.wallorawall.com TXT" "autodiscover.wallorawall.com CNAME" "autoconfig.wallorawall.com CNAME" "webmail.wallorawall.com A" "mailserver.businessidentity.llc A" "mailserver.businessidentity.llc AAAA" "wallorawall.com CAA"; do
+            set -- $query
+            host="$1"; record_type="$2"
+            safe_name=$(printf '%s' "$host" | tr '.-' '__')
+            echo "$host DNS $record_type"
+            curl --fail --silent --show-error "https://dns.google/resolve?name=$host&type=$record_type" -o "dns-$safe_name-$record_type.json"
+            node -e "const x=require('./dns-$safe_name-$record_type.json'); console.log(JSON.stringify({status:x.Status,answers:(x.Answer||[]).map(a=>a.data)}))"
+          done
           for path in /api/_cloudflare-health /api/firebase-init /__/auth/handler; do
             status=$(curl --silent --output /dev/null --write-out '%{http_code}' "https://wallorawall.com$path")
             echo "Custom-domain $path HTTP $status"
