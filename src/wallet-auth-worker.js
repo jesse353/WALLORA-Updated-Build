@@ -81,7 +81,6 @@ function acceptedOrigin(request, env) {
     .map(value => { try { return new URL(value.trim()).origin; } catch (_) { return ""; } })
     .filter(Boolean);
   const allowed = new Set([
-    "https://wallora-pink.vercel.app",
     "https://wallora.jesseessej049.workers.dev",
     ...configured
   ]);
