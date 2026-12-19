@@ -1,4 +1,4 @@
-import { handlePokemonMarket } from "./pokemon-market.js";
+import { handlePokemonMarket, runPokemonFeaturedRotation } from "./pokemon-market.js";
 import { handleCreator } from "./creator-worker.js";
 import { handleWalletAuth } from "./wallet-auth-worker.js";
 import { handleCoinGecko } from "./coingecko.js";
@@ -388,7 +388,8 @@ export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(Promise.all([
       runDailyReminders(env).then(result => console.log("[WALLORA Daily] scheduled run", JSON.stringify(result))).catch(error => console.error("[WALLORA Daily] scheduled run failed", String(error && error.message || error))),
-      runEventReminders(env).then(result => console.log("[WALLORA Events] scheduled run", JSON.stringify(result))).catch(error => console.error("[WALLORA Events] scheduled run failed", String(error && error.message || error)))
+      runEventReminders(env).then(result => console.log("[WALLORA Events] scheduled run", JSON.stringify(result))).catch(error => console.error("[WALLORA Events] scheduled run failed", String(error && error.message || error))),
+      runPokemonFeaturedRotation(env).then(result => console.log("[PokéWorld] daily featured rotation", JSON.stringify(result))).catch(error => console.error("[PokéWorld] daily featured rotation failed", String(error && error.message || error)))
     ]));
   }
 };
