@@ -19,7 +19,7 @@ This branch is a staging migration based on the current `main` branch. It does n
 - `WALLORA_MEDIA`: R2 bucket `wallora-storage`.
 - Secret `FIREBASE_SERVICE_ACCOUNT_JSON`: a Firebase service-account JSON for project `wallora-9c038`.
 
-The Firebase service-account secret is required by Firestore REST operations, wallet custom-token creation, creator endpoints, and Daily reminder delivery. The current Vercel environment-variable connector exposes the secret's metadata but does not return its decrypted value, so it has not been copied to Cloudflare. Do not commit the JSON or paste it into source files.
+The Firebase service-account secret `FIREBASE_SERVICE_ACCOUNT_JSON` has been added to the existing Cloudflare Worker runtime as a secret. A migration preview version has been uploaded, but its inherited runtime bindings and live Firebase operations still require preview verification before any production deployment. Do not commit the JSON or paste it into source files.
 
 Optional secrets used by market/price handlers:
 - `PKMNPRICES_API_KEY`
@@ -32,8 +32,8 @@ The Worker includes a scheduled handler, but the 15-minute Cron Trigger is inten
 
 ## Domain cutover
 
-The Cloudflare account currently has no `wallorawall.com` zone. Keep the existing production domain untouched until the domain is added, DNS records are verified, and the Cloudflare-hosted staging app passes authentication, profile-media, creator, wallet, and Daily reminder tests.
+The Cloudflare account currently has no `wallorawall.com` zone. The active Worker hostname is `wallora.walloraapp.workers.dev`; Firebase `authDomain`, creator media URLs, and wallet/media CORS allowlists on this branch use that hostname. Keep the existing production domain untouched until the zone is added, DNS records are verified, and the Cloudflare-hosted staging app passes authentication, profile-media, creator, wallet, and Daily reminder tests.
 
 ## Validation
 
-The `.github/workflows/cloudflare-worker-syntax.yml` workflow runs `node --check` on every Worker module. A successful syntax check does not replace deployed integration tests.
+The `.github/workflows/cloudflare-worker-syntax.yml` workflow runs `node --check` on every Worker module and passed for commit `629d633d16f00bc1671f63aa9d52ea313168c0e0`. Cloudflare Workers Builds is not yet connected to this GitHub repository. A successful syntax check does not replace deployed integration tests.
