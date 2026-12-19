@@ -151,7 +151,8 @@ export default {
       "https://wallora-pink.vercel.app",
       "https://wallora-git-migration-cloudflare-workers-jesse353s-projects.vercel.app",
       "https://wallora-1dmc03m3j-jesse353s-projects.vercel.app",
-      "https://wallora.walloraapp.workers.dev"
+      "https://wallora.walloraapp.workers.dev",
+      "https://wallora.jesseessej049.workers.dev"
     ];
     const requestOrigin = request.headers.get("origin") || "";
     let corsOrigin = "";
@@ -161,7 +162,7 @@ export default {
         parsedOrigin.protocol === "https:" &&
         /^wallora-[a-z0-9-]+-jesse353s-projects\.vercel\.app$/i.test(parsedOrigin.hostname);
       if (parsedOrigin.origin === requestOrigin &&
-          (allowedMediaOrigins.includes(parsedOrigin.origin) || isWALLORAVercelPreview)) {
+          (parsedOrigin.origin === url.origin || allowedMediaOrigins.includes(parsedOrigin.origin) || isWALLORAVercelPreview)) {
         corsOrigin = parsedOrigin.origin;
       }
     } catch (_) {}
