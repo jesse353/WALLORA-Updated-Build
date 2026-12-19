@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wallora.app",
+      "sha256_cert_fingerprints": [
+        "EB:7B:93:D1:FF:E9:14:1B:B8:F9:F6:D6:9C:15:95:AD:BA:91:72:F4:28:DF:9E:3D:CA:FB:61:67:5C:78:3E:08"
+      ]
+    }
+  }
+]
