@@ -42,8 +42,8 @@ function mapTcgDexCard(card, fallbackName) {
 }
 function normalizeCardNumber(value) {
   const first = String(value || "").trim().split("/")[0].trim();
-  const prefixed = first.match(/^[A-Za-z]{2,5}\\s+(\\d+)$/);
-  return (prefixed ? prefixed[1] : first).replace(/\\s+/g, "");
+  const prefixed = first.match(/^[A-Za-z]{2,5}\s+(\d+)$/);
+  return (prefixed ? prefixed[1] : first).replace(/\s+/g, "");
 }
 async function tcgdexSearch(name, number) {
   const filter = number ? "localId=" + encodeURIComponent(normalizeCardNumber(number)) : "name=" + encodeURIComponent(name);
