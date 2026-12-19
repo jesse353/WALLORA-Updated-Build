@@ -44,7 +44,7 @@
           <div><small style="color:var(--mute)">Market rank</small><b style="display:block">${data.market_cap_rank ? "#"+data.market_cap_rank : "—"}</b></div>
           <div><small style="color:var(--mute)">24h high / low</small><b style="display:block;font-size:12px">${money(data.high_24h)} / ${money(data.low_24h)}</b></div>
         </div>
-        ${path ? '<div style="margin-top:18px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="font-size:12px">7-day price trend</b><small style="color:var(--mute)">USD · hourly</small></div><svg viewBox="0 0 320 82" role="img" aria-label="Solana seven day price chart" style="width:100%;height:auto;overflow:visible"><polyline points="'+path+'" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' : ""}
+        ${path ? '<div style="margin-top:18px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b style="font-size:12px">7-day price trend</b><small style="color:var(--mute)">USD · 7 days</small></div><svg viewBox="0 0 320 82" role="img" aria-label="Solana seven day price chart" style="width:100%;height:auto;overflow:visible"><polyline points="'+path+'" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' : ""}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px"><small style="color:var(--mute)">${ageLabel(updated)} · CoinGecko</small><button data-cg-refresh style="color:var(--amber);font-size:12px">Refresh</button></div>
         ${error ? '<p class="note" style="margin-bottom:0">'+error+'</p>' : ""}
       </div>`;
