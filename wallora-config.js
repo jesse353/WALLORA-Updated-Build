@@ -1,6 +1,6 @@
 /* WALLORA public Firebase web configuration.
-   Firebase Auth helpers are reverse-proxied through wallorawall.com in vercel.json
-   so iOS Safari can complete the OAuth redirect without a cross-site helper origin. */
+   Use the current app origin for Firebase Auth so the OAuth helper remains same-origin
+   on the production domain and on isolated Cloudflare preview/Worker hosts. */
 window.WALLORA_CONFIG = {
   AUTH_PROVIDER: 'firebase',
   FIREBASE_VAPID_KEY: 'BFss9_RBQtxj8wk_Wx7Phr749c7XOZOw2jyYVYMEi4QKtAoiVkpngaj1fZubYREjDDZrQ3yvQYq_Y-QyyjFjOSg',
