@@ -150,7 +150,6 @@ export default {
     const mediaOrigin = url.origin;
     const allowedMediaOrigins = [
       "https://wallora.walloraapp.workers.dev",
-      "https://wallora.jesseessej049.workers.dev"
     ];
     const requestOrigin = request.headers.get("origin") || "";
     let corsOrigin = "";
