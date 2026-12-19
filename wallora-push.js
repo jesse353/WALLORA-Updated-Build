@@ -57,6 +57,19 @@ async function loadInbox(){
  }
 }
 
+function setupForeground(s){
+ if(foregroundReady||window.WalloraWallpaper)return;
+ const msg=s.m.getMessaging(s.app);
+ s.m.onMessage(msg,payload=>{
+  const data=payload.data||{},title=data.title||payload.notification?.title||"WALLORA";
+  const body=data.body||payload.notification?.body||"You have a new update.";
+  navigator.serviceWorker.ready.then(sw=>sw.showNotification(title,{
+   body,data:{...data,url:data.url||"/"},tag:data.notificationId||undefined
+  })).catch(e=>console.warn("[WALLORA foreground notification]",e));
+ });
+ foregroundReady=true;
+}
+
 async function enable(){
  if(window.WalloraWallpaper){
   if(typeof window.WalloraWallpaper.notificationsEnabled==="function"&&!window.WalloraWallpaper.notificationsEnabled())
@@ -81,22 +94,13 @@ async function enable(){
  if(!key)throw Error("Firebase Web Push VAPID public key has not been configured yet.");
  if(await Notification.requestPermission()!=="granted")
   throw Error("Notification permission was not granted.");
- const s=await sdk(),reg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+ const s=await sdk();setupForeground(s);const reg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
  const msg=s.m.getMessaging(s.app);
  const t=await s.m.getToken(msg,{vapidKey:key,serviceWorkerRegistration:reg});
  if(!t)throw Error("Could not obtain a browser push token.");
  await call("register",{token:t,platform:"web",userAgent:navigator.userAgent});
  registeredToken=t;
- if(!foregroundReady){
-  s.m.onMessage(msg,payload=>{
-   const data=payload.data||{},title=data.title||payload.notification?.title||"WALLORA";
-   const body=data.body||payload.notification?.body||"You have a new update.";
-   navigator.serviceWorker.ready.then(sw=>sw.showNotification(title,{
-    body,data:{...data,url:data.url||"/"},tag:data.notificationId||undefined
-   })).catch(e=>console.warn("[WALLORA foreground notification]",e));
-  });
-  foregroundReady=true;
- }
+ setupForeground(s);
  return "web";
 }
 
@@ -170,6 +174,7 @@ async function currentToken(){
  const key=String(C.FIREBASE_VAPID_KEY||"").trim();
  if(!key)return "";
  const s=await sdk();
+ setupForeground(s);
  const reg=await navigator.serviceWorker.getRegistration("/");
  if(!reg)return "";
  try{return await s.m.getToken(s.m.getMessaging(s.app),{vapidKey:key,serviceWorkerRegistration:reg})||""}
