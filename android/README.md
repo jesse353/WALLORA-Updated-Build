@@ -1,13 +1,13 @@
 # WALLORA Android companion (prototype)
 
-This is an isolated Android WebView wrapper for the existing WALLORA dApp. It does not replace the website and is not wired into the production deployment.
+This is an isolated Android WebView companion for WALLORA, with native wallpaper setting, Firebase Cloud Messaging, and a native Solana calendar home-screen widget. The website remains the primary experience.
 
 ## Configure the hosted app URL
 
 Create or edit `android/gradle.properties` and add:
 
 ```properties
-WALLORA_URL=https://wallora-pink.vercel.app
+WALLORA_URL=https://wallora.walloraapp.workers.dev
 ```
 
 Use the exact HTTPS origin where the WALLORA web app is hosted. The app blocks navigation away from that host because the native JavaScript bridge can set the device wallpaper.
@@ -16,7 +16,7 @@ Use the exact HTTPS origin where the WALLORA web app is hosted. The app blocks n
 
 1. Open the `android/` folder in Android Studio.
 2. Let Gradle sync.
-3. The default `WALLORA_URL` is already set to `https://wallora-pink.vercel.app`; override it only for a deliberate staging build.
+3. The default `WALLORA_URL` is `https://wallorawall.com`; override it with the staging Worker URL only for a deliberate staging build.
 4. Build and install the debug APK on an Android device.
 5. From WALLORA, choose a wallpaper, open its export sheet, then tap **Set as Wallpaper**.
 
@@ -32,4 +32,4 @@ The native bridge receives the exported JPEG/PNG and calls Android `WallpaperMan
 
 ## Current limitations
 
-This source scaffold has not yet been compiled, signed, installed, or tested on a Seeker. A real device test and a configured production URL are required before calling the native feature production-ready.
+The native widget and messaging service are present in source, but this scaffold has not yet been compiled, signed, installed, or tested on a Seeker. The widget fetches the next dated event from `/api/solana-events` and refreshes on Android's widget update schedule. A real device test and configured production URL are required before calling these native features production-ready.
