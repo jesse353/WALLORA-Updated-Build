@@ -49,10 +49,17 @@ jobs:
           set -euxo pipefail
 
           echo "Inspecting public DNS and the current custom-domain response."
-          for record_type in NS A AAAA CNAME; do
-            echo "wallorawall.com DNS $record_type"
-            curl --fail --silent --show-error "https://dns.google/resolve?name=wallorawall.com&type=$record_type" -o "dns-$record_type.json"
-            node -e "const x=require('./dns-$record_type.json'); console.log(JSON.stringify({status:x.Status,answers:(x.Answer||[]).map(a=>a.data)}))"
+          for query in "wallorawall.com NS" "wallorawall.com A" "wallorawall.com MX" "wallorawall.com TXT" "www.wallorawall.com CNAME" "www.wallorawall.com A" "mail.wallorawall.com CNAME" "mail.wallorawall.com A"; do
+            set -- $query
+            host="$1"; record_type="$2"
+            safe_name=$(printf '%s' "$host" | tr '.-' '__')
+            echo "$host DNS $record_type"
+            curl --fail --silent --show-error "https://dns.google/resolve?name=$host&type=$record_type" -o "dns-$safe_name-$record_type.json"
+            node -e "const x=require('./dns-$safe_name-$record_type.json'); console.log(JSON.stringify({status:x.Status,answers:(x.Answer||[]).map(a=>a.data)}))"
+          done
+          for path in /api/_cloudflare-health /api/firebase-init /__/auth/handler; do
+            status=$(curl --silent --output /dev/null --write-out '%{http_code}' "https://wallorawall.com$path")
+            echo "Custom-domain $path HTTP $status"
           done
           domain_status=$(curl --silent --location --output domain-response.html --write-out '%{http_code}' https://wallorawall.com/)
           echo "Current custom-domain HTTP status: $domain_status"
