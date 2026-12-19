@@ -83,16 +83,16 @@ async function processUser(env, user, now, stats) {
         title: period === "morning" ? "WALLORA Daily · Morning" : "WALLORA Daily · Evening",
         body: item.title + " — " + item.body
       };
-      await setDocument(env, "users/" + user.id + "/notifications", notice.id, {
-        title: notice.title, body: notice.body, type: "daily", url: "/", read: false,
-        createdAt: { __serverTimestamp: true }
-      }, { merge: true });
       let delivered = 0, lastError = "";
       for (const token of validTokens) {
         try { await sendPush(env, token, notice); delivered++; }
         catch (error) { lastError = String(error.message || "Push delivery failed."); }
       }
       if (!delivered) throw new Error(lastError || "No device accepted the reminder.");
+      await setDocument(env, "users/" + user.id + "/notifications", notice.id, {
+        title: notice.title, body: notice.body, type: "daily", url: "/", read: false,
+        createdAt: { __serverTimestamp: true }
+      }, { merge: true });
       await setDocument(env, lockPath, sendId, {
         status: "sent", sentAt: { __serverTimestamp: true }, title: item.title, delivered
       }, { merge: true });
