@@ -1,37 +1,52 @@
-# WALLORA Native Seeker Android
+# WALLORA Android — Full product shell
 
-This branch is the native Android application track for Solana Mobile Seeker. It does **not** load the WALLORA website in a WebView and does not use the Solana Mobile WebView shell generator.
+This branch changes the launcher from the reduced four-section proof-of-concept screen to the existing WALLORA production application.
 
-## Native functionality in this milestone
+## Product delivery architecture
 
-- Native Android activity and interface.
-- Native Solana Mobile Wallet Adapter connection flow.
-- User-approved detached message-signing request through the connected wallet.
-- Live SOL price, 24-hour movement, market capitalization and 24-hour volume from the WALLORA CoinGecko server endpoint.
-- CoinGecko source attribution and client refresh timestamp.
-- Upcoming Solana events from the WALLORA public event feed, with source attribution and unavailable/error states.
-- Native Android image picker and WallpaperManager home-screen wallpaper setting.
-- Native Android home-screen Solana calendar widget.
-- Firebase Cloud Messaging receiver and notification channel components are included; authenticated device-token registration and end-to-end push delivery still require device verification.
+- The Android launcher opens `https://wallorawall.com/` using Android Browser Helper's Trusted Web Activity launcher.
+- When the production domain has a valid Digital Asset Links association for this package and signing certificate, Android presents it as a verified full-screen TWA.
+- Until that association is published, Android Browser Helper falls back to a Chrome Custom Tab. This is deliberate: it still opens the complete live WALLORA product instead of a blank screen or a stripped-down native imitation.
+- The production site remains the source of truth for the existing Home, Explore, Create, Living, Profile, wallpaper, creator/social, Heroes, Pokémon, Solana Pulse, Solana Events and WALLORA Daily experiences.
+- The native calendar widget and FCM service remain packaged. Their end-to-end delivery and Seeker device behavior still require explicit testing.
 
-## Production configuration
+## Important native capability boundary
 
-The native app calls the production API at `https://wallorawall.com`. The CoinGecko key remains server-side and is not embedded in the APK.
+The retained `.MainActivity` contains the earlier native MWA, market, events and WallpaperManager proof-of-concept. It is no longer the launcher screen and is not yet integrated as a bridge into the web experience. Do not claim that the full native bridge, push delivery, or native wallet handoff is complete merely because the product opens in the Android package.
 
-## Build
+The website already registers Wallet Standard and Mobile Wallet Adapter for Android secure contexts. Confirm actual MWA wallet handoff inside the chosen browser/TWA on a physical Seeker before release.
 
-The GitHub Actions workflow **WALLORA Native Seeker production APK** builds both debug and release variants, restores the existing permanent WALLORA signing key, verifies the release signature and checks the package/version metadata.
+## Digital Asset Links setup
+
+The release workflow prints the SHA-256 fingerprint of the permanent WALLORA signing certificate. Publish the following JSON at:
+
+`https://wallorawall.com/.well-known/assetlinks.json`
+
+Use the exact SHA-256 certificate fingerprint printed by CI (uppercase hex, colon-separated), package name `com.wallora.app`, and relation `delegate_permission/common.handle_all_urls`.
+
+Example structure (replace the fingerprint with the actual CI value; never publish this placeholder):
+
+```json
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wallora.app",
+      "sha256_cert_fingerprints": ["REPLACE_WITH_CI_SHA256_FINGERPRINT"]
+    }
+  }
+]
+```
+
+The assetlinks file must be served as valid JSON over HTTPS with no redirect. Do not mark the TWA as verified until Android's Digital Asset Links verification succeeds.
+
+## Release
 
 - Package: `com.wallora.app`
-- Version: `1.1.0`
-- Version code: `6`
+- Version: `1.2.0`
+- Version code: `7`
 - Minimum Android: API 26
 - Target Android: API 35
 
-## Not yet ported
-
-This is a native feature milestone, not yet a complete native port of the full WALLORA website. Native wallpaper browsing/search, Studio creation tools, Firebase Google sign-in/profile management, creator/social features, Pokémon market, full seven-day Pulse chart, event reminders with confirmed push delivery, and the full app navigation still need implementation. Those must not be described as working native features until implemented and tested.
-
-## Device verification required
-
-A successful cloud build verifies compilation and signing, not Seeker runtime behavior. Install on a physical Seeker and test MWA wallet handoff/signing, API responses, wallpaper setting, widget refresh, notifications and upgrade installation before store submission.
+Build and signing verification do not prove the app's complete product parity or physical Seeker compatibility. Test login, existing user data, wallet handoff/signing, wallpaper flows, events, notifications and widget refresh on-device before store submission.
