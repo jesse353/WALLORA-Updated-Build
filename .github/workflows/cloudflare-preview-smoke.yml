@@ -22,6 +22,7 @@ on:
       - "wrangler.preview.jsonc"
       - ".assetsignore"
       - ".github/workflows/cloudflare-preview-smoke.yml"
+      - ".github/workflows/cloudflare-production-deploy.yml"
   workflow_dispatch:
 
 permissions:
