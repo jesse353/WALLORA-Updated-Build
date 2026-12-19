@@ -52,6 +52,7 @@ function parseEvents(ics) {
     const title = String(fields.SUMMARY || "").trim();
     if (!title) continue;
     const startAt = parseIcsDate(fields.DTSTART);
+    const place = cleanPlace(fields.LOCATION || "");
     const endAt = parseIcsDate(fields.DTEND);
     events.push({
       id: fields.UID || null,
