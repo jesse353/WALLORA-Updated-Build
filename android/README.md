@@ -16,7 +16,7 @@ Use the exact HTTPS origin where the WALLORA web app is hosted. The app blocks n
 
 1. Open the `android/` folder in Android Studio.
 2. Let Gradle sync.
-3. The default `WALLORA_URL` is `https://wallorawall.com`; override it with the staging Worker URL only for a deliberate staging build.
+3. The default `WALLORA_URL` is the current production Worker origin, `https://wallora.walloraapp.workers.dev`. Use the custom domain only after it is attached to the Cloudflare Worker and its routes are verified.
 4. Build and install the debug APK on an Android device.
 5. From WALLORA, choose a wallpaper, open its export sheet, then tap **Set as Wallpaper**.
 
