@@ -295,8 +295,45 @@ async function handleKnown(request, env, body) {
     return reply(200, { success: true, public: false });
   }
 
+  if (action === "communityForProfile") {
+    const ownerUid = clean(body.ownerUid, 128);
+    if (!ownerUid) return reply(400, { error: "Profile ID is required." });
+    const ref = await getDocument(env, "communities", ownerUid);
+    if (!ref.exists || ref.data.status !== "active") return reply(200, { success: true, community: null });
+    const [profile, members] = await Promise.all([
+      getDocument(env, "publicProfiles", ownerUid),
+      list(env, "communities/" + ownerUid, "members", 1000)
+    ]);
+    const p = profile.data || {}, v = ref.data || {};
+    return reply(200, { success: true, community: {
+      id: ownerUid, ownerUid, name: clean(v.name, 48), description: clean(v.description, 180),
+      creatorName: clean(p.displayName, 60), creatorUsername: clean(p.username, 24),
+      avatarUrl: clean(p.avatarUrl, 2048), memberCount: members.length
+    }});
+  }
+  if (action === "communities") {
+    const rows = await list(env, "", "communities", 60, { field: "status", value: "active" });
+    const communities = await Promise.all(rows.map(async row => {
+      const [profile, members] = await Promise.all([
+        getDocument(env, "publicProfiles", row.id),
+        list(env, "communities/" + row.id, "members", 1000)
+      ]);
+      const p = profile.data || {}, v = row.data || {};
+      return {
+        id: row.id, ownerUid: row.id, name: clean(v.name, 48), description: clean(v.description, 180),
+        creatorName: clean(p.displayName, 60) || "WALLORA creator",
+        creatorUsername: clean(p.username, 24), avatarUrl: clean(p.avatarUrl, 2048),
+        memberCount: members.length, createdAt: v.createdAt || null
+      };
+    }));
+    communities.sort((a, b) => b.memberCount - a.memberCount);
+    return reply(200, { success: true, communities });
+  }
+
   if (action === "authorizeMediaUpload" || action === "setCreatorMode" ||
-      action === "myWorks" || action === "publicWorks" || action === "searchUser" || action === "discover") {
+      action === "myWorks" || action === "publicWorks" || action === "searchUser" ||
+      action === "discover" || action === "dashboard" || action === "myCommunity" ||
+      action === "createCommunity" || action === "joinCommunity" || action === "leaveCommunity") {
     const user = await identity(request), uid = user.uid;
     const profileDoc = await getDocument(env, "publicProfiles", uid);
     const profile = profileDoc.data || {};
@@ -317,6 +354,62 @@ async function handleKnown(request, env, body) {
         assetPath = "publishedWallpapers/" + uid + "/" + workId + "/original." + ext;
       } else return reply(400, { error: "Unsupported media type." });
       return reply(200, { success: true, uid, assetPath, assetUrl: mediaUrl(assetPath) });
+    }
+
+    if (action === "myCommunity") {
+      const [collections, community] = await Promise.all([
+        list(env, "users/" + uid, "collections", 1000),
+        getDocument(env, "communities", uid)
+      ]);
+      const members = community.exists ? await list(env, "communities/" + uid, "members", 1000) : [];
+      const joined = members.some(row => row.id === uid);
+      return reply(200, {
+        success: true, community: community.exists ? {
+          id: uid, ownerUid: uid, name: clean(community.data.name, 48),
+          description: clean(community.data.description, 180), memberCount: members.length
+        } : null,
+        eligible: collections.length >= 10, collectionCount: collections.length, joined
+      });
+    }
+
+    if (action === "createCommunity") {
+      if (!profile.creatorEnabled) return reply(403, { error: "Enable Creator Mode before creating a community." });
+      const name = clean(body.name, 48), description = clean(body.description, 180);
+      if (name.length < 3) return reply(400, { error: "Community name must be at least 3 characters." });
+      const collections = await list(env, "users/" + uid, "collections", 1000);
+      if (collections.length < 10) return reply(403, {
+        error: "Create 10 collections first to unlock your community.", collectionCount: collections.length, required: 10
+      });
+      const existing = await getDocument(env, "communities", uid);
+      if (existing.exists) return reply(409, { error: "You already have a community." });
+      const now = { __serverTimestamp: true };
+      await setDocument(env, "communities", uid, {
+        ownerUid: uid, name, description, status: "active", createdAt: now, updatedAt: now
+      }, { create: true });
+      await setDocument(env, "communities/" + uid + "/members", uid, {
+        uid, role: "owner", joinedAt: now
+      }, { create: true });
+      return reply(200, { success: true, community: { id: uid, ownerUid: uid, name, description, memberCount: 1 }, collectionCount: collections.length });
+    }
+
+    if (action === "joinCommunity" || action === "leaveCommunity") {
+      const ownerUid = clean(body.ownerUid, 128);
+      if (!ownerUid || ownerUid === uid) return reply(400, { error: "Choose a community to join." });
+      const community = await getDocument(env, "communities", ownerUid);
+      if (!community.exists || community.data.status !== "active") return reply(404, { error: "Community not found." });
+      const collection = "communities/" + ownerUid + "/members";
+      if (action === "joinCommunity") {
+        await setDocument(env, collection, uid, {
+          uid, role: "member", joinedAt: { __serverTimestamp: true }
+        }, { merge: true });
+      } else {
+        const member = await getDocument(env, collection, uid);
+        if (member.exists) await commitWrites(env, [{
+          delete: firestoreName(collection, uid), currentDocument: { exists: true }
+        }]);
+      }
+      const members = await list(env, "communities/" + ownerUid, "members", 1000);
+      return reply(200, { success: true, joined: action === "joinCommunity", memberCount: members.length });
     }
 
     if (action === "setCreatorMode") {
