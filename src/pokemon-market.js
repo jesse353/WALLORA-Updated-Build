@@ -1,6 +1,16 @@
 const BASE = "https://api.pkmnprices.com/v1";
 const TCGDEX_BASE = "https://api.tcgdex.net/v2/en";
-const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
+const ROTATION_KEY = "system/pokemon-featured-rotation.json";
+const DAILY_COUNT = 4;
+const RECENT_DAYS = 7;
+const CARD_POOL = [
+  "Charizard", "Pikachu", "Umbreon", "Gengar", "Mewtwo", "Eevee", "Rayquaza", "Lugia",
+  "Gardevoir", "Greninja", "Mew", "Lucario", "Dragonite", "Gyarados", "Snorlax",
+  "Tyranitar", "Espeon", "Sylveon", "Blastoise", "Venusaur", "Arcanine", "Alakazam",
+  "Lapras", "Vaporeon", "Jolteon", "Flareon", "Dragonair", "Psyduck", "Scizor",
+  "Metagross", "Salamence", "Garchomp", "Darkrai", "Dialga", "Palkia", "Ho-Oh",
+  "Celebi", "Jirachi", "Absol", "Zoroark", "Mimikyu", "Eternatus", "Cynthia"
+];
 
 function response(status, body, cache = "no-store") {
   return new Response(JSON.stringify(body), {
@@ -21,9 +31,7 @@ async function request(path, key) {
   return body;
 }
 async function tcgdex(path) {
-  const upstream = await fetch(TCGDEX_BASE + path, {
-    headers: { Accept: "application/json" }
-  });
+  const upstream = await fetch(TCGDEX_BASE + path, { headers: { Accept: "application/json" } });
   const body = await upstream.json().catch(() => ({}));
   if (!upstream.ok) {
     const error = new Error("TCGdex card catalogue request failed.");
@@ -40,14 +48,11 @@ function firstPrice(prices) {
 function tcgdexPrice(pricing) {
   if (!pricing) return null;
   const tcg = pricing.tcgplayer || {};
-  const normal = tcg.normal || {};
-  const holo = tcg.holo || {};
-  const reverse = tcg.reverse || {};
-  const market = [normal.marketPrice, holo.marketPrice, reverse.marketPrice]
-    .find(value => Number.isFinite(Number(value)) && value != null);
+  const market = [tcg.normal && tcg.normal.marketPrice, tcg.holo && tcg.holo.marketPrice, tcg.reverse && tcg.reverse.marketPrice]
+    .find(value => value != null && Number.isFinite(Number(value)));
   if (market != null) return { price: Number(market), currency: "USD", source: "TCGplayer via TCGdex" };
   const cm = pricing.cardmarket || {};
-  const eur = [cm.trend, cm.avg, cm.low].find(value => Number.isFinite(Number(value)) && value != null);
+  const eur = [cm.trend, cm.avg, cm.low].find(value => value != null && Number.isFinite(Number(value)));
   return eur == null ? null : { price: Number(eur), currency: "EUR", source: "Cardmarket via TCGdex" };
 }
 function mapTcgDexCard(card, fallbackName) {
@@ -119,21 +124,137 @@ async function featuredCard(name, key) {
   const fallback = await tcgdexSearch(name, "");
   return fallback[0] || null;
 }
+function lagosDateKey(value = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(value);
+  const part = type => parts.find(item => item.type === type).value;
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+function dateDistance(a, b) {
+  return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+}
+function seededRandom(seedText) {
+  let seed = 2166136261;
+  for (let i = 0; i < seedText.length; i++) seed = Math.imul(seed ^ seedText.charCodeAt(i), 16777619);
+  return () => {
+    seed += 0x6D2B79F5;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeRotation(date, previousHistory) {
+  const recent = previousHistory.filter(entry => dateDistance(entry.date, date) >= 1 && dateDistance(entry.date, date) <= RECENT_DAYS);
+  const excluded = new Set(recent.flatMap(entry => Array.isArray(entry.names) ? entry.names : []));
+  let available = CARD_POOL.filter(name => !excluded.has(name));
+  if (available.length < DAILY_COUNT) available = CARD_POOL.slice();
+  const random = seededRandom(date + "|" + recent.map(entry => entry.names.join(",")).join("|"));
+  for (let i = available.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [available[i], available[j]] = [available[j], available[i]];
+  }
+  return available.slice(0, DAILY_COUNT);
+}
+async function readRotation(env) {
+  if (!env.WALLORA_MEDIA) return null;
+  const object = await env.WALLORA_MEDIA.get(ROTATION_KEY);
+  if (!object) return null;
+  try { return await object.json(); } catch (_) { return null; }
+}
+async function ensureDailyRotation(env, now = new Date()) {
+  const date = lagosDateKey(now);
+  const saved = await readRotation(env);
+  if (saved && saved.date === date && Array.isArray(saved.names) && saved.names.length === DAILY_COUNT) return saved;
+  const history = saved && Array.isArray(saved.history) ? saved.history : [];
+  const names = makeRotation(date, history);
+  const nextHistory = history
+    .filter(entry => entry && entry.date && dateDistance(entry.date, date) >= 1 && dateDistance(entry.date, date) <= RECENT_DAYS)
+    .concat([{ date, names }]);
+  const rotation = { date, names, history: nextHistory, updatedAt: now.toISOString(), timeZone: "Africa/Lagos" };
+  if (env.WALLORA_MEDIA) {
+    await env.WALLORA_MEDIA.put(ROTATION_KEY, JSON.stringify(rotation), {
+      httpMetadata: { contentType: "application/json", cacheControl: "no-store" }
+    });
+  }
+  return rotation;
+}
+export async function runPokemonFeaturedRotation(env, now = new Date()) {
+  const rotation = await ensureDailyRotation(env, now);
+  return { date: rotation.date, featured: rotation.names, persistence: env.WALLORA_MEDIA ? "r2" : "date-seeded" };
+}
+async function fetchSealedProducts(key) {
+  if (!key) throw new Error("Pokémon TCG API key is not configured.");
+  const base = "https://api.pokemontcgapi.com/v1";
+  const upstream = await fetch(base + "/sealed?include=index&limit=50&orderBy=-last_price_at", {
+    headers: { "X-Api-Key": key, Accept: "application/json" }
+  });
+  const payload = await upstream.json().catch(() => ({}));
+  if (!upstream.ok) {
+    const error = new Error(payload.error && payload.error.message || "Pokémon TCG API sealed catalogue request failed.");
+    error.status = upstream.status;
+    throw error;
+  }
+  const products = Array.isArray(payload.data) ? payload.data : [];
+  const selected = products.filter(product => product && product.id && product.name).slice(0, 8);
+  return Promise.all(selected.map(async product => {
+    let quote = null;
+    try {
+      const priceResponse = await fetch(base + "/sealed/" + encodeURIComponent(product.id) + "/prices", {
+        headers: { "X-Api-Key": key, Accept: "application/json" }
+      });
+      const pricePayload = await priceResponse.json().catch(() => ({}));
+      if (priceResponse.ok) {
+        const quotes = pricePayload.data && Array.isArray(pricePayload.data.quotes) ? pricePayload.data.quotes : [];
+        const valid = quotes.filter(item => item && Number.isFinite(Number(item.amount)));
+        quote = valid.find(item => item.currency === "USD" && item.variant === "MARKET")
+          || valid.find(item => item.currency === "USD" && item.variant === "LOW")
+          || valid.find(item => item.currency === "USD")
+          || valid.find(item => item.currency === "EUR" && item.variant === "MARKET")
+          || valid.find(item => item.currency === "EUR" && item.variant === "LOW")
+          || valid.find(item => item.currency === "EUR") || valid[0] || null;
+      }
+    } catch (_) {}
+    const price = quote ? Number(quote.amount) : (product.index_eur == null ? null : Number(product.index_eur));
+    return {
+      id: String(product.id), type: "sealed", name: product.name, image: product.image_url || null,
+      set: product.set_name || product.kind || "Sealed Pokémon product",
+      price: Number.isFinite(price) ? price : null,
+      currency: quote ? quote.currency : "EUR",
+      source: quote ? (quote.provenance || quote.source || "Pokémon TCG API") : (price != null ? "Pokémon TCG API index" : "Pokémon TCG API"),
+      condition: "Sealed", variant: quote ? (quote.variant || "") : "INDEX",
+      updatedAt: quote ? quote.as_of : (product.last_price_at || product.updated_at || null),
+      productUrl: null, kind: product.kind || null,
+      packCount: product.pack_count == null ? null : product.pack_count
+    };
+  }));
+}
 export async function handlePokemonMarket(request, env) {
   if (request.method !== "GET") return response(405, { error: "Method not allowed" });
   const url = new URL(request.url);
   const kind = String(url.searchParams.get("kind") || "featured");
   const key = String(env.PKMNPRICES_API_KEY || "");
-  const cache = "public, max-age=7200, stale-while-revalidate=14400";
+  const sealedKey = String(env.POKEMON_TCG_API_KEY || "");
+  const cache = "public, max-age=300, stale-while-revalidate=300";
   try {
     if (kind === "featured") {
-      const cards = (await Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null)))).filter(Boolean);
+      const rotation = await ensureDailyRotation(env);
+      const [cardsResult, sealedResult] = await Promise.allSettled([
+        Promise.all(rotation.names.map(name => featuredCard(name, key).catch(() => null))),
+        fetchSealedProducts(sealedKey)
+      ]);
+      const cards = cardsResult.status === "fulfilled" ? cardsResult.value.filter(Boolean) : [];
+      const sealed = sealedResult.status === "fulfilled" ? sealedResult.value : [];
       return response(200, {
-        items: cards, cardsSetupRequired: !key, sealedUnavailable: true,
-        sealedError: "Sealed-product pricing is not supplied by TCGdex. Card catalogue and available card pricing remain available.",
-        updatedAt: new Date().toISOString(), refresh: "about every 2 hours",
-        sources: ["PkmnPrices", "TCGdex"],
-        note: "PkmnPrices supplies market pricing where available; TCGdex supplies card catalogue details and fallback pricing where available. Sealed products are not included."
+        items: [...cards, ...sealed], cardsSetupRequired: !key,
+        sealedUnavailable: sealedResult.status === "rejected",
+        sealedError: sealedResult.status === "rejected" ? "Sealed products are temporarily unavailable. Please try again shortly." : "",
+        featuredNames: rotation.names, rotationDate: rotation.date,
+        rotationTimeZone: "Africa/Lagos", rotationPersistence: env.WALLORA_MEDIA ? "r2" : "date-seeded",
+        updatedAt: new Date().toISOString(), refresh: "featured cards rotate daily at midnight Africa/Lagos; prices refresh on request",
+        sources: ["PkmnPrices", "TCGdex", "Pokémon TCG API"],
+        note: "Featured cards rotate daily and are shared across visitors. Search still covers the wider card catalogue. PkmnPrices supplies market pricing where available; TCGdex supplies catalogue details and fallback pricing. Sealed products use Pokémon TCG API."
       }, cache);
     }
     if (kind === "search") {
