@@ -1922,29 +1922,33 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
 async function fbRestoreMemoryProfile(uid){
- /* Storage-blocked wallet browsers still have a verified Firebase identity.
-    Read the existing cloud profile directly; never merge or write blank local
-    state in this mode, because that could overwrite the user's saved profile. */
+ /* Storage-blocked browsers still have a verified Firebase identity. Hydrate
+    the complete cloud library read-only; never push blank in-memory state. */
  try{
-  const sdk=FB.sdk,db=FB.db;
-  const snap=await tmo(sdk.getDoc(sdk.doc(db,'users',uid)));
-  if(!snap.exists())return false;
-  const p=snap.data()||{};
+  const cloud=await fbPull(uid),p=cloud.snap||{};
+  S.acct=uid;
+  S.saved=Array.isArray(p.saved)?p.saved.slice():[];
+  S.designs=Array.isArray(p.designs)?p.designs.slice():[];
+  S.favs=Array.isArray(p.favs)?p.favs.slice():[];
+  S.cols=Object.entries(p.cols||{}).map(([id,c])=>({id,n:String(c&&c.n||''),items:Array.isArray(c&&c.items)?c.items.slice():[]}));
   S.prof=Object.assign({},S.prof,{
-   name:String(p.name||S.prof.name||'').slice(0,60),
-   bio:String(p.bio||'').slice(0,300),
-   av:Math.max(0,Math.min(99,+p.av||0))
+   name:String(p.prof&&p.prof.name||S.prof.name||'').slice(0,60),
+   bio:String(p.prof&&p.prof.bio||'').slice(0,300),
+   av:Math.max(0,Math.min(99,+(p.prof&&p.prof.av)||0))
   });
   S.interests=Array.isArray(p.interests)?p.interests.map(String).filter(x=>x.length<=40).slice(0,40):[];
   S.onboarded=!!p.onboarded;
   S.skipOb=false;
+  FB.memoryLibraryLoaded=true;
   return true;
  }catch(e){
-  console.warn('[WALLORA profile restore] Cloud profile could not be read',String(e&&e.code||e&&e.message||'unknown'));
+  FB.memoryLibraryLoaded=false;
+  console.warn('[WALLORA library restore] Cloud library could not be read',String(e&&e.code||e&&e.message||'unknown'));
+  FB.msg='Your account is signed in, but its saved library could not be loaded. Your cloud data has not been changed.';
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function fbSavePublicProfile(files={}){
  const u=FB.user,sdk=FB.sdk,db=FB.db;if(!u||!sdk||!db)throw new Error('Sign in to save your public profile.');
  const uid=u.uid,profRef=sdk.doc(db,'publicProfiles',uid),username=String(S.prof.username||'').toLowerCase();
