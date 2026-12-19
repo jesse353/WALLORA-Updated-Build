@@ -10,7 +10,7 @@ async function tokenId(token) {
 }
 const userPath = uid => "users/" + encodeURIComponent(uid);
 const validTime = value => typeof value === "string" &&
-  /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(value) && Number(value.slice(3, 5)) % 5 === 0;
+  /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) && Number(value.slice(3, 5)) % 5 === 0;
 
 export async function handleNotifications(request, env, uid) {
   if (request.method !== "POST") return json(405, { error: "Method not allowed." });
