@@ -48,7 +48,7 @@ async function sendPush(env, token, notice) {
       notification: { title: notice.title, body: notice.body },
       data: { notificationId: notice.id, type: "event", url: notice.url, title: notice.title, body: notice.body },
       android: { priority: "HIGH", notification: { sound: "default" } },
-      webpush: { headers: { Urgency: "high", TTL: "3600" }, notification: { title: notice.title, body: notice.body, icon: "/android/app/src/main/res/mipmap-mdpi/ic_launcher.jpg", requireInteraction: true } },
+      webpush: { headers: { Urgency: "high", TTL: "3600" }, notification: { title: notice.title, body: notice.body, icon: "/wallora-notification.svg", requireInteraction: true } },
       apns: { headers: { "apns-push-type": "alert", "apns-priority": "10" }, payload: { aps: { alert: { title: notice.title, body: notice.body }, sound: "default" } } }
     }})
   });
