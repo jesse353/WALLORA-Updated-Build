@@ -117,7 +117,7 @@ export default {
       return json(200, {
         ok: true,
         service: "WALLORA Cloudflare edge",
-        apiMode: "cloudflare-media; cloudflare-creator; cloudflare-wallet-auth; cloudflare-pokemon-market; cloudflare-coingecko; cloudflare-solana-events",
+        apiMode: "cloudflare-media; cloudflare-creator; cloudflare-wallet-auth; cloudflare-pokemon-market; cloudflare-coingecko; cloudflare-solana-events; cloudflare-daily-handler",
         checkedAt: new Date().toISOString()
       });
     }
