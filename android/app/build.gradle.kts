@@ -5,7 +5,7 @@ plugins {
 }
 
 val walloraUrl = providers.gradleProperty("WALLORA_URL")
-    .orElse("https://wallorawall.com")
+    .orElse("https://wallora.walloraapp.workers.dev")
     .get()
 
 android {
