@@ -76,7 +76,7 @@ jobs:
           curl --fail --silent --show-error "$BASE_URL/wallora-events.js" -o events.js
           grep -q 'setInterval(()=>{if(!document.hidden)refresh(false)},MAX_AGE)' events.js
           curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market.js
-          grep -q 'days=7' market.js
+          grep -q 'type=chart' market.js
 
 
           curl --fail --silent --show-error "$BASE_URL/firebase-messaging-sw.js" -o messaging-sw.js
