@@ -10,18 +10,6 @@
   "theme_color": "#080808",
   "icons": [
     {
-      "src": "/wallora-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/wallora-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
       "src": "/wallora-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
