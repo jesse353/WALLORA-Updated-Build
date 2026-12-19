@@ -3162,7 +3162,7 @@ async function pokeSearchRun(){
  const input=$("#pokeSearch"),raw=(input&&input.value||"").trim().replace(/^#/,"");
  if(!raw){toast("Enter a Pokémon name or trading-card name or number.");return;}
  POKE.searchLoading=true;POKE.searchError="";POKE.pokemon=null;POKE.searchItems=[];POKE.didSearch=true;POKE.tab="cards";pokeRender();
- const numeric=/^[0-9]{1,4}$/.test(raw);
+ const numeric=/^(?:[A-Za-z]{1,5}\\s*)?\\d{1,4}(?:\\/(?:[A-Za-z]{1,5}\\s*)?\\d{1,4})?$/.test(raw);
  const marketUrl="/api/pokemon-market?kind=search&"+(numeric?"number=":"name=")+encodeURIComponent(raw);
  const marketPromise=fetch(marketUrl,{cache:"no-store"}).then(async r=>({ok:r.ok,data:await r.json().catch(()=>({}))}));
  const pokemonPromise=(async()=>{try{const r=await fetch("https://pokeapi.co/api/v2/pokemon/"+encodeURIComponent(raw.toLowerCase().replace(/\s+/g,"-")));if(!r.ok)return null;const p=await r.json();if(p.species&&p.species.url){try{const sr=await fetch(p.species.url);if(sr.ok)p.speciesData=await sr.json();}catch(e){}}return p;}catch(e){return null;}})();
