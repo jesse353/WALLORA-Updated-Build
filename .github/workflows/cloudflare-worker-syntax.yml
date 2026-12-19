@@ -16,4 +16,4 @@ jobs:
           node-version: 22
       - name: Check Worker modules
         run: |
-          for file in src/*.js; do node --check "$file"; done
+          for file in src/*.js wallora-push.js wallora-events.js wallora-daily.js wallora-wallets.js firebase-messaging-sw.js; do node --check "$file"; done
