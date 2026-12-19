@@ -82,6 +82,7 @@ function acceptedOrigin(request, env) {
     .filter(Boolean);
   const allowed = new Set([
     "https://wallora.walloraapp.workers.dev",
+    "https://cloudflare-mainline-migration-wallora.walloraapp.workers.dev",
     ...configured
   ]);
   const supplied = String(request.headers.get("origin") || "").trim();
