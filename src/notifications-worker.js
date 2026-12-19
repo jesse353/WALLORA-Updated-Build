@@ -76,7 +76,7 @@ export async function handleNotifications(request, env, uid) {
   if (action === "list") {
     const rows = await runQuery(env, {
       from: [{ collectionId: "notifications" }],
-      orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING }],
+      orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }],
       limit: 100
     }, ROOT + "/" + userPath(uid));
     const legacy = rows.filter(row => {
