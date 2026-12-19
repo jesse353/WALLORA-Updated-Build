@@ -88,8 +88,10 @@ jobs:
           grep -q '<svg' notification-icon.svg
 
           notification_status=$(curl --silent --output notification-auth.json --write-out '%{http_code}' --request POST "$BASE_URL/api/notifications" --header 'content-type: application/json' --data '{"action":"status"}')
+          echo "Notification unauthenticated status: $notification_status"
           test "$notification_status" = "401"
           reminder_status=$(curl --silent --output reminder-auth.json --write-out '%{http_code}' "$BASE_URL/api/event-reminders")
+          echo "Event reminder unauthenticated status: $reminder_status"
           test "$reminder_status" = "401"
 
           echo "WALLORA preview smoke checks passed."
