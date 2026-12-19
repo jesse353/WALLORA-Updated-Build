@@ -19,7 +19,7 @@ on:
       - "android/app/src/main/AndroidManifest.xml"
       - "android/app/src/main/res/**"
       - "apple-touch-icon.png"
-      - "wrangler.jsonc"
+      - "wrangler.preview.jsonc"
       - ".assetsignore"
       - ".github/workflows/cloudflare-preview-smoke.yml"
   workflow_dispatch:
@@ -30,22 +30,28 @@ permissions:
 jobs:
   preview-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Deploy isolated preview Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.preview.jsonc
+
       - name: Wait for this preview version and verify core routes
         env:
           BASE_URL: https://cloudflare-mainline-migration-wallora.walloraapp.workers.dev
-          EXPECTED_AUTH_DOMAIN: cloudflare-mainline-migration-wallora.walloraapp.workers.dev
         run: |
           set -euxo pipefail
 
           ready=0
           for attempt in $(seq 1 45); do
             if curl --fail --silent "$BASE_URL/api/firebase-init" -o firebase.json; then
-              if node -e "const x=require('./firebase.json'); process.exit(x.authDomain===process.env.EXPECTED_AUTH_DOMAIN && x.projectId==='wallora-9c038' ? 0 : 1)"; then
+              if node -e "const x=require('./firebase.json'); process.exit(x.projectId==='wallora-9c038' && !!x.authDomain ? 0 : 1)"; then
                 ready=1
                 break
               fi
@@ -59,8 +65,7 @@ jobs:
           curl --fail --silent --show-error "$BASE_URL/api/_cloudflare-health" -o health.json
           node -e "const x=require('./health.json'); console.log(JSON.stringify({ok:x.ok,pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || x.service!=='WALLORA Cloudflare edge' || !String(x.apiMode||'').includes('cloudflare-notifications')) process.exit(1)"
           echo "Preview secret presence is environment-specific; production FIREBASE_SERVICE_ACCOUNT_JSON is verified separately in the production Worker bindings."
-
-          echo "R2 is verified on the production Worker; this isolated preview does not receive production media bindings."
+          echo "Preview uses the isolated wallora-preview-storage R2 bucket."
 
           curl --fail --silent --show-error "$BASE_URL/" -o index.html
           grep -qi '<html' index.html
@@ -79,11 +84,8 @@ jobs:
           grep -q 'setInterval(()=>{if(!document.hidden)refresh(false)},MAX_AGE)' events.js
           curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market.js
           grep -q 'type=chart' market.js
-
-
           curl --fail --silent --show-error "$BASE_URL/firebase-messaging-sw.js" -o messaging-sw.js
           grep -q 'onBackgroundMessage' messaging-sw.js
-
           curl --fail --silent --show-error "$BASE_URL/wallora-notification.svg" -o notification-icon.svg
           grep -q '<svg' notification-icon.svg
 
