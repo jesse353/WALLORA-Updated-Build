@@ -7,6 +7,7 @@ on:
     paths:
       - "src/pokemon-market.js"
       - "src/worker.js"
+      - "index.html"
       - "tests/pokemon-market.test.mjs"
       - ".github/workflows/pokeworld-market-check.yml"
   push:
