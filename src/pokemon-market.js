@@ -126,8 +126,8 @@ async function featuredCard(name, key) {
 }
 export function normalizeCardNumber(value) {
   const first = String(value || "").trim().split("/")[0].trim();
-  const prefixed = first.match(/^[A-Za-z]{2,5}\\s+(\\d+)$/);
-  return (prefixed ? prefixed[1] : first).replace(/\\s+/g, "");
+  const prefixed = first.match(/^[A-Za-z]{2,5}\s+(\d+)$/);
+  return (prefixed ? prefixed[1] : first).replace(/\s+/g, "");
 }
 function lagosDateKey(value = new Date()) {
   const parts = new Intl.DateTimeFormat("en-GB", {
