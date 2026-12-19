@@ -3092,7 +3092,7 @@ Object.assign(act,{chd:el=>sheetCh(el.dataset.id),seek:el=>sheetSeek(el.dataset.
 
 
 /* PokéWorld: Pokédex search + live market references */
-const POKE={items:[],searchItems:[],pokemon:null,loading:false,searchLoading:false,loaded:false,didSearch:false,error:"",searchError:"",tab:"cards",cardsSetupRequired:false,sealedUnavailable:false};
+const POKE={items:[],searchItems:[],pokemon:null,loading:false,searchLoading:false,loaded:false,didSearch:false,error:"",searchError:"",tab:"cards",cardsSetupRequired:false,sealedUnavailable:false,rotationDate:"",rotationTimeZone:"Africa/Lagos"};
 const pokeCap=s=>String(s||"").replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase());
 function pokeMoney(value,currency){
  if(value==null||!Number.isFinite(Number(value)))return "Price unavailable";
@@ -3143,7 +3143,7 @@ function pokeRender(){
  if(result)result.innerHTML=POKE.searchLoading?'<div class="msg"><span style="color:var(--mute);font-size:13px">Searching Pokémon and the full card catalogue…</span></div>':POKE.pokemon?pokePokemonHTML(POKE.pokemon):POKE.searchError?'<div class="msg"><span style="color:var(--mute);font-size:13px">'+esc(POKE.searchError)+'</span></div>':"";
  const list=POKE.tab==="sealed"?POKE.items.filter(x=>x.type==="sealed"):(POKE.didSearch?POKE.searchItems:POKE.items.filter(x=>x.type==="card"));
  grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed products are temporarily unavailable.":"No sealed-product pricing is not currently available from the connected providers."):(POKE.didSearch?"No matching cards were found in the wider trading-card catalogue.":"No featured trading-card prices are available yet."))+'</div>';
- if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed-product pricing is not currently available. Card search and available card pricing use PkmnPrices and TCGdex."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
+ if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed-product pricing is not currently available. Card search and available card pricing use PkmnPrices and TCGdex."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":(POKE.rotationDate?"Today’s featured cards · new shared selection at midnight West Africa Time.":"Card prices are provider-supplied daily data."));
  const c=$("#pokeCardsTab"),s=$("#pokeSealedTab");
  if(c)c.classList.toggle("on",POKE.tab==="cards");if(s)s.classList.toggle("on",POKE.tab==="sealed");
 }
@@ -3154,7 +3154,7 @@ async function pokeLoad(force){
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(data.error||"Market data could not load.");
   POKE.items=Array.isArray(data.items)?data.items:[];POKE.loaded=true;
-  POKE.cardsSetupRequired=!!data.cardsSetupRequired;POKE.sealedUnavailable=!!data.sealedUnavailable;POKE.error="";
+  POKE.cardsSetupRequired=!!data.cardsSetupRequired;POKE.sealedUnavailable=!!data.sealedUnavailable;POKE.rotationDate=String(data.rotationDate||"");POKE.rotationTimeZone=String(data.rotationTimeZone||"Africa/Lagos");POKE.error="";
  }catch(e){POKE.error=e.message||"Market data could not load. Check your connection and try again.";}
  finally{POKE.loading=false;pokeRender();}
 }

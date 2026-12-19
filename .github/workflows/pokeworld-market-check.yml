@@ -1,0 +1,38 @@
+name: PokéWorld market checks
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/pokemon-market.js"
+      - "src/worker.js"
+      - "index.html"
+      - "tests/pokemon-market.test.mjs"
+      - ".github/workflows/pokeworld-market-check.yml"
+  push:
+    branches:
+      - fix/pokeworld-daily-rotation
+    paths:
+      - "src/pokemon-market.js"
+      - "src/worker.js"
+      - "tests/pokemon-market.test.mjs"
+      - ".github/workflows/pokeworld-market-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Worker module syntax
+        run: |
+          node --input-type=module --check < src/pokemon-market.js
+          node --input-type=module --check < src/worker.js
+      - name: Test daily shared rotation
+        run: node --test tests/pokemon-market.test.mjs
