@@ -372,7 +372,7 @@ export default {
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
-    if (url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/wallora-config.js") {
+    if (["/", "/index.html", "/wallora-config.js", "/manifest.webmanifest", "/wallora-icon.svg", "/apple-touch-icon.png", "/wallora-push.js", "/wallora-events.js", "/wallora-market.js", "/firebase-messaging-sw.js"].includes(url.pathname)) {
       const headers = new Headers(assetResponse.headers);
       headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
       headers.set("Pragma", "no-cache");
