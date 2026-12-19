@@ -1212,7 +1212,7 @@ const copyText=t=>{try{return navigator.clipboard.writeText(t).then(()=>true,()=
 /* ---------- Sheets ---------- */
 function sheetBell(){sheet(`<h3>Notifications</h3><p class="sub">Updates from WALLORA, across your devices.</p>
  <button class="btn p" data-a="enablePush" aria-pressed="false" style="width:100%;margin:8px 0">Checking notification status…</button>
- <button class="btn g" data-a="testPush" disabled style="width:100%;margin:0 0 10px">Send test notification</button>
+ <button class="btn g" data-a="testPush" disabled title="Send a real Firebase push notification to this registered device" style="width:100%;margin:0 0 10px">Send test notification</button>
  <div id="walloraNotificationList"><p class="note">Loading your notifications…</p></div>`);const b=$('[data-a="enablePush"]'),t=$('[data-a="testPush"]');if(b&&window.WalloraPush?.getStatus)window.WalloraPush.getStatus().then(v=>{if(b.isConnected){b.textContent=v.enabled?"Notifications enabled ✓":"Enable push notifications";b.setAttribute("aria-pressed",String(!!v.enabled));}if(t?.isConnected)t.disabled=!v.enabled;}).catch(()=>{if(b.isConnected)b.textContent="Enable push notifications";if(t?.isConnected)t.disabled=true;});window.dispatchEvent(new Event('wallora:notifications-open'))}
 function sheetPick(){const cur=curDisp();const mk=(k,id,th,n,s)=>`<button class="li" data-a="setcur" data-k="${k}" data-id="${id}"><span class="th wl">${th}</span><span class="tx"><b>${esc(n)}</b><small>${esc(s)}</small></span>${S.cur.k===k&&S.cur.id===id?`<span style="color:var(--amber)">${ic('check',18)}</span>`:''}</button>`;
  sheet(`<h3>Change wallpaper</h3><p class="sub">Choose what WALLORA shows as your current wallpaper.</p>
