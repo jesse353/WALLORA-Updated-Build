@@ -30,8 +30,8 @@ function secretMatches(a,b) {
   return x.length===y.length && x.length>0 && crypto.timingSafeEqual(x,y);
 }
 module.exports = async function handler(req,res) {
-  if (req.method !== "POST") return json(res,405,{error:"Method not allowed."});
-  const expected=process.env.WALLORA_DAILY_REMINDER_SECRET;
+  if (req.method !== "GET" && req.method !== "POST") return json(res,405,{error:"Method not allowed."});
+  const expected=process.env.CRON_SECRET || process.env.WALLORA_DAILY_REMINDER_SECRET;
   const supplied=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
   if (!expected || !secretMatches(supplied,expected)) return json(res,401,{error:"Unauthorised."});
   try {
