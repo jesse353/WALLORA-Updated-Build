@@ -1567,7 +1567,7 @@ function xPulse(){const adv=S.pm==='advanced';
  <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading upcoming Solana events…</div></div>
  <div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div>
  <div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}
- <div class="sech"><h2 class="sec">Coming next</h2></div>${[['Event reminders','Save an event and get notified before it starts'],['Personal calendar sync','Add confirmed events to your phone calendar'],['Native live calendar','Automatic home-screen refresh in the Android build']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
+ <div class="sech"><h2 class="sec">Calendar tools</h2></div>${[['Event reminders','Save an event and receive a push notification before it starts','Staging'],['Personal calendar sync','Export confirmed events to your phone calendar','Ready'],['Native live calendar','Android home-screen widget · refreshes every 30 minutes','Test APK']].map(([a,b,status])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">${status}</span></div>`).join('')}`}
 
 /* ----- live community showcase ----- */
 let COMMUNITY_DATA=null,COMMUNITY_LOADING=false;
