@@ -64,7 +64,7 @@ function setupForeground(s){
   const data=payload.data||{},title=data.title||payload.notification?.title||"WALLORA";
   const body=data.body||payload.notification?.body||"You have a new update.";
   navigator.serviceWorker.ready.then(sw=>sw.showNotification(title,{
-   body,data:{...data,url:data.url||"/"},tag:data.notificationId||undefined
+   body,icon:"/android/app/src/main/res/mipmap-mdpi/ic_launcher.jpg",data:{...data,url:data.url||"/"},tag:data.notificationId||undefined
   })).catch(e=>console.warn("[WALLORA foreground notification]",e));
  });
  foregroundReady=true;
