@@ -14,6 +14,7 @@ android {
         targetSdk = 35
         versionCode = 6
         versionName = "1.1.0"
+        buildConfigField("String", "WALLORA_URL", "\"https://wallorawall.com\"")
     }
 
     buildFeatures { buildConfig = true }
