@@ -68,7 +68,7 @@ function mapTcgDexCard(card, fallbackName) {
   };
 }
 async function tcgdexSearch(name, number) {
-  const filter = number ? "localId=" + encodeURIComponent(number) : "name=" + encodeURIComponent(name);
+  const filter = number ? "localId=" + encodeURIComponent(normalizeCardNumber(number)) : "name=" + encodeURIComponent(name);
   const list = await tcgdex("/cards?" + filter + "&pagination:itemsPerPage=20&pagination:page=1");
   const records = Array.isArray(list) ? list : [];
   return Promise.all(records.slice(0, 20).map(async item => {
@@ -123,6 +123,11 @@ async function featuredCard(name, key) {
   }
   const fallback = await tcgdexSearch(name, "");
   return fallback[0] || null;
+}
+export function normalizeCardNumber(value) {
+  const first = String(value || "").trim().split("/")[0].trim();
+  const prefixed = first.match(/^[A-Za-z]{2,5}\s+(\d+)$/);
+  return (prefixed ? prefixed[1] : first).replace(/\s+/g, "");
 }
 function lagosDateKey(value = new Date()) {
   const parts = new Intl.DateTimeFormat("en-GB", {

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const source = await readFile(new URL("../src/pokemon-market.js", import.meta.url), "utf8");
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(source).toString("base64");
-const { runPokemonFeaturedRotation } = await import(moduleUrl);
+const { runPokemonFeaturedRotation, normalizeCardNumber } = await import(moduleUrl);
 
 function fakeBucket() {
   let stored = null;
@@ -53,4 +53,11 @@ test("cards do not repeat during the preceding seven featured days", async () =>
     const recentNames = new Set(daily.slice(Math.max(0, index - 7), index).flatMap(day => day.featured));
     assert.equal(daily[index].featured.some(name => recentNames.has(name)), false);
   }
+});
+
+test("printed card numbers normalize for catalogue lookup", () => {
+  assert.equal(normalizeCardNumber("123/198"), "123");
+  assert.equal(normalizeCardNumber("TG01/TG30"), "TG01");
+  assert.equal(normalizeCardNumber("SVP 001/165"), "001");
+  assert.equal(normalizeCardNumber("001"), "001");
 });
