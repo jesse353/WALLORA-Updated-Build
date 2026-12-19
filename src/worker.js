@@ -222,7 +222,7 @@ export default {
       }
       const kind = String(request.headers.get("x-wallora-media-kind") || "");
       const workId = String(request.headers.get("x-wallora-work-id") || "");
-      const maxBytes = kind === "wallpaper" ? 15 * 1024 * 1024 : 5 * 1024 * 1024;
+      const maxBytes = kind === "wallpaper" ? 15 * 1024 * 1024 : kind === "creation" ? 60 * 1024 * 1024 : 5 * 1024 * 1024;
       let bytes;
       try {
         // Browsers may omit Content-Length for file uploads. Validate the
@@ -237,11 +237,13 @@ export default {
       }
 
       let grant;
-      if (kind === "avatar" || kind === "banner") {
+      if (kind === "avatar" || kind === "banner" || kind === "creation") {
         try {
           const identity = await verifyFirebaseIdToken(request);
           const ext = contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg";
-          const assetPath = "profileMedia/" + identity.uid + "/" + kind + "." + ext;
+          const suffix = kind === "creation" ? Date.now() + "-" + crypto.randomUUID() : kind;
+          const folder = kind === "creation" ? "creationMedia" : "profileMedia";
+          const assetPath = folder + "/" + identity.uid + "/" + suffix + "." + ext;
           grant = { uid: identity.uid, assetPath,
             assetUrl: mediaOrigin + "/media/public/" + assetPath.split("/").map(encodeURIComponent).join("/") };
         } catch (error) {
@@ -293,11 +295,14 @@ export default {
 
       try {
         const profileAsset = assetPath.match(/^profileMedia\/([A-Za-z0-9_-]{6,128})\/(avatar|banner)\.(jpg|png|webp)$/);
-        if (profileAsset) {
+        const creationAsset = assetPath.match(/^creationMedia\/([A-Za-z0-9_-]{6,128})\/[A-Za-z0-9_-]+\.(jpg|png|webp)$/);
+        if (profileAsset || creationAsset) {
+          const ownerUid = (profileAsset || creationAsset)[1];
+          const expectedKind = profileAsset ? profileAsset[2] : "creation";
           const object = await env.WALLORA_MEDIA.get(assetPath);
           if (!object || !object.customMetadata ||
-              object.customMetadata.ownerUid !== profileAsset[1] ||
-              object.customMetadata.mediaKind !== profileAsset[2]) {
+              object.customMetadata.ownerUid !== ownerUid ||
+              object.customMetadata.mediaKind !== expectedKind) {
             return new Response("Media not found.", { status: 404, headers: { "Cache-Control": "no-store" } });
           }
           const headers = new Headers({
