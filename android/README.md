@@ -1,35 +1,47 @@
-# WALLORA Android companion (prototype)
+# WALLORA Android companion
 
-This is an isolated Android WebView wrapper for the existing WALLORA dApp. It does not replace the website and is not wired into the production deployment.
+This Android app wraps the production WALLORA web app at
+`https://wallora-pink.vercel.app` and adds native Android wallpaper setting.
+It uses the same hosted WALLORA app rather than a separate Android-only
+account or content database.
 
-## Configure the hosted app URL
+## Account and library
 
-Create or edit `android/gradle.properties` and add:
-
-```properties
-WALLORA_URL=https://wallora-pink.vercel.app
-```
-
-Use the exact HTTPS origin where the WALLORA web app is hosted. The app blocks navigation away from that host because the native JavaScript bridge can set the device wallpaper.
+- Firebase web authentication runs inside the hosted WALLORA page.
+- Favorites and collection names/items use WALLORA's existing per-account
+  Firestore sync.
+- Studio creations are being added to the same cloud sync in the companion
+  release work; that path must pass the two-device test before release.
+- The WebView keeps its own site storage and Firebase session. It must not be
+  treated as a separate account system.
+- Email/password authentication is the safest sign-in path to validate first.
+  Google OAuth popups and Solana wallet adapters require explicit Android
+  WebView/device verification; do not assume every browser wallet provider
+  is injected into the WebView.
 
 ## Build
 
+The default `WALLORA_URL` is already set to the production site in
+`android/app/build.gradle.kts`. To build locally:
+
 1. Open the `android/` folder in Android Studio.
 2. Let Gradle sync.
-3. The default `WALLORA_URL` is already set to `https://wallora-pink.vercel.app`; override it only for a deliberate staging build.
-4. Build and install the debug APK on an Android device.
-5. From WALLORA, choose a wallpaper, open its export sheet, then tap **Set as Wallpaper**.
+3. Build and install the debug APK on an Android device.
+4. Sign in with an existing WALLORA account.
+5. Confirm the profile, saved wallpapers and collections match the website.
+6. Open a wallpaper's export sheet and tap **Set as Wallpaper**.
 
-The native bridge receives the exported JPEG/PNG and calls Android `WallpaperManager` for the home-screen wallpaper. The user must install and open this companion app for native setting to be available. The website alone cannot change system wallpaper.
+The native bridge receives exported JPEG/PNG data and calls Android
+`WallpaperManager` to set the home-screen wallpaper. The website alone cannot
+change system wallpaper.
 
-## Safety notes
+## Safety and current limitations
 
-- The bridge accepts only JPEG and PNG images and limits encoded payload size.
-- The WebView allows only HTTPS navigation to the configured host.
-- This prototype sets the home-screen wallpaper (`FLAG_SYSTEM`), not the lock-screen wallpaper.
-- No wallet, seed phrase, account credential, or unrelated phone data is accessed.
-- Browser/iPhone use remains on the website and uses the existing export/share flow.
-
-## Current limitations
-
-This source scaffold has not yet been compiled, signed, installed, or tested on a Seeker. A real device test and a configured production URL are required before calling the native feature production-ready.
+- The bridge accepts JPEG and PNG and limits encoded payload size.
+- The WebView is restricted to HTTPS navigation on the configured WALLORA host.
+- The current native setter targets the home screen (`FLAG_SYSTEM`), not the
+  lock screen.
+- This is a debug build path, not a signed Seeker release.
+- Google OAuth, Solana Mobile Wallet Adapter, notifications, account restore,
+  and end-to-end two-device sync still require device-level verification before
+  a public APK release.
