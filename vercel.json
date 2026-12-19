@@ -13,5 +13,11 @@
       "source": "/__/auth/:path*",
       "destination": "https://wallora-9c038.firebaseapp.com/__/auth/:path*"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/daily-reminders",
+      "schedule": "*/5 * * * *"
+    }
   ]
 }
