@@ -30,7 +30,7 @@ export async function handleEventReminders(request, env, uid) {
   const startAt = new Date(start).toISOString();
   const dueAt = new Date(start - minutes * 60000).toISOString();
   await setDocument(env, path, id, {
-    title, startAt, dueAt, reminderMinutes: minutes,
+    title, startAt, dueAt: { __timestampValue: dueAt }, reminderMinutes: minutes,
     place: String(body.place || "").slice(0, 180),
     url: /^https:\/\/(?:lu\.ma|luma\.com)\//i.test(String(body.url || "")) ? String(body.url) : "https://luma.com",
     sent: false, savedAt: new Date().toISOString()
