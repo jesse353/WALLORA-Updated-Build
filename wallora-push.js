@@ -180,6 +180,11 @@ async function currentToken(){
  try{return await s.m.getToken(s.m.getMessaging(s.app),{vapidKey:key,serviceWorkerRegistration:reg})||""}
  catch(e){console.warn("[WALLORA push token lookup]",e);return ""}
 }
+async function sendTestNotification(){
+ const t=await currentToken();
+ if(!t)throw Error("Enable push notifications on this device first.");
+ return call("test",{token:t});
+}
 async function getStatus(){
  const t=await currentToken();
  if(t&&!window.WalloraWallpaper&&t!==registeredToken){
@@ -188,5 +193,5 @@ async function getStatus(){
  }
  return call("status",{token:t});
 }
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences,saveEventReminder,removeEventReminder,listEventReminders};
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,sendTestNotification,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences,saveEventReminder,removeEventReminder,listEventReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);
