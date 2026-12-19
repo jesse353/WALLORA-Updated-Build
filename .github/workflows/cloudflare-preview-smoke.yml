@@ -18,32 +18,34 @@ permissions:
 jobs:
   preview-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
-      - name: Wait for Cloudflare preview and verify core routes
+      - name: Wait for this preview version and verify core routes
         env:
           BASE_URL: https://cloudflare-mainline-migration-wallora.walloraapp.workers.dev
+          EXPECTED_AUTH_DOMAIN: cloudflare-mainline-migration-wallora.walloraapp.workers.dev
         run: |
           set -euo pipefail
 
           ready=0
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent --show-error "$BASE_URL/api/_cloudflare-health" -o health.json; then
-              ready=1
-              break
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent "$BASE_URL/api/firebase-init" -o firebase.json; then
+              if node -e "const x=require('./firebase.json'); process.exit(x.authDomain===process.env.EXPECTED_AUTH_DOMAIN && x.projectId==='wallora-9c038' ? 0 : 1)"; then
+                ready=1
+                break
+              fi
             fi
-            echo "Preview not ready yet (attempt $attempt/30)"
+            echo "Waiting for the latest preview version (attempt $attempt/45)"
             sleep 10
           done
 
           test "$ready" -eq 1
+
+          curl --fail --silent --show-error "$BASE_URL/api/_cloudflare-health" -o health.json
           node -e "const x=require('./health.json'); if(!x.ok || x.service!=='WALLORA Cloudflare edge') process.exit(1)"
 
           curl --fail --silent --show-error "$BASE_URL/media/_health" -o media.json
           node -e "const x=require('./media.json'); if(!x.ok || x.storage!=='r2-bound') process.exit(1)"
-
-          curl --fail --silent --show-error "$BASE_URL/api/firebase-init" -o firebase.json
-          node -e "const x=require('./firebase.json'); if(x.projectId!=='wallora-9c038' || x.authDomain!=='cloudflare-mainline-migration-wallora.walloraapp.workers.dev') process.exit(1)"
 
           curl --fail --silent --show-error "$BASE_URL/" -o index.html
           grep -qi '<html' index.html
