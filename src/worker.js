@@ -333,7 +333,7 @@ export default {
     if (url.pathname === "/api/firebase-init" && (request.method === "GET" || request.method === "HEAD")) {
       return json(200, {
         apiKey: "AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU",
-        authDomain: "wallora.walloraapp.workers.dev",
+        authDomain: url.hostname,
         databaseURL: "",
         messagingSenderId: "900030106226",
         projectId: "wallora-9c038",
