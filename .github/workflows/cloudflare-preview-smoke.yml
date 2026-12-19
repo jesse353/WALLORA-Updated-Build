@@ -116,7 +116,7 @@ jobs:
           grep -qi '<html' index.html
 
           curl --fail --silent --show-error "$BASE_URL/manifest.webmanifest" -o manifest.json
-          node -e "const x=require('./manifest.json'); const icons=x.icons||[]; console.log(JSON.stringify(icons)); if(!icons.some(i=>i.src==='/apple-touch-icon.png' && i.type==='image/png') || !icons.some(i=>i.src==='/wallora-icon.svg' && String(i.purpose||'').includes('maskable'))) process.exit(1)"
+          node -e "const x=require('./manifest.json'); const icons=x.icons||[]; const path=i=>new URL(i.src,'https://wallora.invalid').pathname; console.log(JSON.stringify(icons)); if(!icons.some(i=>path(i)==='/apple-touch-icon.png' && i.type==='image/png') || !icons.some(i=>path(i)==='/wallora-icon.svg' && String(i.purpose||'').includes('maskable'))) process.exit(1)"
           curl --fail --silent --show-error "$BASE_URL/apple-touch-icon.png" -o app-icon.png
           file app-icon.png | grep -q PNG
           curl --fail --silent --show-error "$BASE_URL/wallora-icon.svg" -o wallora-icon.svg
