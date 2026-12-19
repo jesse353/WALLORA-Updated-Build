@@ -2263,7 +2263,7 @@ async function doSignin(){const e=$('#siE').value.trim().toLowerCase(),p=$('#siP
 const metaGet=()=>{const g=store.get(META_K);try{const j=JSON.parse(g.v||'null');return{claimed:(j&&j.claimed)||null,decided:(j&&j.decided&&typeof j.decided==='object')?j.decided:{}}}catch(e){return{claimed:null,decided:{}}}};
 const metaSet=m=>store.set(META_K,JSON.stringify(m));
 function legacyState(){if(NS==='guest')return null;const g=store.get(KEY0);if(!g.ok||!g.v)return null;try{const j=JSON.parse(g.v);return j&&j.v===1&&j.s&&typeof j.s==='object'&&!Array.isArray(j.s)?j.s:null}catch(e){return null}}
-function claimOffer(){if(NS==='guest')return null;const m=metaGet();if(m.claimed===NS)return null;const l=legacyState();if(!l)return null;const saved=(l.saved||[]).length,designs=(l.designs||[]).length,favs=(l.favs||[]).length,collections=(l.cols||[]).length;if(!saved&&!designs&&!favs&&!collections)return null;return{saved,designs,favs,collections}}
+function claimOffer(){if(NS==='guest'||window.__walloraLegacyDismissedSession)return null;const m=metaGet(),l=legacyState();if(!l)return null;const saved=(l.saved||[]).length,designs=(l.designs||[]).length,favs=(l.favs||[]).length,collections=(l.cols||[]).length;if(!saved&&!designs&&!favs&&!collections)return null;const has=(a,id)=>Array.isArray(a)&&a.includes(id);const copied=(l.saved||[]).every(id=>has(S.saved,id))&&(l.designs||[]).every(d=>(S.designs||[]).some(x=>x&&x.id===d.id))&&(l.favs||[]).every(id=>has(S.favs,id))&&(l.cols||[]).every(c=>{const x=(S.cols||[]).find(y=>y&&y.id===c.id);return !!x&&(c.items||[]).every(id=>has(x.items,id))});if(m.claimed===NS&&copied)return null;return{saved,designs,favs,collections}}
 function ownState(){const m=me();if(!m||NS==='guest')return;let ch=false;if(S.acct!==m.id){S.acct=m.id;ch=true}if(!S.prof.name){S.prof.name=(m.name||String(m.email||'').split('@')[0]||'').slice(0,30)||'Creator';ch=true}if(ch)keep()}
 function enterAccount(){/* call right after a successful sign-in. Different owner => reload so nothing from the previous owner stays in memory */
  /* A Firebase session can remain valid in memory when a wallet browser blocks
@@ -2278,11 +2278,11 @@ async function copyPhotos(ids){ids=[...new Set(ids.filter(Boolean))];if(!ids.len
  if(!src)return ids.length;
  for(const id of ids){try{const rec=await new Promise((res,rej)=>{const q=src.transaction('photos','readonly').objectStore('photos').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});if(!rec)throw new Error('missing');await IDB.put(rec)}catch(e){bad++}}
  src.close();return bad}
-Object.assign(act,{gclaim:async el=>{const m=metaGet();m.decided[NS]=true;let note='';
+Object.assign(act,{gclaim:async el=>{const m=metaGet();m.decided[NS]=true;let note='',copied=false;
  if(el.dataset.id==='yes'){const l=legacyState();if(l){try{const ns=sanitize(blankState(),JSON.parse(JSON.stringify(l)));ns.acct=OWNER;ns.prof=Object.assign({},ns.prof,{name:''});ns.wallet=null;ns.wpriv={show:false};ns.cent={};ns.onboarded=false;ns.skipOb=false;
    const bad=await copyPhotos((ns.designs||[]).map(d=>d.photo).concat([ns.draft&&ns.draft.photo]));if(bad)note=`${bad} photo${bad>1?'s':''} could not be copied.`;
-   S=ns;m.claimed=NS;const r=save();if(!r.ok){toast(failText(r))}}catch(e){note='Copying failed, so this account starts fresh.'}}}
- metaSet(m);ownState();render();if(note)toast(note);nextGate();if(typeof fbSyncSoon==='function'&&FB.on)fbSyncSoon(300)}});
+   S=ns;const r=save();if(r.ok){m.claimed=NS;copied=true}else note='Your old library is still safe, but this account copy could not be saved yet.'}catch(e){note='Copying failed, so the old device library was left untouched.'}}}
+ if(!copied)window.__walloraLegacyDismissedSession=true;metaSet(m);ownState();render();if(note)toast(note);nextGate();if(typeof fbSyncSoon==='function'&&FB.on)fbSyncSoon(300)}});
 
 async function sbBoot(){
  sbSettings();
