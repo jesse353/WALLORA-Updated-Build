@@ -28,6 +28,15 @@ function parseIcsDate(value) {
   if (utc) return new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi), Number(s))).toISOString();
   return date.toISOString();
 }
+function cleanPlace(value) {
+  return unescapeIcs(value)
+    .replace(/https?:\\/\\/\\S+/gi, "")
+    .replace(/\\b(?:community|event)\\s*[-·|]?\\s*luma\\b/gi, "")
+    .replace(/\\s*[·|,;]+\\s*/g, " · ")
+    .replace(/(?:^\\s*·\\s*|\\s*·\\s*$)/g, "")
+    .replace(/\\s{2,}/g, " ")
+    .trim();
+}
 function parseEvents(ics) {
   const unfolded = String(ics || "").replace(/\r?\n[ \t]/g, "");
   const blocks = unfolded.split(/BEGIN:VEVENT\s*/i).slice(1).map(part => part.split(/END:VEVENT/i)[0]);
@@ -52,7 +61,7 @@ function parseEvents(ics) {
         /conference|summit|breakpoint|accelerate/i.test(title) ? "Conference" :
         /workshop|bootcamp|demo day/i.test(title) ? "Workshop" : "Community",
       startAt, endAt,
-      place: fields.LOCATION || "",
+      place: place && !/^community$/i.test(place) ? place : "",
       url: /^https:\/\/(?:lu\.ma|luma\.com)\//i.test(fields.URL || "") ? fields.URL : CALENDAR_URL,
       source: "Solana Foundation · Luma",
       sourceUrl: CALENDAR_URL
