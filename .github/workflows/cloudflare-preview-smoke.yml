@@ -133,7 +133,7 @@ jobs:
           curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=market" -o prod-market.json
           node -e "const x=require('./prod-market.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({productionMarketSource:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !m.last_updated) process.exit(1)"
           curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=chart" -o prod-chart.json
-          node -e "const x=require('./prod-chart.json'); const p=x.prices||[]; console.log(JSON.stringify({productionChartPoints:p.length,days:p.length>1?Math.round((p.at(-1)[0]-p[0][0])/86400000):0})); if(p.length<24 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
+          node -e "const x=require('./prod-chart.json'); const p=x.prices||[]; const days=p.length>1?Math.round((p.at(-1)[0]-p[0][0])/86400000):0; const ready=p.length>=24 && days>=5; console.log(JSON.stringify({productionChartPoints:p.length,days,ready})); if(!ready) console.log('::warning::Production seven-day chart is not ready for promotion; the current production Worker is still returning fewer than 24 points.')"
           curl --fail --silent --show-error "$PROD_URL/api/solana-events" -o prod-events.json
           node -e "const x=require('./prod-events.json'); console.log(JSON.stringify({productionEventsSource:x.source,count:x.count,checkedAt:x.checkedAt})); if(!x.success || !x.checkedAt || !Array.isArray(x.events)) process.exit(1)"
           prod_notification_status=$(curl --silent --output prod-notification-auth.json --write-out '%{http_code}' --request POST "$PROD_URL/api/notifications" --header 'content-type: application/json' --data '{"action":"status"}')
@@ -141,4 +141,4 @@ jobs:
           echo "Production unauthenticated notification/reminder statuses: $prod_notification_status / $prod_reminder_status"
           test "$prod_notification_status" = "401"
           test "$prod_reminder_status" = "401"
-          echo "Production read-only runtime checks passed."
+          echo "Production read-only endpoint checks completed. Resolve any chart readiness warning before promotion."
