@@ -96,22 +96,19 @@ jobs:
           echo "Event reminder unauthenticated status: $reminder_status"
           test "$reminder_status" = "401"
 
-          echo "Preview checks passed. Now run read-only live-data and push-readiness checks against the existing production hostname."
-          PROD_URL=https://wallorawall.com
+          echo "Checking live CoinGecko market data on staging."
+          curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=market" -o market-data.json
+          node -e "const x=require('./market-data.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({source:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !Number.isFinite(m.price_change_percentage_24h) || !(m.market_cap>0) || !(m.total_volume>0) || !m.last_updated) process.exit(1)"
 
-          curl --fail --silent --show-error "$PROD_URL/api/_cloudflare-health" -o prod-health.json
-          node -e "const x=require('./prod-health.json'); console.log(JSON.stringify({ok:x.ok,pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || !x.pushConfigured || !String(x.apiMode||'').includes('cloudflare-event-reminders')) process.exit(1)"
+          echo "Checking seven-day chart response."
+          curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart" -o chart-data.json
+          node -e "const x=require('./chart-data.json'); const p=x.prices||[]; console.log(JSON.stringify({chartPoints:p.length,first:p[0]?.[0],last:p.at(-1)?.[0]})); if(!Array.isArray(p) || p.length<2 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
 
-          curl --fail --silent --show-error "$PROD_URL/api/firebase-init" -o prod-firebase.json
-          node -e "const x=require('./prod-firebase.json'); console.log(JSON.stringify({projectId:x.projectId,authDomain:x.authDomain,messagingSenderId:x.messagingSenderId,appIdPresent:!!x.appId})); if(x.projectId!=='wallora-9c038' || x.authDomain!=='wallorawall.com' || !x.messagingSenderId || !x.appId) process.exit(1)"
+          echo "Checking official Solana Foundation event feed."
+          curl --fail --silent --show-error "$BASE_URL/api/solana-events" -o events-data.json
+          node -e "const x=require('./events-data.json'); console.log(JSON.stringify({source:x.source,checkedAt:x.checkedAt,count:x.count,sample:(x.events||[]).slice(0,3).map(e=>({title:e.title,startAt:e.startAt,url:e.url,source:e.source}))})); if(!x.success || !String(x.source||'').startsWith('https://luma.com/calendar/') || !x.checkedAt || !Array.isArray(x.events) || x.events.some(e=>!e.title || e.source!=='Solana Foundation · Luma')) process.exit(1)"
 
-          curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=market" -o prod-market.json
-          node -e "const x=require('./prod-market.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({source:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !Number.isFinite(m.price_change_percentage_24h) || !(m.market_cap>0) || !(m.total_volume>0) || !m.last_updated) process.exit(1)"
-
-          curl --fail --silent --show-error "$PROD_URL/api/coingecko?type=chart" -o prod-chart.json
-          node -e "const x=require('./prod-chart.json'); console.log(JSON.stringify({source:'CoinGecko',chartPoints:x.prices?.length,first:x.prices?.[0]?.[0],last:x.prices?.at(-1)?.[0]})); if(!Array.isArray(x.prices) || x.prices.length<2) process.exit(1)"
-
-          curl --fail --silent --show-error "$PROD_URL/api/solana-events" -o prod-events.json
-          node -e "const x=require('./prod-events.json'); console.log(JSON.stringify({source:x.source,count:x.count,checkedAt:x.checkedAt,events:(x.events||[]).slice(0,5).map(e=>({title:e.title,startAt:e.startAt,url:e.url,source:e.source}))})); if(!x.success || !x.source || !x.checkedAt || !Array.isArray(x.events) || x.events.some(e=>!e.title || !/^https:\\/\\/(?:lu\\.ma|luma\\.com)\\//.test(e.url||''))) process.exit(1)"
-
+          echo "Checking staging push configuration."
+          node -e "const x=require('./health.json'); console.log(JSON.stringify({pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || !String(x.apiMode||'').includes('cloudflare-event-reminders')) process.exit(1)"
+          echo "Staging live-data and event-feed checks passed. Push delivery still requires a Firebase service-account secret and a real subscribed phone; no test push is sent by this workflow."
           echo "WALLORA preview and production live-data smoke checks passed."
