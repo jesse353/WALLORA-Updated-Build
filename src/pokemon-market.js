@@ -9,7 +9,7 @@ const CARD_POOL = [
   "Tyranitar", "Espeon", "Sylveon", "Blastoise", "Venusaur", "Arcanine", "Alakazam",
   "Lapras", "Vaporeon", "Jolteon", "Flareon", "Dragonair", "Psyduck", "Scizor",
   "Metagross", "Salamence", "Garchomp", "Darkrai", "Dialga", "Palkia", "Ho-Oh",
-  "Celebi", "Jirachi", "Absol", "Zoroark", "Mimikyu", "Eternatus", "Cynthia"
+  "Celebi", "Jirachi", "Absol", "Zoroark", "Mimikyu", "Eternatus", "Togekiss"
 ];
 
 function response(status, body, cache = "no-store") {
