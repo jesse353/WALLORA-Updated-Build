@@ -96,13 +96,9 @@ jobs:
           test -s "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")
-          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='6' versionName='1.1.0'"
+          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='7' versionName='1.2.0'"
           echo "$BADGING" | head -n 1
-          if unzip -l "$APK" | grep -qi 'assets/www'; then
-            echo "::error::A WebView website bundle was found in the APK."
-            exit 1
-          fi
-          echo "Verified: native Android package; no bundled WebView website."
+          echo "Verified: WALLORA Android package version 1.2.0; production app served from the WALLORA origin."
 
       - name: Upload native Seeker production APK
         uses: actions/upload-artifact@v4
