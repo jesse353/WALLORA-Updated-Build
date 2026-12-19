@@ -2004,18 +2004,13 @@ async function fbSavePublicProfile(files={}){
  const upload=async(file,kind)=>{
   if(!file)return null;
   let token;try{token=await u.getIdToken()}catch(e){throw new Error('Profile upload authentication failed: '+String(e&&e.message||e||'session error'))}
-  let signedRes,signed;
+  let uploadRes,uploaded;
   try{
-   signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind,contentType:file.type,size:file.size})});
-  }catch(e){throw new Error('Vercel upload-signing request failed: '+String(e&&e.message||e||'network error'))}
-  try{signed=await signedRes.json()}catch(e){throw new Error('Vercel upload-signing response was not valid JSON (HTTP '+signedRes.status+').')}
-  if(!signedRes.ok||!signed.success)throw new Error('Vercel upload-signing failed (HTTP '+signedRes.status+'): '+String(signed.error||'unknown server error'));
-  if(!signed.uploadUrl||!signed.publicUrl)throw new Error('Vercel returned an incomplete upload URL response.');
-  let putRes;
-  try{putRes=await fetch(signed.uploadUrl,{method:'PUT',mode:'cors',headers:{'Content-Type':file.type},body:file})}
-  catch(e){throw new Error('Cloudflare R2 image PUT failed: '+String(e&&e.message||e||'network/CORS error'))}
-  if(!putRes.ok){let detail='';try{detail=(await putRes.text()).slice(0,240)}catch(_){}throw new Error('Cloudflare R2 image PUT failed (HTTP '+putRes.status+'): '+(detail||'check R2 CORS and signing credentials'))}
-  return signed.publicUrl;
+   uploadRes=await fetch('/media/upload',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':file.type,'X-Wallora-Media-Kind':kind},body:file});
+  }catch(e){throw new Error('Cloudflare media upload request failed: '+String(e&&e.message||e||'network error'))}
+  try{uploaded=await uploadRes.json()}catch(e){throw new Error('Cloudflare media upload response was not valid JSON (HTTP '+uploadRes.status+').')}
+  if(!uploadRes.ok||!uploaded.success||!uploaded.assetUrl)throw new Error('Cloudflare media upload failed (HTTP '+uploadRes.status+'): '+String(uploaded.error||'unknown storage error'));
+  return uploaded.assetUrl;
  };
  const avatarUrl=await upload(files.avatar,'avatar'),bannerUrl=await upload(files.banner,'banner');
  let existing,prior={};
@@ -2239,12 +2234,10 @@ async function fbSyncDesignsOnce(uid){
   if(blob.size>60*1024*1024)throw new Error('Original photo must be 60 MB or smaller to sync.');
   mime=mime||blob.type||'image/jpeg';
   const token=await FB.user.getIdToken();
-  const signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind:'creation',contentType:mime,size:blob.size})});
-  let signed={};try{signed=await signedRes.json()}catch(e){}
-  if(!signedRes.ok||!signed.success||!signed.uploadUrl||!signed.publicUrl)throw new Error(String(signed.error||'Could not prepare secure artwork upload.'));
-  const putRes=await fetch(signed.uploadUrl,{method:'PUT',mode:'cors',headers:{'Content-Type':mime},body:blob});
-  if(!putRes.ok)throw new Error('Artwork upload to cloud storage failed (HTTP '+putRes.status+').');
-  return signed.publicUrl;
+  const uploadRes=await fetch('/media/upload',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':mime,'X-Wallora-Media-Kind':'creation'},body:blob});
+  let uploaded={};try{uploaded=await uploadRes.json()}catch(e){}
+  if(!uploadRes.ok||!uploaded.success||!uploaded.assetUrl)throw new Error(String(uploaded.error||'Could not save artwork to Cloudflare storage.'));
+  return uploaded.assetUrl;
  };
  const uploadImage=async(d)=>{
   const raw=String(d.img||'');if(!raw.startsWith('data:'))return d.imgUrl||(/^https:\/\//i.test(raw)?raw:'');
