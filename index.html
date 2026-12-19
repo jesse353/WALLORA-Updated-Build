@@ -1967,7 +1967,7 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
    try{await sdk.setPersistence(FB.auth,localOK?sdk.browserLocalPersistence:sdk.browserSessionPersistence)}catch(e){try{await sdk.setPersistence(FB.auth,sdk.inMemoryPersistence);FB.memoryOnly=true;FB.msg='This browser only allows a temporary sign-in session. Keep this tab open.'}catch(x){FB.persistenceReady=false;throw x}}
   }catch(e){FB.persistenceReady=false;throw e}}
  if(!FB.listening){FB.listening=true;
-  try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user)FB.msg='Signed in with Google'}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
+  try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user){FB.msg='Signed in with Google';fbOnAuth(rr.user)}}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
 async function fbRestoreMemoryProfile(uid){
