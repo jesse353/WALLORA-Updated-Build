@@ -53,6 +53,7 @@ function parseEvents(ics) {
     if (!title) continue;
     const startAt = parseIcsDate(fields.DTSTART);
     const endAt = parseIcsDate(fields.DTEND);
+    const place = cleanPlace(fields.LOCATION || "");
     events.push({
       id: fields.UID || null,
       title,
