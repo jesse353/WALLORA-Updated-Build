@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="512" android:viewportHeight="512">
-    <path android:fillColor="#FF9B45" android:pathData="M142,113 C241,68 334,102 402,217 C325,185 261,195 195,268 C160,229 141,177 142,113 Z"/>
-    <path android:fillColor="#D99A55" android:pathData="M371,238 C349,342 269,400 142,397 C219,355 253,303 266,228 C314,216 351,220 371,238 Z"/>
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Exact WALLORA brand mark from the canonical wallora-icon.svg. -->
+    <group android:translateY="95">
+        <path
+            android:fillColor="#FFB66F"
+            android:pathData="M176,66 C251,36 321,58 372,144 C314,120 267,128 217,182 C191,153 177,114 176,66 Z"/>
+        <path
+            android:fillColor="#A94C20"
+            android:pathData="M348,159 C331,237 271,281 176,278 C234,246 260,207 270,151 C306,142 334,145 348,159 Z"/>
+    </group>
 </vector>
