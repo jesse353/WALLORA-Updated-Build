@@ -19,7 +19,7 @@
           <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Official Solana calendar"}</span>
         </div>
         <p class="note" style="margin:6px 0 9px">Solana Foundation public calendar · times shown in your device timezone.</p>
-        <div class="seg" style="margin:0 0 12px;gap:6px;flex-wrap:wrap">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-event-filter="${c}" style="min-height:30px;padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
+        <div class="seg event-filters" aria-label="Filter Solana events" style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 0 12px;padding-bottom:3px">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-event-filter="${c}" style="flex:0 0 auto;white-space:nowrap;min-height:30px;padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
         ${visible.length?visible.map(e=>`
           <div class="evr" style="align-items:flex-start">
             <span class="evd" style="min-width:76px;white-space:normal">${esc(e.startAt?new Date(e.startAt).toLocaleDateString([],{month:"short",day:"numeric"}):"TBA")}</span>
