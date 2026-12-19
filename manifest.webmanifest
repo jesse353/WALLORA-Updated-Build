@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "WALLORA",
+  "short_name": "WALLORA",
+  "description": "Premium Solana wallpaper experience",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "/wallora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
