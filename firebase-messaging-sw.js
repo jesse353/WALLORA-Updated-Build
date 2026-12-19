@@ -10,7 +10,7 @@ messaging.onBackgroundMessage(p=>{
  const body=data.body||"You have a new update.";
  return self.registration.showNotification(title,{
   body,
-  icon:"/android/app/src/main/res/mipmap-mdpi/ic_launcher.jpg",
+  icon:"/wallora-notification.svg",
   
   tag:data.notificationId||undefined,
   data:{...data,url:data.url||"/"}
