@@ -3,6 +3,7 @@
   "name": "wallora",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-16",
+  "triggers": { "crons": ["*/5 * * * *"] },
   "workers_dev": true,
   "previews": {
     "r2_buckets": [
