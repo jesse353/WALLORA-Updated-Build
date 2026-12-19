@@ -120,6 +120,33 @@ async function getDailyPreferences(){return call("dailyPreferences");}
 async function setDailyReminders(enabled){if(enabled)await enable();return call("dailyPreferences",{enabled:!!enabled});}
 async function saveDailyPreferences(preferences){return call("dailyPreferences",preferences||{});}
 
+
+async function saveEventReminder(event, minutes=10){
+ if(!event||!event.id||!event.startAt)throw Error("This event does not have a confirmed date yet.");
+ if(!registeredToken&&!nativeToken)await enable();
+ const t=await token();
+ const r=await fetch("/api/event-reminders",{
+  method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},
+  body:JSON.stringify({action:"save",id:event.id,title:event.title,startAt:event.startAt,endAt:event.endAt,place:event.place,url:event.url,minutes})
+ });
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.error||"Could not save this event reminder.");
+ return d.reminder;
+}
+async function removeEventReminder(id){
+ const t=await token();
+ const r=await fetch("/api/event-reminders",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({action:"remove",id})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.error||"Could not remove this reminder.");
+ return true;
+}
+async function listEventReminders(){
+ const t=await token(),r=await fetch("/api/event-reminders",{headers:{Authorization:"Bearer "+t}});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.error||"Could not load event reminders.");
+ return d.reminders||[];
+}
+
 async function unregisterCurrentToken(){
  const s=await sdk();
  let t=registeredToken||nativeToken;
@@ -152,5 +179,5 @@ async function getStatus(){
  const t=await currentToken();
  return call("status",{token:t});
 }
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences};
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences,saveEventReminder,removeEventReminder,listEventReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);
