@@ -30,11 +30,11 @@ function parseIcsDate(value) {
 }
 function cleanPlace(value) {
   return unescapeIcs(value)
-    .replace(/https?:\\/\\/\\S+/gi, "")
-    .replace(/\\b(?:community|event)\\s*[-·|]?\\s*luma\\b/gi, "")
-    .replace(/\\s*[·|,;]+\\s*/g, " · ")
-    .replace(/(?:^\\s*·\\s*|\\s*·\\s*$)/g, "")
-    .replace(/\\s{2,}/g, " ")
+    .replace(/https?:\/\/\S+/gi, "")
+    .replace(/\b(?:community|event)\s*[-·|]?\s*luma\b/gi, "")
+    .replace(/\s*[·|,;]+\s*/g, " · ")
+    .replace(/(?:^\s*·\s*|\s*·\s*$)/g, "")
+    .replace(/\s{2,}/g, " ")
     .trim();
 }
 function parseEvents(ics) {
