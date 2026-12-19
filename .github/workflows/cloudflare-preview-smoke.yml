@@ -88,6 +88,9 @@ jobs:
           curl --fail --silent --show-error "$BASE_URL/wallora-push.js" -o push.js
           grep -q 'function setupForeground' push.js
           grep -q 'getToken' push.js
+          grep -q 'sendTestNotification' push.js
+          grep -q 'action === "test"' src/notifications-worker.js
+          grep -q 'data-a="testPush"' index.html
           curl --fail --silent --show-error "$BASE_URL/wallora-events.js" -o events.js
           grep -q 'setInterval(()=>{if(!document.hidden)refresh(false)},MAX_AGE)' events.js
           curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market.js
