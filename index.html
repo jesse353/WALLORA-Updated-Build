@@ -35,6 +35,11 @@ window.addEventListener('unhandledrejection',function(e){try{var b=document.quer
 .daily-detail-content em{font:italic 15px var(--disp);color:#fff;margin-top:12px}
 .daily-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .daily-actions .btn{flex:1;min-width:105px}
+.daily-reminder-settings{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.daily-reminder-settings>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.daily-reminder-settings label{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:11px}
+.daily-reminder-settings input{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--fg);font:inherit;color-scheme:dark}
+.daily-reminder-settings>.btn{width:100%;margin-top:10px}
 .daily-note,.daily-empty{font-size:12px;color:var(--mute);line-height:1.5;margin:12px 0 0}
 .daily-saved-list{display:flex;flex-direction:column;gap:8px}
 .daily-saved-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -542,7 +547,9 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <script src="./wallora-config.js"></script>
 <script src="./wallora-market.js"></script>
 <script src="./wallora-events.js"></script>
+<script src="./lib/wallora-daily-content.js"></script>
 <script src="./wallora-daily.js"></script>
+<script type="module" src="./wallora-push.js"></script>
 <script type="module" src="./wallora-wallets.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
@@ -1203,10 +1210,9 @@ function setTheme(k){S.set.theme=k;if(k==='dark')delete document.documentElement
 const copyText=t=>{try{return navigator.clipboard.writeText(t).then(()=>true,()=>false)}catch(e){return Promise.resolve(false)}};
 
 /* ---------- Sheets ---------- */
-function sheetBell(){sheet(`<h3>Notifications</h3><p class="sub">Sample alerts. Push notifications arrive with the Android build.</p>
- <button class="li" data-a="challenge">${icoTh('trophy')}<span class="tx"><b>Daily Canvas: ${esc(todayCh().n)}</b><small>Today's challenge is open</small></span>${ic('chev',16)}</button>
- <button class="li" data-a="open" data-id="celest">${icoTh('sparkle')}<span class="tx"><b>New from NeoScapes</b><small>Celestial Horizons just dropped</small></span>${ic('chev',16)}</button>
- <button class="li" data-a="feat" data-id="f1">${icoTh('layers')}<span class="tx"><b>Collection added</b><small>Celestial Horizons · 5 wallpapers</small></span>${ic('chev',16)}</button>`)}
+function sheetBell(){sheet(`<h3>Notifications</h3><p class="sub">Updates from WALLORA, across your devices.</p>
+ <button class="btn p" data-a="enablePush" aria-pressed="false" style="width:100%;margin:8px 0">Checking notification status…</button>
+ <div id="walloraNotificationList"><p class="note">Loading your notifications…</p></div>`);const b=$('[data-a="enablePush"]');if(b&&window.WalloraPush?.getStatus)window.WalloraPush.getStatus().then(v=>{if(b.isConnected){b.textContent=v.enabled?"Notifications enabled ✓":"Enable push notifications";b.setAttribute("aria-pressed",String(!!v.enabled));}}).catch(()=>{if(b.isConnected)b.textContent="Enable push notifications";});window.dispatchEvent(new Event('wallora:notifications-open'))}
 function sheetPick(){const cur=curDisp();const mk=(k,id,th,n,s)=>`<button class="li" data-a="setcur" data-k="${k}" data-id="${id}"><span class="th wl">${th}</span><span class="tx"><b>${esc(n)}</b><small>${esc(s)}</small></span>${S.cur.k===k&&S.cur.id===id?`<span style="color:var(--amber)">${ic('check',18)}</span>`:''}</button>`;
  sheet(`<h3>Change wallpaper</h3><p class="sub">Choose what WALLORA shows as your current wallpaper.</p>
  ${S.designs.length?`<span class="lbl">Your designs</span>${S.designs.slice().reverse().map(d=>mk('d',d.id,wall(d),d.name,'Your design')).join('')}`:''}
@@ -1355,7 +1361,7 @@ save:el=>{const id=el.dataset.id;if(S.saved.includes(id)){toast('Already in your
 unsave:el=>{tog(S.saved,el.dataset.id);keep();sheetSet('dls');render()},
 clearlib:()=>{S.saved=[];keep();sheetSet('dls');render()},
 saveall:el=>{const f=findCol(el.dataset.id);let n=0;f.items.forEach(i=>{if(!S.saved.includes(i)){S.saved.push(i);n++}});render();n?persist(`Saved ${n} wallpaper${n>1?'s':''}`):toast('All already in your library')},
-bell:()=>sheetBell(),search:()=>{go('explore');setTimeout(()=>$('#q')?.focus(),60)},
+bell:()=>sheetBell(),enablePush:async el=>{try{el.disabled=true;const platform=await window.WalloraPush.enable();const status=await window.WalloraPush.getStatus();el.textContent=status.enabled?"Notifications enabled ✓":"Enable push notifications";el.setAttribute("aria-pressed",String(!!status.enabled));toast(platform==="android"?"Push notifications registered on this Android device.":"Push notifications registered on this browser.");await window.WalloraPush.loadInbox()}catch(e){toast(e.message||"Could not enable notifications.")}finally{el.disabled=false}},search:()=>{go('explore');setTimeout(()=>$('#q')?.focus(),60)},
 customize:()=>{S.ctab='wall';const c=curDisp(),dr=S.draft;if(c.d){Object.assign(dr,{scene:c.d.scene,img:c.d.img||'',mood:c.d.mood,tone:c.d.tone,blur:c.d.blur,glow:c.d.glow,clock:c.d.clock,fx:{...DFX,...(c.d.fx||{})},cpos:c.d.cpos||'mid',cfont:c.d.cfont||'serif',lay:c.d.lay||'center',photo:c.d.photo||'',pw:c.d.pw||0,ph:c.d.ph||0,crop:c.d.crop||null,bri:c.d.bri||100,con:c.d.con||100,eid:'',base:BASES.find(b=>b.sc===c.d.scene)?.id||'',name:c.d.name+' copy'})}else{const w=byId(c.id);Object.assign(dr,{scene:w.sc,img:'',base:BASES.find(b=>b.sc===w.sc)?.id||'',name:''})}go('create')},
 change:()=>sheetPick(),
 setcur:el=>{S.cur={k:el.dataset.k,id:el.dataset.id};const was=S.auto.on;S.auto.on=false;closeL();render();persist(was?'Set as current. Schedule paused.':'Current wallpaper updated')},
