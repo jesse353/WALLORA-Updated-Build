@@ -1197,7 +1197,7 @@ const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Cr
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
 function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
-function after(){v13After();pokeAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
+function after(){v13After();pokeAfter();pulseAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
 function sync(){render();if(V)vPanelRender()}
 let tt;function toast(m){const b=$('#toastbox');b.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{b.innerHTML=''},2800)}
@@ -1444,6 +1444,58 @@ const slotPick=(si,off=0)=>{const p=SLOTS[si][2]();return p[((dayIdx(off)+si*2)%
 const cd=()=>{const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,s=Math.floor(ms/1000);return pad(s/3600)+':'+pad(s%3600/60)+':'+pad(s%60)};
 function dropCard(){const w=featDrop(0);
  return `<div class="dcard wl" data-a="dropopen" data-id="${w.id}" role="button" tabindex="0" aria-label="Open today's drop, ${esc(w.n)}"><div class="wimg sc-${w.sc}"></div><div class="shade b"></div><div class="dtop"><span class="tag" style="position:static"><i></i>Daily Drop ${dropNo()}</span><span class="tag" style="position:static">Next in <b data-cd>${cd()}</b></span></div><div class="dnm"><small>${esc(dropTheme(w))}</small><b>${esc(w.n)}</b><span>${esc(CR[w.cr].n)}</span></div></div>`}
+/* SOLANA PULSE live data: mount the Cloudflare APIs when the Pulse screen is visible. */
+const PULSE_DATA={loaded:false,loading:false,loadedAt:0,market:null,chart:null,events:[],marketError:"",eventsError:""};
+function pulseMoney(value){
+ const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?5:2}).format(n):"—";
+}
+function pulseDate(value){
+ const d=new Date(value);return Number.isNaN(d.getTime())?"Date TBC":d.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+}
+function pulseChart(points){
+ const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1])));
+ if(rows.length<2)return '<p class="foot">Seven-day chart is not available right now.</p>';
+ const vals=rows.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+ const coords=vals.map((v,i)=>({x:4+i*292/(vals.length-1),y:54-(v-min)*44/span}));
+ return '<svg viewBox="0 0 300 64" role="img" aria-label="Solana seven-day price trend" style="width:100%;height:auto;display:block"><polyline points="'+coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+'" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function pulseRenderMarket(){
+ const el=$("#cg-market");if(!el)return;
+ if(PULSE_DATA.loading&&!PULSE_DATA.market&&!PULSE_DATA.marketError){el.innerHTML='<div class="msg">Loading Solana market data…</div>';return;}
+ if(PULSE_DATA.marketError){el.innerHTML='<div class="msg"><b>Solana market data unavailable</b><p class="note">'+esc(PULSE_DATA.marketError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
+ const m=PULSE_DATA.market;
+ if(!m){el.innerHTML='<div class="msg">Solana market data is not available yet.</div>';return;}
+ const change=Number(m.price_change_percentage_24h||0),sign=change>0?"+":"";
+ el.innerHTML='<div class="msg" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:center"><small class="k">SOLANA · LIVE MARKET</small><small style="color:var(--mute)">CoinGecko</small></div><div class="row" style="align-items:baseline;justify-content:space-between;margin:8px 0"><b style="font:600 29px var(--disp);color:var(--fg)">'+pulseMoney(m.current_price)+'</b><span style="color:'+(change>=0?'var(--good)':'var(--bad)')+'">'+sign+change.toFixed(2)+'% · 24h</span></div>'+pulseChart(PULSE_DATA.chart&&PULSE_DATA.chart.prices)+'<div class="row" style="justify-content:space-between;flex-wrap:wrap"><small style="color:var(--mute)">Market cap '+pulseMoney(m.market_cap)+'</small><small style="color:var(--mute)">Volume '+pulseMoney(m.total_volume)+'</small></div><p class="foot">Source: CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></div>';
+}
+function pulseRenderEvents(){
+ const el=$("#solana-events");if(!el)return;
+ if(PULSE_DATA.eventsError){el.innerHTML='<div class="msg"><b>Solana event listings unavailable</b><p class="note">'+esc(PULSE_DATA.eventsError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
+ if(!PULSE_DATA.events.length){el.innerHTML='<div class="msg"><b>Upcoming Solana events</b><p class="note">No upcoming listings were returned by the event calendar.</p><small class="foot">Source: Solana Foundation · Luma</small></div>';return;}
+ el.innerHTML='<div class="sech"><h2 class="sec">Upcoming Solana Events</h2><span class="more">Verified listings</span></div>'+PULSE_DATA.events.slice(0,10).map(e=>{
+  const url=/^https:\/\/(?:lu\.ma|luma\.com)\//i.test(String(e.url||""))?e.url:"https://luma.com";
+  return '<a class="li" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="tx"><b>'+esc(e.title||"Solana ecosystem event")+'</b><small>'+esc(pulseDate(e.startAt))+(e.place?' · '+esc(e.place):'')+'</small><small>'+esc(e.category||"Community")+' · Luma</small></span><span class="more">View ↗</span></a>';
+ }).join('')+'<p class="foot">Source: Solana Foundation calendar on Luma · checked '+pulseDate(new Date().toISOString())+'</p>';
+}
+async function pulseLoad(force){
+ if(PULSE_DATA.loading)return;
+ if(!force&&PULSE_DATA.loaded&&Date.now()-PULSE_DATA.loadedAt<600000){pulseRenderMarket();pulseRenderEvents();return;}
+ PULSE_DATA.loading=true;PULSE_DATA.marketError="";PULSE_DATA.eventsError="";
+ pulseRenderMarket();pulseRenderEvents();
+ const jobs=await Promise.allSettled([
+  fetch("/api/coingecko?type=market",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"CoinGecko market request failed ("+r.status+").");return Array.isArray(d)?d[0]:d;}),
+  fetch("/api/coingecko?type=chart",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"CoinGecko chart request failed ("+r.status+").");return d;}),
+  fetch("/api/solana-events",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw new Error(d.error||"Solana event calendar request failed ("+r.status+").");return Array.isArray(d.events)?d.events:[];})
+ ]);
+ if(jobs[0].status==="fulfilled")PULSE_DATA.market=jobs[0].value;else PULSE_DATA.marketError=jobs[0].reason?.message||"CoinGecko market data could not load.";
+ if(jobs[1].status==="fulfilled")PULSE_DATA.chart=jobs[1].value;else if(!PULSE_DATA.marketError)PULSE_DATA.marketError=jobs[1].reason?.message||"CoinGecko chart data could not load.";
+ if(jobs[2].status==="fulfilled")PULSE_DATA.events=jobs[2].value;else PULSE_DATA.eventsError=jobs[2].reason?.message||"Solana events could not load.";
+ PULSE_DATA.loading=false;PULSE_DATA.loaded=true;PULSE_DATA.loadedAt=Date.now();
+ pulseRenderMarket();pulseRenderEvents();
+}
+function pulseAfter(){if(S.tab==="explore"&&S.xtab==="pulse")pulseLoad(false);}
+Object.assign(act,{pulseRefresh:()=>pulseLoad(true)});
+
 function xDrops(){const t=featDrop(1),t2=featDrop(2);
  return `${dropCard()}<p class="foot" style="margin-top:8px">A daily rotation through the prototype library. Every wallpaper stays available to everyone. Nothing here is a limited edition or blockchain-owned.</p>
  <div class="sech"><h2 class="sec">Today's Themed Drops</h2></div>${SLOTS.map((s,i)=>{const w=slotPick(i);return `<button class="li" data-a="dropopen" data-id="${w.id}"><span class="th wl"><div class="wimg sc-${w.sc}"></div></span><span class="tx"><b>${s[0]}</b><small>${esc(w.n)} · ${esc(CR[w.cr].n)}</small></span>${ic(s[1],20)}</button>`}).join('')}
