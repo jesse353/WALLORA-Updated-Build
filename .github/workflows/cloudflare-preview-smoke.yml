@@ -13,6 +13,8 @@ on:
       - "firebase-messaging-sw.js"
       - "wallora-config.js"
       - "wallora-notification.svg"
+      - "manifest.webmanifest"
+      - "apple-touch-icon.png"
       - "wrangler.jsonc"
       - ".assetsignore"
       - ".github/workflows/cloudflare-preview-smoke.yml"
@@ -56,6 +58,11 @@ jobs:
 
           curl --fail --silent --show-error "$BASE_URL/" -o index.html
           grep -qi '<html' index.html
+
+          curl --fail --silent --show-error "$BASE_URL/manifest.webmanifest" -o manifest.json
+          node -e "const x=require('./manifest.json'); const icons=x.icons||[]; if(!icons.some(i=>i.src==='/apple-touch-icon.png' && i.type==='image/png') || !icons.some(i=>i.src==='/wallora-icon.svg')) process.exit(1)"
+          curl --fail --silent --show-error "$BASE_URL/apple-touch-icon.png" -o app-icon.png
+          file app-icon.png | grep -q PNG
 
           curl --fail --silent --show-error "$BASE_URL/wallora-push.js" -o push.js
           grep -q 'function setupForeground' push.js
