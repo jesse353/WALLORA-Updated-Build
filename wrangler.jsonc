@@ -5,6 +5,9 @@
   "compatibility_date": "2026-12-16",
   "triggers": { "crons": ["*/5 * * * *"] },
   "workers_dev": true,
+  "vars": {
+    "WALLORA_ALLOWED_MEDIA_ORIGINS": "https://wallorawall.com"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
