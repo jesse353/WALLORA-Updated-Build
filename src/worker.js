@@ -5,6 +5,7 @@ import { handleCoinGecko } from "./coingecko.js";
 import { handleSolanaEvents } from "./solana-events.js";
 import { runDailyReminders } from "./daily-reminders-worker.js";
 import { handleEventReminders, runEventReminders } from "./event-reminders-worker.js";
+import { handleNotifications } from "./notifications-worker.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -130,6 +131,17 @@ export default {
 
     if (url.pathname === "/api/wallet-auth") {
       return handleWalletAuth(request, env);
+    }
+
+    if (url.pathname === "/api/notifications") {
+      try {
+        const identity = await verifyFirebaseIdToken(request);
+        return await handleNotifications(request, env, identity.uid);
+      } catch (error) {
+        return json(Number(error && error.status) || 500, {
+          success: false, error: error.message || "Notifications are temporarily unavailable."
+        });
+      }
     }
 
     if (url.pathname === "/api/event-reminders") {
