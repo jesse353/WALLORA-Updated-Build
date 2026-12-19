@@ -95,5 +95,7 @@
     refresh(false);
   }
   window.WALLORA_EVENTS={mount,refresh:()=>refresh(true)};
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh(false)});
+  setInterval(()=>{if(!document.hidden)refresh(false)},MAX_AGE);
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
