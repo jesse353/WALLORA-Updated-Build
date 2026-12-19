@@ -11,9 +11,9 @@
   "theme_color": "#0b0907",
   "icons": [
     {
-      "src": "/wallora-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/wallora-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
