@@ -1,1 +1,17 @@
-{}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/__/auth/:path*",
+      "destination": "https://wallora-9c038.firebaseapp.com/__/auth/:path*"
+    },
+    {
+      "source": "/__/firebase/init.json",
+      "destination": "https://wallora-9c038.firebaseapp.com/__/firebase/init.json"
+    }
+  ]
+}

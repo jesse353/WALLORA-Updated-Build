@@ -478,6 +478,9 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 @media (prefers-reduced-motion:reduce){
   .wc,.gc,.qc,.md{transition:none}
 }
+.legal-footer{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:20px 8px 24px;color:var(--mute);font-size:12px}
+.legal-footer a{color:var(--mute);text-decoration:underline;text-decoration-color:rgba(242,162,77,.45);text-underline-offset:3px}
+.legal-footer a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 </style>
 
 <div id="boot"><div class="logo">WALLORA</div><i id="bootbar"></i><span>Painting your wallpapers…</span></div>
@@ -490,6 +493,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
     <section class="screen" id="s-living" aria-label="Living"></section>
     <section class="screen" id="s-profile" aria-label="Profile"></section>
   </main>
+  <footer class="legal-footer" aria-label="Legal information"><a href="/privacy">Privacy Policy</a></footer>
 </div>
 <nav class="tabs" aria-label="Main"><div class="bar" id="tabbar"></div></nav>
 <div id="layer"></div>
