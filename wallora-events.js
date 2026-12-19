@@ -26,7 +26,7 @@
             <span style="min-width:0;flex:1">
               <b>${esc(e.title)}</b>
               <small>${esc(e.category)} · ${esc(e.place||"Location on event page")} · ${esc(dateLabel(e.startAt))}</small>
-              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:7px"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;color:var(--amber);font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:999px">Event details ↗</a><button type="button" data-event-calendar="${esc(e.id||"")}" data-event-title="${esc(e.title)}" data-event-start="${esc(e.startAt||"")}" data-event-end="${esc(e.endAt||"")}" data-event-place="${esc(e.place||"")}" style="display:inline-flex;align-items:center;color:var(--fg);font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:999px">＋ Add to calendar</button></div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:7px"><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;color:var(--amber);font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:999px">Event details ↗</a><button type="button" data-event-calendar="${esc(e.id||"")}" data-event-title="${esc(e.title)}" data-event-start="${esc(e.startAt||"")}" data-event-end="${esc(e.endAt||"")}" data-event-place="${esc(e.place||"")}" style="display:inline-flex;align-items:center;color:var(--fg);font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:999px">＋ Add to calendar</button>${e.startAt&&e.id?'<button type="button" data-event-reminder="'+esc(e.id)+'" data-event-title="'+esc(e.title)+'" data-event-start="'+esc(e.startAt)+'" data-event-end="'+esc(e.endAt||"")+'" data-event-place="'+esc(e.place||"")+'" data-event-url="'+esc(e.url||"")+'" style="display:inline-flex;align-items:center;color:var(--fg);font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:999px">◷ Remind me</button>':''}</div>
             </span>
           </div>`).join(""):`<div class="empty" style="padding:16px"><b>No ${filter==="All"?"upcoming":filter.toLowerCase()} events found</b>Try another filter or open the official calendar below.</div>`}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -75,7 +75,19 @@
   function mount(){
     const root=document.getElementById("solana-events");if(!root||root.dataset.bound)return;
     root.dataset.bound="1";
-    root.addEventListener("click",e=>{
+    root.addEventListener("click",async e=>{
+      const reminder=e.target.closest("[data-event-reminder]");
+      if(reminder){
+        const b=reminder;b.disabled=true;b.textContent="Saving…";
+        const event={id:b.dataset.eventReminder,title:b.dataset.eventTitle,startAt:b.dataset.eventStart,endAt:b.dataset.eventEnd,place:b.dataset.eventPlace,url:b.dataset.eventUrl};
+        const choice=window.prompt("Remind me before this event starts: enter 10, 30 or 60 minutes.","10");
+        if(choice===null){b.disabled=false;b.textContent="◷ Remind me";return}
+        const minutes=Number(choice);
+        if(![10,30,60].includes(minutes)){alert("Choose 10, 30 or 60 minutes.");b.disabled=false;b.textContent="◷ Remind me";return}
+        try{await window.WalloraPush.saveEventReminder(event,minutes);b.textContent="✓ Reminder saved"}
+        catch(error){alert(error.message||"Could not save reminder.");b.disabled=false;b.textContent="◷ Remind me"}
+        return;
+      }
       const calendar=e.target.closest("[data-event-calendar]");if(calendar){addToCalendar(calendar);return}
       const f=e.target.closest("[data-event-filter]");if(f){filter=f.dataset.eventFilter;const c=read();render(c?.data||{events:[]});return}
       if(e.target.closest("[data-events-refresh]"))refresh(true);
