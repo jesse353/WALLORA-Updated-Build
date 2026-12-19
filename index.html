@@ -2058,9 +2058,11 @@ const uniq=a=>[...new Set(a)];
 function snapOf(S0){
  const cols={};let skipped=0;
  (S0.cols||[]).forEach(c=>{if(!c||!fsIdOk(c.id)){skipped++;return}const items=uniq((c.items||[]).filter(i=>{const k=fsIdOk(i);if(!k)skipped++;return k}));cols[c.id]={n:String(c.n==null?'':c.n).slice(0,60),items}});
+ const saved=uniq((S0.saved||[]).filter(i=>{const k=fsIdOk(i);if(!k)skipped++;return k}));
+ const designs=(S0.designs||[]).filter(d=>d&&fsIdOk(d.id)).map(d=>({...d}));
  const favs=uniq((S0.favs||[]).filter(i=>{const k=fsIdOk(i);if(!k)skipped++;return k}));
  const p=S0.prof||{};
- return {favs,cols,prof:{name:String(p.name||'').slice(0,60),bio:String(p.bio||'').slice(0,300),av:Math.max(0,Math.min(99,+p.av||0))},interests:uniq((S0.interests||[]).map(String).filter(x=>x.length<=40)).slice(0,40),onboarded:!!S0.onboarded,skipped};
+ return {saved,designs,favs,cols,prof:{name:String(p.name||'').slice(0,60),bio:String(p.bio||'').slice(0,300),av:Math.max(0,Math.min(99,+p.av||0))},interests:uniq((S0.interests||[]).map(String).filter(x=>x.length<=40)).slice(0,40),onboarded:!!S0.onboarded,skipped};
 }
 function mergeSet(L,C,B){
  if(!B)return uniq([...L,...C]);
@@ -2084,11 +2086,14 @@ function mergeSnap(L,C,B,cloudExists){
  const b=B||null;
  const prof={name:pick(L.prof.name,C.prof.name,b&&b.prof.name,'cloud'),bio:pick(L.prof.bio,C.prof.bio,b&&b.prof.bio,'cloud'),av:pick(L.prof.av,C.prof.av,b&&b.prof.av,'cloud')};
  if(!cloudExists)Object.assign(prof,L.prof);
- return {favs:mergeSet(L.favs,C.favs,b&&b.favs),cols:mergeCols(L.cols,C.cols,b&&b.cols),prof,interests:mergeSet(L.interests,C.interests,b&&b.interests),onboarded:L.onboarded||C.onboarded,skipped:L.skipped}}
+ const dm=new Map();[...(C.designs||[]),...(L.designs||[])].forEach(d=>{if(d&&fsIdOk(d.id))dm.set(d.id,d)});
+ return {saved:mergeSet(L.saved||[],C.saved||[],b&&b.saved),designs:[...dm.values()],favs:mergeSet(L.favs,C.favs,b&&b.favs),cols:mergeCols(L.cols,C.cols,b&&b.cols),prof,interests:mergeSet(L.interests,C.interests,b&&b.interests),onboarded:L.onboarded||C.onboarded,skipped:L.skipped}}
 function diffOps(M,C,cloudExists){
  const ops=[];
  const userSame=cloudExists&&C.prof.name===M.prof.name&&C.prof.bio===M.prof.bio&&C.prof.av===M.prof.av&&JSON.stringify(C.interests)===JSON.stringify(M.interests)&&C.onboarded===M.onboarded;
  if(!userSame)ops.push({t:'user'});
+ const cs=new Set(C.saved||[]);(M.saved||[]).forEach(id=>{if(!cs.has(id))ops.push({t:'savedset',id})});
+ const cd=new Map((C.designs||[]).map(d=>[d.id,d]));(M.designs||[]).forEach(d=>{if(!cd.has(d.id)||JSON.stringify(cd.get(d.id))!==JSON.stringify(d))ops.push({t:'designset',id:d.id,data:d})});
  const cf=new Set(C.favs),mf=new Set(M.favs);
  M.favs.forEach(i=>{if(!cf.has(i))ops.push({t:'favset',id:i})});C.favs.forEach(i=>{if(!mf.has(i))ops.push({t:'favdel',id:i})});
  for(const id of Object.keys(M.cols)){const m=M.cols[id],c=C.cols[id];
@@ -2100,7 +2105,7 @@ function diffOps(M,C,cloudExists){
  return ops}
 /* verification: every merged favourite/collection/item exists in the cloud snapshot */
 function verifySnap(M,C){
- const miss=[];const cf=new Set(C.favs);M.favs.forEach(i=>{if(!cf.has(i))miss.push('fav:'+i)});
+ const miss=[];const cs=new Set(C.saved||[]);(M.saved||[]).forEach(id=>{if(!cs.has(id))miss.push('saved:'+id)});const cd=new Map((C.designs||[]).map(d=>[d.id,d]));(M.designs||[]).forEach(d=>{if(!cd.has(d.id))miss.push('design:'+d.id)});const cf=new Set(C.favs);M.favs.forEach(i=>{if(!cf.has(i))miss.push('fav:'+i)});
  for(const id of Object.keys(M.cols)){const c=C.cols[id];if(!c){miss.push('col:'+id);continue}if(c.n!==M.cols[id].n)miss.push('name:'+id);const s=new Set(c.items);M.cols[id].items.forEach(x=>{if(!s.has(x))miss.push('item:'+id+'/'+x)})}
  return miss}
 if(typeof module!=='undefined')module.exports={fsIdOk,snapOf,mergeSet,mergeCols,mergeSnap,diffOps,verifySnap};
@@ -2117,18 +2122,24 @@ async function fbPull(uid){
  const ud=await tmo(sdk.getDoc(sdk.doc(db,'users',uid)));
  const fav=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'favorites')));
  const col=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections')));
- const raw={user:ud.exists()?ud.data():null,favs:{},cols:{},items:{}};
+ const saved=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'savedWallpapers')));
+ const designs=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'designs')));
+ const raw={user:ud.exists()?ud.data():null,saved:{},designs:{},favs:{},cols:{},items:{}};
  const favRows=[];fav.docs.forEach(d=>{raw.favs[d.id]=d.data();favRows.push([d.id,tsOf(d.data().addedAt)])});
+ const savedRows=saved.docs.map(d=>d.id);saved.docs.forEach(d=>raw.saved[d.id]=d.data());
+ const designRows=designs.docs.map(d=>{const x=d.data();raw.designs[d.id]=x;return x.data||x});
  favRows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));
  const cols={};
  const parts=await Promise.all(col.docs.map(async d=>{raw.cols[d.id]=d.data();const it=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections',d.id,'items')));return [d,it]}));
  parts.forEach(([d,it])=>{const rows=it.docs.map(x=>{raw.items[d.id+'/'+x.id]=x.data();return [x.id,+x.data().pos||0]});rows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));cols[d.id]={n:String(d.data().name||''),items:rows.map(r=>r[0])}});
  const u=raw.user||{};
- return {exists:!!raw.user,raw,snap:{favs:favRows.map(r=>r[0]),cols,prof:{name:String(u.name||''),bio:String(u.bio||''),av:+u.av||0},interests:Array.isArray(u.interests)?u.interests.map(String):[],onboarded:!!u.onboarded,skipped:0}}}
+ return {exists:!!raw.user,raw,snap:{saved:savedRows,designs:designRows,favs:favRows.map(r=>r[0]),cols,prof:{name:String(u.name||''),bio:String(u.bio||''),av:+u.av||0},interests:Array.isArray(u.interests)?u.interests.map(String):[],onboarded:!!u.onboarded,skipped:0}}}
 async function fbPush(uid,ops,M,raw,exists){
  const sdk=FB.sdk,db=FB.db,ref=(...p)=>sdk.doc(db,'users',uid,...p),ts=()=>sdk.serverTimestamp(),W=[];
  for(const o of ops){
-  if(o.t==='user'){const d={v:1,name:M.prof.name,bio:M.prof.bio,av:M.prof.av,interests:M.interests,onboarded:!!M.onboarded,updatedAt:ts()};if(!exists)d.createdAt=ts();W.push({t:'set',ref:ref(),data:d,merge:true})}
+  if(o.t==='savedset')W.push({t:'set',ref:ref('savedWallpapers',o.id),data:{id:o.id,addedAt:ts()}});
+  else if(o.t==='designset'){const data=JSON.stringify(o.data);if(data.length>850000)throw Object.assign(new Error('creation-too-large'),{code:'creation-too-large'});W.push({t:'set',ref:ref('designs',o.id),data:{id:o.id,data:o.data,updatedAt:ts()}})}
+  else if(o.t==='user'){const d={v:1,name:M.prof.name,bio:M.prof.bio,av:M.prof.av,interests:M.interests,onboarded:!!M.onboarded,updatedAt:ts()};if(!exists)d.createdAt=ts();W.push({t:'set',ref:ref(),data:d,merge:true})}
   else if(o.t==='favset')W.push({t:'set',ref:ref('favorites',o.id),data:{id:o.id,addedAt:(raw.favs[o.id]&&raw.favs[o.id].addedAt)||ts()}});
   else if(o.t==='favdel')W.push({t:'del',ref:ref('favorites',o.id)});
   else if(o.t==='colset')W.push({t:'set',ref:ref('collections',o.id),data:{name:o.n,createdAt:(raw.cols[o.id]&&raw.cols[o.id].createdAt)||ts(),updatedAt:ts()}});
@@ -2138,9 +2149,9 @@ async function fbPush(uid,ops,M,raw,exists){
  for(let i=0;i<W.length;i+=400){const b=sdk.writeBatch(db);W.slice(i,i+400).forEach(w=>w.t==='set'?(w.merge?b.set(w.ref,w.data,{merge:true}):b.set(w.ref,w.data)):b.delete(w.ref));await tmo(b.commit(),30000)}}
 function applyMerged(M){
  const cur=snapOf(S);
- if(JSON.stringify([cur.favs,cur.cols,cur.prof,cur.interests])===JSON.stringify([M.favs,M.cols,M.prof,M.interests])&&(!M.onboarded||S.onboarded))return false;
+ if(JSON.stringify([cur.saved,cur.designs,cur.favs,cur.cols,cur.prof,cur.interests])===JSON.stringify([M.saved,M.designs,M.favs,M.cols,M.prof,M.interests])&&(!M.onboarded||S.onboarded))return false;
  FBS.applying=true;
- try{const keepF=(S.favs||[]).filter(x=>!fsIdOk(x));S.favs=[...M.favs,...keepF];
+ try{const keepF=(S.favs||[]).filter(x=>!fsIdOk(x));S.saved=uniq([...(M.saved||[]),...(S.saved||[])]);const localD=new Map((S.designs||[]).map(d=>[d.id,d]));S.designs=(M.designs||[]).map(d=>{const old=localD.get(d.id);return old&&old.th&&!d.th?{...d,th:old.th}:d});S.favs=[...M.favs,...keepF];
   const old=new Map((S.cols||[]).filter(c=>c&&fsIdOk(c.id)).map(c=>[c.id,c])),bad=(S.cols||[]).filter(c=>!c||!fsIdOk(c.id));
   S.cols=Object.keys(M.cols).map(id=>{const o=old.get(id)||{id},bi=(o.items||[]).filter(x=>!fsIdOk(x));return Object.assign(o,{id,n:M.cols[id].n,items:[...M.cols[id].items,...bi]})}).concat(bad);
   S.prof=Object.assign({},S.prof,{name:M.prof.name,bio:M.prof.bio,av:M.prof.av});S.interests=M.interests;if(M.onboarded)S.onboarded=true;
@@ -2156,7 +2167,7 @@ async function fbSyncOnce(){
  applyMerged(M);
  const ops=diffOps(M,cl.snap,cl.exists);
  if(ops.length)await fbPush(uid,ops,M,cl.raw,cl.exists);
- meta.base={favs:M.favs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
+ meta.base={saved:M.saved,designs:M.designs,favs:M.favs,cols:M.cols,prof:M.prof,interests:M.interests,onboarded:M.onboarded};
  if(meta.cm!=='verified'){
   const v=await fbPull(uid),miss=verifySnap(M,v.snap);
   if(miss.length){meta.cm='partial';syncPut(uid,meta);throw Object.assign(new Error('unverified'),{code:'migration-unverified'})}
@@ -2209,7 +2220,7 @@ function gateHTML(){
  if(GV==='forgot'&&!(SB.on||FB.on))return `<div class="gin"><button class="glink" data-a="gview" data-id="signin" style="align-self:flex-start">${ic('chev',16)} Back</button>${gHead('Forgot password','Password recovery needs an email service.')}
   <label class="lbl" for="fgE">Email</label><div class="txt"><input id="fgE" type="email" placeholder="you@example.com"></div><p class="errm" id="gerr" hidden></p><button class="btn p" data-a="gforgot" style="width:100%;margin-top:12px">Show recovery options</button>
   <div class="msg" style="margin-top:14px">No email can be sent from this prototype, so nothing is "sent". Real recovery arrives with a secure provider. For now you can create a new local account, or erase local accounts on this device.</div><button class="btn g" data-a="gerase" style="width:100%;color:var(--bad)" data-armed="">${ic('trash',17)}<span>Erase local accounts on this device</span></button></div>`;
- if(GV==='claim'){const n=legacyState()||{};return `<div class="gin">${gHead('Data already on this device',`This device holds WALLORA data from before accounts (${(n.saved||[]).length} saved wallpapers, ${(n.designs||[]).length} creations). It stays as guest data and is not shared with new accounts.`)}<div class="gacts"><button class="btn p" data-a="gclaim" data-id="no">Start fresh</button><button class="btn g" data-a="gclaim" data-id="yes">Copy it to this account</button></div><p class="foot">Copying makes a separate copy. The guest data is left untouched, and only one account on this device can copy it.</p></div>`}
+ if(GV==='claim'){const n=legacyState()||{};return `<div class="gin">${gHead('Data already on this device',`This device holds older WALLORA data (${(n.saved||[]).length} saved wallpapers, ${(n.designs||[]).length} creations, ${(n.favs||[]).length} favourites and ${(n.cols||[]).length} collections). It stays as guest data and is not shared with new accounts.`)}<div class="gacts"><button class="btn p" data-a="gclaim" data-id="no">Start fresh</button><button class="btn g" data-a="gclaim" data-id="yes">Copy it to this account</button></div><p class="foot">Copying makes a separate copy. The guest data is left untouched, and only one account on this device can copy it.</p></div>`}
  if(GV==='busy')return `<div class="gin" style="justify-content:center;text-align:center">${gHead('Signing you in','One moment.')}</div>`;
  if(GV==='signout')return `<div class="gin" style="justify-content:center;text-align:center">${gHead('Signing out','One moment.')}</div>`;
  if(GV==='reset')return `<div class="gin">${gHead('Choose a new password','Use at least 8 characters, with a number.')}
@@ -2252,7 +2263,7 @@ async function doSignin(){const e=$('#siE').value.trim().toLowerCase(),p=$('#siP
 const metaGet=()=>{const g=store.get(META_K);try{const j=JSON.parse(g.v||'null');return{claimed:(j&&j.claimed)||null,decided:(j&&j.decided&&typeof j.decided==='object')?j.decided:{}}}catch(e){return{claimed:null,decided:{}}}};
 const metaSet=m=>store.set(META_K,JSON.stringify(m));
 function legacyState(){if(NS==='guest')return null;const g=store.get(KEY0);if(!g.ok||!g.v)return null;try{const j=JSON.parse(g.v);return j&&j.v===1&&j.s&&typeof j.s==='object'&&!Array.isArray(j.s)?j.s:null}catch(e){return null}}
-function claimOffer(){if(NS==='guest'||S.onboarded||S.skipOb)return null;const m=metaGet();if(m.claimed||m.decided[NS])return null;const l=legacyState();return l?{saved:(l.saved||[]).length,designs:(l.designs||[]).length}:null}
+function claimOffer(){if(NS==='guest')return null;const m=metaGet();if(m.claimed||m.decided[NS])return null;const l=legacyState();if(!l)return null;const saved=(l.saved||[]).length,designs=(l.designs||[]).length,favs=(l.favs||[]).length,collections=(l.cols||[]).length;if(!saved&&!designs&&!favs&&!collections)return null;return{saved,designs,favs,collections}}
 function ownState(){const m=me();if(!m||NS==='guest')return;let ch=false;if(S.acct!==m.id){S.acct=m.id;ch=true}if(!S.prof.name){S.prof.name=(m.name||String(m.email||'').split('@')[0]||'').slice(0,30)||'Creator';ch=true}if(ch)keep()}
 function enterAccount(){/* call right after a successful sign-in. Different owner => reload so nothing from the previous owner stays in memory */
  /* A Firebase session can remain valid in memory when a wallet browser blocks
