@@ -1,8 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/__/auth/:path*",
-      "destination": "https://wallora-9c038.firebaseapp.com/__/auth/:path*"
-    }
-  ]
-}
+{}
