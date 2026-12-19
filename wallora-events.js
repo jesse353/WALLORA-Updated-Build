@@ -6,7 +6,7 @@
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const read=()=>{try{return JSON.parse(localStorage.getItem(CACHE)||"null")}catch(_){return null}};
   const save=v=>{try{localStorage.setItem(CACHE,JSON.stringify(v))}catch(_){}};
-  const dateLabel=v=>v?new Date(v).toLocaleString([], {weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"Date shown on event page";
+  const dateLabel=v=>v?new Date(v).toLocaleTimeString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"Time shown on event page";
   function render(data,error,stale=false){
     const root=document.getElementById("solana-events"); if(!root)return;
     const events=Array.isArray(data?.events)?data.events:[];
@@ -18,7 +18,7 @@
           <b>VERIFIED SOLANA EVENTS</b>
           <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Official Solana calendar"}</span>
         </div>
-        <p class="note" style="margin:7px 0 10px">Event links are collected from Solana Foundation's public Luma calendar. Dates appear only when the event listing publishes a verifiable date; otherwise open the organiser's page. Times are shown in your device timezone.</p>
+        <p class="note" style="margin:6px 0 9px">Solana Foundation public calendar · times shown in your device timezone.</p>
         <div class="seg" style="margin:0 0 12px;gap:6px;flex-wrap:wrap">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-event-filter="${c}" style="min-height:30px;padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
         ${visible.length?visible.map(e=>`
           <div class="evr" style="align-items:flex-start">
