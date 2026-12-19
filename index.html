@@ -1197,7 +1197,7 @@ const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Cr
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
 function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
-function after(){v13After();pokeAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
+function after(){v13After();pokeAfter();pulseAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
 function sync(){render();if(V)vPanelRender()}
 let tt;function toast(m){const b=$('#toastbox');b.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{b.innerHTML=''},2800)}
@@ -1337,7 +1337,7 @@ function sheetSet(k){
   <div class="li"><span class="tx"><b>Daily Canvas</b><small>A new challenge each day</small></span>${togBtn(S.set.n.daily,'data-a="tgl" data-k="n.daily" data-s="notif"','Daily Canvas alerts')}</div>
   <div class="li"><span class="tx"><b>New drops</b><small>From creators you follow</small></span>${togBtn(S.set.n.drops,'data-a="tgl" data-k="n.drops" data-s="notif"','New drop alerts')}</div>
   <div class="li"><span class="tx"><b>Community</b><small>Votes on your entries</small></span>${togBtn(S.set.n.comm,'data-a="tgl" data-k="n.comm" data-s="notif"','Community alerts')}</div>
-  <p class="note">Your choices are saved. This prototype doesn't send notifications yet.</p>`);
+  <p class="note">Push delivery supports WALLORA Daily reminders and saved Solana event reminders. Other alert preferences are saved locally and are not yet sent as push notifications.</p>`);
  else if(k==='dls'){const kb=Math.max(1,Math.round(JSON.stringify(S).length/1024));
   sheet(`<h3>Downloads</h3><p class="sub">${S.saved.length} saved · about ${kb} KB used on this device</p>${S.saved.length?S.saved.map(byId).filter(Boolean).map(w=>`<div class="li"><span class="th wl"><div class="wimg sc-${w.sc}"></div></span><span class="tx"><b>${esc(w.n)}</b><small>${esc(CR[w.cr].n)}</small></span><button class="ib" data-a="unsave" data-id="${w.id}" aria-label="Remove ${esc(w.n)} from library">${ic('x',16)}</button></div>`).join(''):`<div class="empty"><b>Nothing saved</b>Tap the download icon on any wallpaper.</div>`}
   ${S.saved.length?`<div class="acts"><button class="btn g" data-a="clearlib" style="grid-column:1/-1">Clear library</button></div>`:''}<div class="acts"><button class="btn g" data-a="chkstore" style="grid-column:1/-1">Check storage</button></div>${storageLine()}<p class="note">Saved wallpapers are kept in this browser's storage. Files you can use outside WALLORA come with the Android build.</p>`)}
@@ -1444,6 +1444,58 @@ const slotPick=(si,off=0)=>{const p=SLOTS[si][2]();return p[((dayIdx(off)+si*2)%
 const cd=()=>{const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n,s=Math.floor(ms/1000);return pad(s/3600)+':'+pad(s%3600/60)+':'+pad(s%60)};
 function dropCard(){const w=featDrop(0);
  return `<div class="dcard wl" data-a="dropopen" data-id="${w.id}" role="button" tabindex="0" aria-label="Open today's drop, ${esc(w.n)}"><div class="wimg sc-${w.sc}"></div><div class="shade b"></div><div class="dtop"><span class="tag" style="position:static"><i></i>Daily Drop ${dropNo()}</span><span class="tag" style="position:static">Next in <b data-cd>${cd()}</b></span></div><div class="dnm"><small>${esc(dropTheme(w))}</small><b>${esc(w.n)}</b><span>${esc(CR[w.cr].n)}</span></div></div>`}
+/* SOLANA PULSE live data: mount the Cloudflare APIs when the Pulse screen is visible. */
+const PULSE_DATA={loaded:false,loading:false,loadedAt:0,market:null,chart:null,events:[],marketError:"",chartError:"",eventsError:""};
+function pulseMoney(value){
+ const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?5:2}).format(n):"—";
+}
+function pulseDate(value){
+ const d=new Date(value);return Number.isNaN(d.getTime())?"Date TBC":d.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+}
+function pulseChart(points){
+ const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1])));
+ if(rows.length<2)return '<p class="foot">Seven-day chart is not available right now.</p>';
+ const vals=rows.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+ const coords=vals.map((v,i)=>({x:4+i*292/(vals.length-1),y:54-(v-min)*44/span}));
+ return '<svg viewBox="0 0 300 64" role="img" aria-label="Solana seven-day price trend" style="width:100%;height:auto;display:block"><polyline points="'+coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')+'" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function pulseRenderMarket(){
+ const el=$("#cg-market");if(!el)return;
+ if(PULSE_DATA.loading&&!PULSE_DATA.market&&!PULSE_DATA.marketError){el.innerHTML='<div class="msg">Loading Solana market data…</div>';return;}
+ if(PULSE_DATA.marketError){el.innerHTML='<div class="msg"><b>Solana market data unavailable</b><p class="note">'+esc(PULSE_DATA.marketError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
+ const m=PULSE_DATA.market;
+ if(!m){el.innerHTML='<div class="msg">Solana market data is not available yet.</div>';return;}
+ const change=Number(m.price_change_percentage_24h||0),sign=change>0?"+":"";
+ el.innerHTML='<div class="msg" style="margin-top:14px;padding:16px 15px"><div class="row" style="justify-content:space-between;align-items:center"><small class="k">SOLANA · LIVE MARKET</small><small style="color:var(--mute);font-size:11px">CoinGecko</small></div><div class="row" style="align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px"><b style="font:600 32px/1 var(--disp);color:var(--fg)">'+pulseMoney(m.current_price)+'</b><span style="flex:none;border:1px solid '+(change>=0?'rgba(127,214,164,.3)':'rgba(255,138,122,.3)')+';background:'+(change>=0?'rgba(127,214,164,.09)':'rgba(255,138,122,.09)')+';color:'+(change>=0?'var(--good)':'var(--bad)')+';border-radius:999px;padding:5px 9px;font-size:11px;font-weight:600">'+sign+change.toFixed(2)+'% · 24h</span></div><div style="margin:8px 0 10px;padding:7px 0">'+(PULSE_DATA.chartError?'<p class="foot">'+esc(PULSE_DATA.chartError)+'</p>':pulseChart(PULSE_DATA.chart&&PULSE_DATA.chart.prices))+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px;border-top:1px solid var(--line)"><span><small style="display:block;color:var(--mute);font-size:10px;letter-spacing:.06em">MARKET CAP</small><b style="display:block;font-size:13px;margin-top:3px">'+pulseMoney(m.market_cap)+'</b></span><span><small style="display:block;color:var(--mute);font-size:10px;letter-spacing:.06em">24H VOLUME</small><b style="display:block;font-size:13px;margin-top:3px">'+pulseMoney(m.total_volume)+'</b></span></div><p class="foot" style="margin-bottom:0">CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></div>';
+}
+function pulseRenderEvents(){
+ const el=$("#solana-events");if(!el)return;
+ if(PULSE_DATA.eventsError){el.innerHTML='<div class="msg"><b>Solana event listings unavailable</b><p class="note">'+esc(PULSE_DATA.eventsError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
+ if(!PULSE_DATA.events.length){el.innerHTML='<div class="msg"><b>Upcoming Solana events</b><p class="note">No upcoming listings were returned by the event calendar.</p><small class="foot">Source: Solana Foundation · Luma</small></div>';return;}
+ el.innerHTML='<div class="sech"><h2 class="sec">Upcoming Solana Events</h2><span class="more">Verified listings</span></div>'+PULSE_DATA.events.slice(0,10).map(e=>{
+  const url=/^https:\/\/(?:lu\.ma|luma\.com)\//i.test(String(e.url||""))?e.url:"https://luma.com";
+  return '<a class="li" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="tx"><b>'+esc(e.title||"Solana ecosystem event")+'</b><small>'+esc(pulseDate(e.startAt))+(e.place?' · '+esc(e.place):'')+'</small><small>'+esc(e.category||"Community")+' · Luma</small></span><span class="more">View ↗</span></a>';
+ }).join('')+'<p class="foot">Source: Solana Foundation calendar on Luma · checked '+pulseDate(new Date().toISOString())+'</p>';
+}
+async function pulseLoad(force){
+ if(PULSE_DATA.loading)return;
+ if(!force&&PULSE_DATA.loaded&&Date.now()-PULSE_DATA.loadedAt<600000){pulseRenderMarket();pulseRenderEvents();return;}
+ PULSE_DATA.loading=true;PULSE_DATA.marketError="";PULSE_DATA.chartError="";PULSE_DATA.eventsError="";
+ pulseRenderMarket();pulseRenderEvents();
+ const jobs=await Promise.allSettled([
+  fetch("/api/coingecko?type=market",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"CoinGecko market request failed ("+r.status+").");return Array.isArray(d)?d[0]:d;}),
+  fetch("/api/coingecko?type=chart",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"CoinGecko chart request failed ("+r.status+").");return d;}),
+  fetch("/api/solana-events",{cache:"no-store"}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw new Error(d.error||"Solana event calendar request failed ("+r.status+").");return Array.isArray(d.events)?d.events:[];})
+ ]);
+ if(jobs[0].status==="fulfilled")PULSE_DATA.market=jobs[0].value;else PULSE_DATA.marketError=jobs[0].reason?.message||"CoinGecko market data could not load.";
+ if(jobs[1].status==="fulfilled")PULSE_DATA.chart=jobs[1].value;else PULSE_DATA.chartError=jobs[1].reason?.message||"Seven-day chart data could not load.";
+ if(jobs[2].status==="fulfilled")PULSE_DATA.events=jobs[2].value;else PULSE_DATA.eventsError=jobs[2].reason?.message||"Solana events could not load.";
+ PULSE_DATA.loading=false;PULSE_DATA.loaded=true;PULSE_DATA.loadedAt=Date.now();
+ pulseRenderMarket();pulseRenderEvents();
+}
+function pulseAfter(){if(S.tab==="explore"&&S.xtab==="pulse")pulseLoad(false);}
+Object.assign(act,{pulseRefresh:()=>pulseLoad(true)});
+
 function xDrops(){const t=featDrop(1),t2=featDrop(2);
  return `${dropCard()}<p class="foot" style="margin-top:8px">A daily rotation through the prototype library. Every wallpaper stays available to everyone. Nothing here is a limited edition or blockchain-owned.</p>
  <div class="sech"><h2 class="sec">Today's Themed Drops</h2></div>${SLOTS.map((s,i)=>{const w=slotPick(i);return `<button class="li" data-a="dropopen" data-id="${w.id}"><span class="th wl"><div class="wimg sc-${w.sc}"></div></span><span class="tx"><b>${s[0]}</b><small>${esc(w.n)} · ${esc(CR[w.cr].n)}</small></span>${ic(s[1],20)}</button>`}).join('')}
@@ -1510,12 +1562,12 @@ function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justi
 function xPulse(){const adv=S.pm==='advanced';
  return `<div class="hhero wl" style="min-height:190px"><div class="wimg sc-p_sig"></div><div class="shade"></div><div class="in"><small class="k">WALLORA</small><h2 style="font-size:32px">SOLANA PULSE</h2><p>Live Solana market data, ecosystem events and calendar wallpapers.</p><span class="tag" style="position:static;display:inline-flex"><i></i>Live market · official event listings</span></div></div>
  <div id="cg-market" aria-live="polite"><div class="msg" style="margin-top:14px">Connecting to CoinGecko…</div></div>
- <div class="sech"><h2 class="sec">Calendar</h2><div class="seg"><button class="chip ${adv?'':'on'}" data-a="pm" data-id="simple" style="min-height:32px">Simple</button><button class="chip ${adv?'on':''}" data-a="pm" data-id="advanced" style="min-height:32px">Advanced</button></div></div>
- <div class="cal"><h4><span>${pHead()}</span><small style="color:var(--mute);font-size:11px">${adv?'Advanced Web3 calendar':'Monthly date grid'}</small></h4>${calMonth()}<p class="note" style="margin-bottom:0">The date grid is local to your device. Event dates below are sourced separately and are not guessed or treated as market signals.</p></div>
- <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading verified Solana event listings…</div></div>
+ <div class="sech"><h2 class="sec">Solana Ecosystem Calendar</h2><span class="more">Live listings</span></div>
+ <p class="foot" style="margin:-4px 0 10px">Upcoming events from the connected public calendar. Dates and locations appear only when supplied by the event organiser.</p>
+ <div id="solana-events" aria-live="polite"><div class="msg" style="margin-top:14px">Loading upcoming Solana events…</div></div>
  <div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div>
  <div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}
- <div class="sech"><h2 class="sec">Coming next</h2></div>${[['Event reminders','Save an event and get notified before it starts'],['Personal calendar sync','Add confirmed events to your phone calendar'],['Native live calendar','Automatic home-screen refresh in the Android build']].map(([a,b])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">Planned</span></div>`).join('')}`}
+ <div class="sech"><h2 class="sec">Calendar tools</h2></div>${[['Event reminders','Save an event and receive a push notification before it starts','Staging'],['Personal calendar sync','Export confirmed events to your phone calendar','Ready'],['Native live calendar','Android home-screen widget · refreshes every 30 minutes','Test APK']].map(([a,b,status])=>`<div class="li"><span class="tx"><b>${a}</b><small>${b}</small></span><span class="chip" style="min-height:26px;padding:3px 9px;font-size:11.5px;cursor:default">${status}</span></div>`).join('')}`}
 
 /* ----- live community showcase ----- */
 let COMMUNITY_DATA=null,COMMUNITY_LOADING=false;
@@ -1967,7 +2019,7 @@ async function fbEnsure(){const sdk=await fbLoad();if(!FB.persistenceReady){FB.p
    try{await sdk.setPersistence(FB.auth,localOK?sdk.browserLocalPersistence:sdk.browserSessionPersistence)}catch(e){try{await sdk.setPersistence(FB.auth,sdk.inMemoryPersistence);FB.memoryOnly=true;FB.msg='This browser only allows a temporary sign-in session. Keep this tab open.'}catch(x){FB.persistenceReady=false;throw x}}
   }catch(e){FB.persistenceReady=false;throw e}}
  if(!FB.listening){FB.listening=true;
-  try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user)FB.msg='Signed in with Google'}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
+  try{const rr=await sdk.getRedirectResult(FB.auth);if(rr&&rr.user){FB.msg='Signed in with Google';fbOnAuth(rr.user)}}catch(e){showGate('signin');gerr(fbMsg(e,'google'))}
   sdk.onAuthStateChanged(FB.auth,fbOnAuth,()=>{})}
  return sdk}
 async function fbRestoreMemoryProfile(uid){
@@ -2004,18 +2056,13 @@ async function fbSavePublicProfile(files={}){
  const upload=async(file,kind)=>{
   if(!file)return null;
   let token;try{token=await u.getIdToken()}catch(e){throw new Error('Profile upload authentication failed: '+String(e&&e.message||e||'session error'))}
-  let signedRes,signed;
+  let uploadRes,uploaded;
   try{
-   signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind,contentType:file.type,size:file.size})});
-  }catch(e){throw new Error('Vercel upload-signing request failed: '+String(e&&e.message||e||'network error'))}
-  try{signed=await signedRes.json()}catch(e){throw new Error('Vercel upload-signing response was not valid JSON (HTTP '+signedRes.status+').')}
-  if(!signedRes.ok||!signed.success)throw new Error('Vercel upload-signing failed (HTTP '+signedRes.status+'): '+String(signed.error||'unknown server error'));
-  if(!signed.uploadUrl||!signed.publicUrl)throw new Error('Vercel returned an incomplete upload URL response.');
-  let putRes;
-  try{putRes=await fetch(signed.uploadUrl,{method:'PUT',mode:'cors',headers:{'Content-Type':file.type},body:file})}
-  catch(e){throw new Error('Cloudflare R2 image PUT failed: '+String(e&&e.message||e||'network/CORS error'))}
-  if(!putRes.ok){let detail='';try{detail=(await putRes.text()).slice(0,240)}catch(_){}throw new Error('Cloudflare R2 image PUT failed (HTTP '+putRes.status+'): '+(detail||'check R2 CORS and signing credentials'))}
-  return signed.publicUrl;
+   uploadRes=await fetch('/media/upload',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':file.type,'X-Wallora-Media-Kind':kind},body:file});
+  }catch(e){throw new Error('Cloudflare media upload request failed: '+String(e&&e.message||e||'network error'))}
+  try{uploaded=await uploadRes.json()}catch(e){throw new Error('Cloudflare media upload response was not valid JSON (HTTP '+uploadRes.status+').')}
+  if(!uploadRes.ok||!uploaded.success||!uploaded.assetUrl)throw new Error('Cloudflare media upload failed (HTTP '+uploadRes.status+'): '+String(uploaded.error||'unknown storage error'));
+  return uploaded.assetUrl;
  };
  const avatarUrl=await upload(files.avatar,'avatar'),bannerUrl=await upload(files.banner,'banner');
  let existing,prior={};
@@ -2239,12 +2286,10 @@ async function fbSyncDesignsOnce(uid){
   if(blob.size>60*1024*1024)throw new Error('Original photo must be 60 MB or smaller to sync.');
   mime=mime||blob.type||'image/jpeg';
   const token=await FB.user.getIdToken();
-  const signedRes=await fetch('/api/profile-media',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({kind:'creation',contentType:mime,size:blob.size})});
-  let signed={};try{signed=await signedRes.json()}catch(e){}
-  if(!signedRes.ok||!signed.success||!signed.uploadUrl||!signed.publicUrl)throw new Error(String(signed.error||'Could not prepare secure artwork upload.'));
-  const putRes=await fetch(signed.uploadUrl,{method:'PUT',mode:'cors',headers:{'Content-Type':mime},body:blob});
-  if(!putRes.ok)throw new Error('Artwork upload to cloud storage failed (HTTP '+putRes.status+').');
-  return signed.publicUrl;
+  const uploadRes=await fetch('/media/upload',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':mime,'X-Wallora-Media-Kind':'creation'},body:blob});
+  let uploaded={};try{uploaded=await uploadRes.json()}catch(e){}
+  if(!uploadRes.ok||!uploaded.success||!uploaded.assetUrl)throw new Error(String(uploaded.error||'Could not save artwork to Cloudflare storage.'));
+  return uploaded.assetUrl;
  };
  const uploadImage=async(d)=>{
   const raw=String(d.img||'');if(!raw.startsWith('data:'))return d.imgUrl||(/^https:\/\//i.test(raw)?raw:'');
@@ -3061,7 +3106,7 @@ function pokeDate(value){
 }
 function pokeWorldHTML(){
  return '<section style="margin:0 0 22px;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(242,162,77,.12),rgba(20,14,10,.2))">'+
- '<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · POKÉWORLD</span><span class="more">Cards daily · sealed market</span></div>'+
+ '<div class="row" style="justify-content:space-between"><span class="tag" style="position:static">UNIVERSE · POKÉWORLD</span><span class="more">Card catalogue · market references</span></div>'+
  '<h2 style="font-size:25px;margin:12px 0 5px">PokéWorld</h2>'+
  '<p style="margin:0 0 12px;color:var(--mute);font-size:13px;line-height:1.45">Search any Pokémon for its Pokédex details and market prices.</p>'+
  '<div class="row" style="gap:8px;align-items:stretch"><label class="srch" style="flex:1;min-width:0;margin:0">'+ic("search",18)+'<input id="pokeSearch" type="search" placeholder="Search any Pokémon or card name / number…" autocomplete="off" aria-label="Search Pokémon"></label><button class="btn p" data-a="pokeSearchRun" style="padding:0 14px">Search</button></div>'+
@@ -3069,7 +3114,7 @@ function pokeWorldHTML(){
  '<div class="row" style="gap:8px;align-items:center;margin-top:12px"><button class="chip on" id="pokeCardsTab" data-a="pokeMarketTab" data-id="cards">Trading Cards</button><button class="chip" id="pokeSealedTab" data-a="pokeMarketTab" data-id="sealed">Sealed Products</button><span style="flex:1"></span><button class="ib" data-a="pokeMarketRefresh" aria-label="Refresh market prices" title="Refresh market prices">'+ic("refresh",17)+'</button></div>'+
  '<div id="pokeMarketStatus" class="foot" style="margin:10px 0;color:var(--mute)">Search a Pokémon or browse featured market prices.</div>'+
  '<div id="pokeMarketGrid" class="g2"></div>'+
- '<p class="foot" style="margin:12px 0 0">Pokédex by PokéAPI · card prices by PkmnPrices · sealed market by Pokémon TCG API.</p></section>';
+ '<p class="foot" style="margin:12px 0 0">Pokédex by PokéAPI · PkmnPrices market pricing · TCGdex card catalogue and available reference pricing.</p></section>';
 }
 function pokePokemonHTML(p){
  if(!p)return "";
@@ -3097,8 +3142,8 @@ function pokeRender(){
  const grid=$("#pokeMarketGrid"),status=$("#pokeMarketStatus"),result=$("#pokePokemonResult");if(!grid)return;
  if(result)result.innerHTML=POKE.searchLoading?'<div class="msg"><span style="color:var(--mute);font-size:13px">Searching Pokémon and the full card catalogue…</span></div>':POKE.pokemon?pokePokemonHTML(POKE.pokemon):POKE.searchError?'<div class="msg"><span style="color:var(--mute);font-size:13px">'+esc(POKE.searchError)+'</span></div>':"";
  const list=POKE.tab==="sealed"?POKE.items.filter(x=>x.type==="sealed"):(POKE.didSearch?POKE.searchItems:POKE.items.filter(x=>x.type==="card"));
- grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed products are temporarily unavailable.":"No sealed products are listed right now."):(POKE.didSearch?"No matching cards were found in the wider trading-card catalogue.":"No featured trading-card prices are available yet."))+'</div>';
- if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed products and available market quotes by Pokémon TCG API."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
+ grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed products are temporarily unavailable.":"No sealed-product pricing is not currently available from the connected providers."):(POKE.didSearch?"No matching cards were found in the wider trading-card catalogue.":"No featured trading-card prices are available yet."))+'</div>';
+ if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed-product pricing is not currently available. Card search and available card pricing use PkmnPrices and TCGdex."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
  const c=$("#pokeCardsTab"),s=$("#pokeSealedTab");
  if(c)c.classList.toggle("on",POKE.tab==="cards");if(s)s.classList.toggle("on",POKE.tab==="sealed");
 }

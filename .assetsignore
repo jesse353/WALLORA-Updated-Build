@@ -1,0 +1,28 @@
+# Keep server code, project metadata, and internal documentation out of public assets.
+api/
+android/
+docs/
+firebase/
+scripts/
+.github/
+src/
+.env.example
+.gitignore
+package.json
+README.md
+SECURITY.md
+wrangler.jsonc
+
+# Prevent repository and local build internals from becoming public assets.
+.git/
+**/.git/
+.wrangler/
+**/.wrangler/
+node_modules/
+**/node_modules/
+.env*
+.dev.vars*
+.firebaserc
+firebase.json
+vercel.json
+CLOUDFLARE_MIGRATION.md

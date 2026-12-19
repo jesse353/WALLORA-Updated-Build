@@ -1,0 +1,180 @@
+const BASE = "https://api.pkmnprices.com/v1";
+const TCGDEX_BASE = "https://api.tcgdex.net/v2/en";
+const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
+
+function response(status, body, cache = "no-store") {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache }
+  });
+}
+async function request(path, key) {
+  const upstream = await fetch(BASE + path, {
+    headers: { "X-API-Key": key, Accept: "application/json" }
+  });
+  const body = await upstream.json().catch(() => ({}));
+  if (!upstream.ok) {
+    const error = new Error(body.message || body.error || "Pokémon pricing provider returned an error");
+    error.status = upstream.status;
+    throw error;
+  }
+  return body;
+}
+async function tcgdex(path) {
+  const upstream = await fetch(TCGDEX_BASE + path, {
+    headers: { Accept: "application/json" }
+  });
+  const body = await upstream.json().catch(() => ({}));
+  if (!upstream.ok) {
+    const error = new Error("TCGdex card catalogue request failed.");
+    error.status = upstream.status;
+    throw error;
+  }
+  return body;
+}
+function firstPrice(prices) {
+  if (!Array.isArray(prices)) return null;
+  return prices.find(p => p && p.currency === "USD" && p.market_price != null)
+    || prices.find(p => p && p.market_price != null) || null;
+}
+function tcgdexPrice(pricing) {
+  if (!pricing) return null;
+  const tcg = pricing.tcgplayer || {};
+  const normal = tcg.normal || {};
+  const holo = tcg.holo || {};
+  const reverse = tcg.reverse || {};
+  const market = [normal.marketPrice, holo.marketPrice, reverse.marketPrice]
+    .find(value => Number.isFinite(Number(value)) && value != null);
+  if (market != null) return { price: Number(market), currency: "USD", source: "TCGplayer via TCGdex" };
+  const cm = pricing.cardmarket || {};
+  const eur = [cm.trend, cm.avg, cm.low].find(value => Number.isFinite(Number(value)) && value != null);
+  return eur == null ? null : { price: Number(eur), currency: "EUR", source: "Cardmarket via TCGdex" };
+}
+function mapTcgDexCard(card, fallbackName) {
+  const quote = tcgdexPrice(card.pricing);
+  return {
+    id: String(card.id || ""), type: "card", name: card.name || fallbackName || "Pokémon card",
+    image: card.image ? (String(card.image).endsWith(".jpg") ? card.image : card.image + "/high.png") : null,
+    set: card.set && card.set.name ? card.set.name : "",
+    rarity: card.rarity || "", number: card.localId || "",
+    price: quote ? quote.price : null, currency: quote ? quote.currency : "USD",
+    source: quote ? quote.source : "TCGdex catalogue",
+    condition: "Market reference", variant: "", updatedAt: card.updated || null
+  };
+}
+async function tcgdexSearch(name, number) {
+  const filter = number ? "localId=" + encodeURIComponent(number) : "name=" + encodeURIComponent(name);
+  const list = await tcgdex("/cards?" + filter + "&pagination:itemsPerPage=20&pagination:page=1");
+  const records = Array.isArray(list) ? list : [];
+  return Promise.all(records.slice(0, 20).map(async item => {
+    try {
+      const detail = await tcgdex("/cards/" + encodeURIComponent(item.id));
+      return mapTcgDexCard(detail, item.name);
+    } catch (_) {
+      return mapTcgDexCard(item, item.name);
+    }
+  }));
+}
+async function pkmnpricesSearch(name, number, key) {
+  const filter = number ? "number=" + encodeURIComponent(number) : "name=" + encodeURIComponent(name);
+  const list = await request("/cards?" + filter + "&per_page=20&page=1", key);
+  const records = Array.isArray(list.data) ? list.data : [];
+  return Promise.all(records.map(async first => {
+    if (!first || first.id == null) return null;
+    try {
+      const detail = await request("/cards/" + encodeURIComponent(first.id) + "?currency=usd", key);
+      const price = firstPrice(detail.prices);
+      return {
+        id: String(detail.id), type: "card", name: detail.name || first.name || name,
+        image: detail.image_url || first.image_url || null,
+        set: detail.set && detail.set.name ? detail.set.name : "",
+        rarity: detail.rarity || "", number: detail.number || "",
+        price: price ? price.market_price : null, currency: price ? price.currency : "USD",
+        source: price ? price.source : "PkmnPrices", condition: price ? price.condition : "Near Mint",
+        variant: price ? price.variant : "", updatedAt: price ? price.created_at : null
+      };
+    } catch (_) { return null; }
+  })).then(items => items.filter(Boolean));
+}
+async function featuredCard(name, key) {
+  if (key) {
+    try {
+      const list = await request("/cards?name=" + encodeURIComponent(name) + "&per_page=1&page=1", key);
+      const first = Array.isArray(list.data) ? list.data[0] : null;
+      if (first && first.id != null) {
+        const detail = await request("/cards/" + encodeURIComponent(first.id) + "?currency=usd", key);
+        const price = firstPrice(detail.prices);
+        return {
+          id: String(detail.id), type: "card", name: detail.name || first.name || name,
+          image: detail.image_url || first.image_url || null,
+          set: detail.set && detail.set.name ? detail.set.name : "",
+          rarity: detail.rarity || "", number: detail.number || "",
+          price: price ? price.market_price : null, currency: price ? price.currency : "USD",
+          source: price ? price.source : "PkmnPrices", condition: price ? price.condition : "Near Mint",
+          variant: price ? price.variant : "", updatedAt: price ? price.created_at : null
+        };
+      }
+    } catch (_) {}
+  }
+  const fallback = await tcgdexSearch(name, "");
+  return fallback[0] || null;
+}
+export async function handlePokemonMarket(request, env) {
+  if (request.method !== "GET") return response(405, { error: "Method not allowed" });
+  const url = new URL(request.url);
+  const kind = String(url.searchParams.get("kind") || "featured");
+  const key = String(env.PKMNPRICES_API_KEY || "");
+  const cache = "public, max-age=7200, stale-while-revalidate=14400";
+  try {
+    if (kind === "featured") {
+      const cards = (await Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null)))).filter(Boolean);
+      return response(200, {
+        items: cards, cardsSetupRequired: !key, sealedUnavailable: true,
+        sealedError: "Sealed-product pricing is not supplied by TCGdex. Card catalogue and available card pricing remain available.",
+        updatedAt: new Date().toISOString(), refresh: "about every 2 hours",
+        sources: ["PkmnPrices", "TCGdex"],
+        note: "PkmnPrices supplies market pricing where available; TCGdex supplies card catalogue details and fallback pricing where available. Sealed products are not included."
+      }, cache);
+    }
+    if (kind === "search") {
+      const name = String(url.searchParams.get("name") || "").trim().slice(0, 60);
+      const number = String(url.searchParams.get("number") || "").trim().slice(0, 12);
+      if (!name && !number) return response(400, { error: "Enter a Pokémon or trading-card name or card number to search." });
+      let items = [];
+      let priceProviderFailed = false;
+      if (key) {
+        try { items = await pkmnpricesSearch(name, number, key); }
+        catch (_) { priceProviderFailed = true; }
+      }
+      if (!items.length) {
+        try { items = await tcgdexSearch(name, number); }
+        catch (_) {
+          if (!key) return response(502, { error: "The Pokémon card catalogue is temporarily unavailable. Please try again." });
+        }
+      }
+      return response(200, {
+        query: name || number, items, updatedAt: new Date().toISOString(),
+        sources: items.some(item => String(item.source || "").includes("PkmnPrices")) ? ["PkmnPrices", "TCGdex"] : ["TCGdex"],
+        priceProviderFallback: priceProviderFailed || !key,
+        note: "Searches the TCGdex catalogue across card sets. PkmnPrices is preferred for market prices; TCGdex pricing is shown when available and may be less current."
+      }, cache);
+    }
+    if (kind === "history") {
+      const id = String(url.searchParams.get("id") || "");
+      if (!key) return response(503, { error: "Historical card prices require the PkmnPrices API key." });
+      if (!/^\d+$/.test(id)) return response(400, { error: "A valid PkmnPrices item ID is required." });
+      const allowedPeriods = ["7d", "30d", "90d", "180d", "365d"];
+      const period = allowedPeriods.includes(String(url.searchParams.get("period"))) ? String(url.searchParams.get("period")) : "30d";
+      const data = await request("/cards/" + encodeURIComponent(id) + "/prices/history?currency=usd&period=" + period + "&limit=365", key);
+      return response(200, { data: Array.isArray(data.data) ? data.data : [], period }, cache);
+    }
+    return response(400, { error: "Unsupported request." });
+  } catch (error) {
+    const status = error.status === 401 || error.status === 403 ? 502 : (error.status || 502);
+    return response(status, {
+      error: status === 502
+        ? "The Pokémon pricing provider could not return data. Check the API key and provider availability."
+        : "Could not load Pokémon market data."
+    });
+  }
+}

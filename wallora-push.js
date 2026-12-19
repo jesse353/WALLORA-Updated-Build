@@ -57,6 +57,19 @@ async function loadInbox(){
  }
 }
 
+function setupForeground(s){
+ if(foregroundReady||window.WalloraWallpaper)return;
+ const msg=s.m.getMessaging(s.app);
+ s.m.onMessage(msg,payload=>{
+  const data=payload.data||{},title=data.title||payload.notification?.title||"WALLORA";
+  const body=data.body||payload.notification?.body||"You have a new update.";
+  navigator.serviceWorker.ready.then(sw=>sw.showNotification(title,{
+   body,icon:"/wallora-notification.svg",data:{...data,url:data.url||"/"},tag:data.notificationId||undefined
+  })).catch(e=>console.warn("[WALLORA foreground notification]",e));
+ });
+ foregroundReady=true;
+}
+
 async function enable(){
  if(window.WalloraWallpaper){
   if(typeof window.WalloraWallpaper.notificationsEnabled==="function"&&!window.WalloraWallpaper.notificationsEnabled())
@@ -81,22 +94,13 @@ async function enable(){
  if(!key)throw Error("Firebase Web Push VAPID public key has not been configured yet.");
  if(await Notification.requestPermission()!=="granted")
   throw Error("Notification permission was not granted.");
- const s=await sdk(),reg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+ const s=await sdk();setupForeground(s);const reg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
  const msg=s.m.getMessaging(s.app);
  const t=await s.m.getToken(msg,{vapidKey:key,serviceWorkerRegistration:reg});
  if(!t)throw Error("Could not obtain a browser push token.");
  await call("register",{token:t,platform:"web",userAgent:navigator.userAgent});
  registeredToken=t;
- if(!foregroundReady){
-  s.m.onMessage(msg,payload=>{
-   const data=payload.data||{},title=data.title||payload.notification?.title||"WALLORA";
-   const body=data.body||payload.notification?.body||"You have a new update.";
-   navigator.serviceWorker.ready.then(sw=>sw.showNotification(title,{
-    body,data:{...data,url:data.url||"/"},tag:data.notificationId||undefined
-   })).catch(e=>console.warn("[WALLORA foreground notification]",e));
-  });
-  foregroundReady=true;
- }
+ setupForeground(s);
  return "web";
 }
 
@@ -119,6 +123,33 @@ async function registerNativeToken(token){
 async function getDailyPreferences(){return call("dailyPreferences");}
 async function setDailyReminders(enabled){if(enabled)await enable();return call("dailyPreferences",{enabled:!!enabled});}
 async function saveDailyPreferences(preferences){return call("dailyPreferences",preferences||{});}
+
+
+async function saveEventReminder(event, minutes=10){
+ if(!event||!event.id||!event.startAt)throw Error("This event does not have a confirmed date yet.");
+ if(!registeredToken&&!nativeToken)await enable();
+ const t=await token();
+ const r=await fetch("/api/event-reminders",{
+  method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},
+  body:JSON.stringify({action:"save",id:event.id,title:event.title,startAt:event.startAt,endAt:event.endAt,place:event.place,url:event.url,minutes})
+ });
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.error||"Could not save this event reminder.");
+ return d.reminder;
+}
+async function removeEventReminder(id){
+ const t=await token();
+ const r=await fetch("/api/event-reminders",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({action:"remove",id})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.error||"Could not remove this reminder.");
+ return true;
+}
+async function listEventReminders(){
+ const t=await token(),r=await fetch("/api/event-reminders",{headers:{Authorization:"Bearer "+t}});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.success)throw Error(d.error||"Could not load event reminders.");
+ return d.reminders||[];
+}
 
 async function unregisterCurrentToken(){
  const s=await sdk();
@@ -143,6 +174,7 @@ async function currentToken(){
  const key=String(C.FIREBASE_VAPID_KEY||"").trim();
  if(!key)return "";
  const s=await sdk();
+ setupForeground(s);
  const reg=await navigator.serviceWorker.getRegistration("/");
  if(!reg)return "";
  try{return await s.m.getToken(s.m.getMessaging(s.app),{vapidKey:key,serviceWorkerRegistration:reg})||""}
@@ -150,7 +182,11 @@ async function currentToken(){
 }
 async function getStatus(){
  const t=await currentToken();
+ if(t&&!window.WalloraWallpaper&&t!==registeredToken){
+  await call("register",{token:t,platform:"web",userAgent:navigator.userAgent});
+  registeredToken=t;
+ }
  return call("status",{token:t});
 }
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences};
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences,saveEventReminder,removeEventReminder,listEventReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);

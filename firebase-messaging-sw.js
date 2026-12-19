@@ -10,8 +10,8 @@ messaging.onBackgroundMessage(p=>{
  const body=data.body||"You have a new update.";
  return self.registration.showNotification(title,{
   body,
-  icon:"/apple-touch-icon.png",
-  badge:"/apple-touch-icon.png",
+  icon:"/wallora-notification.svg",
+  
   tag:data.notificationId||undefined,
   data:{...data,url:data.url||"/"}
  });
