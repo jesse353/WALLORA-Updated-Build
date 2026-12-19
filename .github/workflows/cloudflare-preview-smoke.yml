@@ -37,6 +37,22 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Validate inline browser JavaScript
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No script tags found in index.html');
+          scripts.forEach((match, index) => {
+            const file = `/tmp/wallora-inline-${index}.js`;
+            fs.writeFileSync(file, match[1]);
+            console.log(`Checking ${file}`);
+          });
+          NODE
+          for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
+
       - name: Deploy isolated preview Worker
         uses: cloudflare/wrangler-action@v3
         with:
