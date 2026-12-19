@@ -1,6 +1,6 @@
 const PROJECT_ID = "wallora-9c038";
 const TOKEN_URI = "https://oauth2.googleapis.com/token";
-const SCOPE = "https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/devstorage.read_only";
+const SCOPE = "https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/devstorage.read_only https://www.googleapis.com/auth/firebase.messaging";
 
 let tokenCache = { value: "", expiresAt: 0 };
 
