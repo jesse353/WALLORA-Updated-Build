@@ -183,3 +183,20 @@ jobs:
           test "$prod_notification_status" = "401"
           test "$prod_reminder_status" = "401"
           echo "Production read-only endpoint checks completed. Resolve any chart readiness warning before promotion."
+
+  deploy-production:
+    needs: preview-smoke
+    if: ${{ needs.preview-smoke.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact smoke-tested commit
+        uses: actions/checkout@v4
+
+      - name: Deploy verified WALLORA release to production
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc
+
