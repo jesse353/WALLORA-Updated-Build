@@ -1,0 +1,51 @@
+name: Cloudflare preview smoke
+
+on:
+  push:
+    branches:
+      - cloudflare/mainline-migration
+    paths:
+      - "src/**"
+      - "index.html"
+      - "wrangler.jsonc"
+      - ".assetsignore"
+      - ".github/workflows/cloudflare-preview-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Wait for Cloudflare preview and verify core routes
+        env:
+          BASE_URL: https://cloudflare-mainline-migration-wallora.walloraapp.workers.dev
+        run: |
+          set -euo pipefail
+
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error "$BASE_URL/api/_cloudflare-health" -o health.json; then
+              ready=1
+              break
+            fi
+            echo "Preview not ready yet (attempt $attempt/30)"
+            sleep 10
+          done
+
+          test "$ready" -eq 1
+          node -e "const x=require('./health.json'); if(!x.ok || x.service!=='WALLORA Cloudflare edge') process.exit(1)"
+
+          curl --fail --silent --show-error "$BASE_URL/media/_health" -o media.json
+          node -e "const x=require('./media.json'); if(!x.ok || x.storage!=='r2-bound') process.exit(1)"
+
+          curl --fail --silent --show-error "$BASE_URL/api/firebase-init" -o firebase.json
+          node -e "const x=require('./firebase.json'); if(x.projectId!=='wallora-9c038' || x.authDomain!=='wallora.walloraapp.workers.dev') process.exit(1)"
+
+          curl --fail --silent --show-error "$BASE_URL/" -o index.html
+          grep -qi '<html' index.html
+
+          echo "WALLORA preview smoke checks passed."
