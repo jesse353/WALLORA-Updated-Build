@@ -62,6 +62,9 @@ jobs:
 
           test "$ready" -eq 1
 
+          curl --fail --silent --show-error "$BASE_URL/wallora-config.js" -o wallora-config.js
+          grep -q 'location.hostname' wallora-config.js
+
           curl --fail --silent --show-error "$BASE_URL/__/firebase/init.json" -o firebase-auth-proxy.json
           node -e "const x=require('./firebase-auth-proxy.json'); console.log(JSON.stringify({authProxyProjectId:x.projectId,authProxyAuthDomain:x.authDomain})); if(x.projectId!=='wallora-9c038') process.exit(1)"
 
