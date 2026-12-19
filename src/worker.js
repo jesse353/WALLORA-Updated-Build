@@ -174,8 +174,11 @@ export default {
     }
 
     const mediaOrigin = url.origin;
+    const configuredMediaOrigins = String(env.WALLORA_ALLOWED_MEDIA_ORIGINS || "")
+      .split(",").map(origin => origin.trim()).filter(Boolean);
     const allowedMediaOrigins = [
       "https://wallora.walloraapp.workers.dev",
+      ...configuredMediaOrigins
     ];
     const requestOrigin = request.headers.get("origin") || "";
     let corsOrigin = "";
