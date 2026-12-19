@@ -1,4 +1,4 @@
-import { getDocument, setDocument, deleteDocument, runQuery } from "./firestore-rest.js";
+import { getDocument, setDocument, deleteDocument, runQuery, getServiceAccessToken } from "./firestore-rest.js";
 
 const ROOT = "projects/wallora-9c038/databases/(default)/documents";
 const json = (status, body) => new Response(JSON.stringify(body), {
@@ -24,6 +24,29 @@ export async function handleNotifications(request, env, uid) {
     const saved = await getDocument(env, tokensPath, await tokenId(token));
     const valid = saved.exists && saved.data.token === token;
     return json(200, { success: true, enabled: valid, platform: valid ? String(saved.data.platform || "") : null });
+  }
+
+  if (action === "test") {
+    const token = String(body.token || "").trim();
+    if (token.length < 20 || token.length > 4096) return json(400, { error: "Enable notifications on this device first." });
+    const saved = await getDocument(env, tokensPath, await tokenId(token));
+    if (!saved.exists || saved.data.token !== token) return json(403, { error: "This device is not registered for WALLORA notifications." });
+    const access = await getServiceAccessToken(env);
+    const response = await fetch("https://fcm.googleapis.com/v1/projects/wallora-9c038/messages:send", {
+      method: "POST",
+      headers: { authorization: "Bearer " + access, "content-type": "application/json" },
+      body: JSON.stringify({ message: {
+        token,
+        notification: { title: "WALLORA · Test notification", body: "Push delivery is working on this device." },
+        data: { notificationId: "wallora_test_" + Date.now(), type: "test", url: "/", title: "WALLORA · Test notification", body: "Push delivery is working on this device." },
+        android: { priority: "HIGH", notification: { sound: "default" } },
+        webpush: { headers: { Urgency: "high", TTL: "300" }, notification: { title: "WALLORA · Test notification", body: "Push delivery is working on this device.", icon: "/wallora-notification.svg" } },
+        apns: { headers: { "apns-push-type": "alert", "apns-priority": "10" }, payload: { aps: { alert: { title: "WALLORA · Test notification", body: "Push delivery is working on this device." }, sound: "default" } } }
+      }})
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) return json(502, { success: false, error: result.error?.message || "Firebase could not deliver the test notification." });
+    return json(200, { success: true, messageId: result.name || null });
   }
 
   if (action === "register") {
