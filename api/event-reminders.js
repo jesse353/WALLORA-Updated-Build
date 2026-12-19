@@ -19,7 +19,7 @@ function sameSecret(a, b) {
   return x.length === y.length && x.length > 0 && require("node:crypto").timingSafeEqual(x, y);
 }
 async function identity(req, auth) {
-  const match = String(req.headers.authorization || "").match(/^Bearer\\s+(.+)$/i);
+  const match = String(req.headers.authorization || "").match(/^Bearer\s+(.+)$/i);
   if (!match) { const e = new Error("Sign in to manage event reminders."); e.status = 401; throw e; }
   try { return await auth.verifyIdToken(match[1], true); }
   catch (_) { const e = new Error("Your session has expired. Sign in again."); e.status = 401; throw e; }
@@ -72,7 +72,7 @@ async function sendDueReminders(db, now) {
 module.exports = async function handler(req, res) {
   if (!["GET", "POST"].includes(req.method)) return json(res, 405, { success: false, error: "Method not allowed." });
   const expected = process.env.CRON_SECRET || process.env.WALLORA_EVENT_REMINDER_SECRET;
-  const supplied = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const supplied = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   const isCron = !!expected && sameSecret(supplied, expected);
   try {
     const db = service();
@@ -107,7 +107,7 @@ module.exports = async function handler(req, res) {
       endAt: body.endAt && Number.isFinite(Date.parse(body.endAt)) ? admin.firestore.Timestamp.fromDate(new Date(body.endAt)) : null,
       dueAt: admin.firestore.Timestamp.fromDate(dueAt), reminderMinutes: minutes,
       place: String(body.place || "").slice(0, 180),
-      url: /^https:\\/\\/(?:lu\\.ma|luma\\.com)\\//i.test(String(body.url || "")) ? String(body.url) : "https://luma.com",
+      url: /^https:\/\/(?:lu\.ma|luma\.com)\//i.test(String(body.url || "")) ? String(body.url) : "https://luma.com",
       sent: false, status: "scheduled", savedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
     return json(res, 200, { success: true, reminder: { id, title, startAt: startAt.toISOString(), dueAt: dueAt.toISOString(), reminderMinutes: minutes } });
