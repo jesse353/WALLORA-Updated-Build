@@ -1,6 +1,5 @@
 import { getDocument, setDocument, runQuery, commitWrites, encodeFields, getServiceAccessToken } from "./firestore-rest.js";
 
-const MEDIA_ORIGIN = "https://wallora.walloraapp.workers.dev";
 let certCache = null;
 let certExpiry = 0;
 
@@ -66,7 +65,7 @@ async function identity(request) {
 }
 
 const clean = (value, max) => String(value || "").trim().slice(0, max);
-const mediaUrl = path => MEDIA_ORIGIN + "/media/public/" + String(path).split("/").map(encodeURIComponent).join("/");
+const mediaUrl = (path, origin) => String(origin || "https://wallora.walloraapp.workers.dev") + "/media/public/" + String(path).split("/").map(encodeURIComponent).join("/");
 const extFor = type => type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg";
 const reply = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
@@ -353,7 +352,7 @@ async function handleKnown(request, env, body) {
         if (!size || size < 1024 || size > 15 * 1024 * 1024) return reply(413, { error: "Wallpaper must be between 1 KB and 15 MB." });
         assetPath = "publishedWallpapers/" + uid + "/" + workId + "/original." + ext;
       } else return reply(400, { error: "Unsupported media type." });
-      return reply(200, { success: true, uid, assetPath, assetUrl: mediaUrl(assetPath) });
+      return reply(200, { success: true, uid, assetPath, assetUrl: mediaUrl(assetPath, new URL(request.url).origin) });
     }
 
     if (action === "myCommunity") {
@@ -511,7 +510,7 @@ async function handleKnown(request, env, body) {
       if (!/^[A-Za-z0-9_-]{8,80}$/.test(workId) || title.length < 2) return reply(400, { error: "Add a title and try publishing again." });
       const expected = new RegExp("^publishedWallpapers/" + uid + "/" + workId + "/original\\.(jpg|png|webp)$");
       if (!expected.test(assetPath)) return reply(400, { error: "Invalid wallpaper upload path." });
-      const assetUrl = mediaUrl(assetPath);
+      const assetUrl = mediaUrl(assetPath, new URL(request.url).origin);
       if (String(body.assetUrl || "") !== assetUrl) return reply(400, { error: "The R2 wallpaper upload was not found. Upload it again." });
       const ref = await getDocument(env, "publishedWallpapers", workId);
       if (ref.exists && ref.data.ownerUid !== uid) return reply(409, { error: "That publication ID is already in use." });
