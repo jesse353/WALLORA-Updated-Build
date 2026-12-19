@@ -61,3 +61,9 @@ test("printed card numbers normalize for catalogue lookup", () => {
   assert.equal(normalizeCardNumber("SVP 001/165"), "001");
   assert.equal(normalizeCardNumber("001"), "001");
 });
+
+test("PokéWorld does not require the separate Pokémon TCG API key", () => {
+  assert.equal(source.includes("POKEMON_TCG_API_KEY"), false);
+  assert.equal(source.includes("fetchSealedProducts"), false);
+  assert.equal(source.includes("TCGDEX_BASE"), true);
+});

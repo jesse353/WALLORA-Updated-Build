@@ -189,77 +189,25 @@ export async function runPokemonFeaturedRotation(env, now = new Date()) {
   const rotation = await ensureDailyRotation(env, now);
   return { date: rotation.date, featured: rotation.names, persistence: env.WALLORA_MEDIA ? "r2" : "date-seeded" };
 }
-async function fetchSealedProducts(key) {
-  if (!key) throw new Error("Pokémon TCG API key is not configured.");
-  const base = "https://api.pokemontcgapi.com/v1";
-  const upstream = await fetch(base + "/sealed?include=index&limit=50&orderBy=-last_price_at", {
-    headers: { "X-Api-Key": key, Accept: "application/json" }
-  });
-  const payload = await upstream.json().catch(() => ({}));
-  if (!upstream.ok) {
-    const error = new Error(payload.error && payload.error.message || "Pokémon TCG API sealed catalogue request failed.");
-    error.status = upstream.status;
-    throw error;
-  }
-  const products = Array.isArray(payload.data) ? payload.data : [];
-  const selected = products.filter(product => product && product.id && product.name).slice(0, 8);
-  return Promise.all(selected.map(async product => {
-    let quote = null;
-    try {
-      const priceResponse = await fetch(base + "/sealed/" + encodeURIComponent(product.id) + "/prices", {
-        headers: { "X-Api-Key": key, Accept: "application/json" }
-      });
-      const pricePayload = await priceResponse.json().catch(() => ({}));
-      if (priceResponse.ok) {
-        const quotes = pricePayload.data && Array.isArray(pricePayload.data.quotes) ? pricePayload.data.quotes : [];
-        const valid = quotes.filter(item => item && Number.isFinite(Number(item.amount)));
-        quote = valid.find(item => item.currency === "USD" && item.variant === "MARKET")
-          || valid.find(item => item.currency === "USD" && item.variant === "LOW")
-          || valid.find(item => item.currency === "USD")
-          || valid.find(item => item.currency === "EUR" && item.variant === "MARKET")
-          || valid.find(item => item.currency === "EUR" && item.variant === "LOW")
-          || valid.find(item => item.currency === "EUR") || valid[0] || null;
-      }
-    } catch (_) {}
-    const price = quote ? Number(quote.amount) : (product.index_eur == null ? null : Number(product.index_eur));
-    return {
-      id: String(product.id), type: "sealed", name: product.name, image: product.image_url || null,
-      set: product.set_name || product.kind || "Sealed Pokémon product",
-      price: Number.isFinite(price) ? price : null,
-      currency: quote ? quote.currency : "EUR",
-      source: quote ? (quote.provenance || quote.source || "Pokémon TCG API") : (price != null ? "Pokémon TCG API index" : "Pokémon TCG API"),
-      condition: "Sealed", variant: quote ? (quote.variant || "") : "INDEX",
-      updatedAt: quote ? quote.as_of : (product.last_price_at || product.updated_at || null),
-      productUrl: null, kind: product.kind || null,
-      packCount: product.pack_count == null ? null : product.pack_count
-    };
-  }));
-}
 export async function handlePokemonMarket(request, env) {
   if (request.method !== "GET") return response(405, { error: "Method not allowed" });
   const url = new URL(request.url);
   const kind = String(url.searchParams.get("kind") || "featured");
   const key = String(env.PKMNPRICES_API_KEY || "");
-  const sealedKey = String(env.POKEMON_TCG_API_KEY || "");
   const cache = "public, max-age=300, stale-while-revalidate=300";
   try {
     if (kind === "featured") {
       const rotation = await ensureDailyRotation(env);
-      const [cardsResult, sealedResult] = await Promise.allSettled([
-        Promise.all(rotation.names.map(name => featuredCard(name, key).catch(() => null))),
-        fetchSealedProducts(sealedKey)
-      ]);
-      const cards = cardsResult.status === "fulfilled" ? cardsResult.value.filter(Boolean) : [];
-      const sealed = sealedResult.status === "fulfilled" ? sealedResult.value : [];
+      const cards = await Promise.all(rotation.names.map(name => featuredCard(name, key).catch(() => null)));
       return response(200, {
-        items: [...cards, ...sealed], cardsSetupRequired: !key,
-        sealedUnavailable: sealedResult.status === "rejected",
-        sealedError: sealedResult.status === "rejected" ? "Sealed products are temporarily unavailable. Please try again shortly." : "",
+        items: cards.filter(Boolean), cardsSetupRequired: !key,
+        sealedUnavailable: true,
+        sealedError: "Sealed-product market data is not available from the current no-key catalogue provider.",
         featuredNames: rotation.names, rotationDate: rotation.date,
         rotationTimeZone: "Africa/Lagos", rotationPersistence: env.WALLORA_MEDIA ? "r2" : "date-seeded",
         updatedAt: new Date().toISOString(), refresh: "featured cards rotate daily at midnight Africa/Lagos; prices refresh on request",
-        sources: ["PkmnPrices", "TCGdex", "Pokémon TCG API"],
-        note: "Featured cards rotate daily and are shared across visitors. Search still covers the wider card catalogue. PkmnPrices supplies market pricing where available; TCGdex supplies catalogue details and fallback pricing. Sealed products use Pokémon TCG API."
+        sources: ["PkmnPrices", "TCGdex"],
+        note: "Featured cards rotate daily and are shared across visitors. Search covers the wider card catalogue. PkmnPrices supplies market pricing where available; TCGdex supplies catalogue details and no-key fallback pricing. Sealed-product pricing is not included because the available sealed feed requires a separate credential."
       }, cache);
     }
     if (kind === "search") {
