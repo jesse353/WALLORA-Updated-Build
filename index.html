@@ -1644,18 +1644,12 @@ function pulseDate(value){
 }
 function pulseCompactMoney(value){const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(n):"—";}
 function pulseChart(points){
- const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[0]))&&Number.isFinite(Number(p[1]))).sort((a,b)=>Number(a[0])-Number(b[0]));
+ const rows=(Array.isArray(points)?points:[])
+  .filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[0]))&&Number.isFinite(Number(p[1])))
+  .sort((a,b)=>Number(a[0])-Number(b[0]));
  if(rows.length<2)return '<p class="foot">Price history is temporarily unavailable.</p>';
- let sampled=[];
- if(PULSE_DATA.range==="7"){
-  const buckets=new Map();
-  rows.forEach(p=>{const key=new Date(Number(p[0])).toLocaleDateString("en-CA");if(!buckets.has(key))buckets.set(key,p);});
-  sampled=Array.from(buckets.values()).slice(-7);
-  if(sampled.length<2)sampled=rows.filter((_,i)=>i===0||i===Math.floor((rows.length-1)/2)||i===rows.length-1);
- }else{
-  const stride=Math.max(1,Math.ceil(rows.length/24));
-  sampled=rows.filter((_,i)=>i===0||i===rows.length-1||i%stride===0);
- }
+ const stride=Math.max(1,Math.ceil(rows.length/120));
+ const sampled=rows.filter((_,i)=>i===0||i===rows.length-1||i%stride===0);
  const vals=sampled.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
  const coords=vals.map((v,i)=>({x:8+i*304/(vals.length-1),y:76-(v-min)*58/span}));
  const line=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
