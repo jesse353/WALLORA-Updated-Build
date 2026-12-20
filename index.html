@@ -69,15 +69,20 @@ window.addEventListener('unhandledrejection',function(e){try{var b=document.quer
 #app .pulse-calendar-section,#app .pulse-events-section{margin:0!important;padding:0!important}
 #app .pulse-section-head{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;margin:0 0 14px!important}
 #app .pulse-section-head h2{margin:5px 0 0!important}
-#app .pulse-calendar{margin:0!important;padding:16px 14px!important}
-#app .pulse-calendar h4{margin:0 0 14px!important}
-#app .pulse-calendar .cg{gap:7px 4px!important}
-#app .pulse-calendar .cg span{min-height:38px!important;display:grid!important;place-items:center!important}
+#app .pulse-calendar{margin:0!important;padding:20px 16px!important;border-radius:20px!important}
+#app .pulse-calendar h4{margin:0 0 18px!important;font-size:20px!important}
+#app .pulse-calendar .cg{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:9px 7px!important;text-align:center!important}
+#app .pulse-calendar .cg b{display:grid!important;place-items:center!important;min-height:30px!important;font-size:11px!important;letter-spacing:.06em!important}
+#app .pulse-calendar .cg span{min-height:46px!important;display:grid!important;place-items:center!important;padding:8px 0!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;font-size:13px!important}
+#app .pulse-calendar .cg span:empty{background:transparent!important}
+#app .pulse-calendar .cg span.td{background:linear-gradient(180deg,#f3a04a,#d9701f)!important;color:#2a1305!important;font-weight:700!important}
+#app .pulse-calendar .cg span.ev:not(.td){box-shadow:inset 0 0 0 1px rgba(242,154,74,.5)!important}
+#app #cg-market .pulse-price-chart path{display:none!important;stroke:none!important}
 #app .pulse-calendar-note{margin:10px 2px 0!important;line-height:1.55!important}
 #app .pulse-events-section .sech{margin:0 0 12px!important}
 #app .pulse-events-section .li{padding:14px 2px!important}
 #app .pulse-extras{margin:0 0 20px!important;padding:14px!important;border:1px solid var(--line)!important;border-radius:16px!important}
-@media(max-width:520px){#app .pulse-page{gap:25px!important}#app .pulse-head h2{font-size:27px!important}#app .pulse-market-card{padding:17px 14px!important}#app .pulse-price-row>b{font-size:31px!important}#app .pulse-calendar .cg{gap:5px 2px!important}#app .pulse-calendar .cg span{min-height:35px!important}}
+@media(max-width:520px){#app .pulse-page{gap:25px!important}#app .pulse-head h2{font-size:27px!important}#app .pulse-market-card{padding:17px 14px!important}#app .pulse-price-row>b{font-size:31px!important}#app .pulse-calendar{padding:17px 12px!important}#app .pulse-calendar .cg{gap:7px 4px!important}#app .pulse-calendar .cg span{min-height:42px!important;padding:7px 0!important;font-size:12px!important}}
 </style></head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
@@ -1489,7 +1494,7 @@ function pulseChart(points){
  const area='8,84 '+line+' 312,84';
  const first=new Date(rows[0][0]).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
  const last=new Date(rows[rows.length-1][0]).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
- return '<svg class="pulse-price-chart" viewBox="0 0 320 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart with '+rows.length+' CoinGecko observations" style="width:100%;height:auto;display:block;overflow:visible"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F29A4A" stop-opacity=".22"/><stop offset="100%" stop-color="#F29A4A" stop-opacity="0"/></linearGradient></defs><path d="M8 18H312 M8 47H312 M8 76H312" stroke="rgba(255,255,255,.055)" stroke-width="1" fill="none"/><polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="#F29A4A" style="stroke:#F29A4A!important" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(2)+'" cy="'+coords[coords.length-1].y.toFixed(2)+'" r="3.4" fill="#F29A4A" stroke="#17110c" stroke-width="1.5"/></svg><div class="pulse-chart-times"><span>'+first+'</span><span>'+last+'</span></div>';
+ return '<svg class="pulse-price-chart" viewBox="0 0 320 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart with '+rows.length+' CoinGecko observations" style="width:100%;height:auto;display:block;overflow:visible"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F29A4A" stop-opacity=".22"/><stop offset="100%" stop-color="#F29A4A" stop-opacity="0"/></linearGradient></defs><polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="#F29A4A" style="stroke:#F29A4A!important" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(2)+'" cy="'+coords[coords.length-1].y.toFixed(2)+'" r="3.4" fill="#F29A4A" stroke="#17110c" stroke-width="1.5"/></svg><div class="pulse-chart-times"><span>'+first+'</span><span>'+last+'</span></div>';
 }
 function pulseRenderMarket(){
  const el=$("#cg-market");if(!el)return;
