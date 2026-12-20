@@ -32,12 +32,12 @@
   };
   const eventRow=e=>{
     const id=esc(e.id||""),title=esc(e.title||"Solana ecosystem event"),start=esc(e.startAt||""),end=esc(e.endAt||""),place=esc(e.place||"");
-    const remind=e.startAt&&e.id?`<button type="button" class="pev-btn" data-event-reminder="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}" data-event-url="${esc(e.url||"")}">Remind me</button>`:"";
+    const remind=e.startAt&&e.id?`<button type="button" class="pev-btn" data-event-reminder="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}" data-event-url="${esc(e.url||"")}">Reminder</button>`:"";
     return `<article class="pev-row">${dateBlock(e)}<div class="pev-body">
       <h3>${title}</h3>
       <p class="pev-meta"><span class="pev-cat">${esc(e.category||"Community")}</span>${esc(e.place||"Location on event page")}</p>
       <p class="pev-time">${esc(dateLabel(e.startAt))}</p>
-      <div class="pev-acts"><a class="pev-btn pri" href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener noreferrer">Details ↗</a><button type="button" class="pev-btn" data-event-calendar="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}">Add to calendar</button>${remind}</div>
+      <div class="pev-acts"><button type="button" class="pev-btn" data-event-calendar="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}">Add to Calendar</button>${remind}<a class="pev-btn pri" href="${esc(safeUrl(e.url))}" target="_blank" rel="noopener noreferrer">Details ↗</a></div>
     </div></article>`;
   };
 
@@ -107,9 +107,9 @@
         const b=reminder;b.disabled=true;b.textContent="Saving…";
         const event={id:b.dataset.eventReminder,title:b.dataset.eventTitle,startAt:b.dataset.eventStart,endAt:b.dataset.eventEnd,place:b.dataset.eventPlace,url:b.dataset.eventUrl};
         const choice=window.prompt("Remind me before this event starts: enter 10, 30 or 60 minutes.","10");
-        if(choice===null){b.disabled=false;b.textContent="Remind me";return}
+        if(choice===null){b.disabled=false;b.textContent="Reminder";return}
         const minutes=Number(choice);
-        if(![10,30,60].includes(minutes)){alert("Choose 10, 30 or 60 minutes.");b.disabled=false;b.textContent="Remind me";return}
+        if(![10,30,60].includes(minutes)){alert("Choose 10, 30 or 60 minutes.");b.disabled=false;b.textContent="Reminder";return}
         try{await window.WalloraPush.saveEventReminder(event,minutes);b.textContent="✓ Reminder saved"}
         catch(error){alert(error.message||"Could not save reminder.");b.disabled=false;b.textContent="Remind me"}
         return;
