@@ -1343,6 +1343,52 @@ function sheetCreatorDashboard(data){
 #solana-events{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px));position:relative;isolation:isolate}
 .pulse-events-section{position:relative;z-index:1;min-width:0}
 @media(max-width:520px){.pulse-page{gap:14px!important}.pulse-market-card{padding:15px 13px!important}.pulse-stat-grid>div{padding:10px!important}.pulse-stat-grid b{font-size:12px!important}.pulse-calendar{padding:9px 10px!important}.pulse-calendar .cg span{min-height:25px!important}}
+
+/* Pulse hierarchy, market readability and compact calendar */
+#s-pulse .pulse-head{margin:0 0 4px!important;padding:8px 2px 0!important}
+#s-pulse .pulse-head h2{font:700 24px/1.15 var(--body)!important;letter-spacing:.08em!important;margin:0 0 6px!important}
+#s-pulse .pulse-head p{font:400 11px/1.45 var(--body)!important;color:var(--mute)!important}
+#s-pulse .pulse-page{gap:13px!important}
+#s-pulse .pulse-section-head h2,#s-pulse #solana-events .sech h2.sec{font:650 16px/1.25 var(--body)!important}
+#s-pulse .pulse-market-card{padding:16px 14px 14px!important;border-radius:18px!important;overflow:hidden!important}
+#s-pulse .pulse-market-top{gap:12px!important;margin-bottom:4px!important}
+#s-pulse .pulse-market-top .k{font-size:10px!important;letter-spacing:.12em!important}
+#s-pulse .pulse-source{font-size:9px!important;white-space:nowrap!important}
+#s-pulse .pulse-price-row{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:9px!important;margin:12px 0 24px!important}
+#s-pulse .pulse-price-row>b{font:650 32px/1.1 var(--body)!important;letter-spacing:-.04em!important}
+#s-pulse .pulse-change{display:inline-flex!important;gap:5px!important;font:700 12px/1 var(--body)!important}
+#s-pulse .pulse-change.up{color:#55cf91!important}#s-pulse .pulse-change.down{color:#ff7777!important}
+#s-pulse .pulse-change small{font-size:10px!important}
+#s-pulse .pulse-chart-head{margin:0 0 13px!important}
+#s-pulse .pulse-chart-head>b{font:650 10px/1.2 var(--body)!important}
+#s-pulse .pulse-chart-wrap{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:0!important;min-height:0!important;overflow:hidden!important}
+#s-pulse .pulse-price-chart{width:100%!important;max-width:100%!important;display:block!important;overflow:hidden!important;border:0!important;outline:0!important}
+#s-pulse .pulse-chart-times{display:flex!important;justify-content:space-between!important;gap:12px!important;margin:5px 4px 0 48px!important;color:var(--mute)!important;font-size:11px!important;line-height:1.3!important}
+#s-pulse .pulse-stat-grid{margin-top:17px!important;gap:9px!important}
+#s-pulse .pulse-stat-grid>div{gap:6px!important;padding:11px!important}
+#s-pulse .pulse-stat-grid small{font:650 9px/1.3 var(--body)!important;letter-spacing:.1em!important}
+#s-pulse .pulse-stat-grid b{font:650 16px/1.2 var(--body)!important;letter-spacing:-.02em!important;overflow-wrap:normal!important}
+#s-pulse .pulse-updated{font-size:9px!important;line-height:1.35!important;margin:10px 0 0!important;opacity:.72!important}
+#s-pulse .pulse-calendar{padding:9px 12px!important;border-radius:16px!important}
+#s-pulse .pulse-calendar h4{margin:0 0 5px!important;font:650 13px/1.3 var(--body)!important}
+#s-pulse .pulse-calendar h4 small{display:none!important}
+#s-pulse .pulse-calendar .cg{gap:1px 3px!important}
+#s-pulse .pulse-calendar .cg b{padding:1px 0 3px!important;font-size:9px!important}
+#s-pulse .pulse-calendar .cg span{min-height:22px!important;padding:1px 0!important;font-size:10px!important}
+#s-pulse .pulse-calendar .cg span.ev{position:relative!important;color:var(--amber)!important;font-weight:800!important}
+#s-pulse .pulse-calendar .cg span.ev:after{content:""!important;position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:6px!important;height:6px!important;border-radius:50%!important;background:var(--amber)!important;box-shadow:0 0 8px rgba(242,162,77,.6)!important}
+#s-pulse .pulse-calendar-note{font-size:9px!important;line-height:1.35!important;margin:5px 2px 0!important;opacity:.75!important}
+#s-pulse #solana-events .sech{margin:14px 0 8px!important}
+#s-pulse #solana-events a.pulse-event-link,#s-pulse #solana-events a.pulse-event-link:link,#s-pulse #solana-events a.pulse-event-link:visited,#s-pulse #solana-events a.pulse-event-link:hover{color:var(--fg)!important;text-decoration:none!important}
+#s-pulse #solana-events .pulse-event-link .tx{gap:5px!important;min-width:0!important}
+#s-pulse #solana-events .pulse-event-link .tx b{font:650 13px/1.35 var(--body)!important;color:var(--fg)!important;text-decoration:none!important}
+#s-pulse #solana-events .pulse-event-link .tx small{font:400 10.5px/1.4 var(--body)!important;color:var(--mute)!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#s-pulse #solana-events .pulse-event-link .pulse-event-date{color:var(--amber)!important}
+#s-pulse #solana-events .pulse-event-link .pulse-event-source{display:block!important;visibility:visible!important}
+#s-pulse #solana-events .pulse-event-link .more{font:650 11px/1.3 var(--body)!important;color:var(--amber)!important;text-decoration:none!important}
+#s-pulse #solana-events .foot{font-size:9px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:12px 0 0!important;opacity:.72!important}
+#s-pulse .pulse-events-section{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+
 ` + '</style><div class="creator-dash"><div class="cd-head"><h3>Creator Dashboard</h3><span class="cd-private">Private</span></div><p class="cd-intro">Only you can see these performance statistics.</p>'+
  '<div class="cd-grid">'+metrics.map(m=>metricTile(...m)).join('')+'</div>'+
  '<h2 class="cd-section">Views · last 14 days</h2><div class="cd-panel">'+(views?'<div class="cd-legend"><span><i class="cd-dot" style="background:#ef8a3d"></i>Profile views</span><span><i class="cd-dot" style="background:#d8c2a7"></i>Wallpaper views</span></div>'+creatorLineChart(days,[{key:'profileViews',label:'Profile views'},{key:'wallpaperViews',label:'Wallpaper views'}]):'<div class="cd-empty">No verified views yet.<br>Share your profile and published wallpapers to start collecting data.</div>')+'</div>'+
@@ -1496,29 +1542,31 @@ function pulseMoney(value){
  const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?5:2}).format(n):"—";
 }
 function pulseDate(value){
- const d=new Date(value);return Number.isNaN(d.getTime())?"Date TBC":d.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+ const d=new Date(value);return Number.isNaN(d.getTime())?"Date TBC":d.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"});
 }
+function pulseCompactMoney(value){const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(n):"—";}
 function pulseChart(points){
  const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1])));
  if(rows.length<2)return '<p class="foot">Price history is temporarily unavailable.</p>';
  const stride=Math.max(1,Math.ceil(rows.length/120)),sampled=rows.filter((_,i)=>i===0||i===rows.length-1||i%stride===0);
- const vals=sampled.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
- const coords=vals.map((v,i)=>({x:8+i*304/(vals.length-1),y:76-(v-min)*58/span}));
- const line=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
- const area='8,84 '+line+' 312,84';
+ const vals=sampled.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.002,.00001),lo=min-span*.08,hi=max+span*.08;
+ const coords=vals.map((v,i)=>({x:48+i*274/(vals.length-1),y:79-(v-lo)*66/(hi-lo)})),line=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' '),area='48,84 '+line+' 322,84';
+ const axis=v=>'$'+(v>=100?v.toFixed(1):v>=1?v.toFixed(2):v.toPrecision(3));
  const label=ts=>PULSE_DATA.range==='1'?new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):new Date(ts).toLocaleDateString([], {day:'numeric',month:'short'});
- return '<svg viewBox="0 0 320 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart with '+rows.length+' CoinGecko observations" style="width:100%;height:auto;display:block;overflow:visible"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs><path d="M8 18H312 M8 47H312 M8 76H312" stroke="rgba(255,255,255,.08)" stroke-width="1" fill="none"/><polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(1)+'" cy="'+coords[coords.length-1].y.toFixed(1)+'" r="3.8" fill="var(--amber)" stroke="#0a0908" stroke-width="1.5"/></svg><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:10px;margin-top:2px"><span>'+label(rows[0][0])+'</span><span>'+label(rows[rows.length-1][0])+'</span></div>';
+ const ys=[hi,(hi+lo)/2,lo],gy=[13,46,79];
+ return '<svg class="pulse-price-chart" viewBox="0 0 340 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart" style="width:100%;height:auto;display:block;overflow:hidden"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs>'+ys.map((v,i)=>'<text x="0" y="'+(gy[i]+3)+'" fill="var(--mute)" font-size="9">'+axis(v)+'</text><path d="M48 '+gy[i]+'H326" stroke="rgba(255,255,255,.10)" stroke-width="1" fill="none"/>').join('')+'<polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(1)+'" cy="'+coords[coords.length-1].y.toFixed(1)+'" r="3.4" fill="var(--amber)" stroke="#0a0908" stroke-width="1.3"/></svg><div class="pulse-chart-times"><span>'+label(rows[0][0])+'</span><span>'+label(rows[rows.length-1][0])+'</span></div>';
 }
 function pulseRenderMarket(){
  const el=$("#cg-market");if(!el)return;
  if(PULSE_DATA.loading&&!PULSE_DATA.market&&!PULSE_DATA.marketError){el.innerHTML='<div class="msg">Loading Solana market data…</div>';return;}
  if(PULSE_DATA.marketError){el.innerHTML='<div class="msg"><b>Solana market data unavailable</b><p class="note">'+esc(PULSE_DATA.marketError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
- const m=PULSE_DATA.market;
- if(!m){el.innerHTML='<div class="msg">Solana market data is not available yet.</div>';return;}
- const change=Number(m.price_change_percentage_24h||0),sign=change>0?"+":"";
- const chartBlock=PULSE_DATA.chartError?'<p class="foot">'+esc(PULSE_DATA.chartError)+'</p>':(PULSE_DATA.chart&&PULSE_DATA.chart.prices?pulseChart(PULSE_DATA.chart.prices):'<p class="foot">'+(PULSE_DATA.loading?'Updating price history…':'Price history is not available yet.')+'</p>');
+ const m=PULSE_DATA.market;if(!m){el.innerHTML='<div class="msg">Solana market data is not available yet.</div>';return;}
+ const rows=PULSE_DATA.chart&&Array.isArray(PULSE_DATA.chart.prices)?PULSE_DATA.chart.prices.filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1]))):[];
+ const first=rows.length>1?Number(rows[0][1]):NaN,last=rows.length>1?Number(rows[rows.length-1][1]):NaN;
+ const change=PULSE_DATA.range==="7"&&Number.isFinite(first)&&first!==0?((last-first)/first)*100:Number(m.price_change_percentage_24h||0),period=PULSE_DATA.range==="7"?"7D":"24H",sign=change>0?"+":"";
+ const chartBlock=PULSE_DATA.chartError?'<p class="foot">'+esc(PULSE_DATA.chartError)+'</p>':(rows.length?pulseChart(rows):'<p class="foot">'+(PULSE_DATA.loading?'Updating price history…':'Price history is not available yet.')+'</p>');
  const rangeButtons=['1','7'].map(r=>'<button class="chip '+(PULSE_DATA.range===r?'on':'')+'" data-a="pulseRange" data-range="'+r+'" aria-pressed="'+(PULSE_DATA.range===r?'true':'false')+'" '+(PULSE_DATA.loading?'disabled':'')+' style="min-height:30px;padding:5px 12px;font-size:11px">'+(r==='1'?'24H':'7D')+'</button>').join('');
- el.innerHTML='<section class="pulse-market-card"><div class="pulse-market-top"><span class="k">SOLANA · LIVE MARKET</span><span class="pulse-source">CoinGecko</span></div><div class="pulse-price-row"><b>'+pulseMoney(m.current_price)+'</b><span class="pulse-change '+(change>=0?'up':'down')+'"><strong>'+sign+change.toFixed(2)+'%</strong><small>24h</small></span></div><div class="pulse-chart-head"><b>PRICE HISTORY</b><div class="pulse-range">'+rangeButtons+'</div></div><div class="pulse-chart-wrap">'+chartBlock+'</div><div class="pulse-stat-grid"><div><small>MARKET CAP</small><b>'+pulseMoney(m.market_cap)+'</b></div><div><small>24H VOLUME</small><b>'+pulseMoney(m.total_volume)+'</b></div></div><p class="pulse-updated">CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></section>';
+ el.innerHTML='<section class="pulse-market-card"><div class="pulse-market-top"><span class="k">LIVE MARKET</span><span class="pulse-source">Source: CoinGecko</span></div><div class="pulse-price-row"><b>'+pulseMoney(m.current_price)+'</b><span class="pulse-change '+(change>=0?'up':'down')+'"><strong>'+sign+change.toFixed(2)+'%</strong><small>'+period+'</small></span></div><div class="pulse-chart-head"><b>PRICE HISTORY</b><div class="pulse-range">'+rangeButtons+'</div></div><div class="pulse-chart-wrap">'+chartBlock+'</div><div class="pulse-stat-grid"><div><small>MARKET CAP</small><b>'+pulseCompactMoney(m.market_cap)+'</b></div><div><small>24H VOLUME</small><b>'+pulseCompactMoney(m.total_volume)+'</b></div></div><p class="pulse-updated">CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></section>';
 }
 function pulseRenderEvents(){
  const el=$("#solana-events");if(!el)return;
@@ -1548,7 +1596,7 @@ function pulseRenderEvents(){
   el.innerHTML='<div class="msg"><b>Solana event listings unavailable</b><p class="note">'+esc(PULSE_DATA.eventsError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;
  }
  if(!valid.length){
-  el.innerHTML='<div class="sech"><h2 class="sec">Upcoming Solana Events</h2><span class="more">Verified listings</span></div><div class="msg"><b>No upcoming events found</b><p class="note">The connected calendar did not return any future events with a valid date. Check again later.</p><small class="foot">Source: Solana Foundation · Luma</small></div>';return;
+  el.innerHTML='<div class="sech"><h2 class="sec">Upcoming events</h2><span class="more">Verified listings</span></div><div class="msg"><b>No upcoming events found</b><p class="note">The connected calendar did not return any future events with a valid date. Check again later.</p><small class="foot">Source: Solana Foundation · Luma</small></div>';return;
  }
  el.innerHTML='<div class="sech"><h2 class="sec">Upcoming Solana Events</h2><span class="more">'+valid.length+' verified listings</span></div>'+valid.slice(0,8).map(e=>{
   const raw=String(e.url||"");
@@ -1638,10 +1686,10 @@ const pHead=()=>new Date().toLocaleDateString(undefined,{month:'long',year:'nume
 function sampleEvents(adv){return PULSE_SAMPLE.filter(e=>adv||e.s==='Sample').slice(0,adv?4:2).map(e=>{const d=new Date();d.setDate(d.getDate()+e.d);return `<div class="evr"><span class="evd">${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span style="min-width:0;flex:1"><b>${esc(e.t)}</b><small>${esc(e.k)} · in ${e.d} days</small></span><span class="chip" style="min-height:24px;padding:2px 8px;font-size:11px;cursor:default;${e.s==='Estimated'?'border-style:dashed':''}">${e.s}</span></div>`}).join('')}
 function pulseOverlay(){return `<div class="pcal"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 16px var(--disp)">${pHead()}</b><small style="opacity:.75;font-size:10.5px;letter-spacing:.08em">WALLORA CALENDAR</small></div>${calMonth()}</div>`}
 function xPulse(){
- return `<main class="pulse-page"><header class="pulse-head"><small class="k">WALLORA · SOLANA ECOSYSTEM</small><h2>SOLANA PULSE</h2><p>Live market movement and verified ecosystem dates.</p></header>
+ return `<main class="pulse-page"><header class="pulse-head"><h2>SOLANA PULSE</h2><p>Live market movement and verified ecosystem dates.</p></header>
  <div id="cg-market" class="pulse-market-slot" aria-live="polite"><div class="msg">Connecting to CoinGecko…</div></div>
- <section class="pulse-calendar-section"><div class="pulse-section-head"><div><small class="k">SOLANA ECOSYSTEM</small><h2 class="sec">Event calendar</h2></div><span class="more">Verified dates</span></div>
- <div class="cal pulse-calendar"><h4><span>${pHead()}</span><small>EVENT MONTH</small></h4>${calMonth()}</div>
+ <section class="pulse-calendar-section"><div class="pulse-section-head"><div><h2 class="sec">Event calendar</h2></div><span class="more">Verified dates</span></div>
+ <div class="cal pulse-calendar"><h4><span>${pHead()}</span></h4>${calMonth()}</div>
  <p class="foot pulse-calendar-note">Event markers are added only when an organiser publishes a verified date. Times use your device timezone.</p></section>
  <section class="pulse-events-section"><div id="solana-events" aria-live="polite"><div class="msg">Loading verified Solana events…</div></div></section>
  <details class="pulse-extras"><summary>Explore calendar wallpapers</summary><div class="sech"><h2 class="sec">Concept Wallpapers</h2></div><div class="g2">${PULSE().map(w=>wcard(w,'e')).join('')}</div><div class="sech"><h2 class="sec">Calendar Collections</h2></div>${PCOLS.map(c=>`<button class="li" data-a="feat" data-id="${c.id}"><span class="th wl"><div class="wimg sc-${c.sc}"></div></span><span class="tx"><b>${esc(c.t)}</b><small>${esc(c.b)}</small></span>${ic('chev',16)}</button>`).join('')}</details></main>`}
