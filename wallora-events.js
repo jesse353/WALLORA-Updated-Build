@@ -2,14 +2,14 @@
   const API="/api/solana-events";
   const CACHE="wallora.solana.events.v1";
   const MAX_AGE=15*60*1000;
-  let busy=false, filter="All";
+  let busy=false, filter="All", lastEvents=[];
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const read=()=>{try{return JSON.parse(localStorage.getItem(CACHE)||"null")}catch(_){return null}};
   const save=v=>{try{localStorage.setItem(CACHE,JSON.stringify(v))}catch(_){}};
   const dateLabel=v=>v?new Date(v).toLocaleString([], {weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"Date shown on event page";
   function render(data,error,stale=false){
     const root=document.getElementById("solana-events"); if(!root)return;
-    const events=Array.isArray(data?.events)?data.events:[];
+    const events=Array.isArray(data?.events)?data.events:[]; lastEvents=events;
     const cats=["All","Conference","Hackathon","Workshop","Community","Network"];
     const visible=events.filter(e=>filter==="All"||e.category===filter);
     root.innerHTML=`
@@ -26,6 +26,10 @@
             <span style="min-width:0;flex:1">
               <b>${esc(e.title)}</b>
               <small>${esc(e.category)} · ${esc(e.place||"Location on event page")} · ${esc(dateLabel(e.startAt))}</small>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px">
+                <button type="button" data-event-calendar="${events.indexOf(e)}" style="min-height:32px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px">Add to Calendar</button>
+                <button type="button" data-event-reminder="${events.indexOf(e)}" style="min-height:32px;padding:5px 11px;border:1px solid rgba(242,162,77,.45);border-radius:999px;color:var(--amber);font-size:12px">Reminder</button>
+              </div>
               <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:var(--amber);font-size:12px;margin-top:5px">View official event ↗</a>
             </span>
           </div>`).join(""):`<div class="empty" style="padding:16px"><b>No ${filter==="All"?"upcoming":filter.toLowerCase()} events found</b>Try another filter or open the official calendar below.</div>`}
@@ -59,11 +63,37 @@
     }catch(e){if(cached?.data)render(cached.data,e.message,true);else render({events:[],checkedAt:null},e.message)}
     finally{busy=false}
   }
+
+  function addToCalendar(event){
+    const start=new Date(event.startAt);if(!event.startAt||!Number.isFinite(start.getTime())){alert("This event has no verified date yet, so it cannot be added to your calendar.");return}
+    const end=new Date(start.getTime()+60*60*1000);
+    const stamp=d=>d.toISOString().replace(/[-:]/g,"").replace(/\\.\\d{3}/,"");
+    const clean=s=>String(s||"").replace(/\\\\/g,"\\\\\\\\").replace(/\\n/g,"\\\\n").replace(/[,;]/g,"\\\\  function mount(){");
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//WALLORA//Solana Pulse//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+clean(event.id||event.url||event.title)+"@wallora","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(end),"SUMMARY:"+clean(event.title),"LOCATION:"+clean(event.place||""),"URL:"+String(event.url||"https://luma.com").replace(/\\r?\\n/g,""),"END:VEVENT","END:VCALENDAR"].join("\\r\\n");
+    const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="wallora-solana-event.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  async function saveReminder(event,button){
+    if(!window.WalloraPush||typeof window.WalloraPush.saveEventReminder!=="function"){alert("Event reminders are unavailable in this release.");return}
+    if(!event.startAt||!Number.isFinite(new Date(event.startAt).getTime())){alert("This event has no verified date yet.");return}
+    if(new Date(event.startAt)<=new Date()){alert("Reminders are available for upcoming events only.");return}
+    const choice=prompt("Remind me before this event starts: enter 10, 30 or 60 minutes.","10");
+    if(choice===null)return;
+    const minutes=Number(choice);if(![10,30,60].includes(minutes)){alert("Choose 10, 30 or 60 minutes.");return}
+    button.disabled=true;button.textContent="Saving…";
+    try{await window.WalloraPush.saveEventReminder(event,minutes);button.textContent="Reminder saved"}
+    catch(error){alert(error.message||"Could not save reminder.");button.disabled=false;button.textContent="Reminder"}
+  }
+
   function mount(){
     const root=document.getElementById("solana-events");if(!root||root.dataset.bound)return;
     root.dataset.bound="1";
     root.addEventListener("click",e=>{
       const f=e.target.closest("[data-event-filter]");if(f){filter=f.dataset.eventFilter;const c=read();render(c?.data||{events:[]});return}
+      const cal=e.target.closest("[data-event-calendar]");
+      if(cal){const item=lastEvents[Number(cal.dataset.eventCalendar)];if(item)addToCalendar(item);return}
+      const rem=e.target.closest("[data-event-reminder]");
+      if(rem){const item=lastEvents[Number(rem.dataset.eventReminder)];if(item)saveReminder(item,rem);return}
       if(e.target.closest("[data-events-refresh]"))refresh(true);
     });
     refresh(false);
