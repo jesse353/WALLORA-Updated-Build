@@ -4,6 +4,8 @@ import { handleWalletAuth } from "./wallet-auth-worker.js";
 import { handleCoinGecko } from "./coingecko.js";
 import { handleSolanaEvents } from "./solana-events.js";
 import { runDailyReminders } from "./daily-reminders-worker.js";
+import { handleEventReminders, runEventReminders } from "./event-reminders-worker.js";
+import { handleNotifications } from "./notifications-worker.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -137,6 +139,23 @@ export default {
 
     if (url.pathname === "/api/solana-events") {
       return handleSolanaEvents(request);
+    }
+
+    if (url.pathname === "/api/notifications") {
+      let identity;
+      try { identity = await verifyFirebaseIdToken(request); }
+      catch (error) { return json(401, { success: false, error: error.message || "Sign in to manage notifications." }); }
+      try { return await handleNotifications(request, env, identity.uid); }
+      catch (error) { return json(Number(error && error.status) || 500, { success: false, error: error.message || "Notifications are temporarily unavailable." }); }
+    }
+
+    if (url.pathname === "/api/event-reminders") {
+      if (!["GET", "POST"].includes(request.method)) return json(405, { error: "Method not allowed." });
+      let identity;
+      try { identity = await verifyFirebaseIdToken(request); }
+      catch (error) { return json(401, { success: false, error: error.message || "Sign in to manage event reminders." }); }
+      try { return await handleEventReminders(request, env, identity.uid); }
+      catch (error) { return json(Number(error && error.status) || 500, { success: false, error: error.message || "Could not manage event reminders." }); }
     }
 
     if (url.pathname === "/media/_health") {
@@ -360,10 +379,9 @@ export default {
     return assetResponse;
   },
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(runDailyReminders(env).then(result => {
-      console.log("[WALLORA Daily] scheduled run", JSON.stringify(result));
-    }).catch(error => {
-      console.error("[WALLORA Daily] scheduled run failed", String(error && error.message || error));
-    }));
+    ctx.waitUntil(Promise.all([
+      runDailyReminders(env).then(result => console.log("[WALLORA Daily] scheduled run", JSON.stringify(result))).catch(error => console.error("[WALLORA Daily] scheduled run failed", String(error && error.message || error))),
+      runEventReminders(env).then(result => console.log("[WALLORA Events] scheduled run", JSON.stringify(result))).catch(error => console.error("[WALLORA Events] scheduled run failed", String(error && error.message || error)))
+    ]));
   }
 };

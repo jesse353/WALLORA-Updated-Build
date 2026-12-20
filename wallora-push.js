@@ -152,5 +152,14 @@ async function getStatus(){
  const t=await currentToken();
  return call("status",{token:t});
 }
-window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences};
+async function saveEventReminder(event,minutes=10){
+ if(!event||!event.startAt)throw Error("This event has no verified date.");
+ return call("saveEventReminder",{id:String(event.id||event.url||event.title),title:String(event.title||"Solana event"),startAt:event.startAt,place:String(event.place||""),url:String(event.url||""),minutes:Number(minutes)});
+}
+async function removeEventReminder(id){return call("removeEventReminder",{id:String(id||"")});}
+async function listEventReminders(){
+ const t=await token(),r=await fetch("/api/event-reminders",{headers:{Authorization:"Bearer "+t}});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Event reminders unavailable.");return d.reminders||[];
+}
+window.WalloraPush={enable,loadInbox,registerNativeToken,unregisterCurrentToken,getStatus,getDailyPreferences,setDailyReminders,saveDailyPreferences,saveEventReminder,removeEventReminder,listEventReminders};
 window.addEventListener("wallora:notifications-open",loadInbox);
