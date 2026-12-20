@@ -1483,9 +1483,16 @@ function pulseRenderMarket(){
 }
 function pulseRenderEvents(){
  const el=$("#solana-events");if(!el)return;
+ const grid=document.querySelector(".pulse-calendar .cg");
+ if(grid){
+  grid.querySelectorAll("[data-cal-day]").forEach(cell=>{cell.classList.remove("ev");cell.removeAttribute("title")});
+  const now=new Date(),byDay=new Map();
+  (PULSE_DATA.events||[]).forEach(event=>{if(!event.startAt)return;const d=new Date(event.startAt);if(Number.isNaN(d.getTime())||d.getFullYear()!==now.getFullYear()||d.getMonth()!==now.getMonth())return;byDay.set(d.getDate(),[...(byDay.get(d.getDate())||[]),String(event.title||"Solana event")])});
+  byDay.forEach((titles,day)=>{const cell=grid.querySelector('[data-cal-day="'+day+'"]');if(cell){cell.classList.add("ev");cell.title=titles.join(" · ")}});
+ }
  if(PULSE_DATA.eventsError){el.innerHTML='<div class="msg"><b>Solana event listings unavailable</b><p class="note">'+esc(PULSE_DATA.eventsError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
  if(!PULSE_DATA.events.length){el.innerHTML='<div class="msg"><b>Upcoming Solana events</b><p class="note">No upcoming listings were returned by the event calendar.</p><small class="foot">Source: Solana Foundation · Luma</small></div>';return;}
- el.innerHTML='<div class="sech"><h2 class="sec">Upcoming Solana Events</h2><span class="more">Verified listings</span></div>'+PULSE_DATA.events.slice(0,10).map(e=>{
+ el.innerHTML='<div class="sech"><h2 class="sec">Upcoming Solana Events</h2><span class="more">Verified listings</span></div>'+PULSE_DATA.events.slice(0,5).map(e=>{
   const url=/^https:\/\/(?:lu\.ma|luma\.com)\//i.test(String(e.url||""))?e.url:"https://luma.com";
   return '<a class="li" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="tx"><b>'+esc(e.title||"Solana ecosystem event")+'</b><small>'+esc(pulseDate(e.startAt))+(e.place?' · '+esc(e.place):'')+'</small><small>'+esc(e.category||"Community")+' · Luma</small></span><span class="more">View ↗</span></a>';
  }).join('')+'<p class="foot">Source: Solana Foundation calendar on Luma · checked '+pulseDate(new Date().toISOString())+'</p>';
