@@ -35,7 +35,8 @@
   };
   const eventRow=e=>{
     const id=esc(e.id||""),title=esc(e.title||"Solana ecosystem event"),start=esc(e.startAt||""),end=esc(e.endAt||""),place=esc(e.place||"");
-    const remind=remindersLoaded&&e.startAt&&e.id&&!savedReminderIds.has(reminderId(e.id))?`<button type="button" class="pev-btn" data-event-reminder="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}" data-event-url="${esc(e.url||"")}">Remind me</button>`:"";
+    const isReminderSet=!!(remindersLoaded&&e.startAt&&e.id&&savedReminderIds.has(reminderId(e.id)));
+    const remind=remindersLoaded&&e.startAt&&e.id?(isReminderSet?`<span class="pev-btn pev-reminder-set" role="status" aria-label="Reminder set">✓ Reminder set</span>`:`<button type="button" class="pev-btn" data-event-reminder="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}" data-event-url="${esc(e.url||"")}">Remind me</button>`):"";
     return `<article class="pev-row">${dateBlock(e)}<div class="pev-body">
       <h3>${title}</h3>
       <p class="pev-meta"><span class="pev-cat">${esc(e.category||"Community")}</span>${esc(e.place||"Location on event page")}</p>
@@ -265,6 +266,7 @@
 .pulse-screen .pev-btn,.pulse-screen .pev-btn:visited{display:inline-flex;align-items:center;min-height:32px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12px;color:var(--fg);text-decoration:none}
 .pulse-screen .pev-btn.pri,.pulse-screen .pev-btn.pri:visited{color:var(--amber);border-color:rgba(242,162,77,.45)}
 .pulse-screen .pev-btn[disabled]{opacity:.55}
+.pulse-screen .pev-reminder-set{color:var(--good);border-color:rgba(127,214,164,.35);background:rgba(127,214,164,.08);cursor:default}
 .pulse-screen .pev-empty{padding:22px 4px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.5;color:var(--mute)}
 .pulse-screen .pev-empty b{display:block;margin-bottom:4px;color:var(--fg);font-size:14px}
 .pulse-screen .pev-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mute)}
