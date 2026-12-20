@@ -9,6 +9,9 @@
   const CATS=["All","Conference","Hackathon","Workshop","Community","Network"];
   const LUMA="https://luma.com/calendar/cal-J8WZ4jDbwzD9TWi";
   let busy=false, filter="All", lastData=null, lastEvents=[];
+  const savedReminderIds=new Set();
+  let remindersLoaded=false;
+  const reminderId=value=>String(value||"").replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120);
 
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const read=()=>{try{return JSON.parse(localStorage.getItem(CACHE)||"null")}catch(_){return null}};
@@ -32,7 +35,7 @@
   };
   const eventRow=e=>{
     const id=esc(e.id||""),title=esc(e.title||"Solana ecosystem event"),start=esc(e.startAt||""),end=esc(e.endAt||""),place=esc(e.place||"");
-    const remind=e.startAt&&e.id?`<button type="button" class="pev-btn" data-event-reminder="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}" data-event-url="${esc(e.url||"")}">Remind me</button>`:"";
+    const remind=remindersLoaded&&e.startAt&&e.id&&!savedReminderIds.has(reminderId(e.id))?`<button type="button" class="pev-btn" data-event-reminder="${id}" data-event-title="${title}" data-event-start="${start}" data-event-end="${end}" data-event-place="${place}" data-event-url="${esc(e.url||"")}">Remind me</button>`:"";
     return `<article class="pev-row">${dateBlock(e)}<div class="pev-body">
       <h3>${title}</h3>
       <p class="pev-meta"><span class="pev-cat">${esc(e.category||"Community")}</span>${esc(e.place||"Location on event page")}</p>
@@ -98,6 +101,15 @@
     }catch(e){if(cached?.data)render(cached.data,e.message,true);else render({events:[],checkedAt:null},e.message)}
     finally{busy=false}
   }
+  async function loadSavedReminders(){
+    try{
+      const reminders=await window.WalloraPush.listEventReminders();
+      savedReminderIds.clear();
+      reminders.forEach(item=>{if(item&&item.id)savedReminderIds.add(reminderId(item.id))});
+    }catch(error){console.warn("[WALLORA event reminders]",error)}
+    finally{remindersLoaded=true;if(lastData)render(lastData)}
+  }
+
   function mount(){
     const root=document.getElementById("solana-events");if(!root||root.dataset.bound)return;
     root.dataset.bound="1";
@@ -110,7 +122,7 @@
         if(choice===null){b.disabled=false;b.textContent="Remind me";return}
         const minutes=Number(choice);
         if(![10,30,60].includes(minutes)){alert("Choose 10, 30 or 60 minutes.");b.disabled=false;b.textContent="Remind me";return}
-        try{await window.WalloraPush.saveEventReminder(event,minutes);b.textContent="✓ Reminder saved"}
+        try{await window.WalloraPush.saveEventReminder(event,minutes);savedReminderIds.add(reminderId(event.id));render(lastData||{events:[]})}
         catch(error){alert(error.message||"Could not save reminder.");b.disabled=false;b.textContent="Remind me"}
         return;
       }
@@ -118,6 +130,7 @@
       const f=e.target.closest("[data-event-filter]");if(f){filter=f.dataset.eventFilter;render(lastData||read()?.data||{events:[]});return}
       if(e.target.closest("[data-events-refresh]"))refresh(true);
     });
+    loadSavedReminders();
     refresh(false);
   }
   window.WALLORA_EVENTS={mount,refresh:()=>refresh(true)};
