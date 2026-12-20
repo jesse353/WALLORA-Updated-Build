@@ -1346,10 +1346,10 @@ function sheetCreatorDashboard(data){
 
 /* Pulse hierarchy, market readability and compact calendar */
 #s-pulse .pulse-head{margin:0 0 4px!important;padding:8px 2px 0!important}
-#s-pulse .pulse-head h2{font:700 24px/1.15 var(--body)!important;letter-spacing:.08em!important;margin:0 0 6px!important}
+#s-pulse .pulse-head h2{font:600 24px/1.2 var(--disp)!important;letter-spacing:-.015em!important;margin:0 0 6px!important}
 #s-pulse .pulse-head p{font:400 11px/1.45 var(--body)!important;color:var(--mute)!important}
 #s-pulse .pulse-page{gap:13px!important}
-#s-pulse .pulse-section-head h2,#s-pulse #solana-events .sech h2.sec{font:650 16px/1.25 var(--body)!important}
+#s-pulse .pulse-section-head h2,#s-pulse #solana-events .sech h2.sec{font:600 20px/1.2 var(--disp)!important;letter-spacing:-.015em!important}
 #s-pulse .pulse-market-card{padding:16px 14px 14px!important;border-radius:18px!important;overflow:hidden!important}
 #s-pulse .pulse-market-top{gap:12px!important;margin-bottom:4px!important}
 #s-pulse .pulse-market-top .k{font-size:10px!important;letter-spacing:.12em!important}
@@ -1370,7 +1370,7 @@ function sheetCreatorDashboard(data){
 #s-pulse .pulse-stat-grid b{font:650 16px/1.2 var(--body)!important;letter-spacing:-.02em!important;overflow-wrap:normal!important}
 #s-pulse .pulse-updated{font-size:9px!important;line-height:1.35!important;margin:10px 0 0!important;opacity:.72!important}
 #s-pulse .pulse-calendar{padding:9px 12px!important;border-radius:16px!important}
-#s-pulse .pulse-calendar h4{margin:0 0 5px!important;font:650 13px/1.3 var(--body)!important}
+#s-pulse .pulse-calendar h4{margin:0 0 5px!important;font:600 17px/1.2 var(--disp)!important;letter-spacing:-.01em!important}
 #s-pulse .pulse-calendar h4 small{display:none!important}
 #s-pulse .pulse-calendar .cg{gap:1px 3px!important}
 #s-pulse .pulse-calendar .cg b{padding:1px 0 3px!important;font-size:9px!important}
@@ -1404,6 +1404,25 @@ function sheetCreatorDashboard(data){
 #s-pulse #solana-events .pulse-event-link .tx b{font-size:13px!important;font-weight:650!important;line-height:1.35!important}
 #s-pulse #solana-events .pulse-event-link .tx small{font-size:10.5px!important;font-weight:400!important;line-height:1.4!important}
 #s-pulse #solana-events .pulse-event-link .more{font-size:11px!important;font-weight:650!important}
+
+/* Typography follows WALLORA's site-wide serif-heading / sans-body system */
+#s-pulse .pulse-head h2,
+#s-pulse .pulse-section-head h2,
+#s-pulse #solana-events .sech h2.sec,
+#s-pulse .pulse-calendar h4{font-family:var(--disp)!important;font-style:normal!important}
+#s-pulse .pulse-head p,
+#s-pulse .pulse-market-top,
+#s-pulse .pulse-price-row,
+#s-pulse .pulse-chart-head,
+#s-pulse .pulse-stat-grid,
+#s-pulse .pulse-updated,
+#s-pulse .pulse-calendar .cg,
+#s-pulse #solana-events .pulse-event-link{font-family:var(--body)!important}
+#s-pulse .pulse-head p{font-size:12px!important;line-height:1.5!important}
+#s-pulse .pulse-section-head h2,#s-pulse #solana-events .sech h2.sec{font-size:20px!important;line-height:1.2!important;font-weight:600!important}
+#s-pulse .pulse-calendar h4{font-size:17px!important;line-height:1.2!important;font-weight:600!important}
+#s-pulse .pulse-event-link .tx b{font-size:13px!important}
+#s-pulse .pulse-event-link .tx small{font-size:11px!important}
 
 ` + '</style><div class="creator-dash"><div class="cd-head"><h3>Creator Dashboard</h3><span class="cd-private">Private</span></div><p class="cd-intro">Only you can see these performance statistics.</p>'+
  '<div class="cd-grid">'+metrics.map(m=>metricTile(...m)).join('')+'</div>'+
