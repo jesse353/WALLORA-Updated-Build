@@ -1424,6 +1424,37 @@ function sheetCreatorDashboard(data){
 #s-pulse .pulse-event-link .tx b{font-size:13px!important}
 #s-pulse .pulse-event-link .tx small{font-size:11px!important}
 
+/* Event links: keep every state inside WALLORA's dark amber palette */
+#s-pulse #solana-events a.pulse-event-link,
+#s-pulse #solana-events a.pulse-event-link:link,
+#s-pulse #solana-events a.pulse-event-link:visited,
+#s-pulse #solana-events a.pulse-event-link:hover,
+#s-pulse #solana-events a.pulse-event-link:active,
+#s-pulse #solana-events a.pulse-event-link:focus,
+#s-pulse #solana-events a.pulse-event-link:focus-visible{
+ color:var(--fg)!important;
+ -webkit-text-fill-color:var(--fg)!important;
+ text-decoration:none!important;
+ text-decoration-color:transparent!important;
+ outline-color:var(--amber)!important;
+}
+#s-pulse #solana-events a.pulse-event-link *,
+#s-pulse #solana-events a.pulse-event-link:visited *,
+#s-pulse #solana-events a.pulse-event-link:hover *{
+ text-decoration:none!important;
+}
+#s-pulse #solana-events a.pulse-event-link .pulse-event-date,
+#s-pulse #solana-events a.pulse-event-link .more{
+ color:var(--amber)!important;
+ -webkit-text-fill-color:var(--amber)!important;
+}
+#s-pulse #solana-events a.pulse-event-link .tx b{
+ color:var(--fg)!important;-webkit-text-fill-color:var(--fg)!important;
+}
+#s-pulse #solana-events a.pulse-event-link .tx small:not(.pulse-event-date){
+ color:var(--mute)!important;-webkit-text-fill-color:var(--mute)!important;
+}
+
 ` + '</style><div class="creator-dash"><div class="cd-head"><h3>Creator Dashboard</h3><span class="cd-private">Private</span></div><p class="cd-intro">Only you can see these performance statistics.</p>'+
  '<div class="cd-grid">'+metrics.map(m=>metricTile(...m)).join('')+'</div>'+
  '<h2 class="cd-section">Views · last 14 days</h2><div class="cd-panel">'+(views?'<div class="cd-legend"><span><i class="cd-dot" style="background:#ef8a3d"></i>Profile views</span><span><i class="cd-dot" style="background:#d8c2a7"></i>Wallpaper views</span></div>'+creatorLineChart(days,[{key:'profileViews',label:'Profile views'},{key:'wallpaperViews',label:'Wallpaper views'}]):'<div class="cd-empty">No verified views yet.<br>Share your profile and published wallpapers to start collecting data.</div>')+'</div>'+
@@ -1584,12 +1615,12 @@ function pulseChart(points){
  const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1])));
  if(rows.length<2)return '<p class="foot">Price history is temporarily unavailable.</p>';
  const stride=Math.max(1,Math.ceil(rows.length/120)),sampled=rows.filter((_,i)=>i===0||i===rows.length-1||i%stride===0);
- const vals=sampled.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.002,.00001),lo=min-span*.08,hi=max+span*.08;
- const coords=vals.map((v,i)=>({x:48+i*274/(vals.length-1),y:79-(v-lo)*66/(hi-lo)})),line=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' '),area='48,84 '+line+' 322,84';
- const axis=v=>'$'+(v>=100?v.toFixed(1):v>=1?v.toFixed(2):v.toPrecision(3));
+ const vals=sampled.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+ const coords=vals.map((v,i)=>({x:8+i*304/(vals.length-1),y:76-(v-min)*58/span}));
+ const line=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const area='8,84 '+line+' 312,84';
  const label=ts=>PULSE_DATA.range==='1'?new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):new Date(ts).toLocaleDateString([], {day:'numeric',month:'short'});
- const ys=[hi,(hi+lo)/2,lo],gy=[13,46,79];
- return '<svg class="pulse-price-chart" viewBox="0 0 340 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart" style="width:100%;height:auto;display:block;overflow:hidden"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs>'+ys.map((v,i)=>'<text x="0" y="'+(gy[i]+3)+'" fill="var(--mute)" font-size="9">'+axis(v)+'</text><path d="M48 '+gy[i]+'H326" stroke="rgba(255,255,255,.10)" stroke-width="1" fill="none"/>').join('')+'<polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(1)+'" cy="'+coords[coords.length-1].y.toFixed(1)+'" r="3.4" fill="var(--amber)" stroke="#0a0908" stroke-width="1.3"/></svg><div class="pulse-chart-times"><span>'+label(rows[0][0])+'</span><span>'+label(rows[rows.length-1][0])+'</span></div>';
+ return '<svg viewBox="0 0 320 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart with '+rows.length+' CoinGecko observations" style="width:100%;height:auto;display:block;overflow:visible"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs><path d="M8 18H312 M8 47H312 M8 76H312" stroke="rgba(255,255,255,.08)" stroke-width="1" fill="none"/><polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(1)+'" cy="'+coords[coords.length-1].y.toFixed(1)+'" r="3.8" fill="var(--amber)" stroke="#0a0908" stroke-width="1.5"/></svg><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:10px;margin-top:2px"><span>'+label(rows[0][0])+'</span><span>'+label(rows[rows.length-1][0])+'</span></div>';
 }
 function pulseRenderMarket(){
  const el=$("#cg-market");if(!el)return;
