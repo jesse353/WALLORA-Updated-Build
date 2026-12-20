@@ -152,11 +152,22 @@ async function getStatus(){
  const t=await currentToken();
  return call("status",{token:t});
 }
+async function eventReminderRequest(action,extra={}){
+ const t=await token();
+ const r=await fetch("/api/event-reminders",{
+  method:"POST",
+  headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},
+  body:JSON.stringify({action,...extra})
+ });
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(d.error||"Event reminders unavailable.");
+ return d;
+}
 async function saveEventReminder(event,minutes=10){
  if(!event||!event.startAt)throw Error("This event has no verified date.");
- return call("saveEventReminder",{id:String(event.id||event.url||event.title),title:String(event.title||"Solana event"),startAt:event.startAt,place:String(event.place||""),url:String(event.url||""),minutes:Number(minutes)});
+ return eventReminderRequest("save",{id:String(event.id||event.url||event.title),title:String(event.title||"Solana event"),startAt:event.startAt,place:String(event.place||""),url:String(event.url||""),minutes:Number(minutes)});
 }
-async function removeEventReminder(id){return call("removeEventReminder",{id:String(id||"")});}
+async function removeEventReminder(id){return eventReminderRequest("remove",{id:String(id||"")});}
 async function listEventReminders(){
  const t=await token(),r=await fetch("/api/event-reminders",{headers:{Authorization:"Bearer "+t}});
  const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Event reminders unavailable.");return d.reminders||[];
