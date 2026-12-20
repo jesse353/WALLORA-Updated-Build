@@ -51,6 +51,38 @@ window.addEventListener('unhandledrejection',function(e){try{var b=document.quer
 
 
 
+</style><style>
+/* Solana Pulse market card: exact content order, with the established amber zig-zag chart retained. */
+#s-pulse .pulse-market-card{padding:16px 15px 13px!important;overflow:hidden!important}
+#s-pulse .pulse-market-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 15px!important}
+#s-pulse .pulse-market-top .k{font:700 10px/1.3 var(--body)!important;letter-spacing:.12em!important;color:var(--mute)!important}
+#s-pulse .pulse-source{font:600 10px/1 var(--body)!important;color:var(--mute)!important;border:1px solid var(--line);border-radius:999px;padding:6px 9px!important}
+#s-pulse .pulse-price-label{font:600 10px/1.3 var(--body)!important;letter-spacing:.1em;color:var(--mute);margin:0 0 5px}
+#s-pulse .pulse-price-row{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;margin:0 0 17px!important}
+#s-pulse .pulse-price-row>b{font:600 clamp(32px,9vw,39px)/1 var(--disp)!important;letter-spacing:-.035em!important;color:var(--fg)!important;white-space:nowrap}
+#s-pulse .pulse-change{display:inline-flex!important;align-items:baseline!important;gap:5px!important;white-space:nowrap!important;margin:0 0 2px auto!important;font:700 12px/1 var(--body)!important}
+#s-pulse .pulse-change.down{color:#ff7777!important}#s-pulse .pulse-change.up{color:#55cf91!important}
+#s-pulse .pulse-change small{font:500 10px/1 var(--body)!important}
+#s-pulse .pulse-stat-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px 10px!important;margin:0 0 18px!important}
+#s-pulse .pulse-stat-grid>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;min-width:0!important;padding:10px 11px!important;border:1px solid rgba(255,255,255,.06)!important;border-radius:11px!important;background:rgba(255,255,255,.035)!important}
+#s-pulse .pulse-stat-grid small{font:700 9px/1.3 var(--body)!important;letter-spacing:.09em!important;color:var(--mute)!important;margin:0!important}
+#s-pulse .pulse-stat-grid b{font:650 14px/1.25 var(--body)!important;letter-spacing:-.015em!important;color:var(--fg)!important;overflow-wrap:anywhere!important}
+#s-pulse .pulse-chart-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 6px!important}
+#s-pulse .pulse-chart-head>b{font:600 14px/1.25 var(--disp)!important;letter-spacing:0!important;color:var(--fg)!important;text-transform:none!important}
+#s-pulse .pulse-chart-meta{font:500 10px/1.2 var(--body)!important;color:var(--mute)!important;white-space:nowrap}
+#s-pulse .pulse-chart-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 5px!important}
+#s-pulse .pulse-chart-period{font:700 8px/1 var(--body)!important;letter-spacing:.1em!important;color:var(--mute)!important}
+#s-pulse .pulse-range{display:flex!important;gap:5px!important}
+#s-pulse .pulse-range .chip{min-height:26px!important;padding:3px 10px!important;font-size:10px!important}
+#s-pulse .pulse-chart-wrap{min-height:0!important;padding:0!important;margin:0!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;overflow:hidden!important}
+#s-pulse .pulse-price-chart{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;border:0!important;outline:0!important;box-shadow:none!important;overflow:hidden!important}
+#s-pulse .pulse-market-footer{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:9px 0 0!important;padding-top:10px!important;border-top:1px solid rgba(255,255,255,.07)!important;color:var(--mute)!important;font:400 9px/1.35 var(--body)!important}
+#s-pulse .pulse-refresh{flex:none!important;color:var(--amber)!important;font:650 11px/1 var(--body)!important;padding:5px 2px!important}
+#s-pulse .pulse-refresh:disabled{opacity:.55!important}
+#s-pulse .pulse-calendar-note,#s-pulse #solana-events .foot{font-size:9px!important;line-height:1.4!important}
+#s-pulse .pulse-page{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))!important}
+#s-pulse .pulse-events-section{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:380px){#s-pulse .pulse-price-row>b{font-size:30px!important}#s-pulse .pulse-stat-grid b{font-size:12px!important}}
 </style></head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
@@ -1612,15 +1644,23 @@ function pulseDate(value){
 }
 function pulseCompactMoney(value){const n=Number(value);return Number.isFinite(n)?new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(n):"—";}
 function pulseChart(points){
- const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1])));
+ const rows=(Array.isArray(points)?points:[]).filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[0]))&&Number.isFinite(Number(p[1]))).sort((a,b)=>Number(a[0])-Number(b[0]));
  if(rows.length<2)return '<p class="foot">Price history is temporarily unavailable.</p>';
- const stride=Math.max(1,Math.ceil(rows.length/120)),sampled=rows.filter((_,i)=>i===0||i===rows.length-1||i%stride===0);
+ let sampled=[];
+ if(PULSE_DATA.range==="7"){
+  const buckets=new Map();
+  rows.forEach(p=>{const key=new Date(Number(p[0])).toLocaleDateString("en-CA");if(!buckets.has(key))buckets.set(key,p);});
+  sampled=Array.from(buckets.values()).slice(-7);
+  if(sampled.length<2)sampled=rows.filter((_,i)=>i===0||i===Math.floor((rows.length-1)/2)||i===rows.length-1);
+ }else{
+  const stride=Math.max(1,Math.ceil(rows.length/24));
+  sampled=rows.filter((_,i)=>i===0||i===rows.length-1||i%stride===0);
+ }
  const vals=sampled.map(p=>Number(p[1])),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
  const coords=vals.map((v,i)=>({x:8+i*304/(vals.length-1),y:76-(v-min)*58/span}));
  const line=coords.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
  const area='8,84 '+line+' 312,84';
- const label=ts=>PULSE_DATA.range==='1'?new Date(ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):new Date(ts).toLocaleDateString([], {day:'numeric',month:'short'});
- return '<svg viewBox="0 0 320 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price chart with '+rows.length+' CoinGecko observations" style="width:100%;height:auto;display:block;overflow:visible"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs><path d="M8 18H312 M8 47H312 M8 76H312" stroke="rgba(255,255,255,.08)" stroke-width="1" fill="none"/><polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords[coords.length-1].x.toFixed(1)+'" cy="'+coords[coords.length-1].y.toFixed(1)+'" r="3.8" fill="var(--amber)" stroke="#0a0908" stroke-width="1.5"/></svg><div style="display:flex;justify-content:space-between;color:var(--mute);font-size:10px;margin-top:2px"><span>'+label(rows[0][0])+'</span><span>'+label(rows[rows.length-1][0])+'</span></div>';
+ return '<svg class="pulse-price-chart" viewBox="0 0 320 100" role="img" aria-label="Solana '+(PULSE_DATA.range==='1'?'24-hour':'seven-day')+' price trend from CoinGecko" style="width:100%;height:auto;display:block;overflow:hidden"><defs><linearGradient id="pulseChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--amber)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--amber)" stop-opacity="0"/></linearGradient></defs><path d="M8 18H312 M8 47H312 M8 76H312" stroke="rgba(255,255,255,.08)" stroke-width="1" fill="none"/><polygon points="'+area+'" fill="url(#pulseChartFill)"/><polyline points="'+line+'" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function pulseRenderMarket(){
  const el=$("#cg-market");if(!el)return;
@@ -1628,11 +1668,23 @@ function pulseRenderMarket(){
  if(PULSE_DATA.marketError){el.innerHTML='<div class="msg"><b>Solana market data unavailable</b><p class="note">'+esc(PULSE_DATA.marketError)+'</p><button class="btn o" data-a="pulseRefresh">Try again</button></div>';return;}
  const m=PULSE_DATA.market;if(!m){el.innerHTML='<div class="msg">Solana market data is not available yet.</div>';return;}
  const rows=PULSE_DATA.chart&&Array.isArray(PULSE_DATA.chart.prices)?PULSE_DATA.chart.prices.filter(p=>Array.isArray(p)&&Number.isFinite(Number(p[1]))):[];
- const first=rows.length>1?Number(rows[0][1]):NaN,last=rows.length>1?Number(rows[rows.length-1][1]):NaN;
- const change=PULSE_DATA.range==="7"&&Number.isFinite(first)&&first!==0?((last-first)/first)*100:Number(m.price_change_percentage_24h||0),period=PULSE_DATA.range==="7"?"7D":"24H",sign=change>0?"+":"";
+ const change=Number(m.price_change_percentage_24h),sign=change>0?"+":"";
+ const changeText=Number.isFinite(change)?sign+change.toFixed(2)+"%":"—";
  const chartBlock=PULSE_DATA.chartError?'<p class="foot">'+esc(PULSE_DATA.chartError)+'</p>':(rows.length?pulseChart(rows):'<p class="foot">'+(PULSE_DATA.loading?'Updating price history…':'Price history is not available yet.')+'</p>');
- const rangeButtons=['1','7'].map(r=>'<button class="chip '+(PULSE_DATA.range===r?'on':'')+'" data-a="pulseRange" data-range="'+r+'" aria-pressed="'+(PULSE_DATA.range===r?'true':'false')+'" '+(PULSE_DATA.loading?'disabled':'')+' style="min-height:30px;padding:5px 12px;font-size:11px">'+(r==='1'?'24H':'7D')+'</button>').join('');
- el.innerHTML='<section class="pulse-market-card"><div class="pulse-market-top"><span class="k">LIVE MARKET</span><span class="pulse-source">Source: CoinGecko</span></div><div class="pulse-price-row"><b>'+pulseMoney(m.current_price)+'</b><span class="pulse-change '+(change>=0?'up':'down')+'"><strong>'+sign+change.toFixed(2)+'%</strong><small>'+period+'</small></span></div><div class="pulse-chart-head"><b>PRICE HISTORY</b><div class="pulse-range">'+rangeButtons+'</div></div><div class="pulse-chart-wrap">'+chartBlock+'</div><div class="pulse-stat-grid"><div><small>MARKET CAP</small><b>'+pulseCompactMoney(m.market_cap)+'</b></div><div><small>24H VOLUME</small><b>'+pulseCompactMoney(m.total_volume)+'</b></div></div><p class="pulse-updated">CoinGecko · Updated '+(m.last_updated?pulseDate(m.last_updated):"recently")+'</p></section>';
+ const rangeButtons=['1','7'].map(r=>'<button class="chip '+(PULSE_DATA.range===r?'on':'')+'" data-a="pulseRange" data-range="'+r+'" aria-pressed="'+(PULSE_DATA.range===r?'true':'false')+'" '+(PULSE_DATA.loading?'disabled':'')+'>'+(r==='1'?'24H':'7D')+'</button>').join('');
+ const updated=m.last_updated?new Date(m.last_updated).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false}):"—";
+ const rank=Number.isFinite(Number(m.market_cap_rank))?"#"+Number(m.market_cap_rank):"—";
+ const highLow=Number.isFinite(Number(m.high_24h))&&Number.isFinite(Number(m.low_24h))?pulseMoney(m.high_24h)+" / "+pulseMoney(m.low_24h):"—";
+ el.innerHTML='<section class="pulse-market-card">'+
+ '<div class="pulse-market-top"><span class="k">LIVE SOLANA MARKET</span><span class="pulse-source">CoinGecko</span></div>'+
+ '<div class="pulse-price-label">SOL / USD</div>'+
+ '<div class="pulse-price-row"><b>'+pulseMoney(m.current_price)+'</b><span class="pulse-change '+(Number.isFinite(change)&&change>=0?'up':'down')+'"><strong>'+changeText+'</strong><small>24h</small></span></div>'+
+ '<div class="pulse-stat-grid"><div><small>MARKET CAP</small><b>'+pulseCompactMoney(m.market_cap)+'</b></div><div><small>24H VOLUME</small><b>'+pulseCompactMoney(m.total_volume)+'</b></div><div><small>MARKET RANK</small><b>'+rank+'</b></div><div><small>24H HIGH / LOW</small><b>'+highLow+'</b></div></div>'+
+ '<div class="pulse-chart-head"><b>7-day price trend</b><span class="pulse-chart-meta">USD · '+(PULSE_DATA.range==='7'?'daily':'hourly')+'</span></div>'+
+ '<div class="pulse-chart-controls"><span class="pulse-chart-period">'+(PULSE_DATA.range==='7'?'7 DAYS':'24 HOURS')+'</span><div class="pulse-range">'+rangeButtons+'</div></div>'+
+ '<div class="pulse-chart-wrap">'+chartBlock+'</div>'+
+ '<div class="pulse-market-footer"><span>Updated '+updated+' · CoinGecko</span><button class="pulse-refresh" data-a="pulseRefresh" '+(PULSE_DATA.loading?'disabled':'')+'>Refresh</button></div>'+
+ '</section>';
 }
 function pulseRenderEvents(){
  const el=$("#solana-events");if(!el)return;
