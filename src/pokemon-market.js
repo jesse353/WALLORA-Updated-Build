@@ -1,6 +1,6 @@
 const BASE = "https://api.pkmnprices.com/v1";
 const TCGDEX_BASE = "https://api.tcgdex.net/v2/en";
-const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
+const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar", "Mewtwo", "Eevee", "Lugia", "Rayquaza", "Gardevoir", "Lucario", "Greninja", "Dragonite"];
 
 function response(status, body, cache = "no-store") {
   return new Response(JSON.stringify(body), {
@@ -120,7 +120,11 @@ async function fetchSealedProducts() {
         id: "worththerip:" + setKey + ":" + productKey,
         type: "sealed",
         name: product.name,
-        image: null,
+        image: (typeof (product.image || product.imageUrl || product.image_url || product.imageURL || product.thumbnail || product.thumbnailUrl) === "string"
+          ? (product.image || product.imageUrl || product.image_url || product.imageURL || product.thumbnail || product.thumbnailUrl)
+          : (product.productId || product.tcgplayerId || product.product_id
+            ? "https://product-images.tcgplayer.com/fit-in/400x558/" + encodeURIComponent(product.productId || product.tcgplayerId || product.product_id) + ".jpg"
+            : null)),
         set: set.name || "Pokémon sealed product",
         price,
         currency: "USD",
