@@ -19,11 +19,35 @@ function localParts(date, timezone) {
   return { date: out.year+"-"+out.month+"-"+out.day, hour:Number(out.hour), minute:Number(out.minute) };
 }
 function dailyItem(date, period) {
-  const [y,m,d] = date.split("-").map(Number);
-  const day = Math.floor((Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/86400000);
-  const pool = period === "evening" ? daily.evening : daily.morning;
-  const item = pool[day % pool.length];
-  return { title:item[0], body:item[1]+" "+item[2] };
+  // Mirror wallora-daily.js monthlyEdition() exactly so scheduled pushes
+  // select the same affirmation shown in the app for this local calendar date.
+  const [year, month, dayOfMonth] = date.split("-").map(Number);
+  const key = year + "-" + String(month).padStart(2, "0");
+  let seed = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    seed ^= key.charCodeAt(i);
+    seed = Math.imul(seed, 16777619);
+  }
+  seed >>>= 0;
+
+  function shuffled(pool) {
+    const items = pool.map((value, index) => ({ value, index }));
+    for (let i = items.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const j = seed % (i + 1);
+      const temp = items[i];
+      items[i] = items[j];
+      items[j] = temp;
+    }
+    return items.map(item => item.value);
+  }
+
+  // The client shuffles morning first and evening second using one shared seed.
+  const morning = shuffled(daily.morning);
+  const evening = shuffled(daily.evening);
+  const pool = period === "evening" ? evening : morning;
+  const item = pool[(dayOfMonth - 1) % pool.length] || pool[0];
+  return { title: item[0], body: item[1] };
 }
 function secretMatches(a,b) {
   const x=Buffer.from(String(a||"")), y=Buffer.from(String(b||""));
