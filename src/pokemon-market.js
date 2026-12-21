@@ -116,15 +116,18 @@ async function fetchSealedProducts() {
     for (const [productKey, product] of Object.entries(products)) {
       const price = Number(product && product.sealedPrice);
       if (!product || !product.name || !Number.isFinite(price) || price <= 0) continue;
+      const productUrl = product.url || product.productUrl || product.product_url || null;
+      const productId = product.productId || product.tcgplayerId || product.product_id
+        || ((String(productUrl || "").match(/\\/product\\/(\\d+)/) || [])[1] || null);
+      const productImage = product.image || product.imageUrl || product.image_url || product.imageURL
+        || product.thumbnail || product.thumbnailUrl || null;
       items.push({
         id: "worththerip:" + setKey + ":" + productKey,
         type: "sealed",
         name: product.name,
-        image: (typeof (product.image || product.imageUrl || product.image_url || product.imageURL || product.thumbnail || product.thumbnailUrl) === "string"
-          ? (product.image || product.imageUrl || product.image_url || product.imageURL || product.thumbnail || product.thumbnailUrl)
-          : (product.productId || product.tcgplayerId || product.product_id
-            ? "https://product-images.tcgplayer.com/fit-in/400x558/" + encodeURIComponent(product.productId || product.tcgplayerId || product.product_id) + ".jpg"
-            : null)),
+        image: typeof productImage === "string" && /^https:\\/\\//i.test(productImage)
+          ? productImage
+          : (productId ? "https://product-images.tcgplayer.com/fit-in/400x558/" + encodeURIComponent(productId) + ".jpg" : null),
         set: set.name || "Pokémon sealed product",
         price,
         currency: "USD",
@@ -132,7 +135,7 @@ async function fetchSealedProducts() {
         condition: "Sealed",
         variant: productKey,
         updatedAt: snapshot.fetchedAt || snapshot.sourceLastUpdated || null,
-        productUrl: product.url || product.productUrl || null,
+        productUrl,
         ev: Number.isFinite(Number(product.ev)) ? Number(product.ev) : null,
         evPerPack: Number.isFinite(Number(product.evPerPack)) ? Number(product.evPerPack) : null,
         marginPct: Number.isFinite(Number(product.marginPct)) ? Number(product.marginPct) : null
