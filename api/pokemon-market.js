@@ -75,7 +75,6 @@ module.exports = async function handler(req, res) {
   if (req.method !== "GET") return json(res, 405, { error: "Method not allowed" });
   const kind = String(req.query.kind || "featured");
   const key = process.env.PKMNPRICES_API_KEY;
-  const sealedKey = process.env.POKEMON_TCG_API_KEY;
   try {
     if (kind === "featured") {
       const [cardsResult, sealedResult] = await Promise.allSettled([key ? Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null))) : Promise.resolve([]), fetchSealedProducts()]);
