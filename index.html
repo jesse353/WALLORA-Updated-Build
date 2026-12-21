@@ -3352,7 +3352,7 @@ function pokeWorldHTML(){
  '<div class="row" style="gap:8px;align-items:center;margin-top:12px"><button class="chip on" id="pokeCardsTab" data-a="pokeMarketTab" data-id="cards">Trading Cards</button><button class="chip" id="pokeSealedTab" data-a="pokeMarketTab" data-id="sealed">Sealed Products</button><span style="flex:1"></span><button class="ib" data-a="pokeMarketRefresh" aria-label="Refresh market prices" title="Refresh market prices">'+ic("refresh",17)+'</button></div>'+
  '<div id="pokeMarketStatus" class="foot" style="margin:10px 0;color:var(--mute)">Search a Pokémon or browse featured market prices.</div>'+
  '<div id="pokeMarketGrid" class="g2"></div>'+
- '<p class="foot" style="margin:12px 0 0">Pokédex by PokéAPI · PkmnPrices market pricing · TCGdex card catalogue and available reference pricing.</p></section>';
+ '<p class="foot" style="margin:12px 0 0">Pokédex by PokéAPI · PkmnPrices market pricing · TCGdex card catalogue · Worth the Rip sealed-product pricing.</p></section>';
 }
 function pokePokemonHTML(p){
  if(!p)return "";
@@ -3381,7 +3381,7 @@ function pokeRender(){
  if(result)result.innerHTML=POKE.searchLoading?'<div class="msg"><span style="color:var(--mute);font-size:13px">Searching Pokémon and the full card catalogue…</span></div>':POKE.pokemon?pokePokemonHTML(POKE.pokemon):POKE.searchError?'<div class="msg"><span style="color:var(--mute);font-size:13px">'+esc(POKE.searchError)+'</span></div>':"";
  const list=POKE.tab==="sealed"?POKE.items.filter(x=>x.type==="sealed"):(POKE.didSearch?POKE.searchItems:POKE.items.filter(x=>x.type==="card"));
  grid.innerHTML=list.map(pokeMarketCard).join("")||'<div class="empty" style="grid-column:1/-1">'+(POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed products are temporarily unavailable.":"No sealed-product pricing is not currently available from the connected providers."):(POKE.didSearch?"No matching cards were found in the wider trading-card catalogue.":"No featured trading-card prices are available yet."))+'</div>';
- if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed-product pricing is not currently available. Card search and available card pricing use PkmnPrices and TCGdex."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
+ if(status)status.textContent=POKE.searchLoading?"Searching Pokédex and market…":POKE.tab==="sealed"?(POKE.sealedUnavailable?"Sealed market is temporarily unavailable.":"Sealed-product prices from Worth the Rip · TCGplayer market snapshots · refreshed about every two hours."):(POKE.didSearch?(POKE.searchError||("Showing "+POKE.searchItems.length+" matching cards from the full catalogue.")):POKE.cardsSetupRequired?"Trading-card prices need the PkmnPrices API key.":"Card prices are provider-supplied daily data.");
  const c=$("#pokeCardsTab"),s=$("#pokeSealedTab");
  if(c)c.classList.toggle("on",POKE.tab==="cards");if(s)s.classList.toggle("on",POKE.tab==="sealed");
 }
