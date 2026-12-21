@@ -1,6 +1,6 @@
 const BASE = "https://api.pkmnprices.com/v1";
 const TCGDEX_BASE = "https://api.tcgdex.net/v2/en";
-const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar"];
+const CARD_NAMES = ["Charizard", "Pikachu", "Umbreon", "Gengar", "Mewtwo", "Eevee", "Lugia", "Rayquaza", "Gardevoir", "Lucario", "Greninja", "Dragonite"];
 
 function response(status, body, cache = "no-store") {
   return new Response(JSON.stringify(body), {
@@ -97,30 +97,85 @@ async function pkmnpricesSearch(name, number, key) {
   })).then(items => items.filter(Boolean));
 }
 async function fetchSealedProducts() {
-  // Worth the Rip publishes a public snapshot of sealed TCGPlayer market prices.
-  // It requires no API key and refreshes approximately every two hours.
-  const upstream = await fetch("https://worththerip.com/ev-snapshot.json", {
-    headers: { Accept: "application/json" }
-  });
-  if (!upstream.ok) {
-    throw new Error("Worth the Rip sealed-product feed is unavailable.");
-  }
-  const snapshot = await upstream.json();
+  // Worth the Rip publishes the EV snapshot and a companion sealed-price feed.
+  // The companion feed carries TCGplayer product URLs, which provide stable image IDs.
+  const [snapshotResponse, pricesResponse] = await Promise.all([
+    fetch("https://worththerip.com/ev-snapshot.json", { headers: { Accept: "application/json" } }),
+    fetch("https://worththerip.com/sealed-prices.json", { headers: { Accept: "application/json" } })
+  ]);
+  if (!snapshotResponse.ok) throw new Error("Worth the Rip sealed-product feed is unavailable.");
+  if (!pricesResponse.ok) throw new Error("Worth the Rip sealed-product image links are unavailable.");
+  const [snapshot, sealedPrices] = await Promise.all([snapshotResponse.json(), pricesResponse.json()]);
   const results = snapshot && snapshot.results && typeof snapshot.results === "object"
     ? snapshot.results : {};
+  const priceResults = sealedPrices && sealedPrices.results && typeof sealedPrices.results === "object"
+    ? sealedPrices.results : sealedPrices && sealedPrices.sets && typeof sealedPrices.sets === "object"
+      ? sealedPrices.sets : sealedPrices && typeof sealedPrices === "object" ? sealedPrices : {};
+  const cleanUrl = value => {
+    if (typeof value !== "string") return null;
+    const url = value.trim();
+    return /^https:\/\//i.test(url) ? url : null;
+  };
+  const productUrlOf = value => {
+    if (!value || typeof value !== "object") return null;
+    return cleanUrl(value.url || value.productUrl || value.product_url
+      || value.tcgplayerUrl || value.tcgplayer_url || value.href);
+  };
+  const productIdOf = (value, url) => {
+    const direct = value && typeof value === "object"
+      ? value.productId || value.tcgplayerId || value.product_id || value.tcgplayer_id || value.id
+      : null;
+    if (direct != null && /^\d+$/.test(String(direct))) return String(direct);
+    const match = String(url || "").match(/(?:tcgplayer\.com\/product\/|product-images\.tcgplayer\.com\/(?:fit-in\/\d+x\d+\/)?)(\d+)/i);
+    return match ? match[1] : null;
+  };
+  const normalizeName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const findLinkedProduct = (root, productKey, productName) => {
+    const wanted = normalizeName(productName);
+    const seen = new Set();
+    const visit = (node, key, depth) => {
+      if (!node || typeof node !== "object" || depth > 8 || seen.has(node)) return null;
+      seen.add(node);
+      if (normalizeName(node.name) === wanted && productUrlOf(node)) return node;
+      if (key === productKey && productUrlOf(node)) return node;
+      for (const [childKey, child] of Object.entries(node)) {
+        const found = visit(child, childKey, depth + 1);
+        if (found) return found;
+      }
+      return null;
+    };
+    return visit(root, "", 0);
+  };
   const items = [];
 
   for (const [setKey, set] of Object.entries(results)) {
     if (!set || String(set.game || "").toLowerCase() !== "pokemon" || set.presale === true) continue;
     const products = set.products && typeof set.products === "object" ? set.products : {};
+    const priceSet = priceResults[setKey] || (priceResults.sets && priceResults.sets[setKey]) || {};
+    const priceProducts = priceSet.products && typeof priceSet.products === "object"
+      ? priceSet.products : priceSet;
     for (const [productKey, product] of Object.entries(products)) {
       const price = Number(product && product.sealedPrice);
       if (!product || !product.name || !Number.isFinite(price) || price <= 0) continue;
+
+      const linked = findLinkedProduct(priceProducts, productKey, product.name)
+        || findLinkedProduct(priceResults, productKey, product.name);
+      const productUrl = productUrlOf(product) || productUrlOf(linked);
+      const productId = productIdOf(product, productUrl) || productIdOf(linked, productUrl);
+      const directImage = cleanUrl(product.image || product.imageUrl || product.image_url
+        || product.imageURL || product.thumbnail || product.thumbnailUrl
+        || (linked && (linked.image || linked.imageUrl || linked.image_url || linked.thumbnail)));
+      const image = directImage || (productId
+        ? "https://product-images.tcgplayer.com/fit-in/400x558/" + productId + ".jpg"
+        : null);
+
+      // Never render the old text-only SEALED tile: only include products with real artwork.
+      if (!image) continue;
       items.push({
         id: "worththerip:" + setKey + ":" + productKey,
         type: "sealed",
         name: product.name,
-        image: null,
+        image,
         set: set.name || "Pokémon sealed product",
         price,
         currency: "USD",
@@ -128,7 +183,7 @@ async function fetchSealedProducts() {
         condition: "Sealed",
         variant: productKey,
         updatedAt: snapshot.fetchedAt || snapshot.sourceLastUpdated || null,
-        productUrl: product.url || product.productUrl || null,
+        productUrl,
         ev: Number.isFinite(Number(product.ev)) ? Number(product.ev) : null,
         evPerPack: Number.isFinite(Number(product.evPerPack)) ? Number(product.evPerPack) : null,
         marginPct: Number.isFinite(Number(product.marginPct)) ? Number(product.marginPct) : null
@@ -137,7 +192,7 @@ async function fetchSealedProducts() {
   }
 
   if (!items.length) {
-    throw new Error("Worth the Rip returned no priced Pokémon sealed products.");
+    throw new Error("Worth the Rip returned no Pokémon sealed products with verified product artwork.");
   }
   return items.slice(0, 60);
 }
