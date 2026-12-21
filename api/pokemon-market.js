@@ -25,34 +25,25 @@ async function featuredCard(name, key) {
   return { id: String(detail.id), type: "card", name: detail.name || first.name || name, image: detail.image_url || first.image_url || null, set: detail.set && detail.set.name ? detail.set.name : "", rarity: detail.rarity || "", number: detail.number || "", price: price ? price.market_price : null, currency: price ? price.currency : "USD", source: price ? price.source : "TCGplayer", condition: price ? price.condition : "Near Mint", variant: price ? price.variant : "", updatedAt: price ? price.created_at : null };
 }
 async function fetchSealedProducts() {
-  // Worth the Rip publishes public JSON snapshots; no API key or account is required.
-  // Its feed refreshes about every two hours, so cache our normalized response for the same interval.
-  const [snapshotResponse, pricesResponse] = await Promise.all([
-    fetch(SEALED_BASE + "/ev-snapshot.json", { headers: { Accept: "application/json" } }),
-    fetch(SEALED_BASE + "/sealed-prices.json", { headers: { Accept: "application/json" } })
-  ]);
-  if (!snapshotResponse.ok || !pricesResponse.ok) {
-    throw new Error("Worth the Rip sealed-product feed is unavailable.");
-  }
-  const [snapshot, priceIndex] = await Promise.all([
-    snapshotResponse.json(),
-    pricesResponse.json()
-  ]);
+  // Worth the Rip publishes a public Pokémon sealed-product snapshot; no API key or account is required.
+  // The snapshot is refreshed about every two hours. Use its own sealedPrice market field directly.
+  const response = await fetch(SEALED_BASE + "/ev-snapshot.json", {
+    headers: { Accept: "application/json" }
+  });
+  if (!response.ok) throw new Error("Worth the Rip sealed-product feed is unavailable.");
+  const snapshot = await response.json();
   const results = snapshot && snapshot.results && typeof snapshot.results === "object" ? snapshot.results : {};
-  const sets = priceIndex && priceIndex.sets && typeof priceIndex.sets === "object" ? priceIndex.sets : {};
   const items = [];
   for (const [setKey, set] of Object.entries(results)) {
-    if (!set || String(set.game || "").toLowerCase() !== "pokemon") continue;
-    const priceSet = sets[setKey] && sets[setKey].products ? sets[setKey].products : {};
+    if (!set || String(set.game || "").toLowerCase() !== "pokemon" || set.presale === true) continue;
     const products = set.products && typeof set.products === "object" ? set.products : {};
     for (const [productKey, product] of Object.entries(products)) {
-      const priceProduct = priceSet[productKey] || {};
-      const price = Number(priceProduct.marketPrice != null ? priceProduct.marketPrice : product && product.sealedPrice);
+      const price = Number(product && product.sealedPrice);
       if (!product || !product.name || !Number.isFinite(price) || price <= 0) continue;
       items.push({
         id: "worththerip:" + setKey + ":" + productKey,
         type: "sealed",
-        name: priceProduct.name || product.name,
+        name: product.name,
         image: null,
         set: set.name || "Pokémon sealed product",
         price,
@@ -60,8 +51,8 @@ async function fetchSealedProducts() {
         source: "TCGplayer via Worth the Rip",
         condition: "Sealed",
         variant: productKey,
-        updatedAt: priceIndex.fetchedAt || snapshot.fetchedAt || priceIndex.sourceLastUpdated || null,
-        productUrl: priceProduct.url || null,
+        updatedAt: snapshot.fetchedAt || snapshot.sourceLastUpdated || null,
+        productUrl: null,
         ev: Number.isFinite(Number(product.ev)) ? Number(product.ev) : null,
         evPerPack: Number.isFinite(Number(product.evPerPack)) ? Number(product.evPerPack) : null,
         marginPct: Number.isFinite(Number(product.marginPct)) ? Number(product.marginPct) : null
