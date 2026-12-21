@@ -96,6 +96,51 @@ async function pkmnpricesSearch(name, number, key) {
     } catch (_) { return null; }
   })).then(items => items.filter(Boolean));
 }
+async function fetchSealedProducts() {
+  // Worth the Rip publishes a public snapshot of sealed TCGPlayer market prices.
+  // It requires no API key and refreshes approximately every two hours.
+  const upstream = await fetch("https://worththerip.com/ev-snapshot.json", {
+    headers: { Accept: "application/json" }
+  });
+  if (!upstream.ok) {
+    throw new Error("Worth the Rip sealed-product feed is unavailable.");
+  }
+  const snapshot = await upstream.json();
+  const results = snapshot && snapshot.results && typeof snapshot.results === "object"
+    ? snapshot.results : {};
+  const items = [];
+
+  for (const [setKey, set] of Object.entries(results)) {
+    if (!set || String(set.game || "").toLowerCase() !== "pokemon" || set.presale === true) continue;
+    const products = set.products && typeof set.products === "object" ? set.products : {};
+    for (const [productKey, product] of Object.entries(products)) {
+      const price = Number(product && product.sealedPrice);
+      if (!product || !product.name || !Number.isFinite(price) || price <= 0) continue;
+      items.push({
+        id: "worththerip:" + setKey + ":" + productKey,
+        type: "sealed",
+        name: product.name,
+        image: null,
+        set: set.name || "Pokémon sealed product",
+        price,
+        currency: "USD",
+        source: "TCGplayer via Worth the Rip",
+        condition: "Sealed",
+        variant: productKey,
+        updatedAt: snapshot.fetchedAt || snapshot.sourceLastUpdated || null,
+        productUrl: product.url || product.productUrl || null,
+        ev: Number.isFinite(Number(product.ev)) ? Number(product.ev) : null,
+        evPerPack: Number.isFinite(Number(product.evPerPack)) ? Number(product.evPerPack) : null,
+        marginPct: Number.isFinite(Number(product.marginPct)) ? Number(product.marginPct) : null
+      });
+    }
+  }
+
+  if (!items.length) {
+    throw new Error("Worth the Rip returned no priced Pokémon sealed products.");
+  }
+  return items.slice(0, 60);
+}
 async function featuredCard(name, key) {
   if (key) {
     try {
@@ -127,13 +172,22 @@ export async function handlePokemonMarket(request, env) {
   const cache = "public, max-age=7200, stale-while-revalidate=14400";
   try {
     if (kind === "featured") {
-      const cards = (await Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null)))).filter(Boolean);
+      const [cardsResult, sealedResult] = await Promise.allSettled([
+        Promise.all(CARD_NAMES.map(name => featuredCard(name, key).catch(() => null))),
+        fetchSealedProducts()
+      ]);
+      const cards = cardsResult.status === "fulfilled" ? cardsResult.value.filter(Boolean) : [];
+      const sealed = sealedResult.status === "fulfilled" ? sealedResult.value : [];
+      const sealedUnavailable = sealedResult.status === "rejected";
       return response(200, {
-        items: cards, cardsSetupRequired: !key, sealedUnavailable: true,
-        sealedError: "Sealed-product pricing is not supplied by TCGdex. Card catalogue and available card pricing remain available.",
-        updatedAt: new Date().toISOString(), refresh: "about every 2 hours",
-        sources: ["PkmnPrices", "TCGdex"],
-        note: "PkmnPrices supplies market pricing where available; TCGdex supplies card catalogue details and fallback pricing where available. Sealed products are not included."
+        items: [...cards, ...sealed],
+        cardsSetupRequired: !key,
+        sealedUnavailable,
+        sealedError: sealedUnavailable ? "Sealed products are temporarily unavailable. Please try again shortly." : "",
+        updatedAt: new Date().toISOString(),
+        refresh: "about every 2 hours",
+        sources: ["PkmnPrices", "TCGdex", "Worth the Rip"],
+        note: "Trading-card prices use PkmnPrices and TCGdex. Pokémon sealed-product market prices come from Worth the Rip (TCGplayer market snapshots), refreshed about every two hours."
       }, cache);
     }
     if (kind === "search") {
