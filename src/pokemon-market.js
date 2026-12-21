@@ -130,22 +130,36 @@ async function fetchSealedProducts() {
     return match ? match[1] : null;
   };
   const normalizeName = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const findLinkedProduct = (root, productKey, productName) => {
+    const wanted = normalizeName(productName);
+    const seen = new Set();
+    const visit = (node, key, depth) => {
+      if (!node || typeof node !== "object" || depth > 8 || seen.has(node)) return null;
+      seen.add(node);
+      if (normalizeName(node.name) === wanted && productUrlOf(node)) return node;
+      if (key === productKey && productUrlOf(node)) return node;
+      for (const [childKey, child] of Object.entries(node)) {
+        const found = visit(child, childKey, depth + 1);
+        if (found) return found;
+      }
+      return null;
+    };
+    return visit(root, "", 0);
+  };
   const items = [];
 
   for (const [setKey, set] of Object.entries(results)) {
     if (!set || String(set.game || "").toLowerCase() !== "pokemon" || set.presale === true) continue;
     const products = set.products && typeof set.products === "object" ? set.products : {};
-    const priceSet = priceResults[setKey] || {};
+    const priceSet = priceResults[setKey] || (priceResults.sets && priceResults.sets[setKey]) || {};
     const priceProducts = priceSet.products && typeof priceSet.products === "object"
       ? priceSet.products : priceSet;
     for (const [productKey, product] of Object.entries(products)) {
       const price = Number(product && product.sealedPrice);
       if (!product || !product.name || !Number.isFinite(price) || price <= 0) continue;
 
-      const linked = priceProducts && (priceProducts[productKey]
-        || Object.values(priceProducts).find(candidate => candidate
-          && typeof candidate === "object"
-          && normalizeName(candidate.name) === normalizeName(product.name)));
+      const linked = findLinkedProduct(priceProducts, productKey, product.name)
+        || findLinkedProduct(priceResults, productKey, product.name);
       const productUrl = productUrlOf(product) || productUrlOf(linked);
       const productId = productIdOf(product, productUrl) || productIdOf(linked, productUrl);
       const directImage = cleanUrl(product.image || product.imageUrl || product.image_url
