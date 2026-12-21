@@ -118,14 +118,14 @@ async function fetchSealedProducts() {
       if (!product || !product.name || !Number.isFinite(price) || price <= 0) continue;
       const productUrl = product.url || product.productUrl || product.product_url || null;
       const productId = product.productId || product.tcgplayerId || product.product_id
-        || ((String(productUrl || "").match(/\\/product\\/(\\d+)/) || [])[1] || null);
+        || (String(productUrl || "").split("/product/")[1] || "").split("/")[0] || null;
       const productImage = product.image || product.imageUrl || product.image_url || product.imageURL
         || product.thumbnail || product.thumbnailUrl || null;
       items.push({
         id: "worththerip:" + setKey + ":" + productKey,
         type: "sealed",
         name: product.name,
-        image: typeof productImage === "string" && /^https:\\/\\//i.test(productImage)
+        image: typeof productImage === "string" && productImage.indexOf("https://") === 0
           ? productImage
           : (productId ? "https://product-images.tcgplayer.com/fit-in/400x558/" + encodeURIComponent(productId) + ".jpg" : null),
         set: set.name || "Pokémon sealed product",
