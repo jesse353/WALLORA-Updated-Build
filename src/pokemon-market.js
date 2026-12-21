@@ -109,8 +109,8 @@ async function fetchSealedProducts() {
   const results = snapshot && snapshot.results && typeof snapshot.results === "object"
     ? snapshot.results : {};
   const priceResults = sealedPrices && sealedPrices.results && typeof sealedPrices.results === "object"
-    ? sealedPrices.results : sealedPrices && typeof sealedPrices === "object" ? sealedPrices : {};
-
+    ? sealedPrices.results : sealedPrices && sealedPrices.sets && typeof sealedPrices.sets === "object"
+      ? sealedPrices.sets : sealedPrices && typeof sealedPrices === "object" ? sealedPrices : {};
   const cleanUrl = value => {
     if (typeof value !== "string") return null;
     const url = value.trim();
