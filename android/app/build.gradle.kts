@@ -27,16 +27,10 @@ android {
 
     signingConfigs {
         create("release") {
-            if (walloraKeystorePath.isNullOrBlank() ||
-                walloraStorePassword.isNullOrBlank() ||
-                walloraKeyPassword.isNullOrBlank()
-            ) {
-                throw GradleException("Permanent WALLORA release signing configuration is missing.")
-            }
-            storeFile = file(walloraKeystorePath)
-            storePassword = walloraStorePassword
+            storeFile = file(walloraKeystorePath ?: "missing-release-keystore.jks")
+            storePassword = walloraStorePassword ?: ""
             keyAlias = "android"
-            keyPassword = walloraKeyPassword
+            keyPassword = walloraKeyPassword ?: ""
         }
     }
 
