@@ -2358,7 +2358,23 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   FB.hold=false;fbOnAuth(FB.auth.currentUser||FB.held||c.user)}finally{FB.hold=false}
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
-async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
+async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';
+  /* Android app uses Google's native Credential Manager UI. The returned ID
+     token is exchanged by the existing Firebase Web SDK so current auth,
+     profile and cloud-sync listeners continue unchanged. */
+  if(window.WalloraGoogleAuth&&typeof window.WalloraGoogleAuth.signIn==='function'){
+    const idToken=await new Promise((resolve,reject)=>{
+      const callbackId='google_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+      window.WalloraNativeGoogleCallbacks=window.WalloraNativeGoogleCallbacks||{};
+      const timer=setTimeout(()=>{delete window.WalloraNativeGoogleCallbacks[callbackId];reject(new Error('Google sign-in timed out. Please try again.'))},120000);
+      window.WalloraNativeGoogleCallbacks[callbackId]=(ok,value)=>{clearTimeout(timer);delete window.WalloraNativeGoogleCallbacks[callbackId];if(ok)resolve(value);else reject(new Error(value||'Google sign-in failed.'))};
+      window.WalloraNativeGoogleResult=(id,ok,value)=>{const cb=window.WalloraNativeGoogleCallbacks&&window.WalloraNativeGoogleCallbacks[id];if(cb)cb(ok,value)};
+      try{window.WalloraGoogleAuth.signIn(callbackId)}catch(e){clearTimeout(timer);delete window.WalloraNativeGoogleCallbacks[callbackId];reject(e)}
+    });
+    await sdk.signInWithCredential(FB.auth,sdk.GoogleAuthProvider.credential(idToken));
+    return;
+  }
+  const pr=new sdk.GoogleAuthProvider();
   let redirectStorage=false;
   try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
   /* iOS Safari and installed web-app browsers are more reliable with a full-page
