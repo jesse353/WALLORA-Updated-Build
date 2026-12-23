@@ -170,7 +170,7 @@ class MainActivity : ComponentActivity() {
                     client.reauthorize(walletIdentityUri(), walletIconUri(), "WALLORA", authToken)
                         .get(60, TimeUnit.SECONDS)
                     client.signMessagesDetached(arrayOf(message), arrayOf(publicKey))
-                        .get(60, TimeUnit.SECONDS).messages.first().signature
+                        .get(60, TimeUnit.SECONDS).messages.first().signatures.first()
                 }
                 sendNativeWalletResult(callbackId, true, Base64.encodeToString(signature, Base64.NO_WRAP))
             } catch (e: Exception) {
