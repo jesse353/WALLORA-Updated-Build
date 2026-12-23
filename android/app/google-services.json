@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "900030106226-hbufjm4flp2dodh9gktbp2iqoht0p71u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wallora.app",
+            "certificate_hash": "1fdeeee8a86391129c82a9fc996c3c21ba6b9f39"
+          }
+        },
+        {
           "client_id": "900030106226-tede4rdg5tc2jjijko3bt12u3c0s4ftj.apps.googleusercontent.com",
           "client_type": 3
         }

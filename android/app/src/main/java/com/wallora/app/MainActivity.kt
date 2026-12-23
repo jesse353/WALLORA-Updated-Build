@@ -8,6 +8,12 @@ import android.content.pm.PackageManager
 import android.Manifest
 import android.content.Intent
 import com.google.firebase.messaging.FirebaseMessaging
+import androidx.credentials.CredentialManager
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.CustomCredential
+import androidx.credentials.exceptions.GetCredentialException
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.util.Base64
@@ -38,6 +44,7 @@ class MainActivity : ComponentActivity() {
         @Volatile private var active: MainActivity? = null
         fun deliverFcmToken(token: String) { active?.runOnUiThread { active?.pushTokenToWeb(token) } }
         private const val MWA_PREFS = "wallora_native_mwa"
+        private const val GOOGLE_WEB_CLIENT_ID = "900030106226-tede4rdg5tc2jjijko3bt12u3c0s4ftj.apps.googleusercontent.com"
     }
 
     private lateinit var webView: WebView
@@ -62,6 +69,7 @@ class MainActivity : ComponentActivity() {
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(WallpaperBridge(), "WalloraWallpaper")
         webView.addJavascriptInterface(NativeWalletBridge(), "WalloraNativeMWA")
+        webView.addJavascriptInterface(NativeGoogleAuthBridge(), "WalloraGoogleAuth")
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
@@ -179,6 +187,46 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun requestNativeGoogleToken(callbackId: String) {
+        lifecycleScope.launch {
+            try {
+                val option = GetGoogleIdOption.Builder()
+                    .setFilterByAuthorizedAccounts(false)
+                    .setServerClientId(GOOGLE_WEB_CLIENT_ID)
+                    .setAutoSelectEnabled(false)
+                    .build()
+                val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+                val result = CredentialManager.create(this@MainActivity).getCredential(this@MainActivity, request)
+                val credential = result.credential as? CustomCredential
+                    ?: throw IllegalStateException("Google did not return a supported sign-in credential.")
+                if (credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                    throw IllegalStateException("Google returned an unexpected sign-in credential.")
+                }
+                val idToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
+                sendNativeGoogleResult(callbackId, true, idToken)
+            } catch (e: GetCredentialException) {
+                val message = if (e is androidx.credentials.exceptions.GetCredentialCancellationException) "Google sign-in was cancelled."
+                    else e.message ?: "Google sign-in could not be completed. Check Google Play services and try again."
+                sendNativeGoogleResult(callbackId, false, message)
+            } catch (e: Exception) {
+                sendNativeGoogleResult(callbackId, false, e.message ?: "Google sign-in failed.")
+            }
+        }
+    }
+
+    private fun sendNativeGoogleResult(callbackId: String, success: Boolean, value: String) {
+        if (!::webView.isInitialized) return
+        val script = "window.WalloraNativeGoogleResult && window.WalloraNativeGoogleResult(" +
+            "${JSONObject.quote(callbackId)},$success,${JSONObject.quote(value)})"
+        runOnUiThread { webView.evaluateJavascript(script, null) }
+    }
+
+    inner class NativeGoogleAuthBridge {
+        @JavascriptInterface
+        fun signIn(callbackId: String) {
+            runOnUiThread { requestNativeGoogleToken(callbackId) }
+        }
+    }
     private fun sendNativeWalletResult(callbackId: String, success: Boolean, value: String) {
         if (!::webView.isInitialized) return
         val script = "window.WalloraNativeWalletResult && window.WalloraNativeWalletResult(" +
