@@ -8,6 +8,10 @@ val walloraUrl = providers.gradleProperty("WALLORA_URL")
     .orElse("https://wallorawall.com")
     .get()
 
+val walloraKeystorePath = System.getenv("WALLORA_KEYSTORE_PATH")
+val walloraStorePassword = System.getenv("SOLANA_MOBILE_KEYSTORE_PASSWORD")
+val walloraKeyPassword = System.getenv("SOLANA_MOBILE_KEY_PASSWORD")
+
 android {
     namespace = "com.wallora.app"
     compileSdk = 35
@@ -16,9 +20,25 @@ android {
         applicationId = "com.wallora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 6
+        versionName = "1.0.3"
         buildConfigField("String", "WALLORA_URL", "\"$walloraUrl\"")
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file(walloraKeystorePath ?: "missing-release-keystore.jks")
+            storePassword = walloraStorePassword ?: ""
+            keyAlias = "android"
+            keyPassword = walloraKeyPassword ?: ""
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+        }
     }
 
     buildFeatures { buildConfig = true }
