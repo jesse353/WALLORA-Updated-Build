@@ -36,6 +36,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.math.BigInteger
+import java.io.ByteArrayInputStream
+import android.webkit.WebResourceResponse
 import java.net.URI
 import java.util.concurrent.TimeUnit
 
@@ -84,6 +86,35 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                val uri = request.url
+                // Pin WALLORA's existing public Firebase config inside the native app.
+                // This prevents a stale live config asset from routing APK Google sign-in to Supabase.
+                if (uri.scheme == "https" && uri.host == allowedHost && uri.path == "/wallora-config.js") {
+                    val config = """
+                        window.WALLORA_CONFIG = {
+                          AUTH_PROVIDER: 'firebase',
+                          FIREBASE_VAPID_KEY: 'BFss9_RBQtxj8wk_Wx7Phr749c7XOZOw2jyYVYMEi4QKtAoiVkpngaj1fZubYREjDDZrQ3yvQYq_Y-QyyjFjOSg',
+                          FIREBASE_CONFIG: {
+                            apiKey: 'AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU',
+                            authDomain: 'wallorawall.com',
+                            projectId: 'wallora-9c038',
+                            storageBucket: 'wallora-9c038.firebasestorage.app',
+                            messagingSenderId: '900030106226',
+                            appId: '1:900030106226:web:363bb580bd5fbea0bd50eb',
+                            measurementId: 'G-JEHWG4EXNE'
+                          }
+                        };
+                    """.trimIndent()
+                    return WebResourceResponse(
+                        "application/javascript",
+                        "UTF-8",
+                        ByteArrayInputStream(config.toByteArray(Charsets.UTF_8))
+                    )
+                }
+                return super.shouldInterceptRequest(view, request)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 return uri.scheme != "https" || uri.host != allowedHost
