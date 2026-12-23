@@ -1,0 +1,19 @@
+name: tmp verify launcher icon
+on:
+  push:
+    branches: [tmp/verify-launcher-icon]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wallora-debug-apk
+          path: apk
+          run-id: 51440491822
+          github-token: ${{ github.token }}
+      - run: pip install pillow && python3 .github/verify/check.py
