@@ -1,0 +1,121 @@
+name: WALLORA Native Seeker production APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/seeker-native-android-v1
+    paths:
+      - "android/**"
+      - ".github/workflows/wallora-native-seeker-production.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-native-release:
+    name: Build and verify native WALLORA Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out native Android source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Restore permanent WALLORA signing key
+        env:
+          WALLORA_ANDROID_KEYSTORE_BASE64: ${{ secrets.WALLORA_ANDROID_KEYSTORE_BASE64 }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SOLANA_MOBILE_KEYSTORE_PASSWORD: ${{ secrets.SOLANA_MOBILE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$SOLANA_MOBILE_KEYSTORE_PASSWORD" ]; then
+            echo "::error::The Android keystore password secret is missing."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/wallora-signing"
+          KEYSTORE="$RUNNER_TEMP/wallora-signing/wallora-release.jks"
+          if [ -n "$WALLORA_ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$WALLORA_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          else
+            ARCHIVE="$RUNNER_TEMP/wallora-signing/keystore-backup.zip"
+            RESTORE_DIR="$RUNNER_TEMP/wallora-signing/restore"
+            mkdir -p "$RESTORE_DIR"
+            curl --fail --silent --show-error --location \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17326820431/zip" \
+              --output "$ARCHIVE"
+            unzip -q "$ARCHIVE" -d "$RESTORE_DIR"
+            ENCRYPTED_KEYSTORE=$(find "$RESTORE_DIR" -type f -name "*.enc" -print -quit)
+            if [ -z "$ENCRYPTED_KEYSTORE" ]; then
+              echo "::error::The encrypted permanent signing key backup was not found."
+              exit 1
+            fi
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+              -in "$ENCRYPTED_KEYSTORE" \
+              -out "$KEYSTORE" \
+              -pass env:SOLANA_MOBILE_KEYSTORE_PASSWORD
+          fi
+          test -s "$KEYSTORE"
+          keytool -list -keystore "$KEYSTORE" -storepass "$SOLANA_MOBILE_KEYSTORE_PASSWORD" -alias android >/dev/null
+          echo "WALLORA_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
+          echo "WALLORA_KEYSTORE_PASSWORD=$SOLANA_MOBILE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Build native debug and release APKs
+        working-directory: android
+        env:
+          WALLORA_KEY_PASSWORD: ${{ secrets.SOLANA_MOBILE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$WALLORA_KEY_PASSWORD" ]; then
+            echo "::error::The Android key password secret is missing."
+            exit 1
+          fi
+          gradle --no-daemon :app:assembleDebug :app:assembleRelease
+
+      - name: Verify native release package and signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")
+          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='6' versionName='1.1.0'"
+          echo "$BADGING" | head -n 1
+          if unzip -l "$APK" | grep -qi 'assets/www'; then
+            echo "::error::A WebView website bundle was found in the APK."
+            exit 1
+          fi
+          echo "Verified: native Android package; no bundled WebView website."
+
+      - name: Upload native Seeker production APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallora-native-seeker-production-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload native debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallora-native-seeker-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

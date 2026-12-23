@@ -12,7 +12,7 @@ import com.google.firebase.messaging.RemoteMessage
 class WalloraMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        MainActivity.deliverFcmToken(token)
+        // Token registration is intentionally deferred until native Firebase auth is wired.
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
