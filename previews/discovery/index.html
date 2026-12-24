@@ -206,7 +206,7 @@ window.addEventListener('message',event=>{
  if(message?.type==='wallora:profile-context')setWalloraProfile(message.profile||message.user||message);
 });
 // When embedded by WALLORA, ask the host for its already-selected appearance.
-if(window.parent!==window){window.parent.postMessage({type:'wallora:theme-request',source:'wallora-iq-preview'},'https://wallorawall.com');}
+if(window.parent!==window){window.parent.postMessage({type:'wallora:theme-request',source:'wallora-iq-preview'},'https://wallorawall.com');window.parent.postMessage({type:'wallora:profile-request',source:'wallora-iq-preview',fields:['displayName','photoURL']},'https://wallorawall.com');}
 window.addEventListener('storage',event=>{
  if(event.key!=='wallora.v1'||!event.newValue)return;
  try{const state=JSON.parse(event.newValue);if(validThemes.includes(state?.set?.theme))applyTheme(state.set.theme)}catch(_){}
