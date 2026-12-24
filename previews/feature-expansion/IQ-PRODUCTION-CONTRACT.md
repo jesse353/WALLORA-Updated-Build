@@ -58,3 +58,15 @@ All routes must return explicit signed-out, rate-limit, unavailable and stale-at
 - Personal history syncs across refresh and devices.
 - Signed-out users can inspect the feature preview but cannot submit ranked attempts.
 - Production leaderboard is not enabled until the bank, API, Firebase rules, privacy and load tests pass.
+
+
+## Result-card export and profile identity
+
+- Offer two PNG formats for each completed attempt: portrait/normal 1080 × 1350 and landscape/banner 1600 × 900.
+- Read display name and profile photo from the existing authenticated WALLORA profile context (existing public profile fields where permitted); do not create an IQ-specific profile or new profile collection.
+- Use the WALLORA default avatar if no profile photo is available or image loading fails. Use “WALLORA Member” only if no display name is available.
+- Cards may contain only server-verified result fields: level, score, accuracy, awarded XP, and current rank. Never trust editable client-side scores for ranked/production cards.
+- Keep visual styling within the WALLORA identity: matte black/AMOLED, restrained burnt-orange/amber, warm off-white and muted grey, premium editorial typography and subtle lighting.
+- Generate the image on-device, with Save PNG and native share-sheet actions. If Web Share file support is unavailable, provide a PNG download fallback.
+- Do not include email, Firebase UID, private profile fields, or hidden challenge answer data. Exporting must not upload the profile image or result to a server.
+- Acceptance: verify both aspect ratios and image dimensions; profile photo and fallback avatar; long display names; all four difficulty labels; each rank; native sharing on supported iOS/Android browsers; and save fallback when file sharing is unsupported.
