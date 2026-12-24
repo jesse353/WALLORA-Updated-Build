@@ -40,3 +40,12 @@
 7. Present final previews/builds for user review. Production merge/deploy and native release require explicit approval after review.
 
 No deadline overrides these gates.
+
+
+## Latest WALLORA IQ result-sharing update
+
+- The isolated IQ result screen now includes a share-card composer with **Normal / Portrait (1080 × 1350)** and **Banner / Landscape (1600 × 900)** layouts.
+- Cards render locally as PNG and provide Save Image plus native file sharing when supported, with a save fallback.
+- Card identity uses the existing WALLORA profile context bridge (wallora:profile-context); missing photos use a WALLORA-styled default avatar and missing names use “WALLORA Member”. Preview-only name and avatar URL parameters are available for QA.
+- Both layouts use WALLORA's matte-black, ember/amber, warm off-white and muted-grey aesthetic.
+- This is still an isolated prototype: local preview scores are not server-verified, and the main WALLORA host has not been modified to send profile context. End-to-end profile handoff and physical-device sharing still require testing.
