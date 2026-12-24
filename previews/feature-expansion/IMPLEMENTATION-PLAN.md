@@ -20,7 +20,7 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 - Question types: visual identification, art/style recognition, composition analysis, photography, architecture, digital art and visual culture.
 - Explanations, score, accuracy, elapsed time, speed scoring, personal bests and optional leaderboards.
 - Persist attempt history with Firebase; validate server-side scoring and prevent trivial answer manipulation.
-- Current standalone preview is a design/interaction prototype only: 5 questions per run from a small sample bank. It is not the full question engine and does not yet persist history.
+- Current standalone preview contains 80 sample questions (20 per level), local-device progress, rank progression and sample leaderboard UI. It remains a prototype: no Firebase-backed attempt history, no 500+ reviewed question bank, no authoritative scoring or real global leaderboard yet.
 
 ### 2. WALLORA Widgets — native capability
 - Start with Android home-screen widgets in the native app.
@@ -60,8 +60,16 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 - Any eventual entry-point integration into Explore or Home must first be shown in a preview and explicitly approved.
 
 ## Suggested build order
-1. Finish WALLORA IQ preview identity and interaction review.
-2. Build Atmosphere and Mood web previews.
-3. Build Seasons content preview and its separate content schema.
-4. Inspect the native Android app architecture, then implement Widgets and Smart Rotation in an isolated Android branch.
-5. Integrate approved features only after acceptance tests and explicit approval.
+1. Finish WALLORA IQ identity, preview deployment and interaction review.
+2. Build isolated Atmosphere and Mood previews; test theme inheritance, accessibility and fallback behaviour.
+3. Build a Seasons preview and a separate, versioned event-content schema.
+4. Inspect the native Android project before creating an isolated branch for Widgets and Smart Wallpaper Rotation; implement genuine Android components, not web simulations.
+5. Run cross-feature regression and device tests, then request approval for a coordinated production release. Native-app integration follows the approved website release.
+
+
+## Overnight execution notes (2026-12-24)
+- WALLORA IQ identity: header and hero now explicitly display “WALLORA IQ”; change is isolated to `previews/discovery/index.html`.
+- The IQ preview remains separate from the live website. Its Cloudflare preview must be refreshed and verified before review.
+- Atmosphere, Mood and Seasons are the next web preview builds. They must use isolated preview paths/Workers and must not alter the production app shell or existing feature code.
+- Widgets and Smart Wallpaper Rotation require inspection of the current native Android project and its permission/background-work architecture before implementation. No native files should be changed until that inspection is complete.
+- “Before morning” is a target, not a reason to skip testing, licensing checks, device validation or the explicit approval gate. Production deployment is not authorised by this schedule.
