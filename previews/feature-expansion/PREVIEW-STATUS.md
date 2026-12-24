@@ -1,32 +1,42 @@
 # WALLORA Feature Expansion — Preview Status
 
-**Branch:** `feat/wallora-discovery`
+**Feature branch:** `feat/wallora-discovery`
+**Native branch:** `feat/wallora-native-widgets-rotation`
 **Production status:** Unchanged. No production deployment, route, domain attachment, or main-app integration has been made.
 
 ## Isolated previews
 
 - **WALLORA IQ:** https://wallora-iq-preview.walloraapp.workers.dev
   - Cloudflare Worker: `wallora-iq-preview`
-  - Includes explicit WALLORA IQ identity in the header and hero.
-  - Four levels, 20 sample questions each, 80 total; local-only progress and sample leaderboard.
-  - Theme selector removed. Accepts the existing WALLORA theme IDs through the preview query parameter and host message bridge.
-  - Not the full production question bank or Firebase-backed release.
+  - Header and hero clearly identify WALLORA IQ.
+  - Four difficulty levels, 20 questions per level in the prototype (80 total).
+  - Fictional leaderboard rows and hard-coded sample player names removed.
+  - Global, Weekly and Friends views now show honest empty states. The preview does not submit or invent scores.
+  - Local-only preview progress remains. This is not the production question bank or Firebase-backed history.
+  - Production backend contract: [IQ-PRODUCTION-CONTRACT.md](./IQ-PRODUCTION-CONTRACT.md).
 
-- **Atmosphere / Mood / Seasons suite:** https://wallora-feature-suite-preview.walloraapp.workers.dev
+- **Atmosphere / Mood / Seasons:** https://wallora-feature-suite-preview.walloraapp.workers.dev
   - Cloudflare Worker: `wallora-feature-suite-preview`
-  - Isolated interactive design preview for all three web workstreams.
-  - Atmosphere switches sample wallpaper/colour treatments; Mood changes sample discovery pathways; Seasons previews event collection cards.
-  - Content is illustrative, not connected to live WALLORA data or event feeds.
+  - Atmosphere now extracts a sample image palette in-browser when CORS permits, and previews how the adaptive accent would affect a WALLORA interface panel. Falls back safely when extraction is blocked.
+  - Mood includes six mood pathways, wallpaper preview actions and sample image download controls. The Unsplash images are demo assets only, not the final WALLORA catalogue.
+  - Seasons preview now shows six seasonal/cultural drop concepts. Event dates and live content are not connected.
+  - The suite accepts the seven existing WALLORA theme IDs via query parameter and the existing parent-message bridge; it does not add a theme selector.
 
 ## Native Android
 
-- Requirements and acceptance checklist: [NATIVE-ANDROID-WORKSTREAM.md](./NATIVE-ANDROID-WORKSTREAM.md)
-- No native implementation has started. The current native project architecture must be inspected before code changes.
+- Separate branch: `feat/wallora-native-widgets-rotation`.
+- Baseline inspected: `com.wallora.app`, min SDK 26, target SDK 35, Kotlin 2.0.21, AGP 8.7.3, existing Solana Calendar widget and existing WallpaperManager image-apply flow.
+- Architecture review: [NATIVE-WIDGETS-ROTATION-ARCHITECTURE.md](https://github.com/jesse353/WALLORA-Updated-Build/blob/feat/wallora-native-widgets-rotation/NATIVE-WIDGETS-ROTATION-ARCHITECTURE.md).
+- No native source files changed yet. The existing Solana Calendar widget, package ID, signing and release workflow are protected.
 
-## Next gates
+## Production blockers / next gates
 
-1. User reviews both Cloudflare previews.
-2. Fix preview issues and test on mobile, including theme inheritance and accessibility.
-3. Inspect native Android architecture, then implement widgets and rotation on a separate native branch.
-4. Complete regression testing for every workstream.
-5. Request explicit approval before any production integration or release.
+1. Build and verify the authenticated IQ API, server-authoritative scoring, Firestore security and 500+ reviewed question bank.
+2. Connect Mood to existing WALLORA wallpaper IDs and existing download/save flows; remove all illustrative Unsplash assets from production.
+3. Connect Atmosphere to the selected production wallpaper and existing theme state, then test contrast, performance and accessibility on devices.
+4. Implement and test real Seasons event data, region/timezone rules, artwork rights and archive behaviour.
+5. Implement native widgets and scheduled rotation on the isolated native branch; build and test a debug APK on physical devices.
+6. Run regression tests against the current production app's sign-in, profiles, collections, five navigation destinations, wallpaper registry, SOLANA PULSE, wallet integrations and Cloudflare configuration.
+7. Present final previews/builds for user review. Production merge/deploy and native release require explicit approval after review.
+
+No deadline overrides these gates.
