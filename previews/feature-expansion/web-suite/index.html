@@ -70,6 +70,24 @@ const moods={
 document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.classList.toggle('active',x===b));const cards=moods[b.dataset.mood];document.getElementById('recommendations').replaceChildren(...cards.map((c,i)=>{const a=document.createElement('article');a.className='rec';const img=document.createElement('img');img.src='https://images.unsplash.com/'+c[2]+'?auto=format&fit=crop&w=700&q=80';img.alt=c[0];const d=document.createElement('div'),s=document.createElement('small'),strong=document.createElement('strong'),p=document.createElement('p');s.textContent=b.dataset.mood.toUpperCase()+' / 0'+(i+1);strong.textContent=c[0];p.textContent=c[1];d.append(s,strong,p);a.append(img,d);return a}));document.getElementById('moodCaption').textContent='Preview pathway: '+b.textContent.trim()+'. Final recommendations will use approved WALLORA library assets and optional saved-wallpaper signals.'}));
 document.querySelectorAll('[data-season]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-season]').forEach(x=>x.textContent='Explore collection ↗');b.textContent='Preview selected ✓';}));
 
+
+function walloraExtractAtmosphere(img){
+ try{
+  const canvas=document.createElement('canvas');canvas.width=28;canvas.height=28;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,28,28);
+  const px=ctx.getImageData(0,0,28,28).data,buckets={};let rr=0,gg=0,bb=0,n=0;
+  for(let i=0;i<px.length;i+=4){if(px[i+3]<180)continue;const r=px[i],g=px[i+1],b=px[i+2];rr+=r;gg+=g;bb+=b;const k=[r>>4,g>>4,b>>4].join(':');buckets[k]=(buckets[k]||0)+1;n++}
+  if(!n)return;const dominant=Object.entries(buckets).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0].split(':').map(v=>Number(v)*16+8));
+  const hex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+  const avg=[rr/n,gg/n,bb/n];const colors=[hex(dominant[0]||avg),hex(dominant[1]||avg),hex(dominant[2]||avg),hex(avg.map(v=>v*.28))];
+  const root=document.documentElement;root.style.setProperty('--accent',colors[0]);
+  document.getElementById('swatches').replaceChildren(...colors.map(c=>{const el=document.createElement('span');el.className='swatch';el.style.setProperty('--swatch',c);return el}));
+  const ui=document.getElementById('atmoUi');if(ui){ui.style.setProperty('--accent',colors[0]);ui.querySelector('strong').textContent='Adaptive colour profile'}
+ }catch(e){/* Keep the designed fallback palette if the image host blocks canvas access. */}
+}
+const walloraAtmoImage=document.getElementById('atmoImage');
+walloraAtmoImage.addEventListener('load',()=>walloraExtractAtmosphere(walloraAtmoImage));
+if(walloraAtmoImage.complete&&walloraAtmoImage.naturalWidth)walloraExtractAtmosphere(walloraAtmoImage);
 async function walloraPreviewDownload(url,name,button){
  const old=button.textContent;button.disabled=true;button.textContent='Preparing…';
  try{const res=await fetch(url,{mode:'cors'});if(!res.ok)throw new Error('Download unavailable');const blob=await res.blob();const objectUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=objectUrl;a.download='wallora-mood-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),2500);button.textContent='Downloaded ✓'}
