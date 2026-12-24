@@ -84,3 +84,22 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - The Seasons markup duplication was repaired. Rotation status binding and manual-override resume behavior were corrected. Widget layout now resets correctly when switching tabs.
 - Both feature-suite and IQ scripts pass JavaScript syntax checks; no duplicate IDs or missing element references were found. All section tags are balanced in the inspected HTML.
 - These are functional browser demonstrations, not the production native Android widget/rotation implementation. Native scheduling, real market feed, real WALLORA catalogue integration, profile handoff from the host, and physical-device checks remain separate integration/testing gates.
+
+
+## Latest Cloudflare preview uploads — 2026-12-25
+
+- **WALLORA IQ preview** Worker: wallora-iq-preview. Latest upload accepted; deployment ID: 367f1946fbe545b9bccdb9f022759033. Subdomain and preview URLs enabled.
+- **WALLORA Feature Suite** Worker: wallora-feature-suite-preview. Latest upload accepted; deployment ID: c03b067abb1543e8bbf0e2b89ffd4f80. Subdomain and preview URLs enabled.
+- Cloudflare's stored Worker source was queried after upload and checked for the current IQ portrait/banner exports, profile-avatar preload and host-profile request, plus the suite's Atmosphere apply action, Mood download handler, Seasons detail/close, widget tabs/open-site action, and editable rotation countdown/manual override.
+- JavaScript syntax checks pass for both HTML previews. No duplicate IDs or missing getElementById references were found; all section tags are balanced.
+- The preview URLs could not be independently opened by the external browser retrieval tool in this environment. Therefore, manual visual and interaction review on real iPhone/Android browsers remains outstanding; no claim of device-level QA is made.
+- Scope comparison against cloudflare/mainline-migration-refresh shows only these seven preview/documentation paths on the isolated web branch. The native widgets/rotation branch remains documentation-only with one architecture file. No production branch, live site, existing Worker route, or native source was changed.
+
+## Manual review checklist
+
+1. Atmosphere: switch all three samples; confirm image, title, swatches and preview accents update; press Apply atmosphere and confirm only the preview changes.
+2. Mood: select all six moods; confirm three recommendations appear each time; Preview sends an image to Atmosphere; Download saves or offers the Open image fallback.
+3. Seasons: open all six collections; confirm detail copy and cover update; test Preview wallpaper, Download cover and Close.
+4. Widgets: switch Wallpaper, Daily Line and SOL glance repeatedly; confirm the mock tile layout resets correctly; Open WALLORA opens the existing public site; SOL shows no fabricated market price.
+5. Smart Wallpaper Rotation: change all three dayparts, custom time and each collection; enable/pause the countdown; confirm the preview cycles at its checkpoint; test Manual override and Resume/Exit behavior. Keep in mind the page must remain open and no device wallpaper is changed.
+6. IQ: complete a challenge; switch between portrait and banner; verify profile name/photo or default avatar; save each PNG; test native share where supported.
