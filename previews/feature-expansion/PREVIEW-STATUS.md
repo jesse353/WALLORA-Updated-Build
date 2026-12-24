@@ -70,3 +70,17 @@ No deadline overrides these gates.
 - The native Android implementation branch remains documentation-only; no native source, package ID, signing, existing Solana Calendar widget or release workflow was changed.
 - Cloudflare accepted the feature-suite Worker upload. Deployment ID: 589492faa14d43e284157289661c74e0. Worker subdomain and preview URLs remain enabled.
 - JavaScript syntax check passed and no duplicate HTML IDs were found. External browser retrieval is unavailable in this validation environment; visual and mobile interaction review remains manual.
+
+
+## Feature-suite interaction pass — 2026-12-25
+
+The isolated feature-suite page has been upgraded so every visible control in the five sections has an actual preview action:
+
+- **Atmosphere:** switching sample wallpapers updates the image, palette, label and preview UI; browser canvas extraction attempts a sampled palette when the image host permits it; Apply atmosphere visibly applies the selected accent to the preview only.
+- **Mood:** all six mood choices regenerate three recommendations; each recommendation has Preview and Download. Preview loads the selected artwork into Atmosphere. Download saves a file when CORS permits; otherwise the button becomes an explicit Open image fallback.
+- **Seasons:** all six collection actions open a selected collection detail panel; users can preview the cover in Atmosphere, download the cover, and close the detail panel. Dates, licensing and actual WALLORA catalogue assets remain production data requirements.
+- **Widgets:** Wallpaper, Daily Line and SOL glance tabs update the widget mockup and descriptive state. The Open WALLORA action opens the existing public site. SOL does not fabricate a quote or price; a verified market-data feed is not connected to this isolated preview.
+- **Smart Wallpaper Rotation:** collection, daypart and editable time update the preview. Enable/Pause starts and stops a live countdown while the page remains open; a due checkpoint cycles the sample image. Manual override pauses the preview schedule and can resume it. It does not change the device wallpaper or survive page closure.
+- The Seasons markup duplication was repaired. Rotation status binding and manual-override resume behavior were corrected. Widget layout now resets correctly when switching tabs.
+- Both feature-suite and IQ scripts pass JavaScript syntax checks; no duplicate IDs or missing element references were found. All section tags are balanced in the inspected HTML.
+- These are functional browser demonstrations, not the production native Android widget/rotation implementation. Native scheduling, real market feed, real WALLORA catalogue integration, profile handoff from the host, and physical-device checks remain separate integration/testing gates.
