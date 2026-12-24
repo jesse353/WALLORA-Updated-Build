@@ -98,3 +98,12 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 
 - The feature-suite preview includes visual concept panels for native WALLORA Widgets (wallpaper glance, Daily Line, SOL glance) and Smart Wallpaper Rotation (collection + schedule + pause/enable). These are presentation prototypes only, not native Android functionality.
 - Keep the native Android implementation on its isolated branch and do not modify native source until the web feature set is reviewed and the agreed website release sequence reaches native integration.
+
+
+## Feature-suite interaction requirements
+
+- The isolated preview must not contain inert visible controls. Atmosphere sample selection and Apply action, all Mood filters with Preview/Download, every Seasons collection action with detail/preview/download/close, each Widgets tab, and Rotation collection/time/enable/pause/manual override must perform their documented preview behavior.
+- Preview-only timers must identify themselves as simulations, run only while the page is open, and never claim to set a real device wallpaper.
+- Any market data shown in a widget must be sourced from the verified SOL feed; never insert a fabricated price. If no verified feed is connected, show a clear unavailable/not-connected state.
+- Mood and Seasons preview artwork must be labelled as illustrative until it is replaced by licensed WALLORA catalogue assets.
+- Native Android widgets and scheduled wallpaper changes remain a separate implementation workstream and must be validated on devices before being described as working native functionality.
