@@ -1,0 +1,60 @@
+# WALLORA IQ — Production Data and Competition Contract
+
+**Purpose:** Replace all fictional standings with verified results from authenticated WALLORA users. The current isolated preview must never submit results to production.
+
+## User-facing rules
+
+- The leaderboard contains only real, authenticated WALLORA accounts with at least one server-verified completed challenge.
+- Never seed, fabricate, or display sample players, fake scores, demo accounts or placeholder rankings as if they were live.
+- Global = lifetime verified IQ XP.
+- Weekly = verified IQ XP earned within the current UTC week. Week boundary: Monday 00:00 UTC. Lifetime XP and personal bests do not reset.
+- Friends = verified accounts connected through WALLORA's existing follow/friend relationship; do not create a parallel social graph.
+- Show rank, display name, avatar only when publicly available, verified XP, and rank movement. Never expose email, UID, or private profile fields.
+- Empty states must say that no verified results are available yet, rather than inventing competitors.
+
+## Challenge integrity
+
+1. Require a valid Firebase ID token before creating a ranked attempt.
+2. Server creates a unique attempt ID and selects 20 unseen eligible question IDs for the chosen level.
+3. Server randomises question order and option order. Client receives question text/media and opaque option IDs, never correct-answer keys.
+4. Server retains the answer map, challenge version, question-bank version, allowed time per question, and issue/expiry timestamps.
+5. Client submits selected option IDs and elapsed times. Server validates the attempt, question membership, timers, answer count, duplicate IDs, expiry and score bounds.
+6. Server computes score, XP, speed bonus and weekly points. Ignore any client-supplied score, XP, rank, correctness or leaderboard position.
+7. Make submission idempotent by attempt ID. Reject replay, altered question sets, impossible timing, duplicate completion and stale attempts.
+8. Keep a tamper-evident attempt record and rate-limit account/IP challenge creation. Do not ban solely on a single suspicious signal; flag for review.
+
+## Proposed API contract
+
+- `POST /api/iq/challenge`: Firebase bearer token + level; returns attempt ID, challenge expiry, question payload and timing limits.
+- `POST /api/iq/submit`: Firebase bearer token + attempt ID + selected option IDs + measured elapsed times; returns server-computed result and updated personal stats.
+- `GET /api/iq/leaderboard?scope=global|weekly|friends&cursor=...`: authenticated request; returns only public leaderboard fields and paging metadata.
+- `GET /api/iq/profile`: authenticated user's lifetime XP, rank, attempts, accuracy, personal bests and recent attempts.
+- `GET /api/iq/question-bank/status`: internal/admin-only health and approved bank version; never expose answer keys publicly.
+
+All routes must return explicit signed-out, rate-limit, unavailable and stale-attempt states. Do not silently fall back to client-calculated rankings.
+
+## Suggested storage model
+
+- `iqAttempts/{attemptId}`: uid, level, issuedAt, expiresAt, questionBankVersion, selected option IDs, server result, XP awarded, completion status. Restrict reads to owner/admin.
+- `iqProfiles/{uid}`: lifetime XP, rank, attempts, accuracy aggregates, personal best by level, last completed timestamp.
+- `iqWeekly/{weekStartUtc}/entries/{uid}`: weekly XP and completed challenge count. A new week naturally starts a new document path.
+- `iqLeaderboardSnapshots/{scope}/{period}`: optional cached, server-generated ordered snapshot. Cache is never authoritative.
+- Reuse `publicProfiles` for display name/avatar/follow relationships; never copy private user documents into a public leaderboard.
+
+## Question bank
+
+- Current 80-question set is an isolated prototype bank only. It is not the production bank and must not be treated as a reviewed release set.
+- Production gate: at least 500 fact-checked, editorially reviewed questions, with source notes, answer rationale, difficulty calibration, duplicate detection, media rights and versioning.
+- Maintain distinct question pools for Advanced, Expert, Master and Insane. The production anti-repeat policy must select unseen questions per user until the eligible pool is exhausted, then clearly disclose when a reset/new bank version is needed.
+- Image identification questions must use WALLORA-owned or properly licensed media. Record source/licence metadata for every image.
+
+## Release acceptance
+
+- No sample players or hard-coded leaderboard arrays remain.
+- Two authenticated test accounts can complete challenges and see each other in Global and Weekly rankings.
+- Weekly boundary is tested across UTC midnight and daylight-saving changes in user locales.
+- Friends view contains only actual connected accounts.
+- Client score tampering, answer-key inspection, duplicate submissions, replay, expired attempts and altered timers are rejected.
+- Personal history syncs across refresh and devices.
+- Signed-out users can inspect the feature preview but cannot submit ranked attempts.
+- Production leaderboard is not enabled until the bank, API, Firebase rules, privacy and load tests pass.
