@@ -92,3 +92,9 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 - Provide PNG save/export and the device's native share sheet when supported. If file sharing is unavailable, offer a direct PNG save fallback.
 - When embedded, receive profile context from the authenticated WALLORA host through a narrowly scoped same-origin message bridge. Never request or expose email, UID or private profile fields. Preview-only query parameters may be used for QA but must not be used in production.
 - Result images are generated locally; no profile image or result is uploaded by the export flow.
+
+
+## Isolated preview additions
+
+- The feature-suite preview includes visual concept panels for native WALLORA Widgets (wallpaper glance, Daily Line, SOL glance) and Smart Wallpaper Rotation (collection + schedule + pause/enable). These are presentation prototypes only, not native Android functionality.
+- Keep the native Android implementation on its isolated branch and do not modify native source until the web feature set is reviewed and the agreed website release sequence reaches native integration.
