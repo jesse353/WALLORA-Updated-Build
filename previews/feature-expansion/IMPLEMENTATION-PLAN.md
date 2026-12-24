@@ -60,11 +60,12 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 - Any eventual entry-point integration into Explore or Home must first be shown in a preview and explicitly approved.
 
 ## Suggested build order
-1. Finish WALLORA IQ identity, preview deployment and interaction review.
-2. Build isolated Atmosphere and Mood previews; test theme inheritance, accessibility and fallback behaviour.
-3. Build a Seasons preview and a separate, versioned event-content schema.
-4. Inspect the native Android project before creating an isolated branch for Widgets and Smart Wallpaper Rotation; implement genuine Android components, not web simulations.
-5. Run cross-feature regression and device tests, then request approval for a coordinated production release. Native-app integration follows the approved website release.
+1. Remove fictional IQ standings; implement authenticated, server-authoritative challenge attempts, Global/Weekly/Friends rankings and a 500+ reviewed question bank.
+2. Connect Atmosphere to the selected production wallpaper using palette extraction, contrast-safe theme adaptation and reduced-motion-aware transitions.
+3. Connect Mood recommendations to the existing wallpaper catalogue and existing save/download flows; remove all illustrative preview assets from production.
+4. Build Seasons on a versioned, rights-cleared event manifest with verified regional dates, archive states and curated drops.
+5. Implement real Android Widgets and Smart Wallpaper Rotation on the separate native branch, preserving the existing Solana Calendar widget and app release setup.
+6. Complete cross-feature, privacy, security, accessibility and physical-device regression tests. Present final previews/builds for review; only after explicit approval proceed to website production release, then native-app integration/release.
 
 
 ## Overnight execution notes (2026-12-24)
@@ -73,3 +74,10 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 - Atmosphere, Mood and Seasons are the next web preview builds. They must use isolated preview paths/Workers and must not alter the production app shell or existing feature code.
 - Widgets and Smart Wallpaper Rotation require inspection of the current native Android project and its permission/background-work architecture before implementation. No native files should be changed until that inspection is complete.
 - “Before morning” is a target, not a reason to skip testing, licensing checks, device validation or the explicit approval gate. Production deployment is not authorised by this schedule.
+
+
+## Current implementation evidence
+- WALLORA IQ preview no longer contains fictional player rows or hard-coded sample rankings. It displays honest Global/Weekly/Friends empty states. The 80-question prototype bank is not the production question bank.
+- Atmosphere/Mood/Seasons preview suite is deployed separately. Atmosphere includes client-side sample-image palette extraction with a fallback. Mood includes sample preview/download controls. Seasons has six illustrative seasonal/cultural concepts.
+- The production contracts are documented in `IQ-PRODUCTION-CONTRACT.md` and `ATMOSPHERE-MOOD-SEASONS-REQUIREMENTS.md`.
+- Native architecture inspection is documented on `feat/wallora-native-widgets-rotation`; no native source code has been modified.
