@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>WALLORA DISCOVERY — Feature Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#111110;--panel2:#171614;--line:rgba(255,255,255,.09);--muted:#96918a;--text:#f5f0e8;--amber:#e58a35;--amber2:#f4b56e;--good:#9bc6a1;--bad:#df8b78}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(183,91,30,.12),transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--amber2);outline-offset:3px}.shell{width:min(1100px,100%);margin:auto;padding:26px clamp(18px,4vw,48px) 60px}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0 22px}.brand{font-size:13px;letter-spacing:.28em;font-weight:800}.brand span{color:var(--amber)}.tag{font-size:10px;letter-spacing:.16em;color:var(--amber2);border:1px solid rgba(229,138,53,.35);padding:6px 10px;border-radius:99px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:58px 0 42px}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--amber2);font-weight:700}.hero h1{font-size:clamp(40px,7vw,76px);line-height:.99;letter-spacing:-.055em;margin:16px 0 20px;max-width:720px}.hero h1 em{font-style:normal;color:var(--amber2)}.hero p{color:#b9b2a8;max-width:550px;font-size:16px}.hero-art{min-height:280px;border:1px solid rgba(229,138,53,.18);border-radius:26px;position:relative;overflow:hidden;background:radial-gradient(circle at 52% 52%,rgba(239,143,57,.42),transparent 15%),radial-gradient(ellipse at 50% 100%,rgba(155,66,22,.45),transparent 52%),linear-gradient(145deg,#21140d,#0d0d0c 56%,#17110c);box-shadow:inset 0 0 80px rgba(0,0,0,.8)}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(255,191,120,.22);transform:rotate(36deg);width:220px;height:320px;left:calc(50% - 110px);top:-22px;border-radius:48% 48% 8% 8%;box-shadow:0 0 55px rgba(223,122,43,.14)}.hero-art:after{transform:rotate(-36deg);border-color:rgba(255,191,120,.12);top:32px}.orb{position:absolute;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd39b,#d9782b 48%,#6e2d13 78%);left:calc(50% - 39px);top:calc(50% - 39px);box-shadow:0 0 70px rgba(230,126,44,.45)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}.stat strong{display:block;font-size:23px;letter-spacing:-.04em}.stat small{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:22px 0 17px}.section-head h2{font-size:23px;letter-spacing:-.03em;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:0}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.level{border:1px solid var(--line);background:linear-gradient(155deg,#171614,#10100f);border-radius:18px;padding:19px;text-align:left;min-height:178px;transition:border-color .2s,transform .2s}.level:hover{border-color:rgba(229,138,53,.55);transform:translateY(-2px)}.level.active{border-color:var(--amber);box-shadow:0 0 0 1px rgba(229,138,53,.14),0 16px 40px rgba(0,0,0,.2)}.level .num{font-size:10px;letter-spacing:.16em;color:var(--amber2)}.level h3{font-size:20px;margin:14px 0 5px}.level p{color:var(--muted);font-size:12px;margin:0 0 14px}.level .time{font-size:12px;color:#e9d4bd}
+.cta-row{display:flex;align-items:center;gap:15px;margin-top:22px;flex-wrap:wrap}.primary{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(110deg,#c86c28,#eea451);color:#1a1009;font-weight:800;letter-spacing:.01em;box-shadow:0 8px 30px rgba(210,111,39,.18)}.primary:hover{filter:brightness(1.08)}.quiet{border:1px solid var(--line);background:transparent;border-radius:999px;padding:13px 18px;color:#c9c1b7}.note{font-size:11px;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:46px}.pillar{border-top:1px solid var(--line);padding:17px 4px}.pillar b{display:block;font-size:13px;margin-bottom:4px}.pillar span{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}.quiz{padding:34px 0 10px}.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:14px}.back{background:none;border:0;color:#bdb4a8;padding:8px 0}.progress-wrap{height:3px;background:#27231f;border-radius:5px;margin:20px 0 28px;overflow:hidden}.progress{height:100%;width:0;background:var(--amber);transition:width .25s}
+.quiz-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.timer{display:flex;align-items:center;gap:9px;color:var(--amber2);font-variant-numeric:tabular-nums;font-weight:700}.timer svg{width:34px;height:34px;transform:rotate(-90deg)}.timer circle{fill:none;stroke:#35291f;stroke-width:3}.timer .arc{stroke:var(--amber);stroke-linecap:round;stroke-dasharray:88;stroke-dashoffset:0;transition:stroke-dashoffset .2s}
+.question-card{margin-top:24px;border:1px solid var(--line);background:linear-gradient(145deg,#171614,#10100f);border-radius:22px;padding:clamp(20px,4vw,34px)}.qtopic{font-size:10px;letter-spacing:.18em;color:var(--amber2);text-transform:uppercase}.question-card h2{font-size:clamp(22px,4vw,34px);line-height:1.2;letter-spacing:-.035em;margin:13px 0 22px;max-width:780px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:#0c0c0b;border:1px solid var(--line);border-radius:13px;padding:14px 16px;text-align:left;color:#ded7ce;min-height:58px}.answer:hover:not(:disabled){border-color:rgba(229,138,53,.6)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:rgba(155,198,161,.7);background:rgba(74,122,82,.12);color:#c5e4c9}.answer.wrong{border-color:rgba(223,139,120,.7);background:rgba(150,63,47,.12);color:#f0b6a8}.feedback{margin-top:16px;padding:15px;border-radius:12px;background:#0d0d0c;border:1px solid var(--line);font-size:13px;color:#c8c0b6}.feedback strong{color:var(--good)}.feedback.incorrect strong{color:var(--bad)}.quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.result{max-width:680px;margin:60px auto;text-align:center;border:1px solid var(--line);border-radius:24px;padding:38px;background:linear-gradient(150deg,#191613,#0e0e0d)}.result .score{font-size:clamp(54px,10vw,84px);font-weight:800;letter-spacing:-.07em;color:var(--amber2);line-height:1.1}.result h2{font-size:28px;margin:10px}.result p{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding-top:17px;display:flex;justify-content:space-between;gap:12px;color:#77716a;font-size:10px;letter-spacing:.08em}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:40px}.hero-art{min-height:190px}.levels{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr}.hero h1{max-width:540px}}
+@media(max-width:420px){.levels{grid-template-columns:1fr 1fr;gap:8px}.level{padding:14px;min-height:160px}.level h3{font-size:17px}.answers{grid-template-columns:1fr}.stats{gap:20px}.shell{padding-top:18px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">WALLORA<span>.</span></div><div class="tag">FEATURE PREVIEW · NOT LIVE</div></header>
+<section id="landing">
+<div class="hero">
+<div>
+<div class="eyebrow">A NEW WAY TO SEE THE WORLD</div>
+<h1>LOOK CLOSER.<br><em>KNOW MORE.</em></h1>
+<p>Go beyond choosing a wallpaper. Explore the art, techniques, movements and visual ideas that shape the images you love.</p>
+<div class="stats"><div class="stat"><strong>80</strong><small>Challenge questions</small></div><div class="stat"><strong>04</strong><small>Difficulty levels</small></div><div class="stat"><strong>500+</strong><small>Planned verified bank</small></div></div>
+</div>
+<div class="hero-art" aria-hidden="true"><div class="orb"></div></div>
+</div>
+<div class="section-head"><div><div class="eyebrow">CHOOSE YOUR CHALLENGE</div><h2>Four levels. No easy way out.</h2></div><p>20 questions per level in the full release</p></div>
+<div class="levels" id="levels">
+<button class="level active" data-level="advanced"><span class="num">LEVEL 01</span><h3>Advanced</h3><p>Sharpen your visual vocabulary.</p><span class="time">45 seconds / question</span></button>
+<button class="level" data-level="expert"><span class="num">LEVEL 02</span><h3>Expert</h3><p>Separate similar styles and ideas.</p><span class="time">60 seconds / question</span></button>
+<button class="level" data-level="master"><span class="num">LEVEL 03</span><h3>Master</h3><p>Read the details others miss.</p><span class="time">75 seconds / question</span></button>
+<button class="level" data-level="insane"><span class="num">LEVEL 04</span><h3>Insane</h3><p>For the seriously sharp eye.</p><span class="time">90 seconds / question</span></button>
+</div>
+<div class="cta-row"><button class="primary" id="start">START PREVIEW CHALLENGE&nbsp; ↗</button><span class="note">This preview contains 5 sample questions. The full format is 20 per level.</span></div>
+<div class="pillars"><div class="pillar"><b>Learn as you play</b><span>Every answer comes with a short explanation.</span></div><div class="pillar"><b>Real visual knowledge</b><span>Art history, photography, architecture and digital craft.</span></div><div class="pillar"><b>Your visual identity</b><span>Results, personal bests and Discovery ranks are planned.</span></div></div>
+</section>
+<section id="quiz" class="quiz hidden">
+<div class="quiz-top"><button class="back" id="exit">← Back to overview</button><span class="tag">DISCOVERY PREVIEW</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="quiz-meta"><span id="qcount">QUESTION 01 / 05</span><span class="timer"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14"/><circle class="arc" id="timerArc" cx="17" cy="17" r="14"/></svg><span id="time">45</span>s</span></div>
+<div class="question-card">
+<div class="qtopic" id="topic">PHOTOGRAPHY</div>
+<h2 id="question">Loading challenge…</h2>
+<div class="answers" id="answers"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="quiz-actions"><span class="note" id="hint">Choose the strongest answer.</span><button class="primary hidden" id="next">NEXT QUESTION&nbsp; →</button></div>
+</div>
+</section>
+<section id="results" class="hidden">
+<div class="result"><div class="eyebrow">CHALLENGE COMPLETE</div><div class="score" id="score">0/5</div><h2 id="rank">Visual Apprentice</h2><p id="summary">Your results will appear here.</p><div class="stats" style="justify-content:center"><div class="stat"><strong id="accuracy">0%</strong><small>Accuracy</small></div><div class="stat"><strong id="elapsed">00:00</strong><small>Time taken</small></div></div><div class="cta-row" style="justify-content:center"><button class="primary" id="again">TRY ANOTHER SET ↗</button><button class="quiet" id="home">BACK TO OVERVIEW</button></div></div>
+</section>
+<footer><span>WALLORA DISCOVERY</span><span>PREVIEW BUILD · SAMPLE CONTENT ONLY</span></footer>
+</main>
+<script>
+(function(){
+const bank=[
+{id:"p1",topic:"PHOTOGRAPHY",q:"In a photograph, what does the term “chiaroscuro” primarily describe?",a:["A deliberate contrast between light and shadow","A technique for correcting lens distortion","A method of stacking multiple exposures","A wide-angle perspective effect"],correct:0,why:"Chiaroscuro uses strong light-dark contrast to create volume, drama and depth. The term is rooted in Renaissance and Baroque art."},
+{id:"a1",topic:"JAPANESE AESTHETICS",q:"Which concept is most closely associated with finding beauty in imperfection, impermanence and age?",a:["Iki","Wabi-sabi","Kawaii","Miyabi"],correct:1,why:"Wabi-sabi values the imperfect, transient and incomplete. It often appears through natural materials, asymmetry and visible signs of age."},
+{id:"d1",topic:"DIGITAL ART",q:"What is a fractal image most fundamentally built around?",a:["Repeated geometric patterns at different scales","A single photographic exposure","Random colour sampling without structure","A 3D model lit by ray tracing"],correct:0,why:"Fractals are structures that show self-similarity across scales, often produced through iterative mathematical processes."},
+{id:"ar1",topic:"ARCHITECTURE",q:"Which visual characteristic is strongly associated with Brutalist architecture?",a:["Ornate floral ironwork","Exposed raw concrete and emphatic massing","Mirrored glass curtain walls only","Delicate timber lattice façades"],correct:1,why:"Brutalism is known for bold geometric forms, sculptural massing and often-exposed concrete, though the movement includes varied materials."},
+{id:"p2",topic:"PHOTOGRAPHY",q:"What is the defining visual effect of a long exposure used with moving water?",a:["Frozen droplets with no motion blur","A silky, blurred rendering of movement","A miniature-model perspective","A split-tone colour separation"],correct:1,why:"A longer shutter speed records movement over time, turning flowing water into a smooth, continuous-looking texture."},
+{id:"c1",topic:"COMPOSITION",q:"In visual composition, what does negative space refer to?",a:["The unoccupied area around or between subjects","A dark area that must be pure black","An image region with low resolution","The part of a photograph outside the crop"],correct:0,why:"Negative space is the breathing room around the subject. It can guide attention, create balance and strengthen a minimalist composition."},
+{id:"art1",topic:"ART MOVEMENTS",q:"Which movement deliberately explored dream imagery, the unconscious and unexpected juxtapositions?",a:["Neoclassicism","Surrealism","Constructivism","Impressionism"],correct:1,why:"Surrealism explored the unconscious and dream logic, often combining familiar objects in unexpected or impossible scenes."},
+{id:"d2",topic:"DIGITAL IMAGING",q:"In 3D rendering, what does ray tracing simulate to produce realistic lighting?",a:["The paths of light as they interact with surfaces","Only the outlines of polygon meshes","A camera's autofocus motor","The compression of image files"],correct:0,why:"Ray tracing models light transport by tracing rays and their interactions, helping render reflections, shadows and indirect illumination."}
+];
+const times={advanced:45,expert:60,master:75,insane:90};
+const labels={advanced:"Advanced",expert:"Expert",master:"Master",insane:"Insane"};
+let level="advanced",set=[],index=0,score=0,seconds=45,timer=null,started=0,answered=false,spent=0;
+const $=id=>document.getElementById(id);
+function shuffle(arr){const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".level").forEach(x=>x.classList.remove("active"));b.classList.add("active");level=b.dataset.level;}));
+function show(id){["landing","quiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function start(){clearInterval(timer);set=shuffle(bank).slice(0,5);index=0;score=0;spent=0;started=Date.now();show("quiz");render();}
+function render(){answered=false;seconds=times[level];$("qcount").textContent="QUESTION "+String(index+1).padStart(2,"0")+" / 05";$("topic").textContent=set[index].topic;$("question").textContent=set[index].q;$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("hint").textContent="Choose the strongest answer.";$("progress").style.width=(index/5*100)+"%";const holder=$("answers");holder.innerHTML="";set[index].a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+".  "+answer;b.addEventListener("click",()=>choose(i));holder.appendChild(b);});tick();timer=setInterval(()=>{seconds--;spent++;tick();if(seconds<=0){clearInterval(timer);if(!answered)choose(-1,true);}},1000);}
+function tick(){const total=times[level];$("time").textContent=seconds;$("timerArc").style.strokeDashoffset=88*(1-seconds/total);$("time").style.color=seconds<=10?"#df8b78":"#f4b56e";}
+function choose(choice,timeout){if(answered)return;answered=true;clearInterval(timer);const item=set[index];const buttons=[...$("answers").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});const good=choice===item.correct;if(good)score++;const fb=$("feedback");fb.classList.remove("hidden","incorrect");if(!good)fb.classList.add("incorrect");fb.innerHTML="<strong>"+(good?"Correct.":timeout?"Time is up.":"Not quite.")+"</strong> "+item.why;$("hint").textContent=timeout?"This answer was recorded as unanswered.":good?"Good eye.":"Keep going — the explanation is part of the challenge.";$("next").classList.remove("hidden");$("next").textContent=index===4?"VIEW RESULTS  →":"NEXT QUESTION  →";}
+function next(){if(!answered)return;if(index<4){index++;render();}else finish();}
+function finish(){clearInterval(timer);$("progress").style.width="100%";const accuracy=Math.round(score/5*100);$("score").textContent=score+"/5";$("accuracy").textContent=accuracy+"%";$("elapsed").textContent=String(Math.floor(spent/60)).padStart(2,"0")+":"+String(spent%60).padStart(2,"0");$("rank").textContent=accuracy===100?"Visual Virtuoso":accuracy>=80?"Visual Connoisseur":accuracy>=60?"Curious Observer":"Visual Apprentice";$("summary").textContent="You completed the "+labels[level]+" preview. The full challenge will contain 20 questions at this level, with a larger verified question bank and account-based question history.";show("results");}
+$("start").addEventListener("click",start);$("next").addEventListener("click",next);$("exit").addEventListener("click",()=>{clearInterval(timer);show("landing");});$("again").addEventListener("click",start);$("home").addEventListener("click",()=>show("landing"));
+})();
+</script>
+</body>
+</html>
