@@ -173,9 +173,10 @@ const walloraAtmoImage=document.getElementById('atmoImage');
 walloraAtmoImage.addEventListener('load',()=>walloraExtractAtmosphere(walloraAtmoImage));
 if(walloraAtmoImage.complete&&walloraAtmoImage.naturalWidth)walloraExtractAtmosphere(walloraAtmoImage);
 async function walloraPreviewDownload(url,name,button){
+ if(button.dataset.fallback==='open')return;
  const old=button.textContent;button.disabled=true;button.textContent='Preparing…';
  try{const res=await fetch(url,{mode:'cors'});if(!res.ok)throw new Error('Download unavailable');const blob=await res.blob();const objectUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=objectUrl;a.download='wallora-mood-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),2500);button.textContent='Downloaded ✓'}
- catch(e){button.textContent='Open image ↗';window.open(url,'_blank','noopener');const note=document.getElementById('moodCaption');if(note)note.textContent='Direct download was blocked by the image host. The original image was opened separately so you can save it from your browser.'}
+ catch(e){button.dataset.fallback='open';button.textContent='Open image ↗';button.onclick=()=>window.open(url,'_blank','noopener,noreferrer');const note=document.getElementById('moodCaption');if(note)note.textContent='Direct download was blocked by the image host. Tap “Open image” to view the original and save it from your browser.'}
  finally{button.disabled=false;if(button.textContent==='Preparing…')button.textContent=old}
 }
 function walloraAddMoodDownloads(){
