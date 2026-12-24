@@ -81,3 +81,14 @@ Every workstream must have its own preview, acceptance checklist, and explicit p
 - Atmosphere/Mood/Seasons preview suite is deployed separately. Atmosphere includes client-side sample-image palette extraction with a fallback. Mood includes sample preview/download controls. Seasons has six illustrative seasonal/cultural concepts.
 - The production contracts are documented in `IQ-PRODUCTION-CONTRACT.md` and `ATMOSPHERE-MOOD-SEASONS-REQUIREMENTS.md`.
 - Native architecture inspection is documented on `feat/wallora-native-widgets-rotation`; no native source code has been modified.
+
+
+## WALLORA IQ result sharing
+
+- Every completed challenge offers two export layouts: portrait/normal PNG (1080 × 1350) and landscape/banner PNG (1600 × 900).
+- Both layouts use the WALLORA design system: matte black/AMOLED surfaces, restrained ember/amber accents, warm off-white type, muted grey detail, editorial typography and subtle cinematic lighting. No generic arcade styling, neon overload or unrelated colour system.
+- Show the user's existing WALLORA display name and profile image. If the profile photo is absent or cannot be loaded safely, render the WALLORA default avatar. If no display name exists, use the neutral fallback label “WALLORA Member”. Do not create a separate IQ profile.
+- Include verified completed challenge score, accuracy, difficulty, earned XP and current rank. The preview uses local prototype results; production cards must use server-verified attempt results and rank data.
+- Provide PNG save/export and the device's native share sheet when supported. If file sharing is unavailable, offer a direct PNG save fallback.
+- When embedded, receive profile context from the authenticated WALLORA host through a narrowly scoped same-origin message bridge. Never request or expose email, UID or private profile fields. Preview-only query parameters may be used for QA but must not be used in production.
+- Result images are generated locally; no profile image or result is uploaded by the export flow.
