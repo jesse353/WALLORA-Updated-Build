@@ -38,15 +38,6 @@ body{background:radial-gradient(ellipse at 88% -8%,var(--wash),transparent 36%),
 .achievement{background:var(--surface);border-color:var(--line)}
 .xp-track,.progress-line{background:var(--panel2)}
 .secondary,.tab{border-color:var(--line);color:var(--soft)}
-.theme-switch{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);background:var(--surface)}
-.theme-caption{font-size:7px;letter-spacing:.16em;color:var(--muted);margin-right:2px}
-.theme-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.35);padding:0;background:#0b0907;position:relative}
-.theme-dot[data-theme="amoled"]{background:#000}
-.theme-dot[data-theme="midnight"]{background:#526de0}
-.theme-dot[data-theme="orange"]{background:#ff7a2a}
-.theme-dot[data-theme="light"]{background:#f6f2ec}
-.theme-dot[data-theme="warm"]{background:#d7bd9c}
-.theme-dot.active:after{content:"";position:absolute;inset:-4px;border:1px solid var(--glow);border-radius:50%}
 :root[data-wtheme="light"] .hero-photo:after,:root[data-wtheme="warm"] .hero-photo:after{background:linear-gradient(180deg,rgba(7,7,6,.03) 30%,rgba(7,7,6,.72) 100%)}
 :root[data-wtheme="light"] .photo-caption,:root[data-wtheme="warm"] .photo-caption{color:#f1e6d8}
 :root[data-wtheme="light"] .photo-caption strong,:root[data-wtheme="warm"] .photo-caption strong{color:#f1e6d8}
@@ -54,12 +45,12 @@ body{background:radial-gradient(ellipse at 88% -8%,var(--wash),transparent 36%),
 :root[data-wtheme="light"] .photo-credit,:root[data-wtheme="warm"] .photo-credit{color:#e9ddcf}
 :root[data-wtheme="light"] .level.active,:root[data-wtheme="warm"] .level.active{background:var(--wash)}
 :root[data-wtheme="light"] .board-row.you,:root[data-wtheme="warm"] .board-row.you{background:var(--wash)}
-@media(max-width:480px){header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0;gap:9px}.header-right{width:100%;justify-content:space-between}.theme-switch{gap:7px}.theme-dot{width:15px;height:15px}}
+@media(max-width:480px){header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 0;gap:9px}.header-right{width:100%;justify-content:flex-end}}
 
 </style>
 </head>
 <body><main class="wrap">
-<header><div class="wordmark">WALLORA<i>.</i></div><div class="header-right"><div class="theme-switch" id="themeSwitch" aria-label="WALLORA theme"><span class="theme-caption">THEME</span><button type="button" class="theme-dot" data-theme="dark" title="Signature Dark" aria-label="Signature Dark"></button><button type="button" class="theme-dot" data-theme="amoled" title="Deep Black" aria-label="Deep Black"></button><button type="button" class="theme-dot" data-theme="midnight" title="Midnight" aria-label="Midnight"></button><button type="button" class="theme-dot" data-theme="orange" title="Dark Orange" aria-label="Dark Orange"></button><button type="button" class="theme-dot" data-theme="light" title="Minimal Light" aria-label="Minimal Light"></button><button type="button" class="theme-dot" data-theme="warm" title="Warm Neutral" aria-label="Warm Neutral"></button></div><span class="preview"><span class="dot"></span>Private preview</span></div></header>
+<header><div class="wordmark">WALLORA<i>.</i></div><div class="header-right"><span class="preview"><span class="dot"></span>Private preview</span></div></header>
 <section id="landing">
 <div class="hero">
 <div><div class="eyebrow">THE ART OF SEEING MORE</div><h1>SEE DEEPER.<em>Think sharper.</em></h1><p class="hero-copy">A visual intelligence challenge for curious minds. Read the image, recognise the detail, understand the craft. Every round moves you closer to mastery.</p><div class="hero-metrics"><div class="metric"><strong>04</strong><small>Difficulty tiers</small></div><div class="metric-rule"></div><div class="metric"><strong>80</strong><small>Preview questions</small></div><div class="metric-rule"></div><div class="metric"><strong>07</strong><small>Ranks to earn</small></div></div></div>
@@ -183,20 +174,25 @@ const sampleBoards={global:[['01','Aurelia','4,820'],['02','NoirAtlas','4,360'],
 const $=id=>document.getElementById(id),storeKey='wallora-iq-preview-v3';
 let data=load(),level='advanced',set=[],index=0,score=0,seconds=45,timer=null,spent=0,answered=false,earned=0,board='global';
 
-const themeNames={dark:'Signature Dark',amoled:'Deep Black',midnight:'Midnight',orange:'Dark Orange',light:'Minimal Light',warm:'Warm Neutral'};
-function applyTheme(theme, persist=true){
- const valid=Object.prototype.hasOwnProperty.call(themeNames,theme)?theme:'dark';
+const validThemes=['dark','amoled','dusk','midnight','orange','light','warm'];
+function applyTheme(theme){
+ const valid=validThemes.includes(theme)?theme:'dark';
  if(valid==='dark')delete document.documentElement.dataset.wtheme;else document.documentElement.dataset.wtheme=valid;
- document.querySelectorAll('.theme-dot').forEach(b=>{const on=b.dataset.theme===valid;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
- const sw=$('themeSwitch');if(sw)sw.setAttribute('aria-label','WALLORA theme: '+themeNames[valid]);
- if(persist)localStorage.setItem('wallora-iq-theme-v1',valid);
+ document.documentElement.dataset.walloraTheme=valid;
 }
-document.querySelectorAll('.theme-dot').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.theme)));
 const queryTheme=new URLSearchParams(location.search).get('theme');
-let initialTheme=queryTheme||localStorage.getItem('wallora-iq-theme-v1')||'dark';
-try{const mainState=JSON.parse(localStorage.getItem('wallora.v1')||'null');if(!queryTheme&&mainState?.set?.theme)initialTheme=mainState.set.theme}catch(e){}
-applyTheme(initialTheme,false);
-window.addEventListener('message',event=>{if(event.origin!=='https://wallorawall.com')return;if(event.data?.type==='wallora:theme-change'&&themeNames[event.data.theme])applyTheme(event.data.theme)});
+applyTheme(queryTheme||'dark');
+window.addEventListener('message',event=>{
+ if(event.origin!=='https://wallorawall.com')return;
+ const message=event.data;
+ if(message?.type==='wallora:theme-change'&&validThemes.includes(message.theme))applyTheme(message.theme);
+});
+// When embedded by WALLORA, ask the host for its already-selected appearance.
+if(window.parent!==window){window.parent.postMessage({type:'wallora:theme-request',source:'wallora-iq-preview'},'https://wallorawall.com');}
+window.addEventListener('storage',event=>{
+ if(event.key!=='wallora.v1'||!event.newValue)return;
+ try{const state=JSON.parse(event.newValue);if(validThemes.includes(state?.set?.theme))applyTheme(state.set.theme)}catch(_){}
+});
 
 function load(){try{return JSON.parse(localStorage.getItem(storeKey))||{xp:0,seen:{},attempts:0,correct:0,total:0,best:0,completed:[],achievements:[]}}catch(e){return{xp:0,seen:{},attempts:0,correct:0,total:0,best:0,completed:[],achievements:[]}}}
 function save(){localStorage.setItem(storeKey,JSON.stringify(data))}
