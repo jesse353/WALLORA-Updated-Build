@@ -229,7 +229,7 @@ function finish(){clearInterval(timer);$('progress').style.width='100%';const ac
 function next(){if(!answered)return;if(index<set.length-1){index++;render()}else finish()}
 
 let lastResult=null,shareFormat='portrait',shareCanvas=$('shareCanvas'),shareAvatarImage=null,shareAvatarPromise=null,shareAvatarUrl='';
-function preloadShareAvatar(){const url=walloraProfile.photoURL;if(!url){shareAvatarImage=null;return Promise.resolve(null)}if(shareAvatarUrl===url&&shareAvatarPromise)return shareAvatarPromise;shareAvatarUrl=url;shareAvatarPromise=new Promise(resolve=>{const img=new Image();img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.onload=()=>{shareAvatarImage=img;if(lastResult)drawShareCard();resolve(img)};img.onerror=()=>{shareAvatarImage=null;resolve(null)};img.src=url});return shareAvatarPromise}
+function preloadShareAvatar(){const url=walloraProfile.photoURL;if(!url){shareAvatarImage=null;return Promise.resolve(null)}if(shareAvatarUrl===url&&shareAvatarPromise)return shareAvatarPromise;shareAvatarUrl=url;shareAvatarPromise=new Promise(resolve=>{const img=new Image();let settled=false;const done=value=>{if(settled)return;settled=true;clearTimeout(timeout);shareAvatarImage=value;if(value&&lastResult)drawShareCard();resolve(value)};const timeout=setTimeout(()=>done(null),5000);img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.onload=()=>done(img);img.onerror=()=>done(null);img.src=url});return shareAvatarPromise}
 function drawShareCard(){
  if(!lastResult||!shareCanvas)return;
  const banner=shareFormat==='banner',w=banner?1600:1080,h=banner?900:1350;shareCanvas.width=w;shareCanvas.height=h;
