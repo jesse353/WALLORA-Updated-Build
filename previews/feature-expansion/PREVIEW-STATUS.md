@@ -49,3 +49,14 @@ No deadline overrides these gates.
 - Card identity uses the existing WALLORA profile context bridge (wallora:profile-context); missing photos use a WALLORA-styled default avatar and missing names use “WALLORA Member”. Preview-only name and avatar URL parameters are available for QA.
 - Both layouts use WALLORA's matte-black, ember/amber, warm off-white and muted-grey aesthetic.
 - This is still an isolated prototype: local preview scores are not server-verified, and the main WALLORA host has not been modified to send profile context. End-to-end profile handoff and physical-device sharing still require testing.
+
+
+## Cloudflare deployment verification — 2026-12-24
+
+- Updated isolated Worker: wallora-iq-preview.
+- Preview URL remains: https://wallora-iq-preview.walloraapp.workers.dev
+- Cloudflare accepted the latest Worker upload and returned deployment ID 8dbf4906f34c4c9dbe46a3cb07b90f94.
+- Worker subdomain and preview URLs remain enabled. No custom domain route was attached.
+- The uploaded Worker source was checked against the GitHub preview HTML and includes both result formats and the profile-context request bridge.
+- JavaScript syntax check passed; no duplicate HTML IDs were found.
+- External browser retrieval was unavailable in this validation environment, so actual visual rendering, image export and native share-sheet behavior still need manual review on iPhone and Android.
