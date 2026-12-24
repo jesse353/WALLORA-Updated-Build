@@ -60,3 +60,13 @@ No deadline overrides these gates.
 - The uploaded Worker source was checked against the GitHub preview HTML and includes both result formats and the profile-context request bridge.
 - JavaScript syntax check passed; no duplicate HTML IDs were found.
 - External browser retrieval was unavailable in this validation environment, so actual visual rendering, image export and native share-sheet behavior still need manual review on iPhone and Android.
+
+
+## Widgets and Smart Wallpaper Rotation concept previews
+
+- The isolated feature-suite preview now includes **WALLORA Widgets** with wallpaper glance, Daily Line and SOL glance concepts. SOL glance deliberately shows no fabricated price; it identifies the need for verified live market data.
+- The same preview includes **Smart Wallpaper Rotation** with collection selection, morning/afternoon/evening schedule concepts and a pause/enable interaction.
+- These controls are visual concept interactions only. They do not create Android widgets, schedule WorkManager jobs or change a device wallpaper.
+- The native Android implementation branch remains documentation-only; no native source, package ID, signing, existing Solana Calendar widget or release workflow was changed.
+- Cloudflare accepted the feature-suite Worker upload. Deployment ID: 589492faa14d43e284157289661c74e0. Worker subdomain and preview URLs remain enabled.
+- JavaScript syntax check passed and no duplicate HTML IDs were found. External browser retrieval is unavailable in this validation environment; visual and mobile interaction review remains manual.
