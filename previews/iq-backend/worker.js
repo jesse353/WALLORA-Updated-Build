@@ -142,6 +142,7 @@ export class IQCore {
     if (!uid) return json({ error: "signed_out" }, 401);
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/api/iq/challenge") return this.challenge(uid, request);
+    if (request.method === "POST" && url.pathname === "/api/iq/start") return this.startAttempt(uid, request);
     if (request.method === "POST" && url.pathname === "/api/iq/submit") return this.submit(uid, request);
     if (request.method === "GET" && url.pathname === "/api/iq/profile") return this.profile(uid);
     if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
@@ -179,10 +180,24 @@ export class IQCore {
     });
     const ordered = shuffle(clientQuestions);
     for (const q of selected) this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
-    this.sql.exec("INSERT INTO attempts(id,uid,level,issued,expires,status,payload) VALUES(?,?,?,?,?,'open',?)",
-      id, uid, level, issued, issued + duration + 5000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
-    return json({ attemptId: id, level, issuedAt: issued, expiresAt: issued + duration, durationSeconds: LEVELS[level].seconds, questions: ordered });
+    this.sql.exec("INSERT INTO attempts(id,uid,level,issued,expires,status,payload) VALUES(?,?,?,?,?,'ready',?)",
+      id, uid, level, issued, issued + 120000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
+    return json({ attemptId: id, level, readyUntil: issued + 120000, durationSeconds: LEVELS[level].seconds, questions: ordered });
   }
+  async startAttempt(uid, request) {
+    let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+    if (typeof body.attemptId !== "string") return json({ error: "invalid_attempt" }, 400);
+    const row = this.sql.exec("SELECT * FROM attempts WHERE id=? AND uid=?", body.attemptId, uid).toArray()[0];
+    if (!row) return json({ error: "attempt_not_found" }, 404);
+    if (row.status !== "ready") return json({ error: "attempt_not_startable" }, 409);
+    const now = Date.now();
+    if (now > row.expires) return json({ error: "challenge_start_expired" }, 410);
+    const payload = JSON.parse(row.payload);
+    const expires = now + payload.duration + 5000;
+    this.sql.exec("UPDATE attempts SET status=? , issued=?, expires=? WHERE id=? AND status=?", "open", now, expires, row.id, "ready");
+    return json({ startedAt: now, expiresAt: expires, durationSeconds: payload.duration / 1000 });
+  }
+
   async submit(uid, request) {
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     if (typeof body.attemptId !== "string" || !Array.isArray(body.answers) || body.answers.length > ROUND_SIZE) return json({ error: "invalid_submission" }, 400);
