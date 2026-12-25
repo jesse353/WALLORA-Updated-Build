@@ -80,7 +80,7 @@ All routes must return explicit signed-out, rate-limit, unavailable and stale-at
 - Challenge allocation and timer start are separate calls. The server-issued continuous timer begins only after the client confirms that the first question is ready to display. Durations remain 80/120/160/200 seconds for Advanced/Expert/Master/Insane.
 - Verified attempts and aggregates are mirrored to Firestore collections `iqAttempts`, `iqProfiles` and `iqWeekly`. Failed mirrors are queued in Durable Object storage and retried by an alarm. This implementation still requires staging tests for Firestore create/update semantics, IAM and retry recovery.
 - Global and Weekly leaderboard reads now use verified Firestore score aggregates. Friends uses mutual follows from the existing `publicProfiles/{uid}/following/{targetUid}` and `publicProfiles/{uid}/followers/{followerUid}` graph and resolves only public `displayName`, `username` and `avatarUrl` fields; raw UIDs are not returned.
-- The source package requires a Firebase service-account secret and a reviewed question bank stored as a private R2 object in the isolated `wallora-iq-preview-bank` bucket. It fails closed unless there are at least 200 approved unique question concepts per level (800 total), loaded from the private R2 bucket. The R2 bucket and binding are configured in source, but the bucket is empty, no Firebase service-account secret has been configured, and this backend has not been deployed.
+- The source package requires a Firebase service-account secret and a reviewed question bank stored as a private R2 object in the isolated `wallora-iq-preview-bank` bucket. It fails closed unless there are at least 200 approved unique question concepts per level (800 total), loaded from the private R2 bucket. The R2 bucket and binding are configured, and the separate preview Worker is deployed. The R2 bank currently contains only an empty-array placeholder, no Firebase service-account secret is configured, and ranked attempts are fail-closed until both dependencies are ready.
 - Editorial batch 001 contains 12 source-backed candidate questions (3 per level). All remain unapproved pending independent editorial review and do not count toward the 500-question release gate.
 - The current browser preview still uses its original client-side prototype question bank and local-only profile. It is not connected to this API. Do not present the backend foundation as a completed or live secure service.
 
@@ -104,4 +104,9 @@ The isolated API source has since been hardened beyond the initial foundation:
 - CORS is limited to the isolated preview origin; the production domain is not on the API allowlist.
 - The runtime gate is now **200 approved unique concepts per difficulty (800 total)** to guarantee ten complete 20-question rounds at one difficulty without cross-account repeats. The existing 24 candidates remain unapproved and do not count.
 
-The backend is still source-only. It is not deployed, the 800-question reviewed bank is not ready, and real Firebase/Firestore/Cloudflare staging tests have not yet run. The browser IQ preview remains a separate prototype and has not been wired to this API.
+The separate backend preview Worker is deployed, but the 800-question reviewed bank and Firebase service-account secret are not ready. The browser IQ preview remains a separate prototype and has not been wired to this API; real Firebase/Firestore staging tests have not yet run.
+
+
+### Isolated preview deployment
+
+The dedicated Worker `wallora-iq-ranked-api-preview` is deployed at https://wallora-iq-ranked-api-preview.walloraapp.workers.dev. It has no custom domain or production route. The public `/health` endpoint reports readiness blockers; ranked challenges are rejected until Firebase Admin persistence and the complete reviewed bank are configured. This deployment is for preview validation only and does not modify the production WALLORA Worker or website.
