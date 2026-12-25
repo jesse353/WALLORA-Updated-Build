@@ -88,3 +88,20 @@ All routes must return explicit signed-out, rate-limit, unavailable and stale-at
 ### Editorial batch count update
 
 Two source-linked candidate batches are now present under `previews/iq-backend/question-bank/`: 24 total candidates, six per difficulty. They remain unapproved pending editorial review and are not part of the runtime bank. The 500-question release threshold remains unmet.
+
+
+## Backend hardening update — 2026-12-25
+
+The isolated API source has since been hardened beyond the initial foundation:
+
+- Per-user `IQCore` Durable Objects now isolate attempt/scoring state by Firebase UID. Global question allocation is handled by separate `IQAllocator` Durable Objects, one per difficulty, rather than forcing all players' submissions through one global actor.
+- The allocator reserves question IDs globally across accounts. It will not repeat concepts while unseen approved questions remain. If fewer than 20 unseen questions remain, it returns a 409 rather than silently repeating; it cycles only after the level's approved pool is fully exhausted.
+- Challenge option IDs are cryptographically random and unrelated to the correct answer's original option index. The server validates each submitted option against the option IDs issued for that exact question.
+- One live attempt per user prevents challenge-abandonment from rapidly consuming the global pool. Zero correct answers award zero XP; speed bonus scales with both remaining time and accuracy.
+- Firebase token validation now checks signature, issuer, audience, subject, expiry, issue time and authentication time.
+- Firestore Global/Weekly leaderboards now read verified IQ aggregates and resolve only public profile fields. Friends reads the existing `publicProfiles/{uid}/following/{targetUid}` collection already used by WALLORA. No parallel social graph and no raw UID in leaderboard responses.
+- Firestore mirror writes now distinguish document create/update, and failed writes remain queued in per-user Durable Object storage for alarm retries.
+- CORS is limited to the isolated preview origin; the production domain is not on the API allowlist.
+- The runtime gate is now **200 approved unique concepts per difficulty (800 total)** to guarantee ten complete 20-question rounds at one difficulty without cross-account repeats. The existing 24 candidates remain unapproved and do not count.
+
+The backend is still source-only. It is not deployed, the 800-question reviewed bank is not ready, and real Firebase/Firestore/Cloudflare staging tests have not yet run. The browser IQ preview remains a separate prototype and has not been wired to this API.
