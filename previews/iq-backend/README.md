@@ -50,6 +50,8 @@ XP is awarded only for correct answers. Each correct answer earns the level's ba
 
 ## API
 
+- `GET /health` — public preview readiness report (approved question counts per level and missing setup blockers).
+
 All routes except `GET /health` require `Authorization: Bearer <Firebase ID token>`.
 
 - `POST /api/iq/challenge` — `{ "level": "advanced" }`
@@ -67,4 +69,4 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 5. Connect the current IQ preview to this API and test the complete browser-to-Worker-to-Firestore flow.
 6. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
 
-**Not deployed:** this source package has not been uploaded to Cloudflare. No production route, live website integration or production release is authorized by this work.
+**Preview deployed:** `wallora-iq-ranked-api-preview` is deployed at https://wallora-iq-ranked-api-preview.walloraapp.workers.dev. Its `/health` endpoint reports whether Firebase persistence and the reviewed question bank are ready. The Firebase service-account secret is not configured and the private R2 bank currently contains only an empty array, so ranked challenge creation correctly fails closed. This Worker has no production route and is not connected to the live website or browser IQ prototype.
