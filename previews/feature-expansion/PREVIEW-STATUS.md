@@ -151,6 +151,6 @@ The isolated feature-suite page has been upgraded so every visible control in th
 ### Private IQ question-bank storage — 2026-12-25
 
 - Cloudflare R2 bucket **`wallora-iq-preview-bank`** was created in the account's WEUR location for the isolated preview only. It has no public domain configured.
-- Added the `IQ_BANK` R2 binding and `approved-bank.json` object key to the isolated Worker config. The backend now loads the reviewed bank from private R2 rather than a Worker secret/environment variable; Cloudflare documents a 5 KB per-variable/secret limit, so a large 800-question JSON bank should not be stored in a Worker variable. <Cite refs={["turn0search2","turn0search4"]}/>
+- Added the `IQ_BANK` R2 binding and `approved-bank.json` object key to the isolated Worker config. The backend now loads the reviewed bank from private R2 rather than a Worker secret/environment variable; Cloudflare documents a 5 KB per-variable/secret limit, so a large 800-question JSON bank should not be stored in a Worker variable ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/)).
 - The bucket is currently empty. No candidate questions were uploaded as production-approved content. The API will fail closed until a valid, reviewed bank is uploaded.
 - No Firebase service-account secret has been configured. The backend is still not deployed, and the production Worker/domain remains untouched.
