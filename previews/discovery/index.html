@@ -276,7 +276,7 @@ window.addEventListener('storage',event=>{
  try{const state=JSON.parse(event.newValue);if(validThemes.includes(state?.set?.theme))applyTheme(state.set.theme)}catch(_){}
 });
 
-function load(){try{const state=JSON.parse(localStorage.getItem(storeKey))||{xp:0,seen:{},attempts:0,correct:0,total:0,best:0,completed:[],achievements:[]};state.seen=state.seen||{};levels.forEach(l=>{state.seen[l]=(state.seen[l]||[]).filter(id=>/-v\\d+$/.test(id))});state.achievements=state.achievements||[];return state}catch(e){return{xp:0,seen:{},attempts:0,correct:0,total:0,best:0,completed:[],achievements:[]}}}
+function load(){try{const state=JSON.parse(localStorage.getItem(storeKey))||{xp:0,seen:{},attempts:0,correct:0,total:0,best:0,completed:[],achievements:[]};state.seen=state.seen||{};levels.forEach(l=>{state.seen[l]=(state.seen[l]||[]).filter(id=>/-v\d+$/.test(id))});state.achievements=state.achievements||[];return state}catch(e){return{xp:0,seen:{},attempts:0,correct:0,total:0,best:0,completed:[],achievements:[]}}}
 function save(){localStorage.setItem(storeKey,JSON.stringify(data))}
 function shuffle(arr){const out=arr.slice();for(let i=out.length-1;i>0;i--){const j=secureRandomIndex(i+1);[out[i],out[j]]=[out[j],out[i]]}return out}
 function rankAt(xp){let r=ranks[0];for(const item of ranks){if(xp>=item.min)r=item}return r}
