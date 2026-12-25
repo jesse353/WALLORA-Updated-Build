@@ -383,7 +383,11 @@ export class IQCore {
           const collection = path.split("/").slice(0,-1).join("/");
           const id = path.split("/").pop();
           const created = await fetch(root + collection + "?documentId=" + encodeURIComponent(id), { method: "POST", headers, body });
-          return created.ok || created.status === 409;
+          if (created.status === 409) {
+            const racedUpdate = await fetch(documentUrl, { method: "PATCH", headers, body });
+            return racedUpdate.ok;
+          }
+          return created.ok;
         }
         if (!existing.ok) return false;
         const updated = await fetch(documentUrl, { method: "PATCH", headers, body });
