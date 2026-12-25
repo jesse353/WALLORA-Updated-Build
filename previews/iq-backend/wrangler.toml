@@ -1,0 +1,15 @@
+name = "wallora-iq-ranked-api-preview"
+main = "worker.js"
+compatibility_date = "2026-12-25"
+
+[[durable_objects.bindings]]
+name = "IQ_CORE"
+class_name = "IQCore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["IQCore"]
+
+[vars]
+ALLOWED_ORIGINS = "https://wallorawall.com,https://wallora-iq-preview.walloraapp.workers.dev"
+IQ_BANK_VERSION = "pending-editorial-review"
