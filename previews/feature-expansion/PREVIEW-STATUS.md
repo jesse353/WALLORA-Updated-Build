@@ -146,3 +146,11 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - The launch gate is now 200 independently approved question concepts per level (800 total), enough for ten complete 20-question rounds per difficulty without cross-account repeats.
 - Added Node unit tests for level timers, rank thresholds, approved-question validation, option uniqueness, HTTPS sources and editorial review metadata. CI now runs these tests and checks all 24 candidates.
 - Still not deployed or connected to the browser IQ preview. No service-account secrets or approved question bank have been configured. Real Cloudflare/Firebase staging tests remain outstanding; live WALLORA remains untouched.
+
+
+### Private IQ question-bank storage — 2026-12-25
+
+- Cloudflare R2 bucket **`wallora-iq-preview-bank`** was created in the account's WEUR location for the isolated preview only. It has no public domain configured.
+- Added the `IQ_BANK` R2 binding and `approved-bank.json` object key to the isolated Worker config. The backend now loads the reviewed bank from private R2 rather than a Worker secret/environment variable; Cloudflare documents a 5 KB per-variable/secret limit, so a large 800-question JSON bank should not be stored in a Worker variable. <Cite refs={["turn0search2","turn0search4"]}/>
+- The bucket is currently empty. No candidate questions were uploaded as production-approved content. The API will fail closed until a valid, reviewed bank is uploaded.
+- No Firebase service-account secret has been configured. The backend is still not deployed, and the production Worker/domain remains untouched.
