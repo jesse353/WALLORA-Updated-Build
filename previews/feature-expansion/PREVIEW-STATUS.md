@@ -124,7 +124,7 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - Firestore mirror targets `iqAttempts`, `iqProfiles` and UTC-week `iqWeekly` documents. A pending-sync response is explicit; retry/reconciliation still needs to be completed and tested.
 - Global/Weekly leaderboard output is deliberately disabled until a verified public-profile display adapter is connected. Friends is also explicitly unavailable until the existing WALLORA relationship schema is inspected. No raw UID is exposed, and no parallel social graph is created.
 - Added editorial batch 001 with 12 source-backed questions (3 per difficulty), each with an authoritative source URL and rationale. They are all marked `approved: false` pending independent editorial review; they do not count toward the production bank threshold.
-- **Not deployed:** this backend source is not yet uploaded to Cloudflare. The Firebase service-account secret and reviewed 500+ question bank are not configured in this isolated Worker. The existing IQ preview and production website remain unchanged.
+- Initial source-only status superseded on 2026-12-25: the separate IQ API preview Worker has now been deployed. It remains disconnected from the browser IQ prototype; Firebase service-account secret and the reviewed bank are still missing. Production remains unchanged.
 - Remaining engineering gates at the time of this initial backend commit were later addressed in source: pending Firestore retry queue, public-profile/follow adapters, global no-repeat allocation, and per-user Durable Object sharding. The remaining release gates are the 800-question editorial bank, isolated Worker secrets/configuration, Firestore rules/IAM review, real two-account staging tests, browser integration and operational monitoring.
 
 
@@ -133,7 +133,7 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - Added batch 002: 12 additional source-backed candidate questions, again balanced 3 per level. The two editorial files now contain **24 candidates total** (6 per level), with source URLs and answer rationales.
 - All 24 candidates remain `approved: false`. They are source-checked drafts, not a reviewed production bank and do not count toward the 500-question launch gate.
 - GitHub Actions validation run **51821920580** completed successfully: Worker module syntax check passed, and all 24 candidate records passed the structural/source-link/unapproved-state checks.
-- The backend remains source-only and not deployed. No Firebase secrets or 800 approved questions have been installed; no production site, production Worker, or main-app integration was changed.
+- The backend source is now deployed to a separate preview Worker, but no Firebase secret or 800 approved questions have been installed. No production site, production Worker, or main-app integration was changed.
 
 
 ### IQ backend hardening — 2026-12-25
@@ -145,7 +145,7 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - Restricted API CORS to the isolated IQ preview origin. Added a Firestore rules fragment for private IQ score collections, with an explicit warning to audit broad wildcard rules before merging.
 - The launch gate is now 200 independently approved question concepts per level (800 total), enough for ten complete 20-question rounds per difficulty without cross-account repeats.
 - Added Node unit tests for level timers, rank thresholds, approved-question validation, option uniqueness, HTTPS sources and editorial review metadata. CI now runs these tests and checks all 24 candidates.
-- Still not deployed or connected to the browser IQ preview. No service-account secrets or approved question bank have been configured. Real Cloudflare/Firebase staging tests remain outstanding; live WALLORA remains untouched.
+- The separate preview Worker is deployed but is not connected to the browser IQ preview. No service-account secret or approved question bank has been configured. Real Cloudflare/Firebase staging tests remain outstanding; live WALLORA remains untouched.
 
 
 ### Private IQ question-bank storage — 2026-12-25
@@ -153,11 +153,24 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - Cloudflare R2 bucket **`wallora-iq-preview-bank`** was created in the account's WEUR location for the isolated preview only. It has no public domain configured.
 - Added the `IQ_BANK` R2 binding and `approved-bank.json` object key to the isolated Worker config. The backend now loads the reviewed bank from private R2 rather than a Worker secret/environment variable; Cloudflare documents a 5 KB per-variable/secret limit, so a large 800-question JSON bank should not be stored in a Worker variable ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/)).
 - The bucket is currently empty. No candidate questions were uploaded as production-approved content. The API will fail closed until a valid, reviewed bank is uploaded.
-- No Firebase service-account secret has been configured. The backend is still not deployed, and the production Worker/domain remains untouched.
+- No Firebase service-account secret has been configured. The preview Worker is deployed separately; the production Worker/domain remains untouched.
 
 
 ### Latest validation and R2 privacy check — 2026-12-25
 
 - GitHub Actions run **51831762530** completed successfully: Worker module syntax, backend unit tests and all 24 editorial-candidate checks passed.
 - The R2 bucket was checked through the Cloudflare API: `wallora-iq-preview-bank` is in WEUR, its managed `r2.dev` public domain is disabled, and the only object is a 2-byte empty JSON array at `approved-bank.json`. This is a deliberate fail-closed placeholder, not an approved question bank.
-- The Worker has not been deployed. No service-account secret exists on this preview Worker, no reviewed question bank has been uploaded, and the browser IQ prototype is not yet connected. Production remains untouched.
+- The preview Worker is deployed separately. No service-account secret exists on it, no reviewed question bank has been uploaded, and the browser IQ prototype is not yet connected. Production remains untouched.
+
+
+### Isolated IQ API preview deployed — 2026-12-25
+
+- Worker: `wallora-iq-ranked-api-preview`
+- Preview endpoint: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
+- Latest Cloudflare deployment ID: `7ef24f189d6a4995972d6c532c889bcc`
+- Latest version ID: `470662e7-8b91-42d5-9993-b343e6ab0319`
+- Cloudflare confirmed the per-user and per-difficulty Durable Object namespaces, private R2 binding and workers.dev subdomain. No custom domain or production route is attached.
+- Added public `GET /health` readiness reporting. It reports Firebase service-account configuration and approved question counts per level; ranked challenge creation is explicitly blocked until Firebase persistence is configured.
+- Cloudflare confirms the preview Worker currently has **no secrets configured**. The R2 bucket's `r2.dev` public domain is disabled and its `approved-bank.json` object contains only `[]`. This is a deliberate fail-closed placeholder, not playable or approved content.
+- GitHub Actions run **51832098262** passed Worker syntax, backend unit tests and all editorial-candidate structural checks.
+- Browser-to-Worker-to-Firebase end-to-end tests are not yet possible: the service-account secret and 800 approved questions are missing, and the existing browser IQ prototype has not yet been connected. Do not present the preview API as production-ready.
