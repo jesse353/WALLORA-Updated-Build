@@ -69,4 +69,13 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 5. Connect the current IQ preview to this API and test the complete browser-to-Worker-to-Firestore flow.
 6. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
 
-**Preview deployed:** `wallora-iq-ranked-api-preview` is deployed at https://wallora-iq-ranked-api-preview.walloraapp.workers.dev. Its `/health` endpoint reports whether Firebase persistence and the reviewed question bank are ready. The Firebase service-account secret is not configured and the private R2 bank currently contains only an empty array, so ranked challenge creation correctly fails closed. This Worker has no production route and is not connected to the live website or browser IQ prototype.
+
+## Environment status — 2026-12-25
+
+- Cloudflare API confirms the secret binding name `FIREBASE_SERVICE_ACCOUNT_JSON` is present on the isolated Preview Worker. Secret values are write-only and were not retrieved or exposed.
+- No dedicated Production IQ Worker exists yet. Production has not been created, configured, routed, or deployed.
+- The private R2 object `approved-bank.json` remains an empty placeholder; no questions are approved for ranked production use.
+- The two editorial review batches contain 24 source-linked candidates, all explicitly marked `approved: false` with `reviewedAt: null`. They do not count toward the 800-question release gate.
+- The Worker is still preview-only and is not connected to the current browser IQ prototype or live WALLORA routes.
+
+The deployed preview health endpoint is https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/health. Direct external retrieval of this endpoint was unavailable during this check, so runtime readiness has not been independently confirmed. Cloudflare API secret-binding presence is confirmed; it does not by itself prove the JSON contents are valid or that Firestore writes succeed.
