@@ -126,3 +126,11 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - Added editorial batch 001 with 12 source-backed questions (3 per difficulty), each with an authoritative source URL and rationale. They are all marked `approved: false` pending independent editorial review; they do not count toward the production bank threshold.
 - **Not deployed:** this backend source is not yet uploaded to Cloudflare. The Firebase service-account secret and reviewed 500+ question bank are not configured in this isolated Worker. The existing IQ preview and production website remain unchanged.
 - Remaining engineering gates: complete retry/reconciliation, verify Firestore rules and service-account least privilege, implement public-profile/friends adapters against actual existing schema, add pagination and abuse monitoring, test races/replays/timer boundaries with two authenticated Firebase accounts, and complete the 500+ reviewed question bank.
+
+
+### IQ editorial batches and validation — 2026-12-25
+
+- Added batch 002: 12 additional source-backed candidate questions, again balanced 3 per level. The two editorial files now contain **24 candidates total** (6 per level), with source URLs and answer rationales.
+- All 24 candidates remain `approved: false`. They are source-checked drafts, not a reviewed production bank and do not count toward the 500-question launch gate.
+- GitHub Actions validation run **51821920580** completed successfully: Worker module syntax check passed, and all 24 candidate records passed the structural/source-link/unapproved-state checks.
+- The backend is still source-only and not deployed. No Firebase secrets or 500+ approved bank have been installed; no production site, production Worker, or main-app integration was changed.
