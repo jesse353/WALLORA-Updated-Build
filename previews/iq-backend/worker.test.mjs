@@ -76,6 +76,7 @@ test("server security and isolation invariants remain in place", async () => {
   assert.match(source, /publicProfiles\/" \+ uid \+ \"\/followers/);
   assert.match(source, /slice\(0,31\)/);
   assert.match(source, /IQ_BANK_OBJECT_KEY/);
+  assert.match(source, /request\.method === "GET" && url\.pathname === "\/health"/);
   assert.doesNotMatch(source, /id: "o" \+ i/);
   assert.doesNotMatch(source, /https:\/\/wallorawall\.com/);
 });
