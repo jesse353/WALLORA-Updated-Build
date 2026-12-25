@@ -70,6 +70,14 @@ function shuffle(values) {
   return a;
 }
 function rankFor(xp) { let result = RANKS[0][0]; for (const [name, min] of RANKS) if (xp >= min) result = name; return result; }
+async function loadQuestionBank(env) {
+  if (!env.IQ_BANK || typeof env.IQ_BANK.get !== "function") throw new Error("question_bank_binding_missing");
+  const object = await env.IQ_BANK.get(env.IQ_BANK_OBJECT_KEY || "approved-bank.json");
+  if (!object) throw new Error("question_bank_not_uploaded");
+  const bank = await object.json();
+  if (!Array.isArray(bank)) throw new Error("question_bank_invalid");
+  return bank;
+}
 function cleanQuestion(q, level) {
   if (!q || q.level !== level || q.approved !== true) return null;
   if (typeof q.id !== "string" || !/^[a-z0-9][a-z0-9._-]{1,95}$/i.test(q.id)) return null;
@@ -197,7 +205,7 @@ export class IQCore {
       return json({ error: "question_allocator_unavailable" }, 503);
     }
     let bank;
-    try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch {
+    try { bank = await loadQuestionBank(this.env); } catch {
       this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
       return json({ error: "question_bank_unavailable" }, 503);
     }
@@ -411,7 +419,7 @@ export class IQAllocator {
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     const level = body.level;
     if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
-    let bank; try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch { return json({ error: "question_bank_unavailable" }, 503); }
+    let bank; try { bank = await loadQuestionBank(this.env); } catch { return json({ error: "question_bank_unavailable" }, 503); }
     const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
     const ids = new Set(approved.map(q => q.id));
     if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
