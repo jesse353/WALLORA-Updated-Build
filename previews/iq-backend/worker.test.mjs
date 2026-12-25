@@ -72,6 +72,10 @@ test("server security and isolation invariants remain in place", async () => {
   assert.match(source, /option_not_in_attempt/);
   assert.match(source, /attempt_in_progress/);
   assert.match(source, /correct > 0/);
+  assert.match(source, /publicProfiles\/" \+ uid \+ \"\/following/);
+  assert.match(source, /publicProfiles\/" \+ uid \+ \"\/followers/);
+  assert.match(source, /slice\(0,31\)/);
+  assert.match(source, /IQ_BANK_OBJECT_KEY/);
   assert.doesNotMatch(source, /id: "o" \+ i/);
   assert.doesNotMatch(source, /https:\/\/wallorawall\.com/);
 });
