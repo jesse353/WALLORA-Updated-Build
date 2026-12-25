@@ -1,42 +1,69 @@
-# WALLORA IQ ranked API — isolated preview
+# WALLORA IQ ranked API — isolated preview source
 
-This is a separate Cloudflare Worker source package. It is not connected to the production Worker, public domain routes, or the current browser-only IQ preview.
+This is an isolated Cloudflare Worker package. It is not connected to the live WALLORA Worker, public domain routes, or the current browser-only IQ preview. Its CORS allowlist is limited to the IQ preview origin.
 
-## What it implements
+## Architecture
 
-- Firebase Secure Token RS256 verification against Google's published JWKS, with project audience and issuer checks.
-- A singleton Durable Object serializes ranked attempt allocation and submission.
-- 20-question attempts, continuous server-issued level timers (Advanced 80s, Expert 120s, Master 160s, Insane 200s), global anti-repeat allocation across all accounts, and a clear reset only after that level's eligible pool is exhausted.
-- Answer keys and explanations remain in the Worker/Durable Object; challenge responses contain opaque option IDs only.
-- Server computes correctness, accuracy, XP and rank; client-supplied scores are ignored.
-- Duplicate submissions, expired attempts, unknown questions/options and excessive challenge creation are rejected.
-- Global and UTC-week leaderboard calculations use verified completed attempts only.
-- Firebase Firestore mirror for `iqAttempts`, `iqProfiles` and `iqWeekly`.
-- Global and Weekly leaderboards read verified score aggregates from Firestore and resolve display identity only through public `publicProfiles` fields (`displayName`, `username`, `avatarUrl`). Friends uses the existing `publicProfiles/{uid}/following` subcollection; it does not create a parallel social graph. Raw UIDs are never returned.
+- **Firebase authentication:** verifies Firebase ID tokens using Google's Secure Token JWKS and checks project audience, issuer, signature, subject, expiry, issue time and auth time.
+- **Per-user Durable Object:** `IQCore` is addressed by Firebase UID. It stores that user's attempts, XP, accuracy, weekly score, rate limits and pending Firestore mirror jobs. One user's submissions do not serialize every other user's game.
+- **Per-difficulty global allocator:** `IQAllocator` has one actor for each level. It reserves unique question IDs globally so different accounts do not receive the same question concepts while unseen approved content remains.
+- **Server-held answers:** the client receives prompts and answer text with cryptographically random opaque option IDs. Correctness mappings, explanations and source metadata remain server-side.
+- **Server scoring:** the server calculates accuracy, XP and rank. No client-supplied score, XP, rank or correctness is accepted.
+- **Replay/abuse controls:** one active attempt per account, rate-limited challenge creation, expiring unstarted attempts, one-time attempt submission, option/question membership validation, and no score for zero correct answers.
+- **Leaderboards:** Global and Weekly read verified Firestore aggregates. Friends reads the existing `publicProfiles/{uid}/following/{targetUid}` graph. Display identity is limited to public `displayName`, `username` and `avatarUrl`; raw UIDs are never returned.
+- **Firestore persistence:** verified attempts go to `iqAttempts/{attemptId}`, lifetime aggregates to `iqProfiles/{uid}`, and UTC-week aggregates to `iqWeekly/{weekStart}/entries/{uid}`. Failed mirrors remain queued in that user's Durable Object and are retried by alarms.
 
-## Required secrets / configuration
+## Question-bank release gate
 
-- `FIREBASE_SERVICE_ACCOUNT_JSON`: service account for project `wallora-9c038`, with narrowly scoped Firestore write access.
-- `IQ_BANK_JSON`: reviewed bank JSON. Each item must include `id`, `level`, `topic`, `prompt`, exactly four `options`, `correctIndex`, `explanation`, `source: {url,title}`, `license`, `reviewedAt`, and `approved: true`.
-- `IQ_BANK_VERSION`: immutable editorial version.
-- `ALLOWED_ORIGINS`: exact preview origins only.
+The runtime requires **at least 200 approved, unique question concepts per level (800 total)**. This is intentionally higher than a 500-question total: ten people can each receive a full 20-question round at the same difficulty without any question concept repeating between them.
 
-The Worker refuses ranked challenge creation unless it has at least 200 approved questions for the selected level (800 total minimum across four levels). This supports ten complete 20-question rounds per difficulty without repeating a question concept across accounts. All 24 current source-linked candidates remain `approved: false`; they do not count toward the launch gate. Do not mark drafts approved to bypass this gate.
+- Each question ID must represent a distinct, fact-checked question concept; wording-only paraphrases do not count as new concepts.
+- When every approved question for a level has been allocated, that level's global pool can cycle again.
+- If fewer than 20 unseen questions remain, the API returns a clear 409 and does not repeat questions just to fill a round.
+- A user's abandoned active attempt blocks a second attempt until it expires; this prevents rapidly burning through the shared pool.
+- All current 24 candidates are marked `approved: false`. They do not count toward the gate. Each needs independent factual, ambiguity, distractor, difficulty, duplication and rights review before an editor sets `approved: true` and `reviewedAt`.
 
-## Important review gates before any deployment
+## Required secrets and configuration
 
-1. The Firestore service account needs least-privilege rules/IAM review; never expose the JSON secret to browser code.
-2. The current WALLORA profile/follow fields were verified from the app source: `publicProfiles/{uid}` exposes `displayName`, `username`, and `avatarUrl`, and follows live at `publicProfiles/{uid}/following/{targetUid}`. The leaderboard returns only those public fields and score data.
-3. The Durable Object is the attempt/scoring serialization authority. Firestore mirrors attempts, lifetime aggregates and UTC-week aggregates; failed mirrors are queued and retried by Durable Object alarms. The leaderboard reads Firestore and is capped at 10,000 score documents per request. Add monitoring/retention policies and verify Firestore rules and IAM in staging before ranked traffic.
-4. Add abuse monitoring, editorial administration, pending-sync alerts and tested recovery before production. A completed score can return with `persistence: firebase_sync_pending`; the result is durably queued in the Durable Object and retried, but operations monitoring is still required.
-5. Validate the Worker in Cloudflare preview with two real Firebase test accounts, replay/race tests and Firestore rules tests. No production route or release is authorized by this source commit.
+- `FIREBASE_SERVICE_ACCOUNT_JSON`: service account for project `wallora-9c038`, with only the Firestore read/write access required for the three IQ collections and public profile/follow lookups.
+- `IQ_BANK_JSON`: the complete reviewed question bank.
+- `IQ_BANK_VERSION`: immutable editorial version string.
+- `ALLOWED_ORIGINS`: exact isolated preview origin only.
+
+Never put the service-account JSON or answer bank into browser code or commit either secret to Git.
+
+## Firestore security
+
+The accompanying `firestore-iq.rules.fragment` denies direct client SDK access to IQ score collections. Merge it into the existing ruleset only after checking all overlapping wildcard rules: Firestore allow statements are OR-combined, so a broad existing allow can override a narrow deny. The Worker service account bypasses Firestore client rules; restrict it with IAM and keep the secret server-side.
+
+## Timer and scoring contract
+
+- Advanced: 80 seconds
+- Expert: 120 seconds
+- Master: 160 seconds
+- Insane: 200 seconds
+
+The challenge is allocated first. The client calls `/api/iq/start` only when the first question is ready to appear; that server timestamp starts one continuous countdown for all 20 questions. There are no per-question resets, pauses or bonus time. The API allows a small five-second network submission grace after the deadline, but speed bonus reaches zero at the actual level duration.
+
+XP is awarded only for correct answers. Each correct answer earns the level's base XP; a speed bonus is scaled by both remaining time and accuracy. Zero correct answers earn zero XP.
 
 ## API
 
-- `POST /api/iq/challenge` — authenticated JSON `{ "level": "advanced" }`
-- `POST /api/iq/start` — authenticated JSON `{ "attemptId": "..." }`; starts the single continuous countdown only after the first question is ready to display.
-- `POST /api/iq/submit` — authenticated JSON `{ "attemptId": "...", "answers": [{ "questionId": "...", "optionId": "o2" }] }`
+All routes except `GET /health` require `Authorization: Bearer <Firebase ID token>`.
+
+- `POST /api/iq/challenge` — `{ "level": "advanced" }`
+- `POST /api/iq/start` — `{ "attemptId": "..." }`
+- `POST /api/iq/submit` — `{ "attemptId": "...", "answers": [{ "questionId": "...", "optionId": "opaque-option-id" }] }`
 - `GET /api/iq/profile`
 - `GET /api/iq/leaderboard?scope=global|weekly|friends`
 
-No client-side score, XP, rank, answer correctness, or leaderboard position is accepted. Each question option receives a cryptographically random opaque ID; the correct option is not inferable from its ID. Only one live attempt per user is allowed, and abandoned attempts cannot be used to consume the bank rapidly.
+## Remaining launch gates
+
+1. Complete the 800-question editorial bank and independent review.
+2. Configure the Worker secrets in an isolated Cloudflare preview; no secrets are committed here.
+3. Merge and audit Firestore rules, and review the service account's least-privilege IAM.
+4. Run real two-account staging tests for allocation collisions, timer boundaries, concurrent submissions, replay, Firestore retry recovery and all three leaderboard scopes.
+5. Connect the current IQ preview to this API and test the complete browser-to-Worker-to-Firestore flow.
+6. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
+
+**Not deployed:** this source package has not been uploaded to Cloudflare. No production route, live website integration or production release is authorized by this work.
