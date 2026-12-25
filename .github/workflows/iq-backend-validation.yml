@@ -19,4 +19,4 @@ jobs:
         run: node --check previews/iq-backend/worker.js
       - name: Validate editorial batch schema basics
         run: |
-          node -e "const b=require('./previews/iq-backend/question-bank/review-batch-001.json'); if(b.items.length!==12) process.exit(1); for(const q of b.items){if(q.approved!==false || !q.source?.url || q.options?.length!==4 || !Number.isInteger(q.correctIndex)) process.exit(1)}; console.log('12 source-linked, unapproved questions validated')"
+          node -e "const fs=require('fs'); const files=fs.readdirSync('./previews/iq-backend/question-bank').filter(x=>x.endsWith('.json')); let n=0; for(const f of files){const b=require('./previews/iq-backend/question-bank/'+f); for(const q of b.items){if(q.approved!==false || !q.source?.url || q.options?.length!==4 || !Number.isInteger(q.correctIndex)) process.exit(1); n++}} if(n!==24) process.exit(1); console.log(n+' source-linked, unapproved questions validated')"
