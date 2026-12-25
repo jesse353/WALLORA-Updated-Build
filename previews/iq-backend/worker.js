@@ -3,7 +3,7 @@
  *
  * Fail-closed requirements:
  * - Firebase ID token verification (Google Secure Token JWKS).
- * - Approved question bank supplied as IQ_BANK_JSON secret.
+ * - Approved question bank loaded from a private R2 bucket binding.
  * - Correct answers never leave the Worker.
  * - Per-user Durable Objects serialize attempts and scoring.
  * - Per-difficulty allocator Durable Objects prevent cross-account repeats.
