@@ -10,7 +10,7 @@ This is an isolated Cloudflare Worker package. It is not connected to the live W
 - **Server-held answers:** the client receives prompts and answer text with cryptographically random opaque option IDs. Correctness mappings, explanations and source metadata remain server-side.
 - **Server scoring:** the server calculates accuracy, XP and rank. No client-supplied score, XP, rank or correctness is accepted.
 - **Replay/abuse controls:** one active attempt per account, rate-limited challenge creation, expiring unstarted attempts, one-time attempt submission, option/question membership validation, and no score for zero correct answers.
-- **Leaderboards:** Global and Weekly read verified Firestore aggregates. Friends reads the existing `publicProfiles/{uid}/following/{targetUid}` graph. Display identity is limited to public `displayName`, `username` and `avatarUrl`; raw UIDs are never returned.
+- **Leaderboards:** Global and Weekly read verified Firestore aggregates. Friends reads mutual follows from the existing `publicProfiles/{uid}/following/{targetUid}` and `publicProfiles/{uid}/followers/{followerUid}` subcollections. Display identity is limited to public `displayName`, `username` and `avatarUrl`; raw UIDs are never returned.
 - **Firestore persistence:** verified attempts go to `iqAttempts/{attemptId}`, lifetime aggregates to `iqProfiles/{uid}`, and UTC-week aggregates to `iqWeekly/{weekStart}/entries/{uid}`. Failed mirrors remain queued in that user's Durable Object and are retried by alarms.
 
 ## Question-bank release gate
