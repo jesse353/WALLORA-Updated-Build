@@ -83,3 +83,8 @@ All routes must return explicit signed-out, rate-limit, unavailable and stale-at
 - The source package requires a Firebase service-account secret and a reviewed `IQ_BANK_JSON` secret. It fails closed unless there are at least 125 approved questions per level. No secrets have been configured and this backend has not been deployed.
 - Editorial batch 001 contains 12 source-backed candidate questions (3 per level). All remain unapproved pending independent editorial review and do not count toward the 500-question release gate.
 - The current browser preview still uses its original client-side prototype question bank and local-only profile. It is not connected to this API. Do not present the backend foundation as a completed or live secure service.
+
+
+### Editorial batch count update
+
+Two source-linked candidate batches are now present under `previews/iq-backend/question-bank/`: 24 total candidates, six per difficulty. They remain unapproved pending editorial review and are not part of the runtime bank. The 500-question release threshold remains unmet.
