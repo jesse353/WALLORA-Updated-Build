@@ -111,7 +111,7 @@ export default {
         return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only" }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       const identity = await auth(request);
-      const result = await env.IQ_CORE.getByName("global").fetch(new Request("https://iq-core" + url.pathname + url.search, {
+      const result = await env.IQ_CORE.getByName(identity.uid).fetch(new Request("https://iq-core" + url.pathname + url.search, {
         method: request.method, headers: { "content-type": "application/json", "x-iq-uid": identity.uid },
         body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
       }));
@@ -135,7 +135,7 @@ export class IQCore {
     )`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS attempts_uid ON attempts(uid, issued)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS seen (uid TEXT NOT NULL, level TEXT NOT NULL, qid TEXT NOT NULL, PRIMARY KEY(uid,level,qid))`);
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS global_seen (level TEXT NOT NULL, qid TEXT NOT NULL, allocatedAt INTEGER NOT NULL, PRIMARY KEY(level,qid))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS allocating (uid TEXT PRIMARY KEY, expires INTEGER NOT NULL)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS profiles (
       uid TEXT PRIMARY KEY, xp INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0,
       correct INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0
@@ -173,24 +173,39 @@ export class IQCore {
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     const level = body.level;
     if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
-    let bank;
-    try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch { return json({ error: "question_bank_unavailable" }, 503); }
-    const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
-    const ids = new Set(approved.map(q => q.id));
-    if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
-    if (approved.length < 200) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 200, available: approved.length }, 503);
     const now = Date.now();
     this.sql.exec("UPDATE attempts SET status='expired' WHERE uid=? AND status IN ('ready','open') AND expires<?", uid, now);
+    this.sql.exec("DELETE FROM allocating WHERE expires<?", now);
     const active = this.sql.exec("SELECT id FROM attempts WHERE uid=? AND status IN ('ready','open') LIMIT 1", uid).toArray()[0];
-    if (active) return json({ error: "attempt_in_progress", message: "Finish or let your current challenge expire before starting another." }, 409);
-    const seen = new Set(this.sql.exec("SELECT qid FROM global_seen WHERE level=?", level).toArray().map(r => r.qid));
-    let eligible = approved.filter(q => !seen.has(q.id));
-    if (eligible.length === 0) {
-      this.sql.exec("DELETE FROM global_seen WHERE level=?", level);
-      eligible = approved;
+    const lock = this.sql.exec("SELECT uid FROM allocating WHERE uid=?", uid).toArray()[0];
+    if (active || lock) return json({ error: "attempt_in_progress", message: "Finish or let your current challenge expire before starting another." }, 409);
+    this.sql.exec("INSERT INTO allocating(uid,expires) VALUES(?,?)", uid, now + 30000);
+    let allocation;
+    try {
+      const allocator = this.env.IQ_ALLOCATOR.getByName(level);
+      const allocated = await allocator.fetch(new Request("https://iq-allocator/allocate", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ level }),
+      }));
+      if (!allocated.ok) {
+        this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
+        return new Response(allocated.body, { status: allocated.status, headers: allocated.headers });
+      }
+      allocation = await allocated.json();
+    } catch {
+      this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
+      return json({ error: "question_allocator_unavailable" }, 503);
     }
-    if (eligible.length < ROUND_SIZE) return json({ error: "question_pool_low", available: eligible.length, required: ROUND_SIZE, message: "The remaining unseen questions are being held until the bank is expanded; no repeats will be issued." }, 409);
-    const selected = shuffle(eligible).slice(0, ROUND_SIZE);
+    let bank;
+    try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch {
+      this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
+      return json({ error: "question_bank_unavailable" }, 503);
+    }
+    const approvedById = new Map(bank.map(q => cleanQuestion(q, level)).filter(Boolean).map(q => [q.id, q]));
+    const selected = (allocation.ids || []).map(id => approvedById.get(id)).filter(Boolean);
+    if (selected.length !== ROUND_SIZE) {
+      this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
+      return json({ error: "allocated_questions_unavailable" }, 503);
+    }
     const id = randomId(), issued = Date.now(), duration = LEVELS[level].seconds * 1000;
     const answerMap = {}, clientQuestions = selected.map(q => {
       const options = shuffle(q.options.map((text, i) => ({ id: randomId(), text, correct: i === q.correctIndex })));
@@ -199,12 +214,10 @@ export class IQCore {
       return { id: q.id, topic: q.topic, prompt: q.prompt, options: options.map(({ id, text }) => ({ id, text })) };
     });
     const ordered = shuffle(clientQuestions);
-    for (const q of selected) {
-      this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
-      this.sql.exec("INSERT OR IGNORE INTO global_seen(level,qid,allocatedAt) VALUES(?,?,?)", level, q.id, issued);
-    }
+    for (const q of selected) this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
     this.sql.exec("INSERT INTO attempts(id,uid,level,issued,expires,status,payload) VALUES(?,?,?,?,?,'ready',?)",
       id, uid, level, issued, issued + 120000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
+    this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
     return json({ attemptId: id, level, readyUntil: issued + 120000, durationSeconds: LEVELS[level].seconds, questions: ordered });
   }
   async startAttempt(uid, request) {
@@ -380,6 +393,31 @@ export class IQCore {
       const w = await write("iqWeekly/"+week+"/entries/"+uid,{uid,weeklyXp,weekStartUtc:week});
       return a && p && w;
     } catch { return false; }
+  }
+}
+
+export class IQAllocator {
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS global_seen (level TEXT NOT NULL, qid TEXT NOT NULL, allocatedAt INTEGER NOT NULL, PRIMARY KEY(level,qid))");
+  }
+  async fetch(request) {
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/allocate") return json({ error: "not_found" }, 404);
+    let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+    const level = body.level;
+    if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
+    let bank; try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch { return json({ error: "question_bank_unavailable" }, 503); }
+    const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
+    const ids = new Set(approved.map(q => q.id));
+    if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
+    if (approved.length < 200) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 200, available: approved.length }, 503);
+    const seen = new Set(this.sql.exec("SELECT qid FROM global_seen WHERE level=?", level).toArray().map(row => row.qid));
+    let eligible = approved.filter(q => !seen.has(q.id));
+    if (eligible.length === 0) { this.sql.exec("DELETE FROM global_seen WHERE level=?", level); eligible = approved; }
+    if (eligible.length < ROUND_SIZE) return json({ error: "question_pool_low", available: eligible.length, required: ROUND_SIZE, message: "The remaining unseen questions are being held until the bank is expanded; no repeats will be issued." }, 409);
+    const selected = shuffle(eligible).slice(0, ROUND_SIZE), now = Date.now();
+    for (const q of selected) this.sql.exec("INSERT INTO global_seen(level,qid,allocatedAt) VALUES(?,?,?)", level, q.id, now);
+    return json({ ids: selected.map(q => q.id), level, bankVersion: this.env.IQ_BANK_VERSION || "unversioned" });
   }
 }
 
