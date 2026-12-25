@@ -225,13 +225,7 @@ export class IQCore {
     const scope = url.searchParams.get("scope") || "global";
     if (!["global","weekly","friends"].includes(scope)) return json({ error: "invalid_scope" }, 400);
     if (scope === "friends") return json({ error: "friends_graph_adapter_not_configured", message: "Friends rankings stay disabled until the existing WALLORA relationship fields are verified. No parallel social graph is created." }, 503);
-    let rows;
-    if (scope === "global") rows = this.sql.exec("SELECT uid,xp AS points FROM profiles ORDER BY xp DESC LIMIT 50").toArray();
-    else {
-      const week = new Date(); week.setUTCHours(0,0,0,0); week.setUTCDate(week.getUTCDate() - ((week.getUTCDay()+6)%7));
-      rows = this.sql.exec("SELECT uid,xp AS points FROM weekly WHERE week=? ORDER BY xp DESC LIMIT 50", week.toISOString().slice(0,10)).toArray();
-    }
-    return json({ scope, entries: rows.map((r,i)=>({ rank:i+1, userId:r.uid, points:r.points })), verifiedOnly: true });
+    return json({ error: "public_profile_adapter_not_configured", message: "Leaderboard display remains disabled until existing WALLORA publicProfiles and relationship fields are verified. No UID or private profile data is exposed." }, 503);
   }
   async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
     try {
