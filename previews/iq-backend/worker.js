@@ -132,6 +132,7 @@ export class IQCore {
       week TEXT NOT NULL, uid TEXT NOT NULL, xp INTEGER NOT NULL DEFAULT 0,
       PRIMARY KEY(week,uid)
     )`);
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pending_sync (id TEXT PRIMARY KEY, uid TEXT NOT NULL, level TEXT NOT NULL, result TEXT NOT NULL, profile TEXT NOT NULL, week TEXT NOT NULL, weeklyXp INTEGER NOT NULL)");
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rate (
       uid TEXT NOT NULL, bucket INTEGER NOT NULL, count INTEGER NOT NULL,
       PRIMARY KEY(uid,bucket)
@@ -229,8 +230,19 @@ export class IQCore {
       uid, next.xp, next.attempts, next.correct, next.total, next.best);
     this.sql.exec("INSERT INTO weekly(week,uid,xp) VALUES(?,?,?) ON CONFLICT(week,uid) DO UPDATE SET xp=xp+excluded.xp", weekKey, uid, xp);
     const explanation = payload.questions.map(qid => ({ questionId: qid, correct: submitted.get(qid) === payload.answers[qid].correct, explanation: payload.answers[qid].explanation, source: payload.answers[qid].source }));
+    this.sql.exec("INSERT OR REPLACE INTO pending_sync(id,uid,level,result,profile,week,weeklyXp) VALUES(?,?,?,?,?,?,?)", row.id, uid, row.level, JSON.stringify(result), JSON.stringify(next), weekKey, weekly + xp);
     const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, next, weekKey, weekly + xp);
-    return json({ ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" }, mirror ? 200 : 503);
+    if (mirror) this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
+    else await this.ctx.storage.setAlarm(Date.now() + 30000);
+    return json({ ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" }, 200);
+  }
+  async alarm() {
+    const pending = this.sql.exec("SELECT * FROM pending_sync LIMIT 20").toArray();
+    for (const item of pending) {
+      const ok = await this.mirrorFirestore(item.uid, item.id, item.level, JSON.parse(item.result), JSON.parse(item.profile), item.week, item.weeklyXp);
+      if (ok) this.sql.exec("DELETE FROM pending_sync WHERE id=?", item.id);
+    }
+    if (this.sql.exec("SELECT id FROM pending_sync LIMIT 1").toArray().length) await this.ctx.storage.setAlarm(Date.now() + 60000);
   }
   async profile(uid) {
     const p = this.sql.exec("SELECT * FROM profiles WHERE uid=?", uid).toArray()[0] || { xp: 0, attempts: 0, correct: 0, total: 0, best: 0 };
