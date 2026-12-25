@@ -179,18 +179,23 @@ export class IQCore {
     const ids = new Set(approved.map(q => q.id));
     if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
     if (approved.length < 200) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 200, available: approved.length }, 503);
+    const now = Date.now();
+    this.sql.exec("UPDATE attempts SET status='expired' WHERE uid=? AND status IN ('ready','open') AND expires<?", uid, now);
+    const active = this.sql.exec("SELECT id FROM attempts WHERE uid=? AND status IN ('ready','open') LIMIT 1", uid).toArray()[0];
+    if (active) return json({ error: "attempt_in_progress", message: "Finish or let your current challenge expire before starting another." }, 409);
     const seen = new Set(this.sql.exec("SELECT qid FROM global_seen WHERE level=?", level).toArray().map(r => r.qid));
     let eligible = approved.filter(q => !seen.has(q.id));
-    if (eligible.length < ROUND_SIZE) {
+    if (eligible.length === 0) {
       this.sql.exec("DELETE FROM global_seen WHERE level=?", level);
       eligible = approved;
     }
+    if (eligible.length < ROUND_SIZE) return json({ error: "question_pool_low", available: eligible.length, required: ROUND_SIZE, message: "The remaining unseen questions are being held until the bank is expanded; no repeats will be issued." }, 409);
     const selected = shuffle(eligible).slice(0, ROUND_SIZE);
     const id = randomId(), issued = Date.now(), duration = LEVELS[level].seconds * 1000;
     const answerMap = {}, clientQuestions = selected.map(q => {
       const options = shuffle(q.options.map((text, i) => ({ id: randomId(), text, correct: i === q.correctIndex })));
       const correct = options.find(o => o.correct).id;
-      answerMap[q.id] = { correct, explanation: q.explanation, source: q.source };
+      answerMap[q.id] = { correct, allowed: options.map(option => option.id), explanation: q.explanation, source: q.source };
       return { id: q.id, topic: q.topic, prompt: q.prompt, options: options.map(({ id, text }) => ({ id, text })) };
     });
     const ordered = shuffle(clientQuestions);
@@ -228,6 +233,7 @@ export class IQCore {
     for (const answer of body.answers) {
       if (!answer || typeof answer.questionId !== "string" || typeof answer.optionId !== "string" || submitted.has(answer.questionId)) return json({ error: "invalid_answers" }, 400);
       if (!payload.questions.includes(answer.questionId)) return json({ error: "question_not_in_attempt" }, 400);
+      if (!payload.answers[answer.questionId].allowed.includes(answer.optionId)) return json({ error: "option_not_in_attempt" }, 400);
       submitted.set(answer.questionId, answer.optionId);
     }
     let correct = 0;
@@ -280,7 +286,7 @@ export class IQCore {
     const all = [];
     let pageToken = "";
     for (let page = 0; page < maxPages; page++) {
-      const query = new URLSearchParams({ pageSize: "100" });
+      const query = new URLSearchParams({ pageSize: "1000" });
       if (pageToken) query.set("pageToken", pageToken);
       const response = await fetch(root + path + "?" + query.toString(), { headers: { authorization: "Bearer " + token } });
       if (response.status === 404) return all;
@@ -288,7 +294,7 @@ export class IQCore {
       const payload = await response.json();
       all.push(...(payload.documents || []));
       pageToken = payload.nextPageToken || "";
-      if (!pageToken || all.length >= 2000) break;
+      if (!pageToken || all.length >= 10000) break;
     }
     return all;
   }
