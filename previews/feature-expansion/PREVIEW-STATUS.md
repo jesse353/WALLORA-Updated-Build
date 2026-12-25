@@ -167,10 +167,10 @@ The isolated feature-suite page has been upgraded so every visible control in th
 
 - Worker: `wallora-iq-ranked-api-preview`
 - Preview endpoint: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
-- Latest Cloudflare deployment ID: `7ef24f189d6a4995972d6c532c889bcc`
-- Latest version ID: `470662e7-8b91-42d5-9993-b343e6ab0319`
+- Latest Cloudflare deployment ID: `41aa8ae8-7eca-4003-8df6-0051a2bea2b5`
+- Latest version ID: `7ef24f18-9d6a-4995-972d-6c532c889bcc`
 - Cloudflare confirmed the per-user and per-difficulty Durable Object namespaces, private R2 binding and workers.dev subdomain. No custom domain or production route is attached.
 - Added public `GET /health` readiness reporting. It reports Firebase service-account configuration and approved question counts per level; ranked challenge creation is explicitly blocked until Firebase persistence is configured.
 - Cloudflare confirms the preview Worker currently has **no secrets configured**. The R2 bucket's `r2.dev` public domain is disabled and its `approved-bank.json` object contains only `[]`. This is a deliberate fail-closed placeholder, not playable or approved content.
-- GitHub Actions run **51832098262** passed Worker syntax, backend unit tests and all editorial-candidate structural checks.
+- GitHub Actions run **51832098262** completed successfully: Worker syntax, backend unit tests and all editorial-candidate structural checks passed.
 - Browser-to-Worker-to-Firebase end-to-end tests are not yet possible: the service-account secret and 800 approved questions are missing, and the existing browser IQ prototype has not yet been connected. Do not present the preview API as production-ready.
