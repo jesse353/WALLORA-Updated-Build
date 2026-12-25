@@ -103,3 +103,14 @@ The isolated feature-suite page has been upgraded so every visible control in th
 4. Widgets: switch Wallpaper, Daily Line and SOL glance repeatedly; confirm the mock tile layout resets correctly; Open WALLORA opens the existing public site; SOL shows no fabricated market price.
 5. Smart Wallpaper Rotation: change all three dayparts, custom time and each collection; enable/pause the countdown; confirm the preview cycles at its checkpoint; test Manual override and Resume/Exit behavior. Keep in mind the page must remain open and no device wallpaper is changed.
 6. IQ: complete a challenge; switch between portrait and banner; verify profile name/photo or default avatar; save each PNG; test native share where supported.
+
+
+## WALLORA IQ unique-question expansion — 2026-12-25
+
+- Updated only `previews/discovery/index.html` on `feat/wallora-discovery`; the main website, production Worker, five navigation destinations, Firebase collections, profile flows, wallet integrations and other feature suites were not changed.
+- Expanded the preview bank from 80 to **120 source concepts** (30 per level: Advanced, Expert, Master, Insane). Each source concept has 8 distinct prompt phrasings, for **960 question variants total** (240 per level).
+- Each 20-question challenge now draws one variant per source concept, so the same concept cannot appear twice in one round. The existing continuous timers remain unchanged: Advanced 80s, Expert 120s, Master 160s, Insane 200s.
+- Added a separate Cloudflare Durable Object allocator to the isolated `wallora-iq-preview` Worker. It allocates globally unique question-variant IDs across preview visitors and balances usage across source concepts. Ten simulated same-level visitors received 200 distinct question IDs in ten complete 20-question rounds, with no duplicate source concept inside any single round.
+- Preview Worker deployment: `386aa80d-a039-448d-ada7-b3a9c842f8f4`. The Worker architecture was checked and its Durable Object binding is present. No production route or custom domain was attached.
+- JavaScript syntax passed; the question bank was evaluated and verified at 120 source concepts / 960 variants. A ten-visitor allocator simulation passed. External browser retrieval was unavailable, so live page rendering and actual multi-device browser interaction still need manual testing.
+- **Important limitation:** this is a large rotating, globally allocated preview pool, not literally infinite factual content. The 120 concepts are still prototype material; the production gate remains at least 500 fact-checked/editorially reviewed questions, secure server-held answer keys and Firebase-backed ranked attempts. Do not describe this preview as production-ready.
