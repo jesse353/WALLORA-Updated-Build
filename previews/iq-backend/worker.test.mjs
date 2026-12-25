@@ -77,6 +77,9 @@ test("server security and isolation invariants remain in place", async () => {
   assert.match(source, /slice\(0,31\)/);
   assert.match(source, /IQ_BANK_OBJECT_KEY/);
   assert.match(source, /request\.method === "GET" && url\.pathname === "\/health"/);
+  assert.match(source, /getReadiness\(env\)/);
+  assert.match(source, /ranked_persistence_unavailable/);
+  assert.match(source, /hasFirebaseServiceAccount\(this\.env\)/);
   assert.doesNotMatch(source, /id: "o" \+ i/);
   assert.doesNotMatch(source, /https:\/\/wallorawall\.com/);
 });
