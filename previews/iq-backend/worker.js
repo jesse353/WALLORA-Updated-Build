@@ -52,8 +52,11 @@ async function verifyFirebaseToken(token) {
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
   const now = Math.floor(Date.now() / 1000);
   if (!valid || claims.aud !== PROJECT_ID || claims.iss !== TOKEN_ISSUER ||
-      !claims.sub || claims.sub.length > 128 || claims.exp <= now ||
-      claims.iat > now + 60 || claims.auth_time > now + 60) throw new Error("invalid_token");
+      typeof claims.sub !== "string" || claims.sub.length < 1 || claims.sub.length > 128 ||
+      !Number.isFinite(claims.exp) || claims.exp <= now ||
+      !Number.isFinite(claims.iat) || claims.iat > now + 60 ||
+      !Number.isFinite(claims.auth_time) || claims.auth_time > now + 60 ||
+      claims.auth_time > claims.iat + 60) throw new Error("invalid_token");
   return { uid: claims.sub, emailVerified: claims.email_verified === true };
 }
 function randomId() { return crypto.randomUUID().replace(/-/g, ""); }
@@ -67,13 +70,21 @@ function shuffle(values) {
 }
 function rankFor(xp) { let result = RANKS[0][0]; for (const [name, min] of RANKS) if (xp >= min) result = name; return result; }
 function cleanQuestion(q, level) {
-  return q && q.level === level && q.approved === true &&
-    typeof q.id === "string" && typeof q.prompt === "string" &&
-    Array.isArray(q.options) && q.options.length === 4 &&
-    Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4 &&
-    typeof q.explanation === "string" && q.source && q.source.url &&
-    q.license && q.reviewedAt ? q : null;
+  if (!q || q.level !== level || q.approved !== true) return null;
+  if (typeof q.id !== "string" || !/^[a-z0-9][a-z0-9._-]{1,95}$/i.test(q.id)) return null;
+  if (typeof q.topic !== "string" || !q.topic.trim() || typeof q.prompt !== "string" || !q.prompt.trim()) return null;
+  if (!Array.isArray(q.options) || q.options.length !== 4 ||
+      q.options.some(option => typeof option !== "string" || !option.trim()) ||
+      new Set(q.options.map(option => option.trim().toLocaleLowerCase())).size !== 4) return null;
+  if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) return null;
+  if (typeof q.explanation !== "string" || !q.explanation.trim()) return null;
+  if (!q.source || typeof q.source.title !== "string" || !q.source.title.trim()) return null;
+  try { if (new URL(q.source.url).protocol !== "https:") return null; } catch { return null; }
+  if (typeof q.license !== "string" || !q.license.trim()) return null;
+  if (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt))) return null;
+  return q;
 }
+export { LEVELS, rankFor, cleanQuestion };
 async function auth(request) {
   const value = request.headers.get("authorization") || "";
   if (!value.startsWith("Bearer ")) throw new Error("signed_out");
@@ -124,6 +135,7 @@ export class IQCore {
     )`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS attempts_uid ON attempts(uid, issued)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS seen (uid TEXT NOT NULL, level TEXT NOT NULL, qid TEXT NOT NULL, PRIMARY KEY(uid,level,qid))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS global_seen (level TEXT NOT NULL, qid TEXT NOT NULL, allocatedAt INTEGER NOT NULL, PRIMARY KEY(level,qid))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS profiles (
       uid TEXT PRIMARY KEY, xp INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0,
       correct INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0
@@ -164,23 +176,28 @@ export class IQCore {
     let bank;
     try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch { return json({ error: "question_bank_unavailable" }, 503); }
     const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
-    if (approved.length < 125) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 125, available: approved.length }, 503);
-    const seen = new Set(this.sql.exec("SELECT qid FROM seen WHERE uid=? AND level=?", uid, level).toArray().map(r => r.qid));
+    const ids = new Set(approved.map(q => q.id));
+    if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
+    if (approved.length < 200) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 200, available: approved.length }, 503);
+    const seen = new Set(this.sql.exec("SELECT qid FROM global_seen WHERE level=?", level).toArray().map(r => r.qid));
     let eligible = approved.filter(q => !seen.has(q.id));
     if (eligible.length < ROUND_SIZE) {
-      this.sql.exec("DELETE FROM seen WHERE uid=? AND level=?", uid, level);
+      this.sql.exec("DELETE FROM global_seen WHERE level=?", level);
       eligible = approved;
     }
     const selected = shuffle(eligible).slice(0, ROUND_SIZE);
     const id = randomId(), issued = Date.now(), duration = LEVELS[level].seconds * 1000;
     const answerMap = {}, clientQuestions = selected.map(q => {
-      const options = shuffle(q.options.map((text, i) => ({ id: "o" + i, text, correct: i === q.correctIndex })));
+      const options = shuffle(q.options.map((text, i) => ({ id: randomId(), text, correct: i === q.correctIndex })));
       const correct = options.find(o => o.correct).id;
       answerMap[q.id] = { correct, explanation: q.explanation, source: q.source };
       return { id: q.id, topic: q.topic, prompt: q.prompt, options: options.map(({ id, text }) => ({ id, text })) };
     });
     const ordered = shuffle(clientQuestions);
-    for (const q of selected) this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
+    for (const q of selected) {
+      this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
+      this.sql.exec("INSERT OR IGNORE INTO global_seen(level,qid,allocatedAt) VALUES(?,?,?)", level, q.id, issued);
+    }
     this.sql.exec("INSERT INTO attempts(id,uid,level,issued,expires,status,payload) VALUES(?,?,?,?,?,'ready',?)",
       id, uid, level, issued, issued + 120000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
     return json({ attemptId: id, level, readyUntil: issued + 120000, durationSeconds: LEVELS[level].seconds, questions: ordered });
@@ -216,8 +233,11 @@ export class IQCore {
     let correct = 0;
     for (const qid of payload.questions) if (submitted.get(qid) === payload.answers[qid].correct) correct++;
     const total = payload.questions.length, elapsedMs = Math.max(0, now - row.issued);
-    const config = LEVELS[row.level], speedBonus = Math.max(0, Math.round((config.seconds * 1000 - elapsedMs) / (config.seconds * 1000) * config.baseXp));
-    const xp = correct * config.baseXp + speedBonus + 25, accuracy = Math.round(correct / total * 100);
+    const config = LEVELS[row.level];
+    const timeRatio = Math.max(0, (config.seconds * 1000 - elapsedMs) / (config.seconds * 1000));
+    const speedBonus = correct > 0 ? Math.round(timeRatio * config.baseXp * (correct / total)) : 0;
+    const xp = correct * config.baseXp + speedBonus;
+    const accuracy = Math.round(correct / total * 100);
     const profile = this.sql.exec("SELECT * FROM profiles WHERE uid=?", uid).toArray()[0] || { xp: 0, attempts: 0, correct: 0, total: 0, best: 0 };
     const next = { xp: profile.xp + xp, attempts: profile.attempts + 1, correct: profile.correct + correct, total: profile.total + total, best: Math.max(profile.best, correct) };
     const week = new Date(now); week.setUTCHours(0,0,0,0); week.setUTCDate(week.getUTCDate() - ((week.getUTCDay() + 6) % 7));
@@ -262,13 +282,19 @@ export class IQCore {
       const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
       const fields = obj => Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,{stringValue:typeof v==="string"?v:undefined,integerValue:typeof v==="number"?String(v):undefined,booleanValue:typeof v==="boolean"?v:undefined}]).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined))]));
       const write = async (path, data) => {
-        const res = await fetch(root + path + "?currentDocument.exists=true", { method:"PATCH", headers:{authorization:"Bearer "+token,"content-type":"application/json"}, body:JSON.stringify({fields:fields(data)}) });
-        if (res.status === 404) {
-          const collection = path.split("/").slice(0,-1).join("/"), id = path.split("/").pop();
-          const created = await fetch(root + collection + "?documentId="+encodeURIComponent(id), {method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({fields:fields(data)})});
-          return created.ok;
+        const documentUrl = root + path;
+        const headers = { authorization: "Bearer " + token, "content-type": "application/json" };
+        const existing = await fetch(documentUrl, { headers });
+        const body = JSON.stringify({ fields: fields(data) });
+        if (existing.status === 404) {
+          const collection = path.split("/").slice(0,-1).join("/");
+          const id = path.split("/").pop();
+          const created = await fetch(root + collection + "?documentId=" + encodeURIComponent(id), { method: "POST", headers, body });
+          return created.ok || created.status === 409;
         }
-        return res.ok;
+        if (!existing.ok) return false;
+        const updated = await fetch(documentUrl, { method: "PATCH", headers, body });
+        return updated.ok;
       };
       const a = await write("iqAttempts/"+attemptId,{uid,level,status:"verified",score:result.score,total:result.total,accuracy:result.accuracy,xpAwarded:result.xpAwarded,elapsedMs:result.elapsedMs,completedAt:new Date().toISOString()});
       const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,updatedAt:new Date().toISOString()});
