@@ -1,0 +1,272 @@
+/**
+ * WALLORA IQ ranked API — isolated preview source.
+ *
+ * Fail-closed requirements:
+ * - Firebase ID token verification (Google Secure Token JWKS).
+ * - Approved question bank supplied as IQ_BANK_JSON secret.
+ * - Correct answers never leave the Worker.
+ * - One Durable Object serializes attempts, anti-repeat allocation and scoring.
+ * - Firestore mirrors verified attempts/profile aggregates.
+ *
+ * This is not wired to the live WALLORA Worker. Do not deploy to production.
+ */
+const LEVELS = Object.freeze({
+  advanced: { seconds: 80, baseXp: 35 },
+  expert: { seconds: 120, baseXp: 50 },
+  master: { seconds: 160, baseXp: 70 },
+  insane: { seconds: 200, baseXp: 100 },
+});
+const RANKS = [
+  ["Observer", 0], ["Seeker", 250], ["Visionary", 650],
+  ["Strategist", 1200], ["Architect", 2000],
+  ["Luminary", 3200], ["Grandmaster", 5000],
+];
+const ROUND_SIZE = 20;
+const PROJECT_ID = "wallora-9c038";
+const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+const TOKEN_ISSUER = "https://securetoken.google.com/" + PROJECT_ID;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+function b64urlDecode(value) {
+  const s = value.replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(s + "=".repeat((4 - s.length % 4) % 4));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+function decodePart(value) { return JSON.parse(new TextDecoder().decode(b64urlDecode(value))); }
+async function verifyFirebaseToken(token) {
+  const parts = token.split(".");
+  if (parts.length !== 3) throw new Error("invalid_token");
+  const header = decodePart(parts[0]), claims = decodePart(parts[1]);
+  if (header.alg !== "RS256" || !header.kid) throw new Error("invalid_token");
+  const keys = await fetch(JWKS_URL, { cf: { cacheTtl: 3600, cacheEverything: true } }).then(r => {
+    if (!r.ok) throw new Error("identity_provider_unavailable");
+    return r.json();
+  });
+  const jwk = keys.keys.find(k => k.kid === header.kid);
+  if (!jwk) throw new Error("invalid_token");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  const now = Math.floor(Date.now() / 1000);
+  if (!valid || claims.aud !== PROJECT_ID || claims.iss !== TOKEN_ISSUER ||
+      !claims.sub || claims.sub.length > 128 || claims.exp <= now ||
+      claims.iat > now + 60 || claims.auth_time > now + 60) throw new Error("invalid_token");
+  return { uid: claims.sub, emailVerified: claims.email_verified === true };
+}
+function randomId() { return crypto.randomUUID().replace(/-/g, ""); }
+function shuffle(values) {
+  const a = values.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const b = new Uint32Array(1); crypto.getRandomValues(b);
+    const j = b[0] % (i + 1); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function rankFor(xp) { let result = RANKS[0][0]; for (const [name, min] of RANKS) if (xp >= min) result = name; return result; }
+function cleanQuestion(q, level) {
+  return q && q.level === level && q.approved === true &&
+    typeof q.id === "string" && typeof q.prompt === "string" &&
+    Array.isArray(q.options) && q.options.length === 4 &&
+    Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4 &&
+    typeof q.explanation === "string" && q.source && q.source.url &&
+    q.license && q.reviewedAt ? q : null;
+}
+async function auth(request) {
+  const value = request.headers.get("authorization") || "";
+  if (!value.startsWith("Bearer ")) throw new Error("signed_out");
+  return verifyFirebaseToken(value.slice(7));
+}
+function cors(request, env) {
+  const origin = request.headers.get("origin") || "";
+  const allowed = (env.ALLOWED_ORIGINS || "https://wallorawall.com,https://wallora-iq-preview.walloraapp.workers.dev")
+    .split(",").map(s => s.trim());
+  if (!allowed.includes(origin)) return null;
+  return {
+    "access-control-allow-origin": origin, "access-control-allow-methods": "GET,POST,OPTIONS",
+    "access-control-allow-headers": "authorization,content-type", "vary": "Origin",
+  };
+}
+export default {
+  async fetch(request, env) {
+    const corsHeaders = cors(request, env);
+    if (!corsHeaders) return json({ error: "origin_not_allowed" }, 403);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
+    const url = new URL(request.url);
+    try {
+      if (url.pathname === "/health" && request.method === "GET") {
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only" }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+      }
+      const identity = await auth(request);
+      const result = await env.IQ_CORE.getByName("global").fetch(new Request("https://iq-core" + url.pathname + url.search, {
+        method: request.method, headers: { "content-type": "application/json", "x-iq-uid": identity.uid },
+        body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
+      }));
+      const headers = new Headers(result.headers); for (const [k, v] of Object.entries(corsHeaders)) headers.set(k, v);
+      headers.set("cache-control", "no-store");
+      return new Response(result.body, { status: result.status, headers });
+    } catch (error) {
+      const code = error.message === "signed_out" ? 401 : error.message === "identity_provider_unavailable" ? 503 : 403;
+      return json({ error: code === 401 ? "signed_out" : code === 503 ? "identity_unavailable" : "invalid_token" }, code, corsHeaders);
+    }
+  },
+};
+
+export class IQCore {
+  constructor(ctx, env) {
+    this.ctx = ctx; this.env = env;
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS attempts (
+      id TEXT PRIMARY KEY, uid TEXT NOT NULL, level TEXT NOT NULL, issued INTEGER NOT NULL,
+      expires INTEGER NOT NULL, status TEXT NOT NULL, payload TEXT NOT NULL, result TEXT
+    )`);
+    this.sql.exec(`CREATE INDEX IF NOT EXISTS attempts_uid ON attempts(uid, issued)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS seen (uid TEXT NOT NULL, level TEXT NOT NULL, qid TEXT NOT NULL, PRIMARY KEY(uid,level,qid))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS profiles (
+      uid TEXT PRIMARY KEY, xp INTEGER NOT NULL DEFAULT 0, attempts INTEGER NOT NULL DEFAULT 0,
+      correct INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0
+    )`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS weekly (
+      week TEXT NOT NULL, uid TEXT NOT NULL, xp INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY(week,uid)
+    )`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS rate (
+      uid TEXT NOT NULL, bucket INTEGER NOT NULL, count INTEGER NOT NULL,
+      PRIMARY KEY(uid,bucket)
+    )`);
+  }
+  async fetch(request) {
+    const uid = request.headers.get("x-iq-uid");
+    if (!uid) return json({ error: "signed_out" }, 401);
+    const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/api/iq/challenge") return this.challenge(uid, request);
+    if (request.method === "POST" && url.pathname === "/api/iq/submit") return this.submit(uid, request);
+    if (request.method === "GET" && url.pathname === "/api/iq/profile") return this.profile(uid);
+    if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
+    return json({ error: "not_found" }, 404);
+  }
+  rateLimit(uid) {
+    const bucket = Math.floor(Date.now() / 60000);
+    const row = this.sql.exec("SELECT count FROM rate WHERE uid=? AND bucket=?", uid, bucket).toArray()[0];
+    if ((row?.count || 0) >= 5) return false;
+    this.sql.exec("INSERT INTO rate(uid,bucket,count) VALUES(?,?,1) ON CONFLICT(uid,bucket) DO UPDATE SET count=count+1", uid, bucket);
+    return true;
+  }
+  async challenge(uid, request) {
+    if (!this.rateLimit(uid)) return json({ error: "rate_limited" }, 429);
+    let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+    const level = body.level;
+    if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
+    let bank;
+    try { bank = JSON.parse(this.env.IQ_BANK_JSON || "[]"); } catch { return json({ error: "question_bank_unavailable" }, 503); }
+    const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
+    if (approved.length < 125) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 125, available: approved.length }, 503);
+    const seen = new Set(this.sql.exec("SELECT qid FROM seen WHERE uid=? AND level=?", uid, level).toArray().map(r => r.qid));
+    let eligible = approved.filter(q => !seen.has(q.id));
+    if (eligible.length < ROUND_SIZE) {
+      this.sql.exec("DELETE FROM seen WHERE uid=? AND level=?", uid, level);
+      eligible = approved;
+    }
+    const selected = shuffle(eligible).slice(0, ROUND_SIZE);
+    const id = randomId(), issued = Date.now(), duration = LEVELS[level].seconds * 1000;
+    const answerMap = {}, clientQuestions = selected.map(q => {
+      const options = shuffle(q.options.map((text, i) => ({ id: "o" + i, text, correct: i === q.correctIndex })));
+      const correct = options.find(o => o.correct).id;
+      answerMap[q.id] = { correct, explanation: q.explanation, source: q.source };
+      return { id: q.id, topic: q.topic, prompt: q.prompt, options: options.map(({ id, text }) => ({ id, text })) };
+    });
+    const ordered = shuffle(clientQuestions);
+    for (const q of selected) this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
+    this.sql.exec("INSERT INTO attempts(id,uid,level,issued,expires,status,payload) VALUES(?,?,?,?,?,'open',?)",
+      id, uid, level, issued, issued + duration + 5000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
+    return json({ attemptId: id, level, issuedAt: issued, expiresAt: issued + duration, durationSeconds: LEVELS[level].seconds, questions: ordered });
+  }
+  async submit(uid, request) {
+    let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+    if (typeof body.attemptId !== "string" || !Array.isArray(body.answers) || body.answers.length > ROUND_SIZE) return json({ error: "invalid_submission" }, 400);
+    const row = this.sql.exec("SELECT * FROM attempts WHERE id=? AND uid=?", body.attemptId, uid).toArray()[0];
+    if (!row) return json({ error: "attempt_not_found" }, 404);
+    if (row.status !== "open") return json({ error: "attempt_already_submitted" }, 409);
+    const now = Date.now();
+    if (now > row.expires) return json({ error: "attempt_expired" }, 410);
+    const payload = JSON.parse(row.payload), submitted = new Map();
+    for (const answer of body.answers) {
+      if (!answer || typeof answer.questionId !== "string" || typeof answer.optionId !== "string" || submitted.has(answer.questionId)) return json({ error: "invalid_answers" }, 400);
+      if (!payload.questions.includes(answer.questionId)) return json({ error: "question_not_in_attempt" }, 400);
+      submitted.set(answer.questionId, answer.optionId);
+    }
+    let correct = 0;
+    for (const qid of payload.questions) if (submitted.get(qid) === payload.answers[qid].correct) correct++;
+    const total = payload.questions.length, elapsedMs = Math.max(0, now - row.issued);
+    const config = LEVELS[row.level], speedBonus = Math.max(0, Math.round((config.seconds * 1000 - elapsedMs) / (config.seconds * 1000) * config.baseXp));
+    const xp = correct * config.baseXp + speedBonus + 25, accuracy = Math.round(correct / total * 100);
+    const profile = this.sql.exec("SELECT * FROM profiles WHERE uid=?", uid).toArray()[0] || { xp: 0, attempts: 0, correct: 0, total: 0, best: 0 };
+    const next = { xp: profile.xp + xp, attempts: profile.attempts + 1, correct: profile.correct + correct, total: profile.total + total, best: Math.max(profile.best, correct) };
+    const week = new Date(now); week.setUTCHours(0,0,0,0); week.setUTCDate(week.getUTCDate() - ((week.getUTCDay() + 6) % 7));
+    const weekKey = week.toISOString().slice(0,10);
+    const weekly = this.sql.exec("SELECT xp FROM weekly WHERE week=? AND uid=?", weekKey, uid).toArray()[0]?.xp || 0;
+    const result = { score: correct, total, accuracy, xpAwarded: xp, lifetimeXp: next.xp, rank: rankFor(next.xp), elapsedMs, level: row.level, verified: true };
+    // The Durable Object serializes submissions; status transition prevents replay.
+    this.sql.exec("UPDATE attempts SET status='complete', result=? WHERE id=? AND status='open'", JSON.stringify(result), row.id);
+    this.sql.exec("INSERT INTO profiles(uid,xp,attempts,correct,total,best) VALUES(?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET xp=excluded.xp,attempts=excluded.attempts,correct=excluded.correct,total=excluded.total,best=excluded.best",
+      uid, next.xp, next.attempts, next.correct, next.total, next.best);
+    this.sql.exec("INSERT INTO weekly(week,uid,xp) VALUES(?,?,?) ON CONFLICT(week,uid) DO UPDATE SET xp=xp+excluded.xp", weekKey, uid, xp);
+    const explanation = payload.questions.map(qid => ({ questionId: qid, correct: submitted.get(qid) === payload.answers[qid].correct, explanation: payload.answers[qid].explanation, source: payload.answers[qid].source }));
+    const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, next, weekKey, weekly + xp);
+    return json({ ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" }, mirror ? 200 : 503);
+  }
+  async profile(uid) {
+    const p = this.sql.exec("SELECT * FROM profiles WHERE uid=?", uid).toArray()[0] || { xp: 0, attempts: 0, correct: 0, total: 0, best: 0 };
+    return json({ lifetimeXp: p.xp, rank: rankFor(p.xp), attempts: p.attempts, accuracy: p.total ? Math.round(p.correct / p.total * 100) : null, best: p.best });
+  }
+  async leaderboard(uid, url) {
+    const scope = url.searchParams.get("scope") || "global";
+    if (!["global","weekly","friends"].includes(scope)) return json({ error: "invalid_scope" }, 400);
+    if (scope === "friends") return json({ error: "friends_graph_adapter_not_configured", message: "Friends rankings stay disabled until the existing WALLORA relationship fields are verified. No parallel social graph is created." }, 503);
+    let rows;
+    if (scope === "global") rows = this.sql.exec("SELECT uid,xp AS points FROM profiles ORDER BY xp DESC LIMIT 50").toArray();
+    else {
+      const week = new Date(); week.setUTCHours(0,0,0,0); week.setUTCDate(week.getUTCDate() - ((week.getUTCDay()+6)%7));
+      rows = this.sql.exec("SELECT uid,xp AS points FROM weekly WHERE week=? ORDER BY xp DESC LIMIT 50", week.toISOString().slice(0,10)).toArray();
+    }
+    return json({ scope, entries: rows.map((r,i)=>({ rank:i+1, userId:r.uid, points:r.points })), verifiedOnly: true });
+  }
+  async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
+    try {
+      const account = JSON.parse(this.env.FIREBASE_SERVICE_ACCOUNT_JSON || "null");
+      if (!account?.client_email || !account?.private_key) return false;
+      const token = await serviceToken(account);
+      const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
+      const fields = obj => Object.fromEntries(Object.entries(obj).map(([k,v])=>[k,{stringValue:typeof v==="string"?v:undefined,integerValue:typeof v==="number"?String(v):undefined,booleanValue:typeof v==="boolean"?v:undefined}]).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined))]));
+      const write = async (path, data) => {
+        const res = await fetch(root + path + "?currentDocument.exists=true", { method:"PATCH", headers:{authorization:"Bearer "+token,"content-type":"application/json"}, body:JSON.stringify({fields:fields(data)}) });
+        if (res.status === 404) {
+          const collection = path.split("/").slice(0,-1).join("/"), id = path.split("/").pop();
+          const created = await fetch(root + collection + "?documentId="+encodeURIComponent(id), {method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({fields:fields(data)})});
+          return created.ok;
+        }
+        return res.ok;
+      };
+      const a = await write("iqAttempts/"+attemptId,{uid,level,status:"verified",score:result.score,total:result.total,accuracy:result.accuracy,xpAwarded:result.xpAwarded,elapsedMs:result.elapsedMs,completedAt:new Date().toISOString()});
+      const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,updatedAt:new Date().toISOString()});
+      const w = await write("iqWeekly/"+week+"/entries/"+uid,{uid,weeklyXp,weekStartUtc:week});
+      return a && p && w;
+    } catch { return false; }
+  }
+}
+
+async function serviceToken(account) {
+  const pem = account.private_key.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\\n/g,"").replace(/\s/g,"");
+  const binary = Uint8Array.from(atob(pem), c=>c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8",binary,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["sign"]);
+  const enc = value => btoa(JSON.stringify(value)).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
+  const now = Math.floor(Date.now()/1000);
+  const unsigned = enc({alg:"RS256",typ:"JWT"})+"."+enc({iss:account.client_email,scope:"https://www.googleapis.com/auth/datastore",aud:"https://oauth2.googleapis.com/token",iat:now,exp:now+3600});
+  const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5",key,new TextEncoder().encode(unsigned));
+  const jwt = unsigned+"."+btoa(String.fromCharCode(...new Uint8Array(signature))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
+  const response = await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion:jwt})});
+  if(!response.ok) throw new Error("firestore_auth_failed");
+  return (await response.json()).access_token;
+}
