@@ -11,5 +11,5 @@ tag = "v1"
 new_sqlite_classes = ["IQCore"]
 
 [vars]
-ALLOWED_ORIGINS = "https://wallorawall.com,https://wallora-iq-preview.walloraapp.workers.dev"
+ALLOWED_ORIGINS = "https://wallora-iq-preview.walloraapp.workers.dev"
 IQ_BANK_VERSION = "pending-editorial-review"
