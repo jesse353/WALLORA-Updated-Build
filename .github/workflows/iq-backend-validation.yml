@@ -5,6 +5,7 @@ on:
     branches: [feat/wallora-discovery]
     paths:
       - "previews/iq-backend/**"
+      - ".github/workflows/iq-backend-validation.yml"
   workflow_dispatch:
 
 jobs:
@@ -17,6 +18,30 @@ jobs:
           node-version: 22
       - name: Syntax check Worker module
         run: node --check previews/iq-backend/worker.js
-      - name: Validate editorial batch schema basics
+      - name: Run backend unit tests
+        working-directory: previews/iq-backend
+        run: npm test
+      - name: Validate editorial candidate batches
         run: |
-          node -e "const fs=require('fs'); const files=fs.readdirSync('./previews/iq-backend/question-bank').filter(x=>x.endsWith('.json')); let n=0; for(const f of files){const b=require('./previews/iq-backend/question-bank/'+f); for(const q of b.items){if(q.approved!==false || !q.source?.url || q.options?.length!==4 || !Number.isInteger(q.correctIndex)) process.exit(1); n++}} if(n!==24) process.exit(1); console.log(n+' source-linked, unapproved questions validated')"
+          node --input-type=module -e '
+          import fs from "node:fs";
+          const files=fs.readdirSync("./previews/iq-backend/question-bank").filter(x=>x.endsWith(".json"));
+          const ids=new Set(); const counts={advanced:0,expert:0,master:0,insane:0}; let total=0;
+          for(const file of files){
+            const batch=JSON.parse(fs.readFileSync("./previews/iq-backend/question-bank/"+file,"utf8"));
+            for(const q of batch.items){
+              if(q.approved!==false || !q.source?.url?.startsWith("https://") || q.options?.length!==4 ||
+                 new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4 ||
+                 !Number.isInteger(q.correctIndex) || q.correctIndex<0 || q.correctIndex>3 ||
+                 !q.reviewedAt===false) {
+                if(q.approved!==false || !q.source?.url?.startsWith("https://") || q.options?.length!==4 ||
+                   new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4 ||
+                   !Number.isInteger(q.correctIndex) || q.correctIndex<0 || q.correctIndex>3) process.exit(1);
+              }
+              if(ids.has(q.id)) throw new Error("Duplicate question ID: "+q.id);
+              ids.add(q.id); counts[q.level]++; total++;
+            }
+          }
+          if(total!==24 || Object.values(counts).some(n=>n!==6)) throw new Error("Unexpected editorial batch totals: "+JSON.stringify(counts));
+          console.log(total+" unique source-linked candidates validated; none marked approved.");
+          '
