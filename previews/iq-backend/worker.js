@@ -209,6 +209,10 @@ export class IQCore {
       this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
       return json({ error: "question_bank_unavailable" }, 503);
     }
+    if (allocation.level !== level || allocation.bankVersion !== (this.env.IQ_BANK_VERSION || "unversioned")) {
+      this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
+      return json({ error: "question_bank_version_mismatch" }, 503);
+    }
     const approvedById = new Map(bank.map(q => cleanQuestion(q, level)).filter(Boolean).map(q => [q.id, q]));
     const selected = (allocation.ids || []).map(id => approvedById.get(id)).filter(Boolean);
     if (selected.length !== ROUND_SIZE) {
@@ -334,12 +338,14 @@ export class IQCore {
       if (scope === "global") scoreDocs = await this.firestoreList("iqProfiles", token);
       else if (scope === "weekly") scoreDocs = await this.firestoreList("iqWeekly/" + weekKey + "/entries", token);
       else {
-        const follows = await this.firestoreList("publicProfiles/" + uid + "/following", token, 2);
+        const [following, followers] = await Promise.all([
+          this.firestoreList("publicProfiles/" + uid + "/following", token, 2),
+          this.firestoreList("publicProfiles/" + uid + "/followers", token, 2),
+        ]);
+        const followingIds = new Set(following.map(doc => String(doc.name || "").split("/").pop()));
+        const followerIds = new Set(followers.map(doc => String(doc.name || "").split("/").pop()));
         const ids = new Set([uid]);
-        for (const doc of follows) {
-          const id = String(doc.name || "").split("/").pop();
-          if (id && id.length <= 128) ids.add(id);
-        }
+        for (const id of followingIds) if (id && id.length <= 128 && followerIds.has(id)) ids.add(id);
         const docs = await Promise.all([...ids].slice(0,101).map(async friendUid => {
           const path = "iqProfiles/" + friendUid;
           const profile = await this.firestoreGet(path, token);
