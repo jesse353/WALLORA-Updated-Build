@@ -5,7 +5,8 @@
  * - Firebase ID token verification (Google Secure Token JWKS).
  * - Approved question bank supplied as IQ_BANK_JSON secret.
  * - Correct answers never leave the Worker.
- * - One Durable Object serializes attempts, anti-repeat allocation and scoring.
+ * - Per-user Durable Objects serialize attempts and scoring.
+ * - Per-difficulty allocator Durable Objects prevent cross-account repeats.
  * - Firestore mirrors verified attempts/profile aggregates.
  *
  * This is not wired to the live WALLORA Worker. Do not deploy to production.
@@ -179,7 +180,7 @@ export class IQCore {
     const active = this.sql.exec("SELECT id FROM attempts WHERE uid=? AND status IN ('ready','open') LIMIT 1", uid).toArray()[0];
     const lock = this.sql.exec("SELECT uid FROM allocating WHERE uid=?", uid).toArray()[0];
     if (active || lock) return json({ error: "attempt_in_progress", message: "Finish or let your current challenge expire before starting another." }, 409);
-    this.sql.exec("INSERT INTO allocating(uid,expires) VALUES(?,?)", uid, now + 30000);
+    this.sql.exec("INSERT INTO allocating(uid,expires) VALUES(?,?)", uid, now + 120000);
     let allocation;
     try {
       const allocator = this.env.IQ_ALLOCATOR.getByName(level);
@@ -354,7 +355,7 @@ export class IQCore {
         return {
           displayName: row.id === uid ? (f.displayName?.stringValue || "You") : (f.displayName?.stringValue || "WALLORA member"),
           username: f.username?.stringValue || "",
-          avatarUrl: f.avatarUrl?.stringValue || "",
+          avatarUrl: /^https:\/\//.test(f.avatarUrl?.stringValue || "") ? f.avatarUrl.stringValue : "",
           points: row.points,
           isYou: row.id === uid,
         };
