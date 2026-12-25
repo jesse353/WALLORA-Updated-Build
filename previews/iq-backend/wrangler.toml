@@ -14,6 +14,11 @@ class_name = "IQAllocator"
 tag = "v1"
 new_sqlite_classes = ["IQCore", "IQAllocator"]
 
+[[r2_buckets]]
+binding = "IQ_BANK"
+bucket_name = "wallora-iq-preview-bank"
+
 [vars]
+IQ_BANK_OBJECT_KEY = "approved-bank.json"
 ALLOWED_ORIGINS = "https://wallora-iq-preview.walloraapp.workers.dev"
 IQ_BANK_VERSION = "pending-editorial-review"
