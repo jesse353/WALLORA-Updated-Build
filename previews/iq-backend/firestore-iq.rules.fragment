@@ -1,0 +1,18 @@
+// WALLORA IQ private score collections.
+// Merge these match blocks into the existing Firestore ruleset after reviewing
+// every broader wildcard rule. Firestore allow rules are OR-combined: a broad
+// existing allow can still grant access, so this fragment alone is not a deny override.
+// The Cloudflare Worker uses a service account; Admin/service-account access bypasses
+// Firestore client security rules and must be restricted with IAM instead.
+
+match /iqAttempts/{attemptId} {
+  allow read, write: if false;
+}
+
+match /iqProfiles/{userId} {
+  allow read, write: if false;
+}
+
+match /iqWeekly/{weekId}/entries/{userId} {
+  allow read, write: if false;
+}
