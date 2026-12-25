@@ -134,3 +134,15 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - All 24 candidates remain `approved: false`. They are source-checked drafts, not a reviewed production bank and do not count toward the 500-question launch gate.
 - GitHub Actions validation run **51821920580** completed successfully: Worker module syntax check passed, and all 24 candidate records passed the structural/source-link/unapproved-state checks.
 - The backend is still source-only and not deployed. No Firebase secrets or 500+ approved bank have been installed; no production site, production Worker, or main-app integration was changed.
+
+
+### IQ backend hardening — 2026-12-25
+
+- Refactored ranked state to per-user `IQCore` Durable Objects; isolated global question allocation into one `IQAllocator` per difficulty. This removes the initial single-global-actor scoring bottleneck.
+- Global allocator now prevents cross-account question-concept repeats until a level's entire approved bank is exhausted. It returns a clear 409 when fewer than 20 unseen concepts remain instead of repeating.
+- Added per-account active-attempt locks, opaque random option IDs, validation that each submitted option was actually issued for that question, stricter Firebase token claim checks, and XP that cannot be farmed by submitting zero correct answers.
+- Implemented Global and Weekly leaderboard reads from verified Firestore score collections and Friends from the existing `publicProfiles/{uid}/following/{targetUid}` graph, returning only public profile fields.
+- Restricted API CORS to the isolated IQ preview origin. Added a Firestore rules fragment for private IQ score collections, with an explicit warning to audit broad wildcard rules before merging.
+- The launch gate is now 200 independently approved question concepts per level (800 total), enough for ten complete 20-question rounds per difficulty without cross-account repeats.
+- Added Node unit tests for level timers, rank thresholds, approved-question validation, option uniqueness, HTTPS sources and editorial review metadata. CI now runs these tests and checks all 24 candidates.
+- Still not deployed or connected to the browser IQ preview. No service-account secrets or approved question bank have been configured. Real Cloudflare/Firebase staging tests remain outstanding; live WALLORA remains untouched.
