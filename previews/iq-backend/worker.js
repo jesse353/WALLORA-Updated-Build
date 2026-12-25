@@ -101,6 +101,10 @@ async function auth(request) {
 }
 function cors(request, env) {
   const origin = request.headers.get("origin") || "";
+  if (!origin) {
+    const url = new URL(request.url);
+    return request.method === "GET" && url.pathname === "/health" ? {} : null;
+  }
   const allowed = (env.ALLOWED_ORIGINS || "https://wallora-iq-preview.walloraapp.workers.dev")
     .split(",").map(s => s.trim());
   if (!allowed.includes(origin)) return null;
