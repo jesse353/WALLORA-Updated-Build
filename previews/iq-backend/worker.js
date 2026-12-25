@@ -268,11 +268,84 @@ export class IQCore {
     const p = this.sql.exec("SELECT * FROM profiles WHERE uid=?", uid).toArray()[0] || { xp: 0, attempts: 0, correct: 0, total: 0, best: 0 };
     return json({ lifetimeXp: p.xp, rank: rankFor(p.xp), attempts: p.attempts, accuracy: p.total ? Math.round(p.correct / p.total * 100) : null, best: p.best });
   }
+  async firestoreGet(path, token) {
+    const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
+    const response = await fetch(root + path, { headers: { authorization: "Bearer " + token } });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error("firestore_read_failed");
+    return response.json();
+  }
+  async firestoreList(path, token, maxPages = 20) {
+    const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
+    const all = [];
+    let pageToken = "";
+    for (let page = 0; page < maxPages; page++) {
+      const query = new URLSearchParams({ pageSize: "100" });
+      if (pageToken) query.set("pageToken", pageToken);
+      const response = await fetch(root + path + "?" + query.toString(), { headers: { authorization: "Bearer " + token } });
+      if (response.status === 404) return all;
+      if (!response.ok) throw new Error("firestore_read_failed");
+      const payload = await response.json();
+      all.push(...(payload.documents || []));
+      pageToken = payload.nextPageToken || "";
+      if (!pageToken || all.length >= 2000) break;
+    }
+    return all;
+  }
   async leaderboard(uid, url) {
     const scope = url.searchParams.get("scope") || "global";
     if (!["global","weekly","friends"].includes(scope)) return json({ error: "invalid_scope" }, 400);
-    if (scope === "friends") return json({ error: "friends_graph_adapter_not_configured", message: "Friends rankings stay disabled until the existing WALLORA relationship fields are verified. No parallel social graph is created." }, 503);
-    return json({ error: "public_profile_adapter_not_configured", message: "Leaderboard display remains disabled until existing WALLORA publicProfiles and relationship fields are verified. No UID or private profile data is exposed." }, 503);
+    try {
+      const account = JSON.parse(this.env.FIREBASE_SERVICE_ACCOUNT_JSON || "null");
+      if (!account?.client_email || !account?.private_key) return json({ error: "leaderboard_unavailable", message: "The secure profile lookup is not configured." }, 503);
+      const token = await serviceToken(account);
+      const weekDate = new Date(); weekDate.setUTCHours(0,0,0,0);
+      weekDate.setUTCDate(weekDate.getUTCDate() - ((weekDate.getUTCDay() + 6) % 7));
+      const weekKey = weekDate.toISOString().slice(0,10);
+      let scoreDocs = [];
+      if (scope === "global") scoreDocs = await this.firestoreList("iqProfiles", token);
+      else if (scope === "weekly") scoreDocs = await this.firestoreList("iqWeekly/" + weekKey + "/entries", token);
+      else {
+        const follows = await this.firestoreList("publicProfiles/" + uid + "/following", token, 2);
+        const ids = new Set([uid]);
+        for (const doc of follows) {
+          const id = String(doc.name || "").split("/").pop();
+          if (id && id.length <= 128) ids.add(id);
+        }
+        const docs = await Promise.all([...ids].slice(0,101).map(async friendUid => {
+          const path = "iqProfiles/" + friendUid;
+          const profile = await this.firestoreGet(path, token);
+          if (!profile) return null;
+          return { ...profile, _friendUid: friendUid };
+        }));
+        scoreDocs = docs.filter(Boolean);
+      }
+      const candidates = scoreDocs.map(doc => {
+        const f = doc.fields || {};
+        const id = doc._friendUid || String(doc.name || "").split("/").pop();
+        const points = scope === "weekly"
+          ? Number(f.weeklyXp?.integerValue || 0)
+          : Number(f.lifetimeXp?.integerValue || f.xp?.integerValue || 0);
+        return { id, points };
+      }).filter(row => row.id && Number.isFinite(row.points) && row.points >= 0);
+      const profiles = await Promise.all(candidates.map(async row => {
+        const publicDoc = await this.firestoreGet("publicProfiles/" + row.id, token);
+        if (!publicDoc && row.id !== uid) return null;
+        const f = publicDoc?.fields || {};
+        return {
+          displayName: row.id === uid ? (f.displayName?.stringValue || "You") : (f.displayName?.stringValue || "WALLORA member"),
+          username: f.username?.stringValue || "",
+          avatarUrl: f.avatarUrl?.stringValue || "",
+          points: row.points,
+          isYou: row.id === uid,
+        };
+      }));
+      const entries = profiles.filter(Boolean).sort((a,b) => b.points-a.points).slice(0,50)
+        .map((row,index) => ({ rank:index+1, displayName:row.displayName, username:row.username, avatarUrl:row.avatarUrl, points:row.points, isYou:row.isYou }));
+      return json({ scope, weekStartUtc: scope === "weekly" ? weekKey : undefined, entries, verifiedOnly: true });
+    } catch {
+      return json({ error: "leaderboard_unavailable", message: "Verified WALLORA IQ rankings could not be loaded right now." }, 503);
+    }
   }
   async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
     try {
