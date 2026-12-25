@@ -92,7 +92,7 @@ async function auth(request) {
 }
 function cors(request, env) {
   const origin = request.headers.get("origin") || "";
-  const allowed = (env.ALLOWED_ORIGINS || "https://wallorawall.com,https://wallora-iq-preview.walloraapp.workers.dev")
+  const allowed = (env.ALLOWED_ORIGINS || "https://wallora-iq-preview.walloraapp.workers.dev")
     .split(",").map(s => s.trim());
   if (!allowed.includes(origin)) return null;
   return {
