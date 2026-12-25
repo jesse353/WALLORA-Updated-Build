@@ -346,7 +346,7 @@ export class IQCore {
         const followerIds = new Set(followers.map(doc => String(doc.name || "").split("/").pop()));
         const ids = new Set([uid]);
         for (const id of followingIds) if (id && id.length <= 128 && followerIds.has(id)) ids.add(id);
-        const docs = await Promise.all([...ids].slice(0,101).map(async friendUid => {
+        const docs = await Promise.all([...ids].slice(0,31).map(async friendUid => {
           const path = "iqProfiles/" + friendUid;
           const profile = await this.firestoreGet(path, token);
           if (!profile) return null;
@@ -360,21 +360,15 @@ export class IQCore {
         const points = scope === "weekly"
           ? Number(f.weeklyXp?.integerValue || 0)
           : Number(f.lifetimeXp?.integerValue || f.xp?.integerValue || 0);
-        return { id, points };
-      }).filter(row => row.id && Number.isFinite(row.points) && row.points >= 0);
-      const profiles = await Promise.all(candidates.map(async row => {
-        const publicDoc = await this.firestoreGet("publicProfiles/" + row.id, token);
-        if (!publicDoc && row.id !== uid) return null;
-        const f = publicDoc?.fields || {};
         return {
-          displayName: row.id === uid ? (f.displayName?.stringValue || "You") : (f.displayName?.stringValue || "WALLORA member"),
+          id, points,
+          displayName: id === uid ? (f.displayName?.stringValue || "You") : (f.displayName?.stringValue || "WALLORA member"),
           username: f.username?.stringValue || "",
           avatarUrl: /^https:\/\//.test(f.avatarUrl?.stringValue || "") ? f.avatarUrl.stringValue : "",
-          points: row.points,
-          isYou: row.id === uid,
+          isYou: id === uid,
         };
-      }));
-      const entries = profiles.filter(Boolean).sort((a,b) => b.points-a.points).slice(0,50)
+      }).filter(row => row.id && Number.isFinite(row.points) && row.points >= 0);
+      const entries = candidates.sort((a,b) => b.points-a.points).slice(0,50)
         .map((row,index) => ({ rank:index+1, displayName:row.displayName, username:row.username, avatarUrl:row.avatarUrl, points:row.points, isYou:row.isYou }));
       return json({ scope, weekStartUtc: scope === "weekly" ? weekKey : undefined, entries, verifiedOnly: true });
     } catch {
@@ -407,9 +401,14 @@ export class IQCore {
         const updated = await fetch(documentUrl, { method: "PATCH", headers, body });
         return updated.ok;
       };
+      const publicDoc = await this.firestoreGet("publicProfiles/" + uid, token);
+      const publicFields = publicDoc?.fields || {};
+      const displayName = publicFields.displayName?.stringValue || "WALLORA member";
+      const username = publicFields.username?.stringValue || "";
+      const avatarUrl = /^https:\/\//.test(publicFields.avatarUrl?.stringValue || "") ? publicFields.avatarUrl.stringValue : "";
       const a = await write("iqAttempts/"+attemptId,{uid,level,status:"verified",score:result.score,total:result.total,accuracy:result.accuracy,xpAwarded:result.xpAwarded,elapsedMs:result.elapsedMs,completedAt:new Date().toISOString()});
-      const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,updatedAt:new Date().toISOString()});
-      const w = await write("iqWeekly/"+week+"/entries/"+uid,{uid,weeklyXp,weekStartUtc:week});
+      const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,displayName,username,avatarUrl,updatedAt:new Date().toISOString()});
+      const w = await write("iqWeekly/"+week+"/entries/"+uid,{weeklyXp,weekStartUtc:week,displayName,username,avatarUrl});
       return a && p && w;
     } catch { return false; }
   }
