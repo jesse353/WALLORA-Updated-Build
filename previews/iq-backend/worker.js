@@ -78,6 +78,22 @@ async function loadQuestionBank(env) {
   if (!Array.isArray(bank)) throw new Error("question_bank_invalid");
   return bank;
 }
+function hasFirebaseServiceAccount(env) {
+  try {
+    const account = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON || "null");
+    return !!(account?.client_email && account?.private_key);
+  } catch { return false; }
+}
+async function getReadiness(env) {
+  const approvedPerLevel = {};
+  let bank = [];
+  try { bank = await loadQuestionBank(env); } catch {}
+  for (const level of Object.keys(LEVELS)) approvedPerLevel[level] = bank.map(q => cleanQuestion(q, level)).filter(Boolean).length;
+  const blockers = [];
+  if (!hasFirebaseServiceAccount(env)) blockers.push("firebase_service_account_missing");
+  if (Object.values(approvedPerLevel).some(count => count < 200)) blockers.push("reviewed_question_bank_incomplete");
+  return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel: 200 };
+}
 function cleanQuestion(q, level) {
   if (!q || q.level !== level || q.approved !== true) return null;
   if (typeof q.id !== "string" || !/^[a-z0-9][a-z0-9._-]{1,95}$/i.test(q.id)) return null;
@@ -121,7 +137,8 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/health" && request.method === "GET") {
-        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only" }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+        const readiness = await getReadiness(env);
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       const identity = await auth(request);
       const result = await env.IQ_CORE.getByName(identity.uid).fetch(new Request("https://iq-core" + url.pathname + url.search, {
@@ -182,6 +199,7 @@ export class IQCore {
     return true;
   }
   async challenge(uid, request) {
+    if (!hasFirebaseServiceAccount(this.env)) return json({ error: "ranked_persistence_unavailable", message: "Ranked attempts are disabled until Firebase persistence is configured." }, 503);
     if (!this.rateLimit(uid)) return json({ error: "rate_limited" }, 429);
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     const level = body.level;
