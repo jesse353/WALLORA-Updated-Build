@@ -6,9 +6,13 @@ compatibility_date = "2026-12-25"
 name = "IQ_CORE"
 class_name = "IQCore"
 
+[[durable_objects.bindings]]
+name = "IQ_ALLOCATOR"
+class_name = "IQAllocator"
+
 [[migrations]]
 tag = "v1"
-new_sqlite_classes = ["IQCore"]
+new_sqlite_classes = ["IQCore", "IQAllocator"]
 
 [vars]
 ALLOWED_ORIGINS = "https://wallora-iq-preview.walloraapp.workers.dev"
