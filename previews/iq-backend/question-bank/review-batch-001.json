@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "batchId": "iq-editorial-001",
+  "status": "source-checked-awaiting-editorial-review",
+  "editorialPolicy": "Every item requires independent fact-check, ambiguity review, distractor review, difficulty calibration, duplicate scan and named reviewer approval before approved=true.",
+  "items": [
+    {
+      "id": "a31",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which photographic process produces a direct-positive image on a silver-coated copper plate, without an intermediate negative?",
+      "options": [
+        "Daguerreotype",
+        "Calotype",
+        "Salted-paper negative",
+        "Wet-plate glass negative"
+      ],
+      "correctIndex": 0,
+      "explanation": "The daguerreotype is a direct-positive process on a silver-coated copper plate; it does not use an intermediate negative.",
+      "source": {
+        "title": "The Daguerreotype Medium — Library of Congress",
+        "url": "https://www.loc.gov/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a32",
+      "level": "advanced",
+      "topic": "ART MOVEMENTS",
+      "prompt": "Which 1874 event is commonly identified as the exhibition that launched Impressionism?",
+      "options": [
+        "The first independent exhibition organized by the Anonymous Society of Painters, Sculptors, Printmakers, etc.",
+        "The opening of the Salon des Refusés in 1863",
+        "The first Venice Biennale",
+        "The Armory Show in New York"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies the 1874 independent exhibition organized by the Anonymous Society as the event that launched Impressionism.",
+      "source": {
+        "title": "Impressionism: Art and Modernity — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/pt/essays/impressionism-art-and-modernity"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a33",
+      "level": "advanced",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "In the terminology used for Neo-Impressionism, what specifically describes the application of precise dots of paint?",
+      "options": [
+        "Pointillism",
+        "Sfumato",
+        "Tenebrism",
+        "Grisaille"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met distinguishes Divisionism as separation of colour through strokes and Pointillism as the application of precise dots.",
+      "source": {
+        "title": "Neo-Impressionism: The Circle of Paul Signac — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/press-releases/neoimpressionism-the-circle-of-paul-signac-2001-exhibitions"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e31",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "What was the key structural innovation of William Henry Fox Talbot’s calotype process compared with the daguerreotype?",
+      "options": [
+        "A paper negative could produce multiple positive prints",
+        "A silver-coated copper plate produced a unique direct positive",
+        "A glass plate was coated with collodion immediately before exposure",
+        "A transparent positive was projected directly onto a screen"
+      ],
+      "correctIndex": 0,
+      "explanation": "The calotype introduced a paper negative from which positive prints could be made, unlike the daguerreotype's unique direct-positive plate.",
+      "source": {
+        "title": "Pre-Civil War Photographic Technologies — Library of Congress",
+        "url": "https://blogs.loc.gov/teachers/2018/09/pre-civil-war-photographic-technologies-the-calotype-and-daguerreotype/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e32",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "Despite its name, what material was used as the support for a traditional tintype photograph?",
+      "options": [
+        "Iron",
+        "Tin",
+        "Glass",
+        "Cellulose acetate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress notes that tintypes used iron, despite the misleading name.",
+      "source": {
+        "title": "Civil War Photographs: New Technologies and New Uses — Library of Congress",
+        "url": "https://www.loc.gov/classroom-materials/civil-war-photographs-new-technologies-and-new-uses/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e33",
+      "level": "expert",
+      "topic": "COLOUR SCIENCE",
+      "prompt": "Which CIE photometric function represents the standard observer under scotopic, very-low-light conditions?",
+      "options": [
+        "V′(λ)",
+        "V(λ)",
+        "The CIE 1931 x̄(λ) function",
+        "The CIE 1964 ȳ(λ) function"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE system specifies V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m31",
+      "level": "master",
+      "topic": "COLOUR SCIENCE",
+      "prompt": "A lighting researcher compares photopic and scotopic measurements. Which statement matches the CIE framework?",
+      "options": [
+        "They use separate spectral luminous-efficiency functions, V(λ) and V′(λ)",
+        "Both are defined by the same V(λ) curve at different brightness levels",
+        "Scotopic measurements are unweighted radiometric power",
+        "Photopic measurements exclude spectral composition"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE system defines two standard-observer functions: V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m32",
+      "level": "master",
+      "topic": "ART THEORY",
+      "prompt": "What optical premise underpinned the Neo-Impressionist idea of mélange optique?",
+      "options": [
+        "Separate colours can combine perceptually in the viewer’s eye",
+        "All pigments become achromatic when viewed from a distance",
+        "Complementary pigments chemically merge on the canvas",
+        "Colour perception is independent of neighbouring hues"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes mélange optique as the idea that separate, often contrasting colours combine in the viewer's eye to produce a chromatic effect.",
+      "source": {
+        "title": "Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/paul-signac-circle"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m33",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Why is the daguerreotype classified as a direct-positive process rather than a negative-positive process?",
+      "options": [
+        "The finished image is formed on the plate itself without an intermediate negative",
+        "The plate is first used to create a paper negative",
+        "The image is transferred from a glass negative onto metal",
+        "The process requires a positive transparency before exposure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes the daguerreotype as a direct-positive image on silver-plated copper, made without a negative.",
+      "source": {
+        "title": "The Daguerreotype Medium — Library of Congress",
+        "url": "https://www.loc.gov/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i31",
+      "level": "insane",
+      "topic": "COLOURIMETRY",
+      "prompt": "Which pair of standard-observer functions does the CIE physical photometry system use to represent vision at high and very low adaptation levels?",
+      "options": [
+        "V(λ) for photopic and V′(λ) for scotopic vision",
+        "V′(λ) for photopic and V(λ) for scotopic vision",
+        "The CIE 1931 and 1964 colour-matching functions only",
+        "The D65 and A illuminant spectral distributions"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE system specifies V(λ) as the photopic luminous-efficiency function and V′(λ) as the scotopic function.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i32",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "A 19th-century photograph is a unique, highly detailed image on a polished silver-coated copper plate, with no negative used. Which process best fits the evidence?",
+      "options": [
+        "Daguerreotype",
+        "Calotype",
+        "Albumen print",
+        "Salted-paper print"
+      ],
+      "correctIndex": 0,
+      "explanation": "The material support, mirror-like polished surface, direct-positive construction and absence of a negative identify a daguerreotype.",
+      "source": {
+        "title": "The Daguerreotype Medium — Library of Congress",
+        "url": "https://www.loc.gov/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i33",
+      "level": "insane",
+      "topic": "ART HISTORIOGRAPHY",
+      "prompt": "Which distinction most accurately separates Divisionism from Pointillism in the Met’s account of Neo-Impressionist technique?",
+      "options": [
+        "Divisionism separates colour through individual strokes; Pointillism applies precise dots",
+        "Divisionism uses only monochrome; Pointillism uses complementary colours",
+        "Divisionism is a sculpture method; Pointillism is a printmaking method",
+        "Divisionism mixes pigments physically; Pointillism mixes them chemically"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies Divisionism with separating colour through individual strokes and Pointillism with applying precise dots of paint.",
+      "source": {
+        "title": "Neo-Impressionism: The Circle of Paul Signac — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/press-releases/neoimpressionism-the-circle-of-paul-signac-2001-exhibitions"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    }
+  ]
+}
