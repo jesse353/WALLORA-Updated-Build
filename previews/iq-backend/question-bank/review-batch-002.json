@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "batchId": "iq-editorial-002",
+  "status": "source-checked-awaiting-editorial-review",
+  "editorialPolicy": "Each candidate requires independent fact-check, ambiguity and distractor review, duplicate scan, level calibration and named reviewer approval before approved=true.",
+  "items": [
+    {
+      "id": "a34",
+      "level": "advanced",
+      "topic": "PAINTING MOVEMENTS",
+      "prompt": "Which visual characteristic is strongly associated with Fauvist painting?",
+      "options": [
+        "Bold, often non-naturalistic colour and spontaneous brushwork",
+        "Strict monochrome palettes and geometric grids",
+        "Photographic realism with invisible brushwork",
+        "Exclusive use of linear perspective"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Fauvist work through bold, high-key colour, sometimes directly from the tube, and spontaneous, undisguised brushstrokes.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a35",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINTS",
+      "prompt": "What gives a traditional albumen photographic print its characteristic smooth, shiny surface?",
+      "options": [
+        "A coating made with egg white",
+        "A polished silver-coated copper support",
+        "A collodion-coated glass negative",
+        "An iron plate backing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Albumen prints use an egg-white coating; the Library of Congress notes that this produces their smooth, shiny surface.",
+      "source": {
+        "title": "Photographic Processes: Albumen Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_albumen.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a36",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which light-sensitive chemistry is used in the cyanotype process?",
+      "options": [
+        "Iron salts",
+        "Silver halides only",
+        "Mercury vapour",
+        "Carbon black suspended in gelatin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cyanotypes use light-sensitive iron salts rather than silver, and are known for their blue prints.",
+      "source": {
+        "title": "Photographic Processes: Cyanotypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_cyanotype.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e34",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Why did wet-plate collodion photography require photographers to develop plates quickly after exposure?",
+      "options": [
+        "The coated plate had to be processed while the emulsion was still wet",
+        "The glass support dissolved when exposed to daylight",
+        "The negative became positive only after several weeks",
+        "The silver image disappeared unless heated immediately"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress explains that wet plates had to be prepared, exposed and developed before the emulsion dried.",
+      "source": {
+        "title": "Taking Photographs During the Civil War — Library of Congress",
+        "url": "https://www.loc.gov/static/collections/civil-war-glass-negatives/articles-and-essays/taking-photographs-during-the-civil-war/"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e35",
+      "level": "expert",
+      "topic": "ART MOVEMENTS",
+      "prompt": "Which premise did early Cubist painters reject, according to the Metropolitan Museum of Art?",
+      "options": [
+        "That art should imitate nature through traditional perspective, modelling and foreshortening",
+        "That paintings could use geometric forms",
+        "That artists could depict more than one viewpoint",
+        "That a picture surface could be visibly structured"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Cubism as rejecting inherited imitation of nature and traditional perspective, modelling and foreshortening.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/it/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e36",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PRINTING",
+      "prompt": "What distinguishes a photogravure from a conventional silver-gelatin photographic print?",
+      "options": [
+        "It forms the image with ink from an etched metal plate",
+        "It forms the image directly on a silver-coated copper plate",
+        "It uses iron salts to create a blue image",
+        "It requires a transparent positive on glass"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes photogravure as a photomechanical process using an etched metal plate and ink.",
+      "source": {
+        "title": "Photographic Processes: Photogravures — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_photogravure.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m34",
+      "level": "master",
+      "topic": "ART THEORY",
+      "prompt": "In the Met’s account of Cézanne, what takes precedence over strict single-point perspective in the organization of pictured space?",
+      "options": [
+        "The relationship of one object to another",
+        "A single vanishing point governing every object",
+        "Uniform optical sharpness across the canvas",
+        "A fixed horizon line shared by all forms"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met notes that Cézanne allowed objects to be independent within pictorial space, with relationships between objects taking precedence over traditional single-point perspective.",
+      "source": {
+        "title": "Paul Cézanne (1839–1906) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m35",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "An archival print has a blue image formed using iron salts rather than silver compounds. Which process is the strongest identification?",
+      "options": [
+        "Cyanotype",
+        "Albumen print",
+        "Daguerreotype",
+        "Photogravure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress identifies cyanotypes by their iron-salt chemistry and characteristic blue image.",
+      "source": {
+        "title": "Photographic Processes: Cyanotypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_cyanotype.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m36",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "A print was produced by exposing a light-sensitive metal plate through a photographic negative, etching it, then printing with ink. Which process matches this sequence?",
+      "options": [
+        "Photogravure",
+        "Cyanotype",
+        "Albumen printing",
+        "Daguerreotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "Photogravure uses a light-sensitive metal plate exposed through a negative, etched and then printed with ink.",
+      "source": {
+        "title": "Photographic Processes: Photogravures — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_photogravure.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i34",
+      "level": "insane",
+      "topic": "ART HISTORIOGRAPHY",
+      "prompt": "Which description best captures the formal shift from Analytic to Synthetic Cubism in the Met’s account of geometric abstraction?",
+      "options": [
+        "From overlapping frontal surfaces organized by a linear grid toward flatly painted synthesized shapes and constructional elements",
+        "From flat geometric shapes toward strict Renaissance illusionism",
+        "From monochrome sculpture toward naturalistic landscape painting",
+        "From single-point perspective toward photographic depth of field"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Analytic Cubism through overlapping frontal surfaces and a linear grid, while Synthetic Cubism introduced flatly painted synthesized shapes and constructional elements.",
+      "source": {
+        "title": "Geometric Abstraction — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/geometric-abstraction"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i35",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "An 1860s field photographer must coat a glass plate, sensitize it, expose it, and develop it before the emulsion dries. Which process and operational constraint are indicated?",
+      "options": [
+        "Wet-plate collodion; the plate must be processed while wet",
+        "Gelatin dry plate; the plate must remain submerged",
+        "Daguerreotype; the copper plate must be printed from a negative",
+        "Cyanotype; the paper must be developed in a camera"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wet-plate collodion negatives were prepared on glass and had to be exposed and developed before the emulsion dried, often requiring a portable darkroom.",
+      "source": {
+        "title": "Taking Photographs During the Civil War — Library of Congress",
+        "url": "https://www.loc.gov/static/collections/civil-war-glass-negatives/articles-and-essays/taking-photographs-during-the-civil-war/"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i36",
+      "level": "insane",
+      "topic": "ART THEORY",
+      "prompt": "Which combination most accurately reflects the Met’s account of Fauvism’s relationship to early Cubism?",
+      "options": [
+        "Fauvist colour and brushwork broke with older conventions; renewed interest in Cézanne’s structural approach later led many artists toward Cubism",
+        "Fauvism emerged as a direct branch of Synthetic Cubism and rejected colour",
+        "Cubism preceded Fauvism and was abandoned in favour of academic realism",
+        "Fauvism and Cubism shared an identical programme of naturalistic perspective"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Fauvism’s bold colour and brushwork, then notes that renewed interest in Cézanne’s ordering of nature led many artists to move toward Cubism.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    }
+  ]
+}
