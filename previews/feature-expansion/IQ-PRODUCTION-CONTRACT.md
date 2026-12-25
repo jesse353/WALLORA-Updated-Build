@@ -43,7 +43,9 @@ All routes must return explicit signed-out, rate-limit, unavailable and stale-at
 
 ## Question bank
 
-- Current 80-question set is an isolated prototype bank only. It is not the production bank and must not be treated as a reviewed release set.
+- The isolated preview now contains 120 source question concepts (30 per level) and 960 distinct wording variants (8 per source concept). These are prototype content, not a fact-checked production bank; the 40 newly authored additions still require editorial/source review.
+- The preview uses a dedicated Cloudflare Durable Object allocator to issue 20 variants per challenge, with one variant per source concept and globally unique question IDs across visitors until the level's preview pool is exhausted. It does not make the factual content literally infinite: 240 variants are currently available per level. The allocator is isolated from the production Worker and domain.
+- Correct answers remain in the preview HTML and preview progress remains local to the device. This allocator is not the production ranked-attempt API and must not be used as a substitute for server-held answer keys, Firebase-authenticated attempt records or secure scoring.
 - Production gate: at least 500 fact-checked, editorially reviewed questions, with source notes, answer rationale, difficulty calibration, duplicate detection, media rights and versioning.
 - Maintain distinct question pools for Advanced, Expert, Master and Insane. The production anti-repeat policy must select unseen questions per user until the eligible pool is exhausted, then clearly disclose when a reset/new bank version is needed.
 - Image identification questions must use WALLORA-owned or properly licensed media. Record source/licence metadata for every image.
