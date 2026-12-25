@@ -26,11 +26,12 @@ The runtime requires **at least 200 approved, unique question concepts per level
 ## Required secrets and configuration
 
 - `FIREBASE_SERVICE_ACCOUNT_JSON`: service account for project `wallora-9c038`, with only the Firestore read/write access required for the three IQ collections and public profile/follow lookups.
-- `IQ_BANK_JSON`: the complete reviewed question bank.
+- Private R2 binding `IQ_BANK` to the isolated bucket `wallora-iq-preview-bank`; upload the complete reviewed JSON object at `approved-bank.json`. The Worker reads it server-side and never exposes the bucket publicly.
+- `IQ_BANK_OBJECT_KEY`: object key (currently `approved-bank.json`).
 - `IQ_BANK_VERSION`: immutable editorial version string.
 - `ALLOWED_ORIGINS`: exact isolated preview origin only.
 
-Never put the service-account JSON or answer bank into browser code or commit either secret to Git.
+Never put the service-account JSON or answer bank into browser code or commit either secret to Git. The question bank is stored as a private R2 object rather than a Worker variable because Cloudflare Worker variables/secrets are limited to 5 KB each.
 
 ## Firestore security
 
