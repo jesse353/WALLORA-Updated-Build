@@ -60,3 +60,18 @@ test("rejects invalid correct-answer indexes", () => {
   assert.equal(cleanQuestion({ ...candidate, correctIndex: 4 }, "advanced"), null);
   assert.equal(cleanQuestion({ ...candidate, correctIndex: -1 }, "advanced"), null);
 });
+
+test("server security and isolation invariants remain in place", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./worker.js", import.meta.url), "utf8");
+  assert.match(source, /env\.IQ_CORE\.getByName\(identity\.uid\)/);
+  assert.match(source, /this\.env\.IQ_ALLOCATOR\.getByName\(level\)/);
+  assert.match(source, /env\.IQ_BANK\.get\(/);
+  assert.match(source, /id: randomId\(\)/);
+  assert.match(source, /global_seen/);
+  assert.match(source, /option_not_in_attempt/);
+  assert.match(source, /attempt_in_progress/);
+  assert.match(source, /correct > 0/);
+  assert.doesNotMatch(source, /id: "o" \+ i/);
+  assert.doesNotMatch(source, /https:\/\/wallorawall\.com/);
+});
