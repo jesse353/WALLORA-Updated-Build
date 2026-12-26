@@ -10,12 +10,12 @@
       "topic": "STEREOSCOPIC PHOTOGRAPHY",
       "prompt": "How do two stereograph photographs create an impression of three-dimensional depth when viewed correctly?",
       "options": [
-        "They are printed in complementary colours and viewed through red-blue filters",
         "They show the same scene from slightly different viewpoints, which the brain fuses",
+        "They are printed in complementary colours and viewed through red-blue filters",
         "One image is a negative and the other a positive",
         "They are illuminated alternately to simulate movement"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "A stereograph presents two nearly identical views made from slightly different positions; viewed through a stereoscope, they combine perceptually to simulate binocular depth.",
       "source": {
         "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
@@ -32,11 +32,11 @@
       "prompt": "What visual effect is aquatint particularly suited to producing in an etching?",
       "options": [
         "Raised, uninked outlines only",
-        "A continuous photographic positive",
         "Shaded tonal areas resembling washes",
+        "A continuous photographic positive",
         "A raised embossed pattern with no ink"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "explanation": "Aquatint creates shaded tonal areas in an etching; its fine etched network holds ink to produce wash-like tones.",
       "source": {
         "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
@@ -52,12 +52,12 @@
       "topic": "PHOTOGRAPHIC HISTORY",
       "prompt": "What was a major commercial advantage of the carte-de-visite format?",
       "options": [
-        "Small portraits could be produced in quantity and distributed on card mounts",
         "Each portrait was a unique image on a silvered copper plate",
         "It allowed colour transparencies to be projected without a lantern",
+        "Small portraits could be produced in quantity and distributed on card mounts",
         "It eliminated the need for photographic negatives"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "Disdéri's multiple-lens camera could make several exposures on one plate, which were printed together and cut into small card-mounted portraits.",
       "source": {
         "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
@@ -75,10 +75,10 @@
       "options": [
         "It must be coated and developed before it dries",
         "It uses no light-sensitive chemistry",
-        "It uses a gelatin binder and could be prepared commercially in advance",
-        "It is a paper negative sensitized only at the moment of exposure"
+        "It is a paper negative sensitized only at the moment of exposure",
+        "It uses a gelatin binder and could be prepared commercially in advance"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Dry plates used a gelatin binder with silver salts and were commercially prepared, making them more convenient than wet collodion plates.",
       "source": {
         "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
@@ -180,10 +180,10 @@
       "options": [
         "The glass was replaced by polished copper",
         "The negative was made without silver salts",
-        "The plate was coated with gelatin binder and sensitized with silver salts before use",
-        "The plate had to be freshly coated and developed before drying"
+        "The plate had to be freshly coated and developed before drying",
+        "The plate was coated with gelatin binder and sensitized with silver salts before use"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "Dry plates were commercially prepared glass plates coated with gelatin and silver salts, removing the wet collodion requirement for immediate preparation and processing.",
       "source": {
         "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
@@ -327,10 +327,10 @@
       "options": [
         "Albumen silver print",
         "Photogravure",
-        "Platinum print",
-        "Daguerreotype"
+        "Daguerreotype",
+        "Platinum print"
       ],
-      "correctIndex": 2,
+      "correctIndex": 3,
       "explanation": "The Met describes platinum prints as having platinum dispersed in paper fibres, a typically rich matte surface and a long tonal range.",
       "source": {
         "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
