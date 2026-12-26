@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 122,
-    "expert": 122,
-    "master": 122,
-    "insane": 122
+    "advanced": 126,
+    "expert": 126,
+    "master": 126,
+    "insane": 126
   },
   "items": [
     {
@@ -10253,6 +10253,342 @@
       "source": {
         "title": "Renaissance Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a169",
+      "level": "advanced",
+      "topic": "BAROQUE",
+      "prompt": "Which painter is associated with the dramatic chiaroscuro of The Calling of Saint Matthew?",
+      "options": [
+        "Caravaggio",
+        "Claude Lorrain",
+        "Nicolas Poussin",
+        "Canaletto"
+      ],
+      "correctIndex": 0,
+      "explanation": "Caravaggio's painting is noted for its forceful light-dark contrasts.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a170",
+      "level": "advanced",
+      "topic": "BAROQUE",
+      "prompt": "Which artist painted the monumental canvas The Elevation of the Cross?",
+      "options": [
+        "Rembrandt",
+        "Peter Paul Rubens",
+        "Vermeer",
+        "Poussin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peter Paul Rubens painted The Elevation of the Cross for Antwerp Cathedral.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a171",
+      "level": "advanced",
+      "topic": "BAROQUE",
+      "prompt": "Which city is particularly associated with the Baroque architectural work of Bernini and Borromini?",
+      "options": [
+        "Florence",
+        "Madrid",
+        "Rome",
+        "Antwerp"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rome was a major center of Baroque architecture and sculpture.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a172",
+      "level": "advanced",
+      "topic": "BAROQUE",
+      "prompt": "What is a common compositional feature of Baroque painting?",
+      "options": [
+        "Static symmetry without movement",
+        "Flat, uniform lighting",
+        "Strictly horizontal arrangements only",
+        "Diagonal movement and dramatic action"
+      ],
+      "correctIndex": 3,
+      "explanation": "Baroque compositions often use diagonals and dynamic movement.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e169",
+      "level": "expert",
+      "topic": "BAROQUE",
+      "prompt": "Which painter is known for The Night Watch?",
+      "options": [
+        "Rembrandt van Rijn",
+        "Diego Velázquez",
+        "Anthony van Dyck",
+        "Johannes Vermeer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rembrandt painted The Night Watch in 1642.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e170",
+      "level": "expert",
+      "topic": "BAROQUE",
+      "prompt": "What is the principal visual effect of foreshortening in Baroque figure painting?",
+      "options": [
+        "It removes spatial depth",
+        "It makes forms appear to project forcefully into the viewer's space",
+        "It flattens all limbs into a single plane",
+        "It replaces modelling with outline"
+      ],
+      "correctIndex": 1,
+      "explanation": "Foreshortening compresses forms to create the illusion that they extend toward or away from the viewer.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e171",
+      "level": "expert",
+      "topic": "BAROQUE",
+      "prompt": "Which painter is associated with the Spanish court and the painting Las Meninas?",
+      "options": [
+        "Francisco de Zurbarán",
+        "Bartolomé Esteban Murillo",
+        "Diego Velázquez",
+        "El Greco"
+      ],
+      "correctIndex": 2,
+      "explanation": "Velázquez painted Las Meninas while serving the Spanish court.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e172",
+      "level": "expert",
+      "topic": "BAROQUE",
+      "prompt": "Which architectural element is frequently used in Baroque church interiors to create a dramatic upward movement?",
+      "options": [
+        "Flat lintel only",
+        "Unadorned square ceiling",
+        "Continuous low horizontal beam",
+        "Dome with illusionistic decoration"
+      ],
+      "correctIndex": 3,
+      "explanation": "Baroque churches often use domes and painted decoration to create dramatic vertical effects.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m169",
+      "level": "master",
+      "topic": "BAROQUE",
+      "prompt": "A painting depicts a figure whose hand appears dramatically enlarged as it projects toward the viewer. Which device is responsible?",
+      "options": [
+        "Foreshortening",
+        "Sfumato",
+        "Pointillism",
+        "Cloisonnism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Foreshortening alters apparent proportions to suggest depth along the viewer's line of sight.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m170",
+      "level": "master",
+      "topic": "BAROQUE",
+      "prompt": "A Baroque church's architecture and sculpture are coordinated to guide a worshipper's gaze toward a central devotional focus. What is the design strategy?",
+      "options": [
+        "Purely functional minimalism",
+        "Integrated theatrical staging",
+        "Strictly archaeological reconstruction",
+        "Non-hierarchical grid composition"
+      ],
+      "correctIndex": 1,
+      "explanation": "Baroque interiors often coordinate media and spatial direction to create a unified dramatic experience.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m171",
+      "level": "master",
+      "topic": "BAROQUE",
+      "prompt": "Which painter is associated with the dramatic biblical scene Judith Slaying Holofernes?",
+      "options": [
+        "Sofonisba Anguissola",
+        "Élisabeth Vigée Le Brun",
+        "Artemisia Gentileschi",
+        "Angelica Kauffman"
+      ],
+      "correctIndex": 2,
+      "explanation": "Artemisia Gentileschi painted powerful versions of Judith and Holofernes.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m172",
+      "level": "master",
+      "topic": "BAROQUE",
+      "prompt": "What is the term for an artwork that uses extreme contrasts of light and dark to heighten drama?",
+      "options": [
+        "Grisaille",
+        "Impasto",
+        "Sfumato",
+        "Tenebrism"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tenebrism intensifies chiaroscuro through strong illumination against deep shadow.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i169",
+      "level": "insane",
+      "topic": "BAROQUE",
+      "prompt": "A sculptural chapel ensemble uses a hidden window to illuminate figures and coloured marble architecture. Which interpretive point best describes this approach?",
+      "options": [
+        "Light is orchestrated as part of the artwork's theatrical effect",
+        "Light is incidental and unrelated to composition",
+        "The work is intended to be viewed only as an isolated object",
+        "The lighting exists solely to protect the marble"
+      ],
+      "correctIndex": 0,
+      "explanation": "Baroque ensembles often integrate natural light, architecture, and sculpture into a unified spectacle.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i170",
+      "level": "insane",
+      "topic": "BAROQUE",
+      "prompt": "A figure's arm is compressed in length because it extends toward the spectator along the viewing axis. Which representational method is used?",
+      "options": [
+        "Anamorphosis",
+        "Foreshortening",
+        "Sfumato",
+        "Quadratura"
+      ],
+      "correctIndex": 1,
+      "explanation": "Foreshortening represents a form along its depth axis in compressed perspective.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i171",
+      "level": "insane",
+      "topic": "BAROQUE",
+      "prompt": "A church ceiling appears to open into a fictive architectural space, extending the real building through painted perspective. What technique is central?",
+      "options": [
+        "Intarsia",
+        "Trompe-l'oeil still life",
+        "Quadratura",
+        "Repoussé"
+      ],
+      "correctIndex": 2,
+      "explanation": "Quadratura uses perspectival architectural painting to extend perceived space.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i172",
+      "level": "insane",
+      "topic": "BAROQUE",
+      "prompt": "Which description best differentiates tenebrism from ordinary balanced tonal modelling?",
+      "options": [
+        "It uses only local colour without shadows",
+        "It eliminates illuminated focal points",
+        "It relies on uniform diffuse lighting",
+        "It concentrates illumination against extensive deep darkness"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tenebrism heightens drama by setting sharply lit areas against broad zones of darkness.",
+      "source": {
+        "title": "Baroque Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/baroque-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
