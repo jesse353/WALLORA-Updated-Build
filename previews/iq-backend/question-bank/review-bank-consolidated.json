@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 70,
-    "expert": 70,
-    "master": 70,
-    "insane": 70
+    "advanced": 74,
+    "expert": 74,
+    "master": 74,
+    "insane": 74
   },
   "items": [
     {
@@ -5885,6 +5885,342 @@
       "source": {
         "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a101",
+      "level": "advanced",
+      "topic": "BRONZE SCULPTURE",
+      "prompt": "Which process is commonly used to cast complex Renaissance bronze sculptures?",
+      "options": [
+        "Lost-wax casting",
+        "Woodblock relief",
+        "Fresco buon",
+        "Lithographic transfer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lost-wax casting is a major bronze-casting method used for complex sculptural forms.",
+      "source": {
+        "title": "Italian Renaissance and Baroque Bronzes — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_and_Baroque_Bronzes_in_The_Metropolitan_Museum_of_Art.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a102",
+      "level": "advanced",
+      "topic": "RENAISSANCE ART",
+      "prompt": "Which artistic practice became increasingly important for exploring ideas for paintings and sculptures in the late fourteenth century?",
+      "options": [
+        "Photographic collage",
+        "Drawing on paper",
+        "Screenprinting",
+        "Digital modelling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Artists increasingly used paper drawings as a place to develop ideas for painting and sculpture.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a103",
+      "level": "advanced",
+      "topic": "ROMAN PAINTING",
+      "prompt": "Which Roman wall-painting style is associated with delicate architectural elements and ornamental motifs rather than deep illusionistic space?",
+      "options": [
+        "First Style",
+        "Second Style",
+        "Third Style",
+        "Fourth Style"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Third Style is characterized by delicate, ornamental designs and slender architectural motifs.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a104",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which technique is classified as intaglio because the ink is held in incised lines or grooves?",
+      "options": [
+        "Stencil printing",
+        "Woodcut",
+        "Linocut",
+        "Engraving"
+      ],
+      "correctIndex": 3,
+      "explanation": "Engraving is an intaglio process in which lines are cut into a metal plate and hold ink.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e101",
+      "level": "expert",
+      "topic": "BRONZE SCULPTURE",
+      "prompt": "Why can studying casting technique help distinguish the work of individual Renaissance bronze sculptors?",
+      "options": [
+        "Technical choices can reveal aspects of an artist's working method and stylistic practice",
+        "All bronze artists used identical moulds",
+        "Casting technique determines the subject's religious meaning",
+        "Bronze was always carved from a solid block"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met explains that technical study of casting can differentiate sculptors' hands and illuminate their methods.",
+      "source": {
+        "title": "Italian Renaissance and Baroque Bronzes — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_and_Baroque_Bronzes_in_The_Metropolitan_Museum_of_Art.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e102",
+      "level": "expert",
+      "topic": "DRAWING FUNCTION",
+      "prompt": "Which use of Renaissance drawings does the Met emphasize beyond copying finished artworks?",
+      "options": [
+        "Only the tracing of engravings",
+        "Exploratory development of designs and ideas",
+        "Exclusive preparation for book illumination",
+        "Recording completed sculptures for sale"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes drawings as evidence of artists thinking through ideas for new works.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e103",
+      "level": "expert",
+      "topic": "ROMAN PAINTING",
+      "prompt": "Which Roman wall-painting style is best known for illusionistic architectural vistas that make walls seem to open into space?",
+      "options": [
+        "Third Style",
+        "First Style",
+        "Second Style",
+        "None of the four styles"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Second Style used perspective and painted architecture to create spatial illusion.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e104",
+      "level": "expert",
+      "topic": "INTAGLIO PRINTMAKING",
+      "prompt": "In engraving, where does the printing ink sit before the plate is wiped and pressed?",
+      "options": [
+        "On the back of the paper",
+        "On the raised untouched surface only",
+        "In a porous screen mesh",
+        "In the incised lines cut into the plate"
+      ],
+      "correctIndex": 3,
+      "explanation": "Intaglio printing holds ink in recessed lines or areas cut into the plate.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m101",
+      "level": "master",
+      "topic": "BRONZE CASTING",
+      "prompt": "Which factor can be inferred from technical analysis of Renaissance bronze casting, beyond the sculptor's formal style?",
+      "options": [
+        "The class or type of patron the sculptor sought to please",
+        "The exact sound of the sculptor's workshop",
+        "The identity of every viewer",
+        "The original colour of the lost wax"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met publication notes that casting evidence can offer clues about the social class of patrons targeted by sculptors.",
+      "source": {
+        "title": "Italian Renaissance and Baroque Bronzes — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_and_Baroque_Bronzes_in_The_Metropolitan_Museum_of_Art.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m102",
+      "level": "master",
+      "topic": "ROMAN PAINTING CHRONOLOGY",
+      "prompt": "Which sequence correctly orders the first three Roman wall-painting styles as conventionally named?",
+      "options": [
+        "Second, First, Fourth",
+        "First, Second, Third",
+        "Third, Fourth, First",
+        "Fourth, Third, Second"
+      ],
+      "correctIndex": 1,
+      "explanation": "The conventional sequence is First, Second, Third and Fourth Styles.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m103",
+      "level": "master",
+      "topic": "PRINTMAKING TECHNIQUE",
+      "prompt": "A metal plate is incised with a burin; ink is forced into the cuts, the surface is wiped, and damp paper is pressed against it. Which process is described?",
+      "options": [
+        "Lithography",
+        "Woodcut",
+        "Engraving",
+        "Screenprinting"
+      ],
+      "correctIndex": 2,
+      "explanation": "Engraving is an intaglio method with incised lines that retain ink for transfer to paper.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m104",
+      "level": "master",
+      "topic": "RENAISSANCE DRAWING",
+      "prompt": "What does a double-sided Renaissance drawing sheet containing unrelated studies most clearly reveal?",
+      "options": [
+        "A finished architectural elevation",
+        "A final approved composition for a single altarpiece",
+        "A printer's registration proof",
+        "The exploratory and multi-project nature of an artist's thought process"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met uses Leonardo's double-sided sheets to illustrate how drawings preserve the artist's thinking across different projects.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i101",
+      "level": "insane",
+      "topic": "BRONZE SCULPTURE ANALYSIS",
+      "prompt": "A technical examination compares casting seams, core supports and finishing traces across several bronzes. What is the most defensible art-historical use of this evidence?",
+      "options": [
+        "To distinguish workshop practices and potentially identify different sculptors' hands",
+        "To determine the exact spoken language of the patron",
+        "To infer the sculpture's original soundtrack",
+        "To prove that every bronze came from one mould"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met's technical study explains how casting methods can help differentiate sculptors' hands and their practices.",
+      "source": {
+        "title": "Italian Renaissance and Baroque Bronzes — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Italian_Renaissance_and_Baroque_Bronzes_in_The_Metropolitan_Museum_of_Art.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i102",
+      "level": "insane",
+      "topic": "ROMAN PAINTING ANALYSIS",
+      "prompt": "A wall features tiny, delicate architectural motifs and ornamental panels that emphasize surface refinement rather than opening the room into deep fictive space. Which style is the strongest match?",
+      "options": [
+        "Second Style",
+        "Third Style",
+        "First Style",
+        "Fourth Style"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Third Style favors ornamental refinement and slender decorative architectural forms.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i103",
+      "level": "insane",
+      "topic": "PRINTMAKING PROCESS ANALYSIS",
+      "prompt": "A print shows a dark field where the plate surface was wiped clean, while fine dark lines remain where ink was retained below the surface. Which family of printmaking processes is indicated?",
+      "options": [
+        "Planographic",
+        "Relief",
+        "Intaglio",
+        "Stencil"
+      ],
+      "correctIndex": 2,
+      "explanation": "Intaglio prints transfer ink from incised or recessed areas of the matrix.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i104",
+      "level": "insane",
+      "topic": "ART-HISTORICAL METHOD",
+      "prompt": "Why is an artist's preparatory drawing not necessarily a lesser or merely derivative object than the finished painting?",
+      "options": [
+        "It is produced only after the painting is finished",
+        "It always contains more expensive pigments",
+        "It is necessarily a full-scale transfer cartoon",
+        "It can document independent experimentation and the development of ideas"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met emphasizes preparatory drawing as a creative space in which artists explore ideas rather than simply copy finished works.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
