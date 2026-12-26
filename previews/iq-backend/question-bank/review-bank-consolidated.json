@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 42,
-    "expert": 42,
-    "master": 42,
-    "insane": 42
+    "advanced": 46,
+    "expert": 46,
+    "master": 46,
+    "insane": 46
   },
   "items": [
     {
@@ -3533,6 +3533,342 @@
       "source": {
         "title": "Photographic Processes: Chronological Listing — Library of Congress",
         "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a73",
+      "level": "advanced",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "In buon fresco, when are pigments applied to the wall plaster?",
+      "options": [
+        "While the final plaster layer is still wet",
+        "After the plaster has fully dried",
+        "Before the wall is coated with plaster",
+        "Only after a varnish layer is applied"
+      ],
+      "correctIndex": 0,
+      "explanation": "In buon fresco, pigments diluted in water are applied to wet intonaco; drying plaster binds them to the wall.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a74",
+      "level": "advanced",
+      "topic": "PAINTING MATERIALS",
+      "prompt": "What is the traditional binder in egg tempera?",
+      "options": [
+        "Linseed oil",
+        "Egg yolk",
+        "Beeswax",
+        "Animal hide glue alone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Traditional egg tempera mixes pigment with egg yolk as its binder.",
+      "source": {
+        "title": "Notes to Terms Used in This Publication — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Looking_to_Connect_with_European_Paintings_Visual_Approaches_for_Teaching_in_the_Galleries.pdf#page=97"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a75",
+      "level": "advanced",
+      "topic": "ART HISTORY",
+      "prompt": "Which period is Mannerism generally placed between in European art history?",
+      "options": [
+        "Romanesque and Gothic",
+        "Baroque and Rococo",
+        "High Renaissance and Baroque",
+        "Neoclassicism and Romanticism"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes Mannerism as the movement between the High Renaissance and Baroque periods.",
+      "source": {
+        "title": "Mannerism: Bronzino and His Contemporaries — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/mannerism-bronzino-1503-1572-and-his-contemporaries"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a76",
+      "level": "advanced",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "What does the Italian term giornate refer to in fresco painting?",
+      "options": [
+        "A pigment mixture made with egg yolk",
+        "A polished gold-leaf surface",
+        "A preliminary full-scale cartoon",
+        "Sections of plaster completed in a day's work"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fresco compositions are divided into giornate, or sections corresponding to a day's work.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e73",
+      "level": "expert",
+      "topic": "FRESCO TECHNIQUE",
+      "prompt": "What is the name of the smooth final plaster layer onto which pigments are applied in buon fresco?",
+      "options": [
+        "Intonaco",
+        "Arriccio",
+        "Sinopia",
+        "Bole"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies intonaco as the smooth plaster layer that receives pigments in buon fresco.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e74",
+      "level": "expert",
+      "topic": "FRESCO CONSERVATION",
+      "prompt": "Why are additions painted a secco generally less durable than buon fresco?",
+      "options": [
+        "They use no pigment at all",
+        "The paint is applied to dry plaster and can flake away",
+        "They are always covered by gold leaf",
+        "They require a wooden panel support"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met notes that paint applied to dry plaster is less durable and tends to flake over time.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e75",
+      "level": "expert",
+      "topic": "MANNERISM",
+      "prompt": "Which formal tendency is associated with Mannerist painting in the Met's account?",
+      "options": [
+        "Stable balance and classical clarity above all",
+        "Strict adherence to single-point perspective",
+        "Compositional tension and instability",
+        "Exclusive use of monochrome"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met characterizes Mannerism by compositional tension and instability, often with distortion and flattened space.",
+      "source": {
+        "title": "Mannerism: Bronzino and His Contemporaries — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/mannerism-bronzino-1503-1572-and-his-contemporaries"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e76",
+      "level": "expert",
+      "topic": "RENAISSANCE ART",
+      "prompt": "What is a predella in the structure of a traditional altarpiece?",
+      "options": [
+        "The gold ground behind the central figure",
+        "The frame's projecting architectural canopy",
+        "The underdrawing beneath the paint",
+        "A strip of smaller narrative panels along the bottom"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes the predella as a strip of smaller panels at the bottom of an altarpiece, often with narrative episodes.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m73",
+      "level": "master",
+      "topic": "FRESCO PROCESS ANALYSIS",
+      "prompt": "A wall painting is divided into discrete work areas, each receiving its own fresh smooth plaster layer before pigments are applied. What production constraint does this division address?",
+      "options": [
+        "The amount of wet plaster that can be painted in one working session",
+        "The need to expose silver salts to sunlight",
+        "The time required for oil paint to polymerize",
+        "The registration of multiple printing stones"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giornate are daily work sections; each is prepared with fresh intonaco for painting before it dries.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m74",
+      "level": "master",
+      "topic": "RENAISSANCE PERSPECTIVE",
+      "prompt": "In Alberti's influential analogy, how should a viewer understand the painted picture plane?",
+      "options": [
+        "As a mirror that must reflect the room",
+        "As a window or veil through which pictorial space is seen",
+        "As a surface with no implied depth",
+        "As a map using only orthographic projection"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met explains Alberti's analogy of the picture surface as a veil or window onto an illusionistic space.",
+      "source": {
+        "title": "Illusion — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Looking_to_Connect_with_European_Paintings_Visual_Approaches_for_Teaching_in_the_Galleries.pdf#page=12"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m75",
+      "level": "master",
+      "topic": "RENAISSANCE PAINTING",
+      "prompt": "What is the principal function of underdrawing in a traditional panel painting?",
+      "options": [
+        "To create the final glossy surface",
+        "To attach the panel to its frame",
+        "To establish the composition and guide the painter",
+        "To chemically fix gold leaf"
+      ],
+      "correctIndex": 2,
+      "explanation": "Underdrawing is a preliminary drawing on the primed support used to lay out the composition and guide execution.",
+      "source": {
+        "title": "Notes to Terms Used in This Publication — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Looking_to_Connect_with_European_Paintings_Visual_Approaches_for_Teaching_in_the_Galleries.pdf#page=97"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m76",
+      "level": "master",
+      "topic": "RENAISSANCE FRAMES",
+      "prompt": "The cassetta frame is best described as which structure?",
+      "options": [
+        "A circular frame used only for mirrors",
+        "An architectural niche projecting from a wall",
+        "A frame made from interlocking metal strips",
+        "An entablature-like molding extending around all four sides"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes the cassetta as an extended entablature wrapped around all four sides of an image.",
+      "source": {
+        "title": "Italian Renaissance Frames — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-renaissance-frames"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i73",
+      "level": "insane",
+      "topic": "FRESCO MATERIAL ANALYSIS",
+      "prompt": "A conservator finds pigment particles integrated into a lime-plaster surface, with the paint layer chemically bound as the plaster carbonated while drying. Which technique is most consistent with this evidence?",
+      "options": [
+        "Buon fresco on wet intonaco",
+        "Fresco a secco on dry plaster",
+        "Egg tempera on gessoed wood",
+        "Oil painting on canvas"
+      ],
+      "correctIndex": 0,
+      "explanation": "In buon fresco, pigments are applied to wet intonaco and become bound as the plaster dries through a chemical process.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i74",
+      "level": "insane",
+      "topic": "MANNERISM ANALYSIS",
+      "prompt": "A painting uses elongated figures, compressed spatial depth and unstable poses to privilege virtuosity over naturalistic balance. Which art-historical classification best fits the Met's description?",
+      "options": [
+        "Early Netherlandish painting",
+        "Mannerism",
+        "Neoclassicism",
+        "Romanesque art"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met associates Mannerism with figure distortion, flattened pictorial space and compositional tension rather than Renaissance balance.",
+      "source": {
+        "title": "Mannerism: Bronzino and His Contemporaries — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/mannerism-bronzino-1503-1572-and-his-contemporaries"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i75",
+      "level": "insane",
+      "topic": "RENAISSANCE ALTARPIECE ANALYSIS",
+      "prompt": "An altarpiece has a principal register with saints and a lower horizontal band of smaller scenes narrating episodes from sacred history. What is that lower band called?",
+      "options": [
+        "Intonaco",
+        "Tabernacle",
+        "Predella",
+        "Cassetta"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met defines the predella as the strip of smaller panels at the bottom of an altarpiece, often containing narrative episodes.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i76",
+      "level": "insane",
+      "topic": "ART AND ARCHITECTURAL FRAMING",
+      "prompt": "A fifteenth-century Italian frame resembles an extended architectural entablature running continuously around the image, rather than a niche with columns and canopy. Which frame type is indicated?",
+      "options": [
+        "Tabernacle frame",
+        "Sansovino frame",
+        "Tondo",
+        "Cassetta frame"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes the cassetta as an entablature-like structure extending around all four sides of the image.",
+      "source": {
+        "title": "Italian Renaissance Frames — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-renaissance-frames"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
