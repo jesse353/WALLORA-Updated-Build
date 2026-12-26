@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 190,
-    "expert": 190,
-    "master": 190,
-    "insane": 190
+    "advanced": 194,
+    "expert": 194,
+    "master": 194,
+    "insane": 194
   },
   "items": [
     {
@@ -15965,6 +15965,342 @@
       "source": {
         "title": "African Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a237",
+      "level": "advanced",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What is iconography in art history?",
+      "options": [
+        "The study of visual symbols and subject matter",
+        "The chemical analysis of pigments only",
+        "The measurement of a frame",
+        "The history of an object's ownership"
+      ],
+      "correctIndex": 0,
+      "explanation": "Iconography studies the identification and interpretation of images and symbols.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a238",
+      "level": "advanced",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What does provenance document?",
+      "options": [
+        "The artist's brush size",
+        "The history of ownership and custody",
+        "The work's exact colour palette",
+        "The dimensions of the gallery"
+      ],
+      "correctIndex": 1,
+      "explanation": "Provenance records the ownership and custody history of an artwork.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a239",
+      "level": "advanced",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What is an artist's preparatory study?",
+      "options": [
+        "A final exhibition catalogue",
+        "A museum accession number",
+        "A preliminary work exploring an idea or composition",
+        "A conservation invoice"
+      ],
+      "correctIndex": 2,
+      "explanation": "Preparatory studies explore ideas, poses, or compositions before a final work.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a240",
+      "level": "advanced",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What is a diptych?",
+      "options": [
+        "A sculpture with two figures",
+        "A painting with a hidden compartment",
+        "A print made from two plates",
+        "An artwork made of two hinged or paired panels"
+      ],
+      "correctIndex": 3,
+      "explanation": "A diptych consists of two panels, often hinged or designed as a pair.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e237",
+      "level": "expert",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What is the difference between iconography and iconology?",
+      "options": [
+        "Iconography identifies motifs and subjects; iconology interprets their broader cultural meaning",
+        "They are exact synonyms",
+        "Iconology studies only pigments",
+        "Iconography concerns only ownership records"
+      ],
+      "correctIndex": 0,
+      "explanation": "Iconography identifies images and motifs; iconology interprets their broader cultural significance.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e238",
+      "level": "expert",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What does a condition report primarily record?",
+      "options": [
+        "The artist's biography",
+        "The physical state of an object at a given time",
+        "The object's auction estimate",
+        "The museum's visitor count"
+      ],
+      "correctIndex": 1,
+      "explanation": "A condition report documents the object's physical condition and observed changes.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e239",
+      "level": "expert",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What is a triptych?",
+      "options": [
+        "A work made from three different artists",
+        "A sculpture with three legs",
+        "An artwork composed of three panels, often hinged",
+        "A print made in three colours"
+      ],
+      "correctIndex": 2,
+      "explanation": "A triptych is a three-panel artwork, often with hinged wings.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e240",
+      "level": "expert",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "What does attribution mean in art historical study?",
+      "options": [
+        "The legal transfer of ownership",
+        "The restoration of a damaged object",
+        "The cataloguing of gallery lighting",
+        "The assignment of a work to an artist or workshop"
+      ],
+      "correctIndex": 3,
+      "explanation": "Attribution is the scholarly assignment of an artwork to an artist, workshop, or circle.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m237",
+      "level": "master",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A scholar identifies a depicted saint by the objects and attributes accompanying the figure. Which method is being used?",
+      "options": [
+        "Iconographic analysis",
+        "Dendrochronology",
+        "Provenance research",
+        "Technical imaging"
+      ],
+      "correctIndex": 0,
+      "explanation": "Iconographic analysis identifies figures and subjects through their attributes and symbols.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m238",
+      "level": "master",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A museum traces an artwork through successive owners and collections. Which research field is central?",
+      "options": [
+        "Stylistic analysis",
+        "Provenance research",
+        "Pigment analysis",
+        "Architectural history"
+      ],
+      "correctIndex": 1,
+      "explanation": "Provenance research reconstructs ownership and custody history.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m239",
+      "level": "master",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A hinged artwork has a central panel flanked by two side panels. What is its format?",
+      "options": [
+        "Diptych",
+        "Polyptych of five panels",
+        "Triptych",
+        "Tondo"
+      ],
+      "correctIndex": 2,
+      "explanation": "A triptych consists of three panels, often arranged with a central panel and two wings.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m240",
+      "level": "master",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A scholar changes an artwork's attribution from a named artist to that artist's workshop. What kind of art-historical judgement has changed?",
+      "options": [
+        "Provenance",
+        "Iconography",
+        "Condition",
+        "Attribution"
+      ],
+      "correctIndex": 3,
+      "explanation": "Attribution concerns who made a work, including distinctions between an artist and workshop.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i237",
+      "level": "insane",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A scholar first identifies the attributes of a saint, then interprets how those attributes express a particular theological and political programme. Which sequence is correct?",
+      "options": [
+        "Iconography followed by iconology",
+        "Provenance followed by conservation",
+        "Attribution followed by framing",
+        "Technical analysis followed by market appraisal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Iconography identifies the visual subject; iconology interprets broader meaning.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i238",
+      "level": "insane",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "An artwork's ownership record is continuous for several centuries, but its authorship remains uncertain. Which conclusion is methodologically sound?",
+      "options": [
+        "Provenance proves the named artist made it",
+        "Provenance and attribution answer different questions",
+        "Attribution is determined only by the frame",
+        "A continuous ownership record guarantees authenticity"
+      ],
+      "correctIndex": 1,
+      "explanation": "Provenance tracks custody; attribution evaluates authorship. One does not automatically prove the other.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i239",
+      "level": "insane",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A multi-panel altarpiece has a central image and two hinged wings. Which formal term is most precise?",
+      "options": [
+        "Diptych",
+        "Polyptych",
+        "Triptych",
+        "Tondo"
+      ],
+      "correctIndex": 2,
+      "explanation": "A triptych is a three-part work, commonly with a central panel and two wings.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i240",
+      "level": "insane",
+      "topic": "ART HISTORY METHODS",
+      "prompt": "A museum cataloguer distinguishes a work by a master from one produced by assistants in the master's workshop. Which scholarly process is involved?",
+      "options": [
+        "Iconography",
+        "Provenance",
+        "Condition assessment",
+        "Attribution"
+      ],
+      "correctIndex": 3,
+      "explanation": "Attribution evaluates authorship and the role of an artist's workshop.",
+      "source": {
+        "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
