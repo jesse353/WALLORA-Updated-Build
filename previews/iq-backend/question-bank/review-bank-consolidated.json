@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 182,
-    "expert": 182,
-    "master": 182,
-    "insane": 182
+    "advanced": 186,
+    "expert": 186,
+    "master": 186,
+    "insane": 186
   },
   "items": [
     {
@@ -15293,6 +15293,342 @@
       "source": {
         "title": "Indian Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a229",
+      "level": "advanced",
+      "topic": "JAPANESE ART",
+      "prompt": "What is a Japanese ukiyo-e print?",
+      "options": [
+        "A woodblock print depicting the floating world of urban pleasure and entertainment",
+        "A Buddhist bronze reliquary",
+        "A painted Chinese handscroll",
+        "A medieval European manuscript"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ukiyo-e means pictures of the floating world and often depicted urban entertainment and popular culture.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a230",
+      "level": "advanced",
+      "topic": "JAPANESE ART",
+      "prompt": "Which artist created the series Thirty-Six Views of Mount Fuji?",
+      "options": [
+        "Utagawa Hiroshige",
+        "Katsushika Hokusai",
+        "Kitagawa Utamaro",
+        "Tawaraya Sōtatsu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hokusai created the celebrated Thirty-Six Views of Mount Fuji series.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a231",
+      "level": "advanced",
+      "topic": "JAPANESE ART",
+      "prompt": "What is a netsuke?",
+      "options": [
+        "A large folding screen",
+        "A Buddhist temple bell",
+        "A small carved toggle used to suspend objects from a kimono sash",
+        "A type of ceramic kiln"
+      ],
+      "correctIndex": 2,
+      "explanation": "Netsuke are small toggles used to secure containers or accessories to a kimono sash.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a232",
+      "level": "advanced",
+      "topic": "JAPANESE ART",
+      "prompt": "Which Japanese art form uses folded paper to create shapes?",
+      "options": [
+        "Ikebana",
+        "Sumi-e",
+        "Noh",
+        "Origami"
+      ],
+      "correctIndex": 3,
+      "explanation": "Origami is the art of paper folding.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e229",
+      "level": "expert",
+      "topic": "JAPANESE ART",
+      "prompt": "What role did the publisher play in traditional Japanese ukiyo-e print production?",
+      "options": [
+        "Organizing production and distribution, often coordinating artist, carver, and printer",
+        "Only supplying the paper",
+        "Only selling finished paintings",
+        "Carving every block personally"
+      ],
+      "correctIndex": 0,
+      "explanation": "Publishers coordinated the collaborative production and commercial distribution of prints.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e230",
+      "level": "expert",
+      "topic": "JAPANESE ART",
+      "prompt": "Which artist is particularly associated with bijin-ga images of beautiful women?",
+      "options": [
+        "Hokusai",
+        "Kitagawa Utamaro",
+        "Tōshūsai Sharaku",
+        "Utagawa Kuniyoshi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Utamaro is renowned for prints depicting beautiful women.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e231",
+      "level": "expert",
+      "topic": "JAPANESE ART",
+      "prompt": "What is the role of the kento registration system in Japanese colour woodblock printing?",
+      "options": [
+        "It mixes pigments",
+        "It polishes the finished paper",
+        "It aligns paper consistently with each colour block",
+        "It cuts the design into the wood"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kento registration marks help align the paper with successive colour blocks.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e232",
+      "level": "expert",
+      "topic": "JAPANESE ART",
+      "prompt": "Which artist is associated with actor portraits in late eighteenth-century ukiyo-e?",
+      "options": [
+        "Katsushika Hokusai",
+        "Utagawa Hiroshige",
+        "Kitagawa Utamaro",
+        "Tōshūsai Sharaku"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sharaku is known for expressive portraits of kabuki actors.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m229",
+      "level": "master",
+      "topic": "JAPANESE ART",
+      "prompt": "A colour print uses multiple carved blocks that must align precisely on each impression. Which registration system is used?",
+      "options": [
+        "Kento",
+        "Frottage",
+        "Pouncing",
+        "Quadratura"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kento registration marks align paper with the successive colour blocks.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m230",
+      "level": "master",
+      "topic": "JAPANESE ART",
+      "prompt": "Which artist is especially associated with expressive portraits of kabuki actors?",
+      "options": [
+        "Utamaro",
+        "Sharaku",
+        "Hiroshige",
+        "Sōtatsu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sharaku's actor portraits are among the best-known works of ukiyo-e.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m231",
+      "level": "master",
+      "topic": "JAPANESE ART",
+      "prompt": "Which ukiyo-e artist created One Hundred Famous Views of Edo?",
+      "options": [
+        "Hokusai",
+        "Utamaro",
+        "Hiroshige",
+        "Sharaku"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hiroshige created the series One Hundred Famous Views of Edo.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m232",
+      "level": "master",
+      "topic": "JAPANESE ART",
+      "prompt": "What is the meaning of ukiyo-e?",
+      "options": [
+        "Pictures of sacred mountains",
+        "Pictures of the imperial court",
+        "Pictures of the warrior class",
+        "Pictures of the floating world"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ukiyo-e refers to pictures of the floating world, especially urban pleasure culture.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i229",
+      "level": "insane",
+      "topic": "JAPANESE ART",
+      "prompt": "A printmaker aligns successive colour impressions using carved registration notches on the block. What are these guides called?",
+      "options": [
+        "Kento",
+        "Kakemono",
+        "Emakimono",
+        "Tsuba"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kento marks are used to register paper accurately across multiple colour blocks.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i230",
+      "level": "insane",
+      "topic": "JAPANESE ART",
+      "prompt": "A late-Edo print depicts kabuki actors with highly individualized facial expressions. Which artist is the strongest attribution?",
+      "options": [
+        "Hiroshige",
+        "Sharaku",
+        "Hokusai",
+        "Utamaro"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sharaku is especially noted for expressive actor portraits.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i231",
+      "level": "insane",
+      "topic": "JAPANESE ART",
+      "prompt": "A print series depicts Edo's streets and landmarks across changing seasons and viewpoints. Which artist is most associated with such landscape and city-view series?",
+      "options": [
+        "Utamaro",
+        "Sharaku",
+        "Hiroshige",
+        "Sōtatsu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hiroshige is celebrated for landscape and Edo-view series.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i232",
+      "level": "insane",
+      "topic": "JAPANESE ART",
+      "prompt": "A print workshop separates design, block carving, printing, and commercial distribution among specialists. Which production model does this describe?",
+      "options": [
+        "A solitary painter's studio",
+        "A court mosaic workshop",
+        "An industrial photographic darkroom",
+        "Collaborative ukiyo-e print production"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ukiyo-e prints were often made through collaboration among artist, carver, printer, and publisher.",
+      "source": {
+        "title": "Japanese Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
