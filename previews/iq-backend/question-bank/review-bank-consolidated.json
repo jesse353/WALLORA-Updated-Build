@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 82,
-    "expert": 82,
-    "master": 82,
-    "insane": 82
+    "advanced": 86,
+    "expert": 86,
+    "master": 86,
+    "insane": 86
   },
   "items": [
     {
@@ -6893,6 +6893,342 @@
       "source": {
         "title": "Georges Seurat and Neo-Impressionism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/fr/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a113",
+      "level": "advanced",
+      "topic": "FAUVISM",
+      "prompt": "Which two artists worked together at Collioure in 1905 in experiments that helped launch Fauvism?",
+      "options": [
+        "Henri Matisse and André Derain",
+        "Pablo Picasso and Georges Braque",
+        "Claude Monet and Pierre-Auguste Renoir",
+        "Wassily Kandinsky and Franz Marc"
+      ],
+      "correctIndex": 0,
+      "explanation": "Matisse and Derain worked together at Collioure in the summer of 1905, developing the vivid colour and brushwork associated with Fauvism.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a114",
+      "level": "advanced",
+      "topic": "CUBISM",
+      "prompt": "Which two artists are credited with creating Cubism in Paris between 1907 and 1914?",
+      "options": [
+        "Henri Matisse and André Derain",
+        "Pablo Picasso and Georges Braque",
+        "Paul Cézanne and Paul Gauguin",
+        "Wassily Kandinsky and Paul Klee"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met identifies Picasso and Braque as the creators of Cubism in Paris between 1907 and 1914.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a115",
+      "level": "advanced",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist developed a celebrated drip-painting method by pouring and dripping thinned paint onto canvas laid on the floor?",
+      "options": [
+        "Mark Rothko",
+        "Barnett Newman",
+        "Jackson Pollock",
+        "Franz Kline"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes Pollock's 1947 technique of dripping and pouring thinned paint onto raw canvas placed on the ground.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a116",
+      "level": "advanced",
+      "topic": "EXPRESSIONISM",
+      "prompt": "Which characteristic is central to Expressionism in MoMA's glossary definition?",
+      "options": [
+        "Strict imitation of optical reality",
+        "Scientific colour mixing through tiny dots",
+        "Exclusive use of classical mythology",
+        "Intense personal expression through simplified or distorted forms"
+      ],
+      "correctIndex": 3,
+      "explanation": "MoMA describes Expressionism as emphasizing intense personal expression, often through simplified or distorted forms and exaggerated colours.",
+      "source": {
+        "title": "Glossary: Expressionism — MoMA",
+        "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e113",
+      "level": "expert",
+      "topic": "FAUVISM",
+      "prompt": "Why was the term Fauves (“wild beasts”) applied to the painters exhibiting at the 1905 Salon d’Automne?",
+      "options": [
+        "Their bright, non-naturalistic colours and forceful brushwork shocked critics and viewers",
+        "They painted exclusively scenes of wild animals",
+        "They rejected all colour in favour of monochrome",
+        "They worked only in outdoor sculpture gardens"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met and MoMA explain that the label arose from a critic's reaction to the artists' startling colour and expressive handling.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e114",
+      "level": "expert",
+      "topic": "CUBISM",
+      "prompt": "What was a central aim of Cubist painters when they fractured objects into geometric facets?",
+      "options": [
+        "To recreate traditional single-point perspective more accurately",
+        "To emphasize the two-dimensional picture surface and explore multiple viewpoints",
+        "To imitate the optical effects of atmospheric distance",
+        "To conceal the subject beneath decorative pattern"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cubists challenged naturalistic representation and traditional perspective, emphasizing the canvas's two-dimensionality and multiple viewpoints.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e115",
+      "level": "expert",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which distinction does the Met make between the two broad tendencies within Abstract Expressionism?",
+      "options": [
+        "Landscape realism versus history painting",
+        "Fresco painting versus tempera panel painting",
+        "Dynamic gestural painting versus reflective, colour-dominated fields",
+        "Relief printmaking versus intaglio printmaking"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met groups tendencies around energetic gesture and more reflective, cerebral fields of colour.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e116",
+      "level": "expert",
+      "topic": "FAUVISM AND EXPRESSIONISM",
+      "prompt": "According to the Met, what distinction separates Fauvist concerns from those of German Expressionists?",
+      "options": [
+        "Fauves focused on industrial design, while German Expressionists focused on classical architecture",
+        "Fauves rejected colour, while German Expressionists used only primary colours",
+        "Fauves worked only in sculpture, while German Expressionists worked only in print",
+        "Fauves emphasized formal pictorial organization, while German Expressionists were more emotionally involved with their subjects"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met compares the movements, noting a stronger formal emphasis among the French Fauves and greater emotional involvement with subject matter among German Expressionists.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m113",
+      "level": "master",
+      "topic": "CUBISM CHRONOLOGY",
+      "prompt": "Which phase of Cubism is associated with Picasso and Braque reducing recognizable subjects to overlapping planes and near-monochromatic facets, around 1910–12?",
+      "options": [
+        "Analytic Cubism",
+        "Synthetic Cubism",
+        "Orphism",
+        "Purism"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met dates Analytic Cubism to 1910–12 and describes its overlapping planes and subdued browns, greys and blacks.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m114",
+      "level": "master",
+      "topic": "CUBISM MATERIALS",
+      "prompt": "Which innovation became prominent in Synthetic Cubism from 1912 onward?",
+      "options": [
+        "Buon fresco on wet plaster",
+        "Collage and papiers collés",
+        "Lost-wax bronze casting",
+        "Photographic darkroom montage"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes collage and papiers collés as part of Cubism's Synthetic phase, emphasizing material and picture-surface flatness.",
+      "source": {
+        "title": "Geometric Abstraction — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/geometric-abstraction"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m115",
+      "level": "master",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Who coined the term “action painting” in 1952 to describe the canvas as an arena for artistic action?",
+      "options": [
+        "Clement Greenberg",
+        "Roger Fry",
+        "Harold Rosenberg",
+        "Louis Vauxcelles"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met attributes the term action painting to critic Harold Rosenberg in 1952.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m116",
+      "level": "master",
+      "topic": "FAUVISM HISTORY",
+      "prompt": "Which critic coined the label Fauves after seeing the artists' works at the 1905 Salon d’Automne?",
+      "options": [
+        "Harold Rosenberg",
+        "Louis Leroy",
+        "Roger Fry",
+        "Louis Vauxcelles"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met identifies critic Louis Vauxcelles as the source of the label les Fauves.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i113",
+      "level": "insane",
+      "topic": "CUBISM ANALYSIS",
+      "prompt": "A painting fragments a guitar into overlapping planes, includes lettering and suppresses deep perspective. Which interpretation best aligns with the Met's account of Cubism?",
+      "options": [
+        "It asserts the flatness of the canvas while recomposing the subject through facets and multiple viewpoints",
+        "It restores Renaissance illusionism through a single vanishing point",
+        "It uses atmospheric perspective to dissolve forms into distance",
+        "It applies the laws of optical mixture to create naturalistic colour"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cubism rejects inherited naturalistic perspective, fractures forms and may combine representational motifs with letters on a shallow picture plane.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i114",
+      "level": "insane",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "A large painting consists of expansive, softly edged luminous rectangles intended to envelop the viewer in a reflective encounter. Which Abstract Expressionist tendency does this most closely represent?",
+      "options": [
+        "Action painting",
+        "Colour Field painting",
+        "Analytic Cubism",
+        "Fauvism"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met associates Rothko, Newman and Still with the reflective, cerebral colour-field tendency within Abstract Expressionism.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i115",
+      "level": "insane",
+      "topic": "FAUVISM ANALYSIS",
+      "prompt": "A painter abandons naturalistic colour and traditional three-dimensional space, organizing the image through vibrant colour planes and assertive brushwork. Which movement is the strongest match?",
+      "options": [
+        "Neoclassicism",
+        "Analytic Cubism",
+        "Fauvism",
+        "Dutch Realism"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes Fauvist painting as using vivid non-naturalistic colour and a picture space organized by colour planes.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i116",
+      "level": "insane",
+      "topic": "ABSTRACT EXPRESSIONISM HISTORY",
+      "prompt": "Which historical shift is associated with the flourishing of Abstract Expressionism after World War II?",
+      "options": [
+        "The movement ended large-scale abstract painting in the United States",
+        "The center of modern art shifted from New York to Antwerp",
+        "European academies regained exclusive control over avant-garde painting",
+        "The international art world's focus shifted from Paris toward New York"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes Abstract Expressionism as shifting the art world's focus from Europe, especially Paris, to New York in the postwar years.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
