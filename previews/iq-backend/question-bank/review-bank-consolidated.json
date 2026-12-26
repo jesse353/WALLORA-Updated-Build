@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 142,
-    "expert": 142,
-    "master": 142,
-    "insane": 142
+    "advanced": 146,
+    "expert": 146,
+    "master": 146,
+    "insane": 146
   },
   "items": [
     {
@@ -11933,6 +11933,342 @@
       "source": {
         "title": "Surrealism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a189",
+      "level": "advanced",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist is associated with large-scale drip paintings?",
+      "options": [
+        "Jackson Pollock",
+        "Mark Rothko",
+        "Barnett Newman",
+        "Willem de Kooning"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jackson Pollock developed a distinctive poured and dripped painting practice.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a190",
+      "level": "advanced",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist is known for large fields of luminous colour in rectangular forms?",
+      "options": [
+        "Franz Kline",
+        "Mark Rothko",
+        "Jackson Pollock",
+        "Robert Motherwell"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rothko is known for paintings built from large, softly edged colour fields.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a191",
+      "level": "advanced",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist is associated with the painting Woman I?",
+      "options": [
+        "Mark Rothko",
+        "Barnett Newman",
+        "Willem de Kooning",
+        "Helen Frankenthaler"
+      ],
+      "correctIndex": 2,
+      "explanation": "Willem de Kooning painted Woman I between 1950 and 1952.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a192",
+      "level": "advanced",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which term is often used for Pollock's physical, gestural approach to painting?",
+      "options": [
+        "Hard-edge painting",
+        "Minimalism",
+        "Colour field",
+        "Action painting"
+      ],
+      "correctIndex": 3,
+      "explanation": "Action painting emphasizes the physical act and gesture of painting.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e189",
+      "level": "expert",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist developed the soak-stain technique associated with colour-field painting?",
+      "options": [
+        "Helen Frankenthaler",
+        "Lee Krasner",
+        "Joan Mitchell",
+        "Elaine de Kooning"
+      ],
+      "correctIndex": 0,
+      "explanation": "Frankenthaler developed soak-stain methods by pouring thinned paint onto unprimed canvas.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e190",
+      "level": "expert",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "What is a defining feature of colour-field painting?",
+      "options": [
+        "Small narrative scenes",
+        "Broad areas of colour that emphasize visual experience",
+        "Illusionistic architectural perspective",
+        "Detailed academic modelling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Colour-field painting emphasizes expansive areas of colour and their perceptual effects.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e191",
+      "level": "expert",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist painted the series of black-and-white gestural works known as the 'Black Paintings'?",
+      "options": [
+        "Jackson Pollock",
+        "Mark Rothko",
+        "Franz Kline",
+        "Clyfford Still"
+      ],
+      "correctIndex": 2,
+      "explanation": "Franz Kline is known for large black-and-white gestural compositions.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e192",
+      "level": "expert",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist is associated with the large zip paintings?",
+      "options": [
+        "Robert Motherwell",
+        "Arshile Gorky",
+        "Ad Reinhardt",
+        "Barnett Newman"
+      ],
+      "correctIndex": 3,
+      "explanation": "Newman's zip paintings feature vertical bands that structure expansive fields of colour.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m189",
+      "level": "master",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "A painter pours thinned paint onto unprimed canvas so that colour soaks into the fibres. Which technique is described?",
+      "options": [
+        "Soak-stain",
+        "Fresco secco",
+        "Impasto",
+        "Sgraffito"
+      ],
+      "correctIndex": 0,
+      "explanation": "The soak-stain technique allows thinned paint to penetrate unprimed canvas.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m190",
+      "level": "master",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "A painting uses a vast field of colour interrupted by a narrow vertical band. Which artist's 'zip' motif does this recall?",
+      "options": [
+        "Mark Rothko",
+        "Barnett Newman",
+        "Jackson Pollock",
+        "Willem de Kooning"
+      ],
+      "correctIndex": 1,
+      "explanation": "Newman's vertical 'zip' is a recurring feature in his colour-field paintings.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m191",
+      "level": "master",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which distinction best describes action painting compared with colour-field painting?",
+      "options": [
+        "Both require realistic subject matter",
+        "Action painting rejects physical gesture",
+        "Action painting foregrounds gesture and process; colour-field painting emphasizes expansive colour areas",
+        "Colour-field painting uses only monochrome dots"
+      ],
+      "correctIndex": 2,
+      "explanation": "Action painting stresses the painter's gesture, while colour-field painting emphasizes broad colour relationships.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m192",
+      "level": "master",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which artist is associated with the monumental series of paintings known as the Seagram Murals?",
+      "options": [
+        "Jackson Pollock",
+        "Helen Frankenthaler",
+        "Franz Kline",
+        "Mark Rothko"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rothko created the Seagram Murals, intended for a restaurant commission before their eventual institutional history.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i189",
+      "level": "insane",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "A canvas is placed on the floor and paint is poured, dripped, and flung across its surface. Which artist's working method is most closely evoked?",
+      "options": [
+        "Jackson Pollock",
+        "Barnett Newman",
+        "Mark Rothko",
+        "Ad Reinhardt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pollock's poured and dripped canvases are central examples of action painting.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i190",
+      "level": "insane",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "A colour-field artist uses unprimed canvas and diluted pigment to create translucent stains rather than raised brushwork. Which artist is strongly associated with this innovation?",
+      "options": [
+        "Lee Krasner",
+        "Helen Frankenthaler",
+        "Elaine de Kooning",
+        "Joan Mitchell"
+      ],
+      "correctIndex": 1,
+      "explanation": "Frankenthaler's soak-stain method helped shape colour-field painting.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i191",
+      "level": "insane",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "A painting's composition consists of a large monochromatic field interrupted by a narrow vertical stripe. Which formal device is being described in Newman's work?",
+      "options": [
+        "All-over drip pattern",
+        "Automatism",
+        "Zip",
+        "Frottage"
+      ],
+      "correctIndex": 2,
+      "explanation": "Newman used the term 'zip' for vertical bands that articulate the colour field.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i192",
+      "level": "insane",
+      "topic": "ABSTRACT EXPRESSIONISM",
+      "prompt": "Which statement most accurately distinguishes Pollock's all-over compositions from a traditional centrally focused composition?",
+      "options": [
+        "They place a single figure at the exact centre",
+        "They use a strict vanishing point",
+        "They rely on a symmetrical altar-like arrangement",
+        "They distribute visual activity across the canvas without a single dominant focal point"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pollock's all-over compositions distribute marks across the surface, challenging a single focal hierarchy.",
+      "source": {
+        "title": "Abstract Expressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/abstract-expressionism"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
