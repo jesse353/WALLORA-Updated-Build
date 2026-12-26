@@ -31,12 +31,12 @@
       "topic": "PHOTOGRAPHIC PRINTS",
       "prompt": "Which metal is central to the traditional platinum printing process described by the Library of Congress?",
       "options": [
-        "Platinum",
         "Copper",
         "Tin",
-        "Aluminium"
+        "Aluminium",
+        "Platinum"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Platinum printing uses platinum and/or palladium salts as the light-sensitive material, rather than silver.",
       "source": {
         "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
@@ -52,12 +52,12 @@
       "topic": "PHOTOGRAPHIC PRINTS",
       "prompt": "Since which period have gelatin-silver prints been the common black-and-white photographic print process?",
       "options": [
-        "From the 1890s onward",
-        "From the 1830s only",
         "Only after 1975",
-        "Only during the 1850s"
+        "Only during the 1850s",
+        "From the 1890s onward",
+        "From the 1830s only"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The Library of Congress describes gelatin-silver prints as the common black-and-white process from the 1890s to the present.",
       "source": {
         "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
@@ -73,12 +73,12 @@
       "topic": "PRINTMAKING",
       "prompt": "In a chiaroscuro woodcut, what is the role of the tone blocks?",
       "options": [
+        "They emboss the paper without pigment",
         "They add areas of tone alongside a line block",
         "They cut the paper into a stencil",
-        "They replace ink with photographic emulsion",
-        "They emboss the paper without pigment"
+        "They replace ink with photographic emulsion"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "Chiaroscuro woodcuts combine a line block with one or more tone blocks to create tonal areas.",
       "source": {
         "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
@@ -115,12 +115,12 @@
       "topic": "PHOTOGRAPHIC PROCESSES",
       "prompt": "Which material is used as the light-sensitive image-forming substance in platinum/palladium printing, according to the Library of Congress?",
       "options": [
-        "Platinum and/or palladium salts",
         "Silver halides exclusively",
         "Iron salts only",
-        "Carbon pigment suspended in oil"
+        "Carbon pigment suspended in oil",
+        "Platinum and/or palladium salts"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The process uses platinum and/or palladium salts rather than silver salts.",
       "source": {
         "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
@@ -136,12 +136,12 @@
       "topic": "PHOTOGRAPHIC HISTORY",
       "prompt": "Which combination of techniques is specifically associated with Surrealist photographic experimentation in the Met's account?",
       "options": [
-        "Double exposure, combination printing, montage and solarization",
-        "Only straight printing with no darkroom intervention",
         "Panoramic stitching and focus stacking",
-        "Colour-separation halftone printing only"
+        "Colour-separation halftone printing only",
+        "Double exposure, combination printing, montage and solarization",
+        "Only straight printing with no darkroom intervention"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The Met identifies double exposure, combination printing, montage and solarization among Surrealist photographic procedures.",
       "source": {
         "title": "Photography and Surrealism — The Metropolitan Museum of Art",
@@ -157,12 +157,12 @@
       "topic": "PHOTOGRAPHIC PRACTICE",
       "prompt": "Why did Thomas Eakins value the camera as a teaching tool?",
       "options": [
+        "He used it only to reproduce finished paintings commercially",
         "He regarded it as a means to train close observation of the visible world",
         "He used it primarily to automate colour mixing",
-        "He considered it a replacement for all drawing instruction",
-        "He used it only to reproduce finished paintings commercially"
+        "He considered it a replacement for all drawing instruction"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The Met explains that Eakins treated the camera as a teaching aid comparable to anatomical drawing, training students to observe.",
       "source": {
         "title": "Thomas Eakins: Photography, 1880s–90s — The Metropolitan Museum of Art",
@@ -199,12 +199,12 @@
       "topic": "PHOTOGRAPHIC MATERIAL ANALYSIS",
       "prompt": "A black-and-white print belongs to a process described as the dominant photographic print method from the 1890s onward. Which identification best fits?",
       "options": [
-        "Gelatin silver",
         "Daguerreotype",
         "Cyanotype",
-        "Chiaroscuro woodcut"
+        "Chiaroscuro woodcut",
+        "Gelatin silver"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "Gelatin-silver prints became the common black-and-white photographic print process from the 1890s onward.",
       "source": {
         "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
@@ -220,12 +220,12 @@
       "topic": "PHOTOGRAPHIC THEORY",
       "prompt": "Which statement best distinguishes a rayograph from an image enlarged from a camera negative?",
       "options": [
-        "A rayograph is made directly on photosensitive paper with objects, not through a projected negative",
-        "A rayograph is always a colour transparency made in-camera",
         "A rayograph is a metal-plate intaglio print",
-        "A rayograph requires a digital scanner to create its exposure"
+        "A rayograph requires a digital scanner to create its exposure",
+        "A rayograph is made directly on photosensitive paper with objects, not through a projected negative",
+        "A rayograph is always a colour transparency made in-camera"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The Met defines rayographs as cameraless photographs made by placing objects on photosensitive paper rather than projecting a negative through an enlarger.",
       "source": {
         "title": "Photography at the Bauhaus — The Metropolitan Museum of Art",
@@ -241,12 +241,12 @@
       "topic": "IMAGE-MAKING HISTORY",
       "prompt": "A composite nineteenth-century photograph combines portions of several negatives into one seamless scene. Which historical technique does this describe?",
       "options": [
+        "Albumen coating",
         "Combination printing",
         "Photogravure",
-        "Cyanotype",
-        "Albumen coating"
+        "Cyanotype"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The Met describes combination printing as joining portions of multiple negatives to fabricate a unified image.",
       "source": {
         "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
@@ -283,12 +283,12 @@
       "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
       "prompt": "A cameraless image is made by placing translucent and opaque objects on photographic paper, then exposing and developing it. Which description is most precise?",
       "options": [
-        "A photogram or rayograph",
         "A combination print",
         "A gelatin-silver negative",
-        "A chiaroscuro woodcut"
+        "A chiaroscuro woodcut",
+        "A photogram or rayograph"
       ],
-      "correctIndex": 0,
+      "correctIndex": 3,
       "explanation": "The Met describes photograms/rayographs as cameraless images made by placing objects directly on photosensitive paper.",
       "source": {
         "title": "Photography at the Bauhaus — The Metropolitan Museum of Art",
@@ -304,12 +304,12 @@
       "topic": "PHOTOGRAPHIC HISTORIOGRAPHY",
       "prompt": "A photograph's final composition contains separately exposed portions from different negatives, assembled to create an event-like tableau. Which interpretation aligns with the Met's account of pre-digital manipulation?",
       "options": [
-        "It is an example of combination printing used to construct a scene",
-        "It is necessarily an unaltered documentary exposure",
         "It is a platinum print because multiple negatives were used",
-        "It is a photogram because no camera was involved"
+        "It is a photogram because no camera was involved",
+        "It is an example of combination printing used to construct a scene",
+        "It is necessarily an unaltered documentary exposure"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The Met documents combination printing as a pre-digital method for combining sections of multiple negatives into a fabricated scene.",
       "source": {
         "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
@@ -325,12 +325,12 @@
       "topic": "VISUAL CULTURE ANALYSIS",
       "prompt": "A photographer seeks an uncanny collision of dream and reality through multiple exposure, montage and solarization. Which movement's photographic practices does this most directly evoke?",
       "options": [
+        "Dutch still-life naturalism",
         "Surrealism",
         "Pictorialism exclusively",
-        "Bauhaus functional typography",
-        "Dutch still-life naturalism"
+        "Bauhaus functional typography"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "explanation": "The Met connects these procedures to Surrealist attempts to evoke the union of dream and reality.",
       "source": {
         "title": "Photography and Surrealism — The Metropolitan Museum of Art",
