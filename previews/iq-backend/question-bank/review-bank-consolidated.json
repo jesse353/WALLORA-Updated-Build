@@ -539,7 +539,7 @@
       "id": "a38",
       "level": "advanced",
       "topic": "PHOTOGRAPHIC PRINTS",
-      "prompt": "Which metal is central to the traditional platinum printing process described by the Library of Congress?",
+      "prompt": "Which metal's salts, alone or alongside palladium salts, are used in the process known as platinum printing?",
       "options": [
         "Copper",
         "Tin",
@@ -547,7 +547,7 @@
         "Platinum"
       ],
       "correctIndex": 3,
-      "explanation": "Platinum printing uses platinum and/or palladium salts as the light-sensitive material, rather than silver.",
+      "explanation": "Platinum printing uses platinum salts, sometimes with palladium salts, as the light-sensitive material; the process is named for platinum.",
       "source": {
         "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
         "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
