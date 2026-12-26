@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 90,
-    "expert": 90,
-    "master": 90,
-    "insane": 90
+    "advanced": 94,
+    "expert": 94,
+    "master": 94,
+    "insane": 94
   },
   "items": [
     {
@@ -7567,6 +7567,342 @@
         "url": "https://www.moma.org/pdfs/moma_learning/docs/MAI5_Full.pdf"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a121",
+      "level": "advanced",
+      "topic": "JAPANESE UKIYO-E",
+      "prompt": "Which Japanese art form is most closely associated with mass-produced images of actors, courtesans, and landscapes during the Edo period?",
+      "options": [
+        "Ukiyo-e woodblock prints",
+        "Heian yamato-e scrolls",
+        "Kamakura ink gardens",
+        "Nara bronze casting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ukiyo-e became widely known through printed images of urban entertainment, performers, beauties, and later landscapes.",
+      "source": {
+        "title": "Art of the Pleasure Quarters and the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/art-of-the-pleasure-quarters-and-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a122",
+      "level": "advanced",
+      "topic": "JAPANESE PRINTMAKING",
+      "prompt": "What is the Japanese term for the multicolour woodblock prints that developed with new printing technology in the 1760s?",
+      "options": [
+        "Sumi-e",
+        "Nishiki-e",
+        "Emakimono",
+        "Raku"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nishiki-e refers to full-colour or brocade-like prints made with multiple colour blocks.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a123",
+      "level": "advanced",
+      "topic": "HOKUSAI",
+      "prompt": "Which artist created Under the Wave off Kanagawa, commonly known as The Great Wave?",
+      "options": [
+        "Utagawa Hiroshige",
+        "Suzuki Harunobu",
+        "Katsushika Hokusai",
+        "Kitagawa Utamaro"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Great Wave is Hokusai's celebrated print from the series Thirty-six Views of Mount Fuji.",
+      "source": {
+        "title": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/hokusai-great-wave"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a124",
+      "level": "advanced",
+      "topic": "JAPONISME",
+      "prompt": "What term describes the strong influence of Japanese art and design on European artists in the late nineteenth century?",
+      "options": [
+        "Aestheticism",
+        "Orientalism",
+        "Primitivism",
+        "Japonisme"
+      ],
+      "correctIndex": 3,
+      "explanation": "Japonisme names the European fascination with and adaptation of Japanese art, especially ukiyo-e prints.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e121",
+      "level": "expert",
+      "topic": "JAPANESE PRINTMAKING",
+      "prompt": "In traditional collaborative ukiyo-e production, which specialist carved the artist's design into the wooden block?",
+      "options": [
+        "The engraver or block carver",
+        "The publisher",
+        "The printer",
+        "The paper maker"
+      ],
+      "correctIndex": 0,
+      "explanation": "The design was transferred to a block and cut by a specialist carver; the printer then applied pigments and printed the sheet.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e122",
+      "level": "expert",
+      "topic": "JAPANESE PRINTMAKING",
+      "prompt": "In a polychrome ukiyo-e print, how were several colours generally registered in the correct positions on one sheet?",
+      "options": [
+        "By painting every colour freehand after printing",
+        "By using a single block with blended inks",
+        "By aligning the paper with registration guides cut into each block",
+        "By printing the image first in reverse on metal"
+      ],
+      "correctIndex": 2,
+      "explanation": "Separate blocks carried different colours; carved registration marks helped align each impression precisely.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e123",
+      "level": "expert",
+      "topic": "HOKUSAI",
+      "prompt": "The Great Wave belongs to which Hokusai print series?",
+      "options": [
+        "One Hundred Views of Edo",
+        "Thirty-six Views of Mount Fuji",
+        "Fifty-three Stations of the Tokaido",
+        "Eight Views of Omi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Under the Wave off Kanagawa is part of Hokusai's Thirty-six Views of Mount Fuji, produced around 1830–32.",
+      "source": {
+        "title": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/hokusai-great-wave"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e124",
+      "level": "expert",
+      "topic": "JAPONISME",
+      "prompt": "Which compositional feature of ukiyo-e prints particularly influenced several European artists, according to the Met's account of Japonisme?",
+      "options": [
+        "Strict central perspective and symmetrical framing",
+        "Exclusive use of monochrome ink",
+        "Classical allegorical subject matter",
+        "Unusual viewpoints and decorative cropping"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met notes that artists such as Bonnard and Vuillard drew on the unusual viewpoints of ukiyo-e prints.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m121",
+      "level": "master",
+      "topic": "JAPANESE PRINTMAKING",
+      "prompt": "A conservator finds a colour print with several separately printed pigment layers. Which production detail best explains how the image could achieve precise multicolour registration?",
+      "options": [
+        "A separate carved block for each colour, aligned using registration marks",
+        "A single copper plate repeatedly etched between colour passes",
+        "A stencil applied over a finished monochrome engraving",
+        "A photographic negative exposed through coloured filters"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ukiyo-e colour printing used multiple blocks, with alignment guides allowing the colours to meet accurately.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m122",
+      "level": "master",
+      "topic": "HOKUSAI",
+      "prompt": "Scientific analysis of The Great Wave found that its blue effect involved which treatment of Prussian blue?",
+      "options": [
+        "Using Prussian blue only as a thin transparent wash",
+        "Mixing it with indigo and printing one pigment over another",
+        "Replacing all blue with imported ultramarine",
+        "Applying blue pigment after the paper had been varnished"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met's technical study reports a combination of Prussian blue and indigo, with layered printing to deepen the hue.",
+      "source": {
+        "title": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/hokusai-great-wave"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m123",
+      "level": "master",
+      "topic": "UKIYO-E HISTORY",
+      "prompt": "Why did landscape prints by Hokusai and Hiroshige become especially popular in early nineteenth-century Japan?",
+      "options": [
+        "They were commissioned exclusively for imperial ceremonies",
+        "The shogunate prohibited images of actors and courtesans throughout the Edo period",
+        "They were primarily designed as architectural blueprints",
+        "Improved roads and domestic travel increased demand for views of famous places"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met links the growth of landscape prints to improved travel routes and demand for images of celebrated sites.",
+      "source": {
+        "title": "Kyoto: Capital of Artistic Imagination — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m124",
+      "level": "master",
+      "topic": "JAPONISME",
+      "prompt": "Which nineteenth-century French artist adapted Japanese woodcut techniques rather than simply borrowing ukiyo-e motifs through lithography?",
+      "options": [
+        "Pierre Bonnard",
+        "Édouard Vuillard",
+        "Paul Gauguin",
+        "Claude Monet"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met's Japonisme essay identifies Gauguin as an artist who adapted Japanese woodcut techniques.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i121",
+      "level": "insane",
+      "topic": "UKIYO-E MATERIAL ANALYSIS",
+      "prompt": "A print conservator identifies a dark, saturated blue in an impression of The Great Wave. Which conclusion best matches the Met's technical findings?",
+      "options": [
+        "The printer used Prussian blue alone, avoiding any other blue pigment",
+        "The image was printed from one block with all colours mixed together",
+        "The blue must be a later twentieth-century retouching because Prussian blue was unavailable",
+        "The printer combined Prussian blue with indigo and used overprinting to deepen the colour"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met's scientific analysis describes mixing Prussian blue with indigo and layering the pigments to retain intensity while darkening the hue.",
+      "source": {
+        "title": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/hokusai-great-wave"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i122",
+      "level": "insane",
+      "topic": "UKIYO-E PRODUCTION",
+      "prompt": "A surviving print has tiny registration cuts at the edge of the image area, and the colours align despite being printed from multiple blocks. What function did those cuts serve?",
+      "options": [
+        "They marked where the sheet should be trimmed after printing",
+        "They provided registration points for aligning each colour block",
+        "They indicated the publisher's ownership and price",
+        "They were decorative marks added by the artist"
+      ],
+      "correctIndex": 1,
+      "explanation": "The registration guides, known as kento, allowed successive colour impressions to land in the correct positions.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i123",
+      "level": "insane",
+      "topic": "UKIYO-E ECONOMICS",
+      "prompt": "Which production arrangement best explains how an Edo-period ukiyo-e print could be both artistically designed and commercially distributed at scale?",
+      "options": [
+        "The artist alone carved, printed, financed, and sold every impression",
+        "A government atelier made each impression individually for aristocratic patrons",
+        "A publisher organized and financed a collaboration among designer, carver, and printer",
+        "A photographer supplied a negative that was transferred to a single woodblock"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes a collaborative chain: designer, engraver, printer, and publisher, with the publisher often financing and distributing the work.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i124",
+      "level": "insane",
+      "topic": "JAPONISME",
+      "prompt": "A European painter adopts an asymmetrical crop, flattened decorative shapes, and a strikingly high viewpoint after studying Japanese prints. Which historical influence most directly accounts for this shift?",
+      "options": [
+        "Japonisme",
+        "Neoclassicism",
+        "Academic naturalism",
+        "Rococo revival"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met's Japonisme essay documents how ukiyo-e prints helped reshape European composition, viewpoints, and decorative presentation.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
       "approved": false
     }
