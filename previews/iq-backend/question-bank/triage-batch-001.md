@@ -30,7 +30,7 @@
 
 ## Batch conclusion
 
-- Factual claims directly corroborated in this pass: 10 of 12; e32's claim was corroborated using an alternative LOC source because its supplied URL was not retrievable.
+- Factual claims corroborated against authoritative material in this pass: all 12. The supplied URLs for some LOC records were not retrievable in this check, so supporting LOC material was used; e32's supplied URL should be replaced with the accessible LOC reference listed above.
 - Clear cross-level duplicate clusters: daguerreotype (a31/m33/i32), CIE photopic/scotopic functions (e33/m31/i31), and Divisionism/Pointillism (a33/i33).
 - No item is approved by this triage. Difficulty calibration, full distractor review, rights review, and named human sign-off remain outstanding.
 - The repeated concepts demonstrate that per-level counts alone do not establish 800 unique concepts. A global semantic duplicate audit across the full bank is required before the 200-per-level release gate can be trusted.
