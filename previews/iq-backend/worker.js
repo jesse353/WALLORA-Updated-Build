@@ -78,18 +78,46 @@ async function loadQuestionBank(env) {
   if (!Array.isArray(bank)) throw new Error("question_bank_invalid");
   return bank;
 }
+function parseFirebaseServiceAccount(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  const source = raw.replace(/^\\uFEFF/, "").trim();
+  try {
+    const value = JSON.parse(source);
+    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+  } catch {}
+  // Some mobile clipboard/editing flows turn the PEM's escaped line breaks
+  // into literal line breaks inside the JSON string. Repair only raw CR/LF
+  // characters occurring inside quoted strings; never alter other content.
+  let repaired = "", inString = false, escaped = false;
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i];
+    if (inString && (ch === "\\n" || ch === "\\r")) {
+      repaired += ch === "\\n" ? "\\\\n" : "\\\\r";
+      escaped = false;
+      continue;
+    }
+    repaired += ch;
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\\\") escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+  }
+  try {
+    const value = JSON.parse(repaired);
+    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
 function hasFirebaseServiceAccount(env) {
   return inspectFirebaseServiceAccount(env).ready;
 }
 function inspectFirebaseServiceAccount(env) {
   const raw = env.FIREBASE_SERVICE_ACCOUNT_JSON;
   const present = typeof raw === "string" && raw.trim().length > 0;
-  let account = null;
-  let jsonValid = false;
-  if (present) {
-    try { account = JSON.parse(raw); jsonValid = !!account && typeof account === "object" && !Array.isArray(account); }
-    catch {}
-  }
+  const account = parseFirebaseServiceAccount(raw);
+  const jsonValid = !!account;
   const clientEmailPresent = jsonValid && typeof account.client_email === "string" && account.client_email.trim().length > 0;
   const privateKeyPresent = jsonValid && typeof account.private_key === "string" && account.private_key.trim().length > 0;
   const privateKeyPemFormatted = privateKeyPresent &&
@@ -375,7 +403,7 @@ export class IQCore {
     const scope = url.searchParams.get("scope") || "global";
     if (!["global","weekly","friends"].includes(scope)) return json({ error: "invalid_scope" }, 400);
     try {
-      const account = JSON.parse(this.env.FIREBASE_SERVICE_ACCOUNT_JSON || "null");
+      const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
       if (!account?.client_email || !account?.private_key) return json({ error: "leaderboard_unavailable", message: "The secure profile lookup is not configured." }, 503);
       const token = await serviceToken(account);
       const weekDate = new Date(); weekDate.setUTCHours(0,0,0,0);
