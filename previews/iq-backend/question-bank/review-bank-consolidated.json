@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 158,
-    "expert": 158,
-    "master": 158,
-    "insane": 158
+    "advanced": 162,
+    "expert": 162,
+    "master": 162,
+    "insane": 162
   },
   "items": [
     {
@@ -13279,6 +13279,342 @@
         "url": "https://www.getty.edu/conservation/"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a205",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which printmaking process uses a raised surface to transfer ink to paper?",
+      "options": [
+        "Relief printing",
+        "Intaglio",
+        "Lithography",
+        "Screenprinting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Relief printing inks the raised parts of a block or plate.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a206",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which printmaking process uses incised lines that hold ink?",
+      "options": [
+        "Screenprinting",
+        "Intaglio",
+        "Relief printing",
+        "Monotype"
+      ],
+      "correctIndex": 1,
+      "explanation": "Intaglio prints from ink held in recessed lines or areas.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a207",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which printmaking method uses a flat stone or metal plate and the repulsion of grease and water?",
+      "options": [
+        "Wood engraving",
+        "Etching",
+        "Lithography",
+        "Mezzotint"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lithography is based on the chemical opposition of grease and water on a flat surface.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a208",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which process forces ink through a mesh stencil onto a surface?",
+      "options": [
+        "Drypoint",
+        "Aquatint",
+        "Woodcut",
+        "Screenprinting"
+      ],
+      "correctIndex": 3,
+      "explanation": "Screenprinting pushes ink through open areas of a mesh stencil.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e205",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "What is the key distinction between woodcut and wood engraving?",
+      "options": [
+        "Woodcut is usually cut along the grain on the plank surface; wood engraving is worked into the end grain",
+        "Woodcut uses metal plates while wood engraving uses stone",
+        "Woodcut is intaglio and wood engraving is lithography",
+        "There is no material difference"
+      ],
+      "correctIndex": 0,
+      "explanation": "Woodcut typically uses plank wood and a knife; wood engraving uses end-grain blocks and fine burins.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e206",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "In etching, what protects selected areas of a metal plate from the acid bath?",
+      "options": [
+        "A water-based ink",
+        "An acid-resistant ground",
+        "A paper stencil only",
+        "A layer of wet plaster"
+      ],
+      "correctIndex": 1,
+      "explanation": "An acid-resistant ground protects areas not intended to be bitten by acid.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e207",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "Which printmaking technique creates tonal areas by roughening a metal plate so it holds dense ink?",
+      "options": [
+        "Drypoint",
+        "Etching",
+        "Mezzotint",
+        "Woodcut"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mezzotint roughens the plate to hold ink and create rich tonal fields.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e208",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "What is an aquatint primarily used to produce?",
+      "options": [
+        "Raised relief lines",
+        "Photographic positives",
+        "A flat stone matrix",
+        "Tonal areas resembling washes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Aquatint creates tonal effects by applying a granular acid-resistant ground.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m205",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A print shows raised inked areas from a carved wood block. Which printmaking family is involved?",
+      "options": [
+        "Relief",
+        "Intaglio",
+        "Planographic",
+        "Stencil"
+      ],
+      "correctIndex": 0,
+      "explanation": "Relief printing transfers ink from the raised surface of a block.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m206",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A metal plate is bitten by acid through lines left exposed in a protective ground. Which technique is described?",
+      "options": [
+        "Drypoint",
+        "Etching",
+        "Lithography",
+        "Screenprinting"
+      ],
+      "correctIndex": 1,
+      "explanation": "Etching uses acid to bite exposed lines into a metal plate.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m207",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A print is produced from a flat limestone surface treated so greasy drawing areas accept ink while damp areas repel it. Which process is used?",
+      "options": [
+        "Aquatint",
+        "Woodcut",
+        "Lithography",
+        "Mezzotint"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lithography is a planographic process relying on grease-water repulsion.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m208",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A printmaker draws directly into a metal plate with a sharp needle, creating a burr that holds ink. Which technique is this?",
+      "options": [
+        "Engraving",
+        "Aquatint",
+        "Etching",
+        "Drypoint"
+      ],
+      "correctIndex": 3,
+      "explanation": "Drypoint creates lines by scratching the plate and raising a burr that retains ink.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i205",
+      "level": "insane",
+      "topic": "PRINTMAKING",
+      "prompt": "A plate produces rich dark tones after its surface has been uniformly roughened; the image is developed by selectively smoothing areas. Which process is most likely?",
+      "options": [
+        "Mezzotint",
+        "Etching",
+        "Lithography",
+        "Woodcut"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mezzotint begins with a roughened plate and creates lighter areas by burnishing.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i206",
+      "level": "insane",
+      "topic": "PRINTMAKING",
+      "prompt": "A printmaker uses a resin dusting to create a granular acid-resistant ground, then etches tonal passages. Which technique is central?",
+      "options": [
+        "Drypoint",
+        "Aquatint",
+        "Engraving",
+        "Screenprinting"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aquatint uses a granular resin ground to create tonal areas through acid biting.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i207",
+      "level": "insane",
+      "topic": "PRINTMAKING",
+      "prompt": "A print's line has a soft, velvety edge caused by a raised metal burr that retains ink. Which technique produced it?",
+      "options": [
+        "Etching",
+        "Engraving",
+        "Drypoint",
+        "Lithography"
+      ],
+      "correctIndex": 2,
+      "explanation": "Drypoint's burr holds ink and can produce a rich, velvety line.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i208",
+      "level": "insane",
+      "topic": "PRINTMAKING",
+      "prompt": "A print is made from a flat matrix rather than raised or recessed areas, with image and non-image zones differentiated chemically. Which printmaking category is this?",
+      "options": [
+        "Relief",
+        "Intaglio",
+        "Stencil",
+        "Planographic"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lithography is planographic because printing and non-printing areas are on the same plane.",
+      "source": {
+        "title": "Printmaking — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
       "approved": false
     }
