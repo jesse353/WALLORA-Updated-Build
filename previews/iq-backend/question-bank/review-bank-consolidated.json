@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 110,
-    "expert": 110,
-    "master": 110,
-    "insane": 110
+    "advanced": 114,
+    "expert": 114,
+    "master": 114,
+    "insane": 114
   },
   "items": [
     {
@@ -9247,6 +9247,342 @@
         "url": "https://www.moma.org/collection/terms/sculpture"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a141",
+      "level": "advanced",
+      "topic": "ISLAMIC ART",
+      "prompt": "Which art form gives special visual prominence to the written Arabic script in many Islamic artistic traditions?",
+      "options": [
+        "Calligraphy",
+        "Etching",
+        "Pastel drawing",
+        "Mezzotint"
+      ],
+      "correctIndex": 0,
+      "explanation": "Calligraphy is a major art form across many Islamic cultures, appearing in manuscripts, architecture, and objects.",
+      "source": {
+        "title": "Islamic Art and Culture — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/islamic-art-and-culture"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a142",
+      "level": "advanced",
+      "topic": "ISLAMIC ART",
+      "prompt": "What is an arabesque in Islamic decorative art?",
+      "options": [
+        "A portrait of a ruler",
+        "A flowing ornament of interlacing vegetal forms",
+        "A type of bronze casting",
+        "A perspective grid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arabesque ornament uses flowing vegetal forms, often stylized and interlaced.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a143",
+      "level": "advanced",
+      "topic": "AFRICAN ART",
+      "prompt": "Which material is especially prominent in many historical African sculptural traditions, alongside metal, terracotta, and ivory?",
+      "options": [
+        "Concrete",
+        "Aluminium foil",
+        "Wood",
+        "Plexiglass"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wood is a major medium in many African sculptural traditions, though media vary widely by region and period.",
+      "source": {
+        "title": "The Art of Africa — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a144",
+      "level": "advanced",
+      "topic": "ISLAMIC ART",
+      "prompt": "Which design principle is frequently used in Islamic decorative arts alongside calligraphy and vegetal ornament?",
+      "options": [
+        "Single-point perspective",
+        "Impressionist brushwork",
+        "Naturalistic oil portraiture",
+        "Geometric patterning"
+      ],
+      "correctIndex": 3,
+      "explanation": "Geometric patterning is a major recurring feature in many Islamic artistic traditions.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e141",
+      "level": "expert",
+      "topic": "ISLAMIC ART",
+      "prompt": "Why is it misleading to treat Islamic art as a single uniform regional style?",
+      "options": [
+        "It spans diverse regions, dynasties, communities, and media",
+        "It was produced only in one capital city",
+        "It consists exclusively of religious architecture",
+        "It ended in the medieval period"
+      ],
+      "correctIndex": 0,
+      "explanation": "Islamic art spans a vast geography and many centuries, with distinct regional and cultural traditions.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e142",
+      "level": "expert",
+      "topic": "AFRICAN ART",
+      "prompt": "In several African artistic contexts, why can a mask's meaning not be understood from its appearance alone?",
+      "options": [
+        "Masks were always made as wall decoration",
+        "Their significance may depend on performance, ritual, and community context",
+        "Masks were never worn by people",
+        "Their meaning is determined only by their material"
+      ],
+      "correctIndex": 1,
+      "explanation": "Masks can be activated in masquerade performance and carry social, spiritual, or political meanings.",
+      "source": {
+        "title": "The Art of Africa — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e143",
+      "level": "expert",
+      "topic": "ISLAMIC ART",
+      "prompt": "Which range of media is represented in the Met's Islamic art collection?",
+      "options": [
+        "Only architecture",
+        "Only illuminated manuscripts",
+        "Ceramics, glass, metalwork, textiles, works on paper, and more",
+        "Only stone sculpture"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met's collection includes a wide range of media and reflects diverse cultural traditions.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e144",
+      "level": "expert",
+      "topic": "AFRICAN ART",
+      "prompt": "Which statement best describes the social roles of many traditional African artworks?",
+      "options": [
+        "They were made only for export markets",
+        "They were always anonymous household decoration",
+        "They had no connection to political life",
+        "They could express religious, social, political, or ancestral meanings"
+      ],
+      "correctIndex": 3,
+      "explanation": "African artworks have served varied social, religious, political, and commemorative roles.",
+      "source": {
+        "title": "The Art of Africa — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m141",
+      "level": "master",
+      "topic": "ISLAMIC ART",
+      "prompt": "A manuscript page combines carefully written Arabic text with intricate vegetal ornament and geometric framing. Which interpretation is strongest?",
+      "options": [
+        "It brings calligraphy and multiple decorative systems into a unified page design",
+        "It is necessarily a European Gothic manuscript",
+        "It rejects all ornamental design",
+        "It is a photographic reproduction"
+      ],
+      "correctIndex": 0,
+      "explanation": "Islamic manuscript arts often integrate calligraphy, geometric design, and vegetal ornament.",
+      "source": {
+        "title": "Islamic Art and Culture — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/islamic-art-and-culture"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m142",
+      "level": "master",
+      "topic": "AFRICAN ART",
+      "prompt": "A carved figure is used in a community ceremony to mediate between the living and ancestral realms. Which approach best interprets the object?",
+      "options": [
+        "Treat it solely as autonomous gallery sculpture",
+        "Consider its ritual use and cultural setting as central to its meaning",
+        "Assume it was designed only as a tourist souvenir",
+        "Ignore its performance context"
+      ],
+      "correctIndex": 1,
+      "explanation": "The meaning of many African objects is closely connected to ritual, belief, and community use.",
+      "source": {
+        "title": "The Art of Africa — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m143",
+      "level": "master",
+      "topic": "ISLAMIC ART",
+      "prompt": "A tiled surface uses repeated stars and interlocking polygons generated from an underlying geometric framework. What is the most precise description?",
+      "options": [
+        "Atmospheric perspective",
+        "Randomized abstraction",
+        "Geometric patterning",
+        "Sfumato"
+      ],
+      "correctIndex": 2,
+      "explanation": "Geometric design in Islamic art often uses mathematical structures to organize repeated patterns.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m144",
+      "level": "master",
+      "topic": "AFRICAN ART",
+      "prompt": "A museum labels a historical object simply as 'African art' without identifying its people, region, date, or function. What is the principal interpretive weakness?",
+      "options": [
+        "It provides too much cultural context",
+        "It assumes all works are religious",
+        "It identifies the maker precisely",
+        "It obscures the diversity of specific cultural and historical contexts"
+      ],
+      "correctIndex": 3,
+      "explanation": "The continent's artistic traditions are diverse; meaningful interpretation requires more specific context where known.",
+      "source": {
+        "title": "African Art — Princeton University Art Museum",
+        "url": "https://artmuseum.princeton.edu/art/curatorial-areas/african-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i141",
+      "level": "insane",
+      "topic": "ISLAMIC ART ANALYSIS",
+      "prompt": "A scholar compares a mosque inscription, a courtly metal vessel, and a secular textile from different regions. Which conclusion is methodologically sound?",
+      "options": [
+        "Shared artistic vocabularies can coexist with major regional and functional differences",
+        "All three objects must have been made in the same workshop",
+        "Only the mosque object can be considered Islamic art",
+        "The objects must share identical iconography"
+      ],
+      "correctIndex": 0,
+      "explanation": "Islamic art includes sacred and secular works, with both shared motifs and substantial regional variation.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i142",
+      "level": "insane",
+      "topic": "AFRICAN ART ANALYSIS",
+      "prompt": "A wooden masquerade headdress is displayed without its costume or performance documentation. What important evidence is most at risk of being lost?",
+      "options": [
+        "The object's exact retail price",
+        "Its role in movement, performance, and community ritual",
+        "The chemical formula of every pigment",
+        "The artist's preferred frame size"
+      ],
+      "correctIndex": 1,
+      "explanation": "A performance object may derive meaning from its use in movement, masquerade, and social ritual.",
+      "source": {
+        "title": "The Art of Africa — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i143",
+      "level": "insane",
+      "topic": "ISLAMIC ART ANALYSIS",
+      "prompt": "A geometric ornament repeats a small set of polygons through rotation and translation. Which analytical lens best explains its visual coherence?",
+      "options": [
+        "Atmospheric perspective",
+        "Tenebrism",
+        "Geometric construction and symmetry",
+        "Foreshortening"
+      ],
+      "correctIndex": 2,
+      "explanation": "Geometric pattern analysis considers symmetry, repetition, and the underlying construction of forms.",
+      "source": {
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i144",
+      "level": "insane",
+      "topic": "AFRICAN ART ANALYSIS",
+      "prompt": "A museum's African collection includes textiles, ceramics, metalwork, photography, painting, and sculpture from ancient to contemporary periods. What does this breadth most clearly challenge?",
+      "options": [
+        "The idea that art is only made for museums",
+        "The distinction between craft and fine art in every culture",
+        "The possibility of artistic exchange",
+        "The stereotype that African art is limited to masks and traditional wooden sculpture"
+      ],
+      "correctIndex": 3,
+      "explanation": "African artistic production spans many media and historical periods, including modern and contemporary practice.",
+      "source": {
+        "title": "African Art — Princeton University Art Museum",
+        "url": "https://artmuseum.princeton.edu/art/curatorial-areas/african-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
       "approved": false
     }
