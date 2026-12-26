@@ -13,7 +13,7 @@
 
 ## Required follow-up before human review
 
-1. Revise a38 to remove the ambiguity around platinum/palladium chemistry.
+1. **Resolved in the candidate record:** a38 now asks which metal's salts are used in platinum printing, explicitly allowing palladium salts alongside platinum. The keyed answer remains Platinum. This is a wording correction only; it does not constitute editorial approval.
 2. A named human editor must independently verify each item, record the relevant source passage and complete all eight review checks in `editorial-review-queue.csv`.
 3. Do not populate reviewer identity, review timestamp, pass/fail fields, or approved decisions based on this preliminary audit.
 
