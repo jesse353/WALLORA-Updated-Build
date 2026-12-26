@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 138,
-    "expert": 138,
-    "master": 138,
-    "insane": 138
+    "advanced": 142,
+    "expert": 142,
+    "master": 142,
+    "insane": 142
   },
   "items": [
     {
@@ -11597,6 +11597,342 @@
       "source": {
         "title": "Cubism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a185",
+      "level": "advanced",
+      "topic": "SURREALISM",
+      "prompt": "Which artist painted The Persistence of Memory?",
+      "options": [
+        "Salvador Dalí",
+        "René Magritte",
+        "Max Ernst",
+        "Joan Miró"
+      ],
+      "correctIndex": 0,
+      "explanation": "Salvador Dalí painted The Persistence of Memory in 1931.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a186",
+      "level": "advanced",
+      "topic": "SURREALISM",
+      "prompt": "Which artist is associated with the painting The Treachery of Images?",
+      "options": [
+        "Salvador Dalí",
+        "René Magritte",
+        "André Masson",
+        "Paul Delvaux"
+      ],
+      "correctIndex": 1,
+      "explanation": "René Magritte painted The Treachery of Images, which includes the phrase 'Ceci n'est pas une pipe'.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a187",
+      "level": "advanced",
+      "topic": "SURREALISM",
+      "prompt": "Which literary and psychological concept influenced Surrealist interest in unexpected imagery?",
+      "options": [
+        "Linear perspective",
+        "Classical rhetoric",
+        "The unconscious and dream states",
+        "Industrial engineering"
+      ],
+      "correctIndex": 2,
+      "explanation": "Surrealists drew on ideas about dreams and the unconscious, including psychoanalytic writing.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a188",
+      "level": "advanced",
+      "topic": "SURREALISM",
+      "prompt": "Which artist is associated with the technique of frottage?",
+      "options": [
+        "Joan Miró",
+        "Giorgio de Chirico",
+        "Salvador Dalí",
+        "Max Ernst"
+      ],
+      "correctIndex": 3,
+      "explanation": "Max Ernst developed frottage by taking rubbings from textured surfaces.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e185",
+      "level": "expert",
+      "topic": "SURREALISM",
+      "prompt": "What is automatism in Surrealist practice?",
+      "options": [
+        "A method intended to bypass conscious control in making art or writing",
+        "A system of mathematical perspective",
+        "A technique for casting bronze",
+        "A process for restoring old paintings"
+      ],
+      "correctIndex": 0,
+      "explanation": "Automatism sought to release spontaneous thought and reduce conscious control.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e186",
+      "level": "expert",
+      "topic": "SURREALISM",
+      "prompt": "Which artist created the Surrealist painting The Elephant Celebes?",
+      "options": [
+        "Joan Miró",
+        "Max Ernst",
+        "René Magritte",
+        "Yves Tanguy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Max Ernst painted The Elephant Celebes in 1921.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e187",
+      "level": "expert",
+      "topic": "SURREALISM",
+      "prompt": "What is a photomontage?",
+      "options": [
+        "A sculpture assembled from found metal",
+        "A painting made entirely from memory",
+        "An image constructed by combining photographic elements",
+        "A print made from a woodblock"
+      ],
+      "correctIndex": 2,
+      "explanation": "Photomontage combines cut or layered photographic images into a new composition.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e188",
+      "level": "expert",
+      "topic": "SURREALISM",
+      "prompt": "Which artist is associated with biomorphic forms and playful abstract imagery in Surrealism?",
+      "options": [
+        "Gustave Courbet",
+        "Jacques-Louis David",
+        "Jean-Auguste-Dominique Ingres",
+        "Joan Miró"
+      ],
+      "correctIndex": 3,
+      "explanation": "Miró developed a distinctive visual language of biomorphic forms and signs.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m185",
+      "level": "master",
+      "topic": "SURREALISM",
+      "prompt": "A creator makes images through spontaneous marks intended to minimize conscious planning. Which practice is being used?",
+      "options": [
+        "Automatism",
+        "Pointillism",
+        "Quadratura",
+        "Sfumato"
+      ],
+      "correctIndex": 0,
+      "explanation": "Automatism attempts to access spontaneous thought through reduced conscious control.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m186",
+      "level": "master",
+      "topic": "SURREALISM",
+      "prompt": "A textured surface is rubbed with pencil or crayon to reveal patterns that become part of an artwork. What is this technique?",
+      "options": [
+        "Decalcomania",
+        "Frottage",
+        "Grisaille",
+        "Mezzotint"
+      ],
+      "correctIndex": 1,
+      "explanation": "Frottage transfers surface texture through rubbing.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m187",
+      "level": "master",
+      "topic": "SURREALISM",
+      "prompt": "Which artist is associated with the Surrealist object Lobster Telephone?",
+      "options": [
+        "Salvador Dalí",
+        "Man Ray",
+        "René Magritte",
+        "Max Ernst"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dalí's Lobster Telephone is a well-known Surrealist object.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m188",
+      "level": "master",
+      "topic": "SURREALISM",
+      "prompt": "What is the basic operation of decalcomania in Surrealist art?",
+      "options": [
+        "Carving an image into wood",
+        "Painting with tiny dots",
+        "Transferring ink or paint by pressing surfaces together and separating them",
+        "Etching a metal plate with acid"
+      ],
+      "correctIndex": 3,
+      "explanation": "Decalcomania creates unpredictable patterns by pressing and separating painted surfaces.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i185",
+      "level": "insane",
+      "topic": "SURREALISM",
+      "prompt": "An artist creates a drawing through uncontrolled or semi-automatic mark-making to access associations outside deliberate planning. Which concept is central?",
+      "options": [
+        "Automatism",
+        "Academic finish",
+        "Linear perspective",
+        "Verism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Automatism is a Surrealist method for reducing conscious control.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i186",
+      "level": "insane",
+      "topic": "SURREALISM",
+      "prompt": "A print-like image combines cut photographic fragments into a disorienting composite scene. Which medium is most likely?",
+      "options": [
+        "Aquatint",
+        "Photomontage",
+        "Fresco",
+        "Wood engraving"
+      ],
+      "correctIndex": 1,
+      "explanation": "Photomontage assembles photographic elements into a composite image.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i187",
+      "level": "insane",
+      "topic": "SURREALISM",
+      "prompt": "A rubbing reveals accidental textures that the artist develops into imaginative forms. Which process generated the initial marks?",
+      "options": [
+        "Decalcomania",
+        "Grattage",
+        "Frottage",
+        "Sgraffito"
+      ],
+      "correctIndex": 2,
+      "explanation": "Frottage begins with rubbings taken from textured surfaces.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i188",
+      "level": "insane",
+      "topic": "SURREALISM",
+      "prompt": "Which pairing is correct?",
+      "options": [
+        "Magritte—Lobster Telephone",
+        "Miró—The Persistence of Memory",
+        "Dalí—The Treachery of Images",
+        "Max Ernst—frottage"
+      ],
+      "correctIndex": 3,
+      "explanation": "Max Ernst pioneered frottage, while the other works are associated with different Surrealist artists.",
+      "source": {
+        "title": "Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/surrealism"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
