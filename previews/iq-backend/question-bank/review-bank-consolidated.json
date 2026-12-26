@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 134,
-    "expert": 134,
-    "master": 134,
-    "insane": 134
+    "advanced": 138,
+    "expert": 138,
+    "master": 138,
+    "insane": 138
   },
   "items": [
     {
@@ -11261,6 +11261,342 @@
       "source": {
         "title": "Post-Impressionism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a181",
+      "level": "advanced",
+      "topic": "CUBISM",
+      "prompt": "Which artists are most closely associated with the development of Cubism?",
+      "options": [
+        "Pablo Picasso and Georges Braque",
+        "Claude Monet and Pierre-Auguste Renoir",
+        "Salvador Dalí and René Magritte",
+        "Wassily Kandinsky and Franz Marc"
+      ],
+      "correctIndex": 0,
+      "explanation": "Picasso and Braque were central to the development of Cubism.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a182",
+      "level": "advanced",
+      "topic": "CUBISM",
+      "prompt": "Which painting by Picasso is often cited as a landmark precursor to Cubism?",
+      "options": [
+        "Guernica",
+        "Les Demoiselles d'Avignon",
+        "The Old Guitarist",
+        "The Weeping Woman"
+      ],
+      "correctIndex": 1,
+      "explanation": "Les Demoiselles d'Avignon (1907) is widely regarded as a pivotal precursor to Cubism.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a183",
+      "level": "advanced",
+      "topic": "CUBISM",
+      "prompt": "What is a key feature of Analytical Cubism?",
+      "options": [
+        "Brightly coloured optical dots",
+        "Single-point perspective",
+        "Fragmented forms and a restricted palette",
+        "Naturalistic atmospheric landscape"
+      ],
+      "correctIndex": 2,
+      "explanation": "Analytical Cubism breaks objects into facets and often uses muted colours.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a184",
+      "level": "advanced",
+      "topic": "CUBISM",
+      "prompt": "Which material innovation is associated with Synthetic Cubism?",
+      "options": [
+        "Fresco plaster",
+        "Oil glazing only",
+        "Marble inlay",
+        "Collage using pasted papers and materials"
+      ],
+      "correctIndex": 3,
+      "explanation": "Synthetic Cubism incorporated collage and materials such as newspaper and patterned paper.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e181",
+      "level": "expert",
+      "topic": "CUBISM",
+      "prompt": "Which phase of Cubism is generally associated with more muted colours and analytic fragmentation of objects?",
+      "options": [
+        "Analytical Cubism",
+        "Synthetic Cubism",
+        "Orphism",
+        "Purism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Analytical Cubism uses fragmented facets and a restrained palette.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e182",
+      "level": "expert",
+      "topic": "CUBISM",
+      "prompt": "What is papier collé?",
+      "options": [
+        "A type of bronze casting",
+        "A collage technique using pasted paper",
+        "A method of fresco transfer",
+        "A form of stone carving"
+      ],
+      "correctIndex": 1,
+      "explanation": "Papier collé is a collage process involving pasted paper elements.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e183",
+      "level": "expert",
+      "topic": "CUBISM",
+      "prompt": "Which artist co-developed Cubism with Picasso and later explored papier collé?",
+      "options": [
+        "Juan Gris",
+        "Fernand Léger",
+        "Georges Braque",
+        "Robert Delaunay"
+      ],
+      "correctIndex": 2,
+      "explanation": "Georges Braque was a key co-founder of Cubism and pioneered papier collé.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e184",
+      "level": "expert",
+      "topic": "CUBISM",
+      "prompt": "What is the principal challenge Cubist artists posed to traditional single-point perspective?",
+      "options": [
+        "They required every object to be shown from one fixed viewpoint",
+        "They rejected all representation",
+        "They used only photographic sources",
+        "They presented multiple viewpoints and fractured spatial relationships"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cubist works often combine several viewpoints within one image.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m181",
+      "level": "master",
+      "topic": "CUBISM",
+      "prompt": "A still life combines several viewpoints of a bottle and guitar in one flattened composition. Which movement does this most clearly indicate?",
+      "options": [
+        "Cubism",
+        "Impressionism",
+        "Rococo",
+        "Symbolism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cubism challenges fixed viewpoint by combining multiple perspectives.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m182",
+      "level": "master",
+      "topic": "CUBISM",
+      "prompt": "A collage incorporates newspaper fragments and printed labels into a painting. Which Cubist practice does this exemplify?",
+      "options": [
+        "Tenebrism",
+        "Papier collé",
+        "Quadratura",
+        "Sfumato"
+      ],
+      "correctIndex": 1,
+      "explanation": "Papier collé uses pasted paper as part of the composition.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m183",
+      "level": "master",
+      "topic": "CUBISM",
+      "prompt": "Which distinction best describes the shift from Analytical to Synthetic Cubism?",
+      "options": [
+        "From collage to strict naturalism",
+        "From sculpture to architecture",
+        "From dissecting forms to constructing compositions with broader shapes and collage",
+        "From oil painting to fresco"
+      ],
+      "correctIndex": 2,
+      "explanation": "Synthetic Cubism moved toward simpler forms, brighter colour, and collage construction.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m184",
+      "level": "master",
+      "topic": "CUBISM",
+      "prompt": "Which artist is associated with the Cubist painting Violin and Palette?",
+      "options": [
+        "Henri Matisse",
+        "Paul Klee",
+        "Wassily Kandinsky",
+        "Georges Braque"
+      ],
+      "correctIndex": 3,
+      "explanation": "Braque painted Violin and Palette in 1909.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i181",
+      "level": "insane",
+      "topic": "CUBISM",
+      "prompt": "A work reduces a still-life subject to overlapping facets, muted ochres and greys, and interlocking planes. Which phase is the strongest attribution?",
+      "options": [
+        "Analytical Cubism",
+        "Synthetic Cubism",
+        "Futurism",
+        "Constructivism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Analytical Cubism is characterized by fragmented facets and a restrained palette.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i182",
+      "level": "insane",
+      "topic": "CUBISM",
+      "prompt": "A composition uses pasted newspaper and wallpaper fragments as both image and material. Which innovation is central?",
+      "options": [
+        "Frottage",
+        "Papier collé",
+        "Grisaille",
+        "Intarsia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Papier collé incorporates actual paper elements into the artwork.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i183",
+      "level": "insane",
+      "topic": "CUBISM",
+      "prompt": "Why is the phrase 'multiple viewpoints' important to Cubist analysis?",
+      "options": [
+        "It means the work was painted by several artists",
+        "It refers to the use of multiple canvases",
+        "It describes the combination of different views of an object within one pictorial field",
+        "It indicates the work must be viewed from behind"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cubism often represents objects through more than one viewpoint at once.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i184",
+      "level": "insane",
+      "topic": "CUBISM",
+      "prompt": "A work transitions from a fractured depiction of a guitar toward a constructed image with large colour planes and collage. Which historical development does this suggest?",
+      "options": [
+        "From Impressionism to Post-Impressionism",
+        "From Gothic to Renaissance",
+        "From Dada to Surrealism",
+        "From Analytical to Synthetic Cubism"
+      ],
+      "correctIndex": 3,
+      "explanation": "Synthetic Cubism followed Analytical Cubism and introduced collage and more constructed forms.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/cubism"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
