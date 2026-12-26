@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "batchId": "iq-editorial-005",
+  "status": "source-checked-awaiting-independent-editorial-review",
+  "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null.",
+  "items": [
+    {
+      "id": "a45",
+      "level": "advanced",
+      "topic": "STEREOSCOPIC PHOTOGRAPHY",
+      "prompt": "How do two stereograph photographs create an impression of three-dimensional depth when viewed correctly?",
+      "options": [
+        "They are printed in complementary colours and viewed through red-blue filters",
+        "They show the same scene from slightly different viewpoints, which the brain fuses",
+        "One image is a negative and the other a positive",
+        "They are illuminated alternately to simulate movement"
+      ],
+      "correctIndex": 1,
+      "explanation": "A stereograph presents two nearly identical views made from slightly different positions; viewed through a stereoscope, they combine perceptually to simulate binocular depth.",
+      "source": {
+        "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-industrialization-of-french-photography-after-1860"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a46",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "What visual effect is aquatint particularly suited to producing in an etching?",
+      "options": [
+        "Raised, uninked outlines only",
+        "A continuous photographic positive",
+        "Shaded tonal areas resembling washes",
+        "A raised embossed pattern with no ink"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aquatint creates shaded tonal areas in an etching; its fine etched network holds ink to produce wash-like tones.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a47",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "What was a major commercial advantage of the carte-de-visite format?",
+      "options": [
+        "Small portraits could be produced in quantity and distributed on card mounts",
+        "Each portrait was a unique image on a silvered copper plate",
+        "It allowed colour transparencies to be projected without a lantern",
+        "It eliminated the need for photographic negatives"
+      ],
+      "correctIndex": 0,
+      "explanation": "Disdéri's multiple-lens camera could make several exposures on one plate, which were printed together and cut into small card-mounted portraits.",
+      "source": {
+        "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-industrialization-of-french-photography-after-1860"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a48",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "What distinguishes a commercially prepared gelatin dry plate from a wet collodion plate?",
+      "options": [
+        "It must be coated and developed before it dries",
+        "It uses no light-sensitive chemistry",
+        "It uses a gelatin binder and could be prepared commercially in advance",
+        "It is a paper negative sensitized only at the moment of exposure"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dry plates used a gelatin binder with silver salts and were commercially prepared, making them more convenient than wet collodion plates.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e45",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Why did the introduction of commercially prepared albumen paper contribute to the industrialization of photography in the 1860s?",
+      "options": [
+        "It made every print a unique direct positive",
+        "It removed the need for negatives entirely",
+        "It replaced all chemical processing with mechanical engraving",
+        "It reduced the need for photographers to hand-coat paper using individual recipes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Commercially prepared albumen papers and supplies reduced the need for photographers to prepare papers themselves, supporting higher-volume production.",
+      "source": {
+        "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-industrialization-of-french-photography-after-1860"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e46",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC SCIENCE",
+      "prompt": "In a developed-out photographic print, what happens after the brief exposure creates a latent image?",
+      "options": [
+        "The image is transformed into a visible metallic-silver image through chemical development",
+        "The paper is exposed to sunlight until the image appears without chemicals",
+        "The image is etched into copper and printed with ink",
+        "The paper is coated with dyed starch grains"
+      ],
+      "correctIndex": 0,
+      "explanation": "A developed-out print uses a brief exposure to create a latent image, which chemical development transforms into visible metallic silver.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e47",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "How does aquatint retain ink to produce tonal areas?",
+      "options": [
+        "A flat stone absorbs pigment into its pores",
+        "A fine network of acid-bitten channels around resin grains holds the ink",
+        "A woodblock transfers raised surfaces only",
+        "A gelatin relief mould transfers pigment directly to paper"
+      ],
+      "correctIndex": 1,
+      "explanation": "In aquatint, acid bites a fine network of lines around resin grains; the etched channels hold ink and print as tonal washes.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e48",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Which analytical method can help identify the elemental composition of photographic image materials without sampling the print?",
+      "options": [
+        "Destructive acid digestion",
+        "Gas chromatography of scraped emulsion",
+        "X-ray fluorescence spectroscopy",
+        "Mechanical abrasion testing"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes nondestructive X-ray fluorescence spectroscopy as a method for identifying elements such as silver, gold and platinum in photographs.",
+      "source": {
+        "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/understanding-photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m45",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS CHRONOLOGY",
+      "prompt": "A glass negative from the 1890s is described as a commercially prepared dry plate. Which technical change made this practical compared with wet collodion?",
+      "options": [
+        "The glass was replaced by polished copper",
+        "The negative was made without silver salts",
+        "The plate was coated with gelatin binder and sensitized with silver salts before use",
+        "The plate had to be freshly coated and developed before drying"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dry plates were commercially prepared glass plates coated with gelatin and silver salts, removing the wet collodion requirement for immediate preparation and processing.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m46",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PRINT ANALYSIS",
+      "prompt": "A print darkened gradually during prolonged exposure to light through a negative, without a chemical developer creating the visible image. How is this print classified?",
+      "options": [
+        "A developed-out print",
+        "A printed-out print",
+        "A photogravure",
+        "A Woodburytype"
+      ],
+      "correctIndex": 1,
+      "explanation": "A printed-out print darkens through prolonged exposure to light, converting silver salts to metallic silver without chemical development.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m47",
+      "level": "master",
+      "topic": "PRINTMAKING HISTORY",
+      "prompt": "Which description best distinguishes aquatint from line etching?",
+      "options": [
+        "Aquatint is a photographic process using silver salts",
+        "Aquatint uses raised wood surfaces to print outlines",
+        "Aquatint produces tonal washes through a granular etched ground rather than relying only on drawn lines",
+        "Aquatint transfers a drawing from limestone by water-repellent chemistry"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aquatint uses a granular resin ground and acid-biting to create tonal areas, unlike line etching's emphasis on drawn etched lines.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m48",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "What made Talbot's early photogravure work significant to his broader photographic project?",
+      "options": [
+        "It aimed to reproduce photographs with more permanent printer's ink rather than relying on silver salts",
+        "It introduced the first RGB starch-grain colour screen",
+        "It converted glass negatives into unique silver-copper plates",
+        "It replaced the camera with direct drawing on paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "Talbot pursued photogravure as a way to print photographic images in permanent printer's ink, partly responding to the fading and instability of some early photographic prints.",
+      "source": {
+        "title": "William Henry Fox Talbot (1800–1877) and the Invention of Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/william-henry-fox-talbot-1800-1877-and-the-invention-of-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i45",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS DIAGNOSIS",
+      "prompt": "A conservator observes a warm-toned nineteenth-century print that darkened through sunlight exposure, with no developer used to form the visible image. Which process category best describes the image formation?",
+      "options": [
+        "Developed-out silver print",
+        "Photogravure",
+        "Printed-out photographic print",
+        "Carbon transfer print"
+      ],
+      "correctIndex": 2,
+      "explanation": "Printed-out prints form the visible metallic-silver image through prolonged light exposure rather than chemical development.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i46",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS DIAGNOSIS",
+      "prompt": "A museum scientist needs to distinguish a platinum print from an albumen print by elemental composition without taking a sample. Which result would most directly support the platinum identification?",
+      "options": [
+        "Detection of platinum in the image area by X-ray fluorescence",
+        "Detection of egg-white protein by visible-light photography",
+        "Evidence of dyed starch grains in the paper fibres",
+        "A raised ink-bearing relief in the surface"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes XRF as a nondestructive method that can identify platinum in a platinum print, while albumen prints contain silver and may also show gold from toning.",
+      "source": {
+        "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/understanding-photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i47",
+      "level": "insane",
+      "topic": "PRINTMAKING PROCESS INFERENCE",
+      "prompt": "A print displays broad, wash-like tonal passages. Microscopy reveals a granular resin ground and acid-bitten channels holding ink. Which process is indicated?",
+      "options": [
+        "Mezzotint",
+        "Aquatint",
+        "Lithography",
+        "Wood engraving"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aquatint uses resin grains and acid to create a fine network of ink-holding channels that print tonal washes.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i48",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Two prints are compared: one has a matte surface and broad subtle tonal gradation; elemental analysis detects platinum dispersed in the paper fibres. Which identification is best supported?",
+      "options": [
+        "Albumen silver print",
+        "Photogravure",
+        "Platinum print",
+        "Daguerreotype"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes platinum prints as having platinum dispersed in paper fibres, a typically rich matte surface and a long tonal range.",
+      "source": {
+        "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/understanding-photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    }
+  ]
+}
