@@ -158,7 +158,7 @@ export default {
     try {
       if (url.pathname === "/health" && request.method === "GET") {
         const readiness = await getReadiness(env);
-        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       // Authenticated diagnostic: reports credential shape only, never credential values.
       if (url.pathname === "/diagnostics/firebase" && request.method === "GET") {
