@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 186,
-    "expert": 186,
-    "master": 186,
-    "insane": 186
+    "advanced": 190,
+    "expert": 190,
+    "master": 190,
+    "insane": 190
   },
   "items": [
     {
@@ -15629,6 +15629,342 @@
       "source": {
         "title": "Japanese Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/japanese-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a233",
+      "level": "advanced",
+      "topic": "AFRICAN ART",
+      "prompt": "What is a reliquary figure generally intended to do?",
+      "options": [
+        "Guard or embody relics associated with ancestors",
+        "Serve as a musical instrument",
+        "Measure the harvest",
+        "Support a roof beam"
+      ],
+      "correctIndex": 0,
+      "explanation": "Some African reliquary figures are associated with the protection or representation of ancestral relics.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a234",
+      "level": "advanced",
+      "topic": "AFRICAN ART",
+      "prompt": "Which material is widely used in historical Benin court plaques?",
+      "options": [
+        "Terracotta only",
+        "Brass",
+        "Paper",
+        "Porcelain"
+      ],
+      "correctIndex": 1,
+      "explanation": "Benin court plaques were commonly cast in brass.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a235",
+      "level": "advanced",
+      "topic": "AFRICAN ART",
+      "prompt": "What is the primary function of a kente cloth in many Ghanaian contexts?",
+      "options": [
+        "A type of bronze currency",
+        "A funerary mask",
+        "A woven textile with social and symbolic significance",
+        "A carved architectural post"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kente is a woven textile with meanings connected to identity, status, and occasion.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a236",
+      "level": "advanced",
+      "topic": "AFRICAN ART",
+      "prompt": "Which technique was used to create many historic Benin bronze plaques and heads?",
+      "options": [
+        "Woodblock printing",
+        "Stone inlay",
+        "Fresco",
+        "Lost-wax casting"
+      ],
+      "correctIndex": 3,
+      "explanation": "Benin brass works were made using the lost-wax casting process.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e233",
+      "level": "expert",
+      "topic": "AFRICAN ART",
+      "prompt": "What is the significance of the royal court in the historical art of Benin?",
+      "options": [
+        "It commissioned works that expressed dynastic history and royal authority",
+        "It prohibited metalworking",
+        "It used art only for domestic decoration",
+        "It produced no commemorative objects"
+      ],
+      "correctIndex": 0,
+      "explanation": "Benin court art often communicated royal power, lineage, and historical memory.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e234",
+      "level": "expert",
+      "topic": "AFRICAN ART",
+      "prompt": "Which process is used to cast many historical Benin brass objects?",
+      "options": [
+        "Repoussé",
+        "Lost-wax casting",
+        "Lithography",
+        "Intaglio"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lost-wax casting was central to the production of many Benin brass objects.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e235",
+      "level": "expert",
+      "topic": "AFRICAN ART",
+      "prompt": "Why is kente cloth more than a decorative textile?",
+      "options": [
+        "It was used only as a trade currency",
+        "It was designed exclusively for burial shrouds",
+        "Patterns and colours can communicate identity, status, and social meaning",
+        "It was never worn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kente patterns and colours carry cultural and social meanings in many contexts.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e236",
+      "level": "expert",
+      "topic": "AFRICAN ART",
+      "prompt": "Which statement best describes the function of many African masquerade arts?",
+      "options": [
+        "They are designed only for static museum display",
+        "They have no connection to performance",
+        "They are always portraits of historical rulers",
+        "They may combine costume, movement, music, and social ritual"
+      ],
+      "correctIndex": 3,
+      "explanation": "Masquerade arts are often activated through performance and communal participation.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m233",
+      "level": "master",
+      "topic": "AFRICAN ART",
+      "prompt": "A cast brass plaque from the Kingdom of Benin depicts a court figure and commemorates royal power. Which context is most relevant?",
+      "options": [
+        "Benin royal court art",
+        "Mali manuscript illumination",
+        "Ethiopian icon painting",
+        "Ndebele mural painting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Benin court plaques were commissioned in a royal context and often expressed authority.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m234",
+      "level": "master",
+      "topic": "AFRICAN ART",
+      "prompt": "A metal sculpture is made by forming a wax model, encasing it in a mould, melting out the wax, and pouring molten metal. Which process is described?",
+      "options": [
+        "Repoussé",
+        "Lost-wax casting",
+        "Chasing",
+        "Wood carving"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lost-wax casting replaces a wax model with molten metal inside a mould.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m235",
+      "level": "master",
+      "topic": "AFRICAN ART",
+      "prompt": "A ceremonial cloth's woven patterns communicate rank and occasion. Which textile tradition is most closely associated with this description?",
+      "options": [
+        "Adinkra stamping only",
+        "Bogolanfini",
+        "Kente",
+        "Aso-oke embroidery"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kente is a woven textile tradition associated with social identity and status.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m236",
+      "level": "master",
+      "topic": "AFRICAN ART",
+      "prompt": "What is a central interpretive consideration for an object made for masquerade performance?",
+      "options": [
+        "Its frame dimensions only",
+        "Its resale value",
+        "Its weight in isolation",
+        "Its role in performance and community context"
+      ],
+      "correctIndex": 3,
+      "explanation": "Performance context is essential to understanding many masquerade objects.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i233",
+      "level": "insane",
+      "topic": "AFRICAN ART",
+      "prompt": "A museum object is a cast brass plaque commissioned for a royal palace, where imagery reinforced dynastic memory. Which historical context best fits?",
+      "options": [
+        "Kingdom of Benin court art",
+        "Ancient Minoan fresco",
+        "Mughal manuscript painting",
+        "Edo-period ukiyo-e"
+      ],
+      "correctIndex": 0,
+      "explanation": "Benin court plaques often recorded courtly and dynastic histories.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i234",
+      "level": "insane",
+      "topic": "AFRICAN ART",
+      "prompt": "A conservator identifies a cast object made by a wax-replacement process. Which production technique is most likely?",
+      "options": [
+        "Repoussé",
+        "Lost-wax casting",
+        "Intaglio",
+        "Cloisonné"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lost-wax casting uses a wax model that is replaced by molten metal.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i235",
+      "level": "insane",
+      "topic": "AFRICAN ART",
+      "prompt": "A textile's colour arrangement and pattern are associated with the wearer's status and ceremonial occasion. Which interpretation is strongest?",
+      "options": [
+        "The cloth is purely anonymous decoration",
+        "The pattern is a technical flaw",
+        "The textile communicates social and cultural meaning",
+        "The cloth was necessarily used as a painting canvas"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kente and other textiles can encode social meanings through pattern and colour.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i236",
+      "level": "insane",
+      "topic": "AFRICAN ART",
+      "prompt": "A carved masquerade ensemble is presented as an isolated headpiece without sound, movement, or costume. What interpretive dimension is most seriously missing?",
+      "options": [
+        "The object's dimensions",
+        "The carving's wood species",
+        "The gallery's wall colour",
+        "Its performative and communal function"
+      ],
+      "correctIndex": 3,
+      "explanation": "Masquerade objects often function as part of a larger performance rather than as isolated sculptures.",
+      "source": {
+        "title": "African Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/arts-of-africa-oceania-and-the-americas"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
