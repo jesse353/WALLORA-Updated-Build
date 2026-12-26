@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 46,
-    "expert": 46,
-    "master": 46,
-    "insane": 46
+    "advanced": 50,
+    "expert": 50,
+    "master": 50,
+    "insane": 50
   },
   "items": [
     {
@@ -3869,6 +3869,342 @@
       "source": {
         "title": "Italian Renaissance Frames — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/italian-renaissance-frames"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a77",
+      "level": "advanced",
+      "topic": "BAROQUE PAINTING",
+      "prompt": "Which artist is especially associated with dramatic chiaroscuro in early seventeenth-century Italian painting?",
+      "options": [
+        "Claude Monet",
+        "Michelangelo Merisi da Caravaggio",
+        "Pieter Bruegel the Elder",
+        "Jacques-Louis David"
+      ],
+      "correctIndex": 1,
+      "explanation": "Caravaggio's dramatic use of light and shadow strongly influenced early seventeenth-century painting, including in Naples.",
+      "source": {
+        "title": "Caravaggio and His Followers — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/caravaggio-michelangelo-merisi-1571-1610-and-his-followers"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a78",
+      "level": "advanced",
+      "topic": "STILL-LIFE PAINTING",
+      "prompt": "What is a vanitas still life traditionally intended to remind viewers of?",
+      "options": [
+        "The permanence of political power",
+        "The superiority of landscape painting",
+        "The transience of life and worldly achievements",
+        "The rules of linear perspective"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vanitas still lifes use objects such as skulls, extinguished candles and hourglasses to evoke mortality and the passing of time.",
+      "source": {
+        "title": "Vanitas Still Life — National Gallery of Art",
+        "url": "https://www.nga.gov/artworks/164870-vanitas-still-life"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a79",
+      "level": "advanced",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "What is the effect of using a dry brush to drag a small amount of paint across a dry surface?",
+      "options": [
+        "A scratchy, broken texture",
+        "A perfectly uniform glossy film",
+        "A chemically fixed photographic image",
+        "A raised intaglio line"
+      ],
+      "correctIndex": 0,
+      "explanation": "The National Gallery of Art describes dry brushing as producing a scratchy effect on a dry surface.",
+      "source": {
+        "title": "Explore the Basics of Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a80",
+      "level": "advanced",
+      "topic": "STILL-LIFE GENRES",
+      "prompt": "Which subject is most characteristic of a traditional still-life painting?",
+      "options": [
+        "A battle between armies",
+        "A royal coronation",
+        "A panoramic mountain range",
+        "Arranged objects such as food, flowers or vessels"
+      ],
+      "correctIndex": 3,
+      "explanation": "Still-life artists depict everyday or natural objects, often arranging them to explore style, texture and symbolism.",
+      "source": {
+        "title": "Still Life — National Gallery of Art",
+        "url": "https://www.nga.gov/topics/still-life"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e77",
+      "level": "expert",
+      "topic": "BAROQUE ART",
+      "prompt": "In Caravaggio's compositions, what role does dramatic lighting often play beyond simply illuminating the scene?",
+      "options": [
+        "It intensifies the subject's emotional and dramatic impact",
+        "It removes all contrast from the figures",
+        "It creates a uniform decorative pattern",
+        "It makes the scene appear as an outdoor landscape"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met notes that Caravaggio used light to enhance dramatic impact and give figures immediacy.",
+      "source": {
+        "title": "Caravaggio and His Followers — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/caravaggio-michelangelo-merisi-1571-1610-and-his-followers"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e78",
+      "level": "expert",
+      "topic": "DUTCH STILL LIFE",
+      "prompt": "What does the term pronkstilleven refer to in Dutch still-life painting?",
+      "options": [
+        "A monochrome landscape study",
+        "An opulent still life featuring sumptuous objects",
+        "A small devotional panel with a gold ground",
+        "A preparatory drawing for a fresco"
+      ],
+      "correctIndex": 1,
+      "explanation": "The National Gallery of Art's Dutch painting resource describes pronkstilleven as a later, more sumptuous still-life style with brighter colours and opulent objects.",
+      "source": {
+        "title": "Dutch Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/content/dam/ngaweb/Education/learning-resources/teaching-packets/pdfs/dutch_painting.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e79",
+      "level": "expert",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "What is sgraffito in painting?",
+      "options": [
+        "Blending two wet colours until they merge",
+        "Applying a transparent varnish over a finished image",
+        "Scratching through an upper layer to reveal the layer beneath",
+        "Printing an image from an etched copper plate"
+      ],
+      "correctIndex": 2,
+      "explanation": "The National Gallery of Art defines sgraffito as scratching into a surface to reveal the layer underneath.",
+      "source": {
+        "title": "Explore the Basics of Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e80",
+      "level": "expert",
+      "topic": "STILL-LIFE ICONOGRAPHY",
+      "prompt": "Which group of objects most strongly signals a vanitas theme in a seventeenth-century still life?",
+      "options": [
+        "Musical instruments, maps and globes alone",
+        "Fruit bowls and porcelain without other symbols",
+        "Architectural columns and distant mountains",
+        "A skull, an hourglass and a snuffed candle"
+      ],
+      "correctIndex": 3,
+      "explanation": "The NGA describes skulls, hourglasses and extinguished candles as common vanitas symbols of mortality and time.",
+      "source": {
+        "title": "Vanitas Still Life — National Gallery of Art",
+        "url": "https://www.nga.gov/artworks/164870-vanitas-still-life"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m77",
+      "level": "master",
+      "topic": "BAROQUE PAINTING ANALYSIS",
+      "prompt": "A painter places figures close to the picture plane and isolates them against a dark ground, using a concentrated beam of light to heighten immediacy. Which artist's approach most closely matches this description?",
+      "options": [
+        "Caravaggio",
+        "Claude Lorrain",
+        "Nicolas Poussin",
+        "Canaletto"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Caravaggio as pushing figures toward the picture plane and using light to heighten dramatic impact and immediacy.",
+      "source": {
+        "title": "Caravaggio and His Followers — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/caravaggio-michelangelo-merisi-1571-1610-and-his-followers"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m78",
+      "level": "master",
+      "topic": "DUTCH STILL-LIFE ANALYSIS",
+      "prompt": "A seventeenth-century still life emphasizes costly imported porcelain, richly coloured objects and conspicuous abundance. Which genre label best fits the NGA's description?",
+      "options": [
+        "Bodegón",
+        "Pronkstilleven",
+        "Vanitas",
+        "Memento mori portrait"
+      ],
+      "correctIndex": 1,
+      "explanation": "The NGA describes pronkstilleven as a sumptuous Dutch still-life style featuring brighter colours and opulent objects such as Chinese porcelain.",
+      "source": {
+        "title": "Dutch Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/content/dam/ngaweb/Education/learning-resources/teaching-packets/pdfs/dutch_painting.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m79",
+      "level": "master",
+      "topic": "PAINTING MATERIALS",
+      "prompt": "An artist applies fresh paint over a layer that has not yet dried, allowing the colours to merge directly on the surface. What is this technique called?",
+      "options": [
+        "Sgraffito",
+        "Dry brushing",
+        "Wet-on-wet painting",
+        "Scumbling"
+      ],
+      "correctIndex": 2,
+      "explanation": "The National Gallery of Art defines wet on wet as applying new paint to paint that has not yet dried.",
+      "source": {
+        "title": "Explore the Basics of Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m80",
+      "level": "master",
+      "topic": "STILL-LIFE INTERPRETATION",
+      "prompt": "A Dutch still life includes a skull, flowers, bubbles and an hourglass. Which interpretation is most strongly supported by this combination?",
+      "options": [
+        "A celebration of military victory",
+        "A record of botanical classification only",
+        "A coded map of trade routes",
+        "A meditation on mortality and the fleeting nature of worldly life"
+      ],
+      "correctIndex": 3,
+      "explanation": "The NGA explains that skulls, bubbles, hourglasses and flowers can function as vanitas symbols referring to mortality and transience.",
+      "source": {
+        "title": "Vanitas Still Life — National Gallery of Art",
+        "url": "https://www.nga.gov/artworks/93323-vanitas-still-life"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i77",
+      "level": "insane",
+      "topic": "BAROQUE VISUAL ANALYSIS",
+      "prompt": "A painting's figures emerge from deep shadow, are pressed close to the picture plane, and are lit to create an unusually immediate encounter with the viewer. Which combination of formal strategy and artist is best supported by the Met's account?",
+      "options": [
+        "Atmospheric perspective and Claude Lorrain",
+        "Dramatic chiaroscuro and Caravaggio",
+        "Pointillist colour division and Georges Seurat",
+        "Geometric abstraction and Piet Mondrian"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met specifically describes Caravaggio's close placement of figures and dramatic use of light to create immediacy.",
+      "source": {
+        "title": "Caravaggio and His Followers — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/caravaggio-michelangelo-merisi-1571-1610-and-his-followers"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i78",
+      "level": "insane",
+      "topic": "DUTCH ART-HISTORICAL ANALYSIS",
+      "prompt": "A still life combines luxurious imported objects with an unusually brilliant palette and an emphasis on abundance. Which classification is most precise in the NGA's discussion of Dutch still-life painting?",
+      "options": [
+        "Bodegón",
+        "Pronkstilleven",
+        "Vanitas",
+        "Giornata"
+      ],
+      "correctIndex": 1,
+      "explanation": "The NGA teaching resource distinguishes sumptuous pronkstilleven from quieter breakfast and banquet still lifes.",
+      "source": {
+        "title": "Dutch Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/content/dam/ngaweb/Education/learning-resources/teaching-packets/pdfs/dutch_painting.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i79",
+      "level": "insane",
+      "topic": "PAINTING PROCESS ANALYSIS",
+      "prompt": "A surface shows a deliberately abraded upper paint layer, exposing a contrasting colour beneath it. Which named technique matches the NGA's definition?",
+      "options": [
+        "Impasto",
+        "Glazing",
+        "Sgraffito",
+        "Scumbling"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sgraffito involves scratching into a surface to reveal the layer underneath.",
+      "source": {
+        "title": "Explore the Basics of Painting — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i80",
+      "level": "insane",
+      "topic": "ICONOGRAPHIC ANALYSIS",
+      "prompt": "A still life includes a skull, a dying flower, bubbles and an hourglass. Which reading best accounts for the symbolic group without assigning a single fixed meaning to every object?",
+      "options": [
+        "A technical demonstration of optical perspective",
+        "A celebration of permanent material wealth",
+        "A portrait of a specific merchant guild",
+        "A vanitas meditation on mortality and impermanence"
+      ],
+      "correctIndex": 3,
+      "explanation": "The NGA explains that vanitas still lifes use reminders such as skulls, hourglasses and bubbles to underscore life's transience; individual objects may carry layered meanings.",
+      "source": {
+        "title": "Vanitas Still Life — National Gallery of Art",
+        "url": "https://www.nga.gov/artworks/93323-vanitas-still-life"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
