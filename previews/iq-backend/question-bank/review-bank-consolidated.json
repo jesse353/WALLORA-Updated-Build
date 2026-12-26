@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 54,
-    "expert": 54,
-    "master": 54,
-    "insane": 54
+    "advanced": 58,
+    "expert": 58,
+    "master": 58,
+    "insane": 58
   },
   "items": [
     {
@@ -4541,6 +4541,342 @@
       "source": {
         "title": "Japonisme — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a85",
+      "level": "advanced",
+      "topic": "PAINTING MATERIALS",
+      "prompt": "Which binder is traditionally used in egg-tempera paint?",
+      "options": [
+        "Egg yolk",
+        "Linseed oil",
+        "Beeswax",
+        "Acrylic polymer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Egg yolk mixed with water binds the pigment in traditional egg tempera.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a86",
+      "level": "advanced",
+      "topic": "DRAWING TECHNIQUES",
+      "prompt": "Which drawing method emphasizes the outer edges and visible boundaries of a form?",
+      "options": [
+        "Gesture drawing",
+        "Contour drawing",
+        "Crosshatching",
+        "Scribbling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Contour drawing uses lines to describe the edges and forms of an object.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a87",
+      "level": "advanced",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "What is impasto?",
+      "options": [
+        "A print made from a carved woodblock",
+        "A transparent wash applied in thin layers",
+        "A method of drawing with parallel lines",
+        "Paint applied thickly so brushstrokes or texture remain raised"
+      ],
+      "correctIndex": 3,
+      "explanation": "Impasto refers to thickly applied paint that creates a raised surface texture.",
+      "source": {
+        "title": "The Elements of Art: Texture — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/elements-art/elements-art-texture"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a88",
+      "level": "advanced",
+      "topic": "PAINTING MATERIALS",
+      "prompt": "Which paint medium generally dries more slowly than egg tempera and allows more extended blending?",
+      "options": [
+        "Oil paint",
+        "Fresco buon",
+        "Dry pastel",
+        "Water-based ink"
+      ],
+      "correctIndex": 0,
+      "explanation": "The NGA contrasts quickly drying egg tempera with oil paint, which permits more thorough blending.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e85",
+      "level": "expert",
+      "topic": "RENAISSANCE PAINTING",
+      "prompt": "Why did egg-tempera painters traditionally work in relatively small areas at a time?",
+      "options": [
+        "The binder remained wet for several weeks",
+        "The medium could only be applied with palette knives",
+        "Egg yolk dries quickly, limiting the time for blending",
+        "The pigment was activated by sunlight"
+      ],
+      "correctIndex": 2,
+      "explanation": "The NGA explains that egg yolk dries quickly and hardens, encouraging rapid work in small areas.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e86",
+      "level": "expert",
+      "topic": "DRAWING ANALYSIS",
+      "prompt": "A study describes an object's boundary with a continuous line, simplifying complex surfaces into edges and shapes. Which method is this?",
+      "options": [
+        "Crosshatching",
+        "Contour drawing",
+        "Gesture drawing",
+        "Tonal rubbing"
+      ],
+      "correctIndex": 1,
+      "explanation": "The NGA describes contour as breaking objects down into simple lines and forms.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e87",
+      "level": "expert",
+      "topic": "PAINTING SURFACE",
+      "prompt": "A painter builds thick ridges of pigment that catch light and remain visibly raised from the canvas. Which term best describes the surface treatment?",
+      "options": [
+        "Glazing",
+        "Sfumato",
+        "Scumbling",
+        "Impasto"
+      ],
+      "correctIndex": 3,
+      "explanation": "The NGA describes thick layers that stick out from the canvas as one way to create texture.",
+      "source": {
+        "title": "The Elements of Art: Texture — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/elements-art/elements-art-texture"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e88",
+      "level": "expert",
+      "topic": "PAINTING MATERIALS",
+      "prompt": "Which statement best explains why oil paint offered Renaissance artists more opportunity for smooth tonal transitions than egg tempera?",
+      "options": [
+        "It dries more slowly, allowing more extensive blending",
+        "It contains no pigment particles",
+        "It can only be applied to wet plaster",
+        "It automatically produces a raised relief"
+      ],
+      "correctIndex": 0,
+      "explanation": "The NGA notes that oil allowed more thorough blending of colours and brushstrokes than quickly drying egg tempera.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m85",
+      "level": "master",
+      "topic": "RENAISSANCE TECHNIQUE ANALYSIS",
+      "prompt": "A panel painting shows finely layered, quick brushstrokes and relatively flat colour passages. Which medium is most consistent with a traditional fifteenth-century egg-tempera process?",
+      "options": [
+        "Oil bound with linseed oil",
+        "Egg yolk and water binding powdered pigment",
+        "Acrylic polymer emulsion",
+        "Pigment suspended in hot wax"
+      ],
+      "correctIndex": 1,
+      "explanation": "Egg yolk and water served as the binder in traditional egg tempera, which dried rapidly.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m86",
+      "level": "master",
+      "topic": "DRAWING METHOD COMPARISON",
+      "prompt": "Which pairing correctly distinguishes gesture drawing from contour drawing?",
+      "options": [
+        "Gesture captures loose action and form; contour describes edges and boundaries",
+        "Gesture uses intersecting parallel lines; contour uses dots",
+        "Gesture is always geometric; contour is always tonal",
+        "Gesture is a print process; contour is a painting medium"
+      ],
+      "correctIndex": 0,
+      "explanation": "The NGA describes gesture as a quick, loose capture of form and contour as a way to simplify objects into lines and forms.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m87",
+      "level": "master",
+      "topic": "TEXTURE ANALYSIS",
+      "prompt": "A painting's surface contains thick ridges of pigment, visible tool marks and strong tactile relief. Which formal quality is most directly being emphasized?",
+      "options": [
+        "Atmospheric perspective",
+        "Linear foreshortening",
+        "Impasto texture",
+        "Chiaroscuro modelling"
+      ],
+      "correctIndex": 2,
+      "explanation": "Thickly applied paint that projects from the surface creates a pronounced textural effect.",
+      "source": {
+        "title": "The Elements of Art: Texture — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/elements-art/elements-art-texture"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m88",
+      "level": "master",
+      "topic": "PAINTING PROCESS",
+      "prompt": "An artist must complete a small section rapidly because the binder hardens soon after application. Which traditional medium best explains this constraint?",
+      "options": [
+        "Oil paint",
+        "Egg tempera",
+        "Acrylic glazing",
+        "Fresco secco varnish"
+      ],
+      "correctIndex": 1,
+      "explanation": "Egg yolk dries quickly, so tempera painters worked rapidly in small areas.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i85",
+      "level": "insane",
+      "topic": "MEDIUM AND PROCESS INFERENCE",
+      "prompt": "A fifteenth-century panel's modelling depends on short, rapidly applied strokes and limited wet blending. Which material property most plausibly explains the method?",
+      "options": [
+        "Egg-yolk binder dries quickly and hardens",
+        "Oil binder polymerizes instantly on contact",
+        "Wax pigment must be reheated after every stroke",
+        "Acrylic emulsion remains wet indefinitely"
+      ],
+      "correctIndex": 0,
+      "explanation": "The NGA explains that egg yolk dries quickly, requiring rapid application and limiting blending.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i86",
+      "level": "insane",
+      "topic": "DRAWING FORMAL ANALYSIS",
+      "prompt": "A preparatory study captures a dancer's weight shift and directional energy with economical marks, postponing anatomical detail. Which approach is most appropriate?",
+      "options": [
+        "Crosshatching",
+        "Gesture drawing",
+        "Contour tracing",
+        "Mechanical stippling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gesture drawing is used to capture the overall form and action quickly before details are added.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i87",
+      "level": "insane",
+      "topic": "PAINTING SURFACE ANALYSIS",
+      "prompt": "Under raking light, a painting reveals raised paint ridges that physically project from the support. Which interpretation is most precise?",
+      "options": [
+        "The image was printed by intaglio",
+        "The surface was scratched using sgraffito only",
+        "The painter used impasto to build tactile relief",
+        "The work is necessarily a fresco"
+      ],
+      "correctIndex": 2,
+      "explanation": "Impasto is thickly applied paint that leaves a raised surface; the NGA identifies thick layers as a means of creating texture.",
+      "source": {
+        "title": "The Elements of Art: Texture — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/elements-art/elements-art-texture"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i88",
+      "level": "insane",
+      "topic": "MATERIAL COMPARISON",
+      "prompt": "An artist seeks prolonged blending and soft transitions rather than the rapid, small-area workflow associated with egg tempera. Which medium best serves that goal in the NGA's Renaissance comparison?",
+      "options": [
+        "Egg tempera",
+        "Oil paint",
+        "Woodblock ink",
+        "Dry pastel"
+      ],
+      "correctIndex": 1,
+      "explanation": "The NGA contrasts the fast drying of egg tempera with oil's ability to blend colours and brushstrokes more thoroughly.",
+      "source": {
+        "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
+        "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
