@@ -1,0 +1,1862 @@
+{
+  "schemaVersion": 1,
+  "bankId": "wallora-iq-editorial-candidate-bank",
+  "status": "source-checked-awaiting-independent-editorial-review",
+  "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
+  "counts": {
+    "advanced": 22,
+    "expert": 22,
+    "master": 22,
+    "insane": 22
+  },
+  "items": [
+    {
+      "id": "a31",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which photographic process produces a direct-positive image on a silver-coated copper plate, without an intermediate negative?",
+      "options": [
+        "Daguerreotype",
+        "Calotype",
+        "Salted-paper negative",
+        "Wet-plate glass negative"
+      ],
+      "correctIndex": 0,
+      "explanation": "The daguerreotype is a direct-positive process on a silver-coated copper plate; it does not use an intermediate negative.",
+      "source": {
+        "title": "The Daguerreotype Medium — Library of Congress",
+        "url": "https://www.loc.gov/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a32",
+      "level": "advanced",
+      "topic": "ART MOVEMENTS",
+      "prompt": "Which 1874 event is commonly identified as the exhibition that launched Impressionism?",
+      "options": [
+        "The first independent exhibition organized by the Anonymous Society of Painters, Sculptors, Printmakers, etc.",
+        "The opening of the Salon des Refusés in 1863",
+        "The first Venice Biennale",
+        "The Armory Show in New York"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies the 1874 independent exhibition organized by the Anonymous Society as the event that launched Impressionism.",
+      "source": {
+        "title": "Impressionism: Art and Modernity — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/pt/essays/impressionism-art-and-modernity"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a33",
+      "level": "advanced",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "In the terminology used for Neo-Impressionism, what specifically describes the application of precise dots of paint?",
+      "options": [
+        "Pointillism",
+        "Sfumato",
+        "Tenebrism",
+        "Grisaille"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met distinguishes Divisionism as separation of colour through strokes and Pointillism as the application of precise dots.",
+      "source": {
+        "title": "Neo-Impressionism: The Circle of Paul Signac — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/press-releases/neoimpressionism-the-circle-of-paul-signac-2001-exhibitions"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e31",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "What was the key structural innovation of William Henry Fox Talbot’s calotype process compared with the daguerreotype?",
+      "options": [
+        "A paper negative could produce multiple positive prints",
+        "A silver-coated copper plate produced a unique direct positive",
+        "A glass plate was coated with collodion immediately before exposure",
+        "A transparent positive was projected directly onto a screen"
+      ],
+      "correctIndex": 0,
+      "explanation": "The calotype introduced a paper negative from which positive prints could be made, unlike the daguerreotype's unique direct-positive plate.",
+      "source": {
+        "title": "Pre-Civil War Photographic Technologies — Library of Congress",
+        "url": "https://blogs.loc.gov/teachers/2018/09/pre-civil-war-photographic-technologies-the-calotype-and-daguerreotype/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e32",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "Despite its name, what material was used as the support for a traditional tintype photograph?",
+      "options": [
+        "Iron",
+        "Tin",
+        "Glass",
+        "Cellulose acetate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress notes that tintypes used iron, despite the misleading name.",
+      "source": {
+        "title": "Civil War Photographs: New Technologies and New Uses — Library of Congress",
+        "url": "https://www.loc.gov/classroom-materials/civil-war-photographs-new-technologies-and-new-uses/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e33",
+      "level": "expert",
+      "topic": "COLOUR SCIENCE",
+      "prompt": "Which CIE photometric function represents the standard observer under scotopic, very-low-light conditions?",
+      "options": [
+        "V′(λ)",
+        "V(λ)",
+        "The CIE 1931 x̄(λ) function",
+        "The CIE 1964 ȳ(λ) function"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE system specifies V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m31",
+      "level": "master",
+      "topic": "COLOUR SCIENCE",
+      "prompt": "A lighting researcher compares photopic and scotopic measurements. Which statement matches the CIE framework?",
+      "options": [
+        "They use separate spectral luminous-efficiency functions, V(λ) and V′(λ)",
+        "Both are defined by the same V(λ) curve at different brightness levels",
+        "Scotopic measurements are unweighted radiometric power",
+        "Photopic measurements exclude spectral composition"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE system defines two standard-observer functions: V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m32",
+      "level": "master",
+      "topic": "ART THEORY",
+      "prompt": "What optical premise underpinned the Neo-Impressionist idea of mélange optique?",
+      "options": [
+        "Separate colours can combine perceptually in the viewer’s eye",
+        "All pigments become achromatic when viewed from a distance",
+        "Complementary pigments chemically merge on the canvas",
+        "Colour perception is independent of neighbouring hues"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes mélange optique as the idea that separate, often contrasting colours combine in the viewer's eye to produce a chromatic effect.",
+      "source": {
+        "title": "Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/paul-signac-circle"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m33",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Why is the daguerreotype classified as a direct-positive process rather than a negative-positive process?",
+      "options": [
+        "The finished image is formed on the plate itself without an intermediate negative",
+        "The plate is first used to create a paper negative",
+        "The image is transferred from a glass negative onto metal",
+        "The process requires a positive transparency before exposure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes the daguerreotype as a direct-positive image on silver-plated copper, made without a negative.",
+      "source": {
+        "title": "The Daguerreotype Medium — Library of Congress",
+        "url": "https://www.loc.gov/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i31",
+      "level": "insane",
+      "topic": "COLOURIMETRY",
+      "prompt": "Which pair of standard-observer functions does the CIE physical photometry system use to represent vision at high and very low adaptation levels?",
+      "options": [
+        "V(λ) for photopic and V′(λ) for scotopic vision",
+        "V′(λ) for photopic and V(λ) for scotopic vision",
+        "The CIE 1931 and 1964 colour-matching functions only",
+        "The D65 and A illuminant spectral distributions"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE system specifies V(λ) as the photopic luminous-efficiency function and V′(λ) as the scotopic function.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i32",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "A 19th-century photograph is a unique, highly detailed image on a polished silver-coated copper plate, with no negative used. Which process best fits the evidence?",
+      "options": [
+        "Daguerreotype",
+        "Calotype",
+        "Albumen print",
+        "Salted-paper print"
+      ],
+      "correctIndex": 0,
+      "explanation": "The material support, mirror-like polished surface, direct-positive construction and absence of a negative identify a daguerreotype.",
+      "source": {
+        "title": "The Daguerreotype Medium — Library of Congress",
+        "url": "https://www.loc.gov/collections/daguerreotypes/articles-and-essays/the-daguerreotype-medium/"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i33",
+      "level": "insane",
+      "topic": "ART HISTORIOGRAPHY",
+      "prompt": "Which distinction most accurately separates Divisionism from Pointillism in the Met’s account of Neo-Impressionist technique?",
+      "options": [
+        "Divisionism separates colour through individual strokes; Pointillism applies precise dots",
+        "Divisionism uses only monochrome; Pointillism uses complementary colours",
+        "Divisionism is a sculpture method; Pointillism is a printmaking method",
+        "Divisionism mixes pigments physically; Pointillism mixes them chemically"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies Divisionism with separating colour through individual strokes and Pointillism with applying precise dots of paint.",
+      "source": {
+        "title": "Neo-Impressionism: The Circle of Paul Signac — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/press-releases/neoimpressionism-the-circle-of-paul-signac-2001-exhibitions"
+      },
+      "license": "Text rewritten as original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a34",
+      "level": "advanced",
+      "topic": "PAINTING MOVEMENTS",
+      "prompt": "Which visual characteristic is strongly associated with Fauvist painting?",
+      "options": [
+        "Bold, often non-naturalistic colour and spontaneous brushwork",
+        "Strict monochrome palettes and geometric grids",
+        "Photographic realism with invisible brushwork",
+        "Exclusive use of linear perspective"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Fauvist work through bold, high-key colour, sometimes directly from the tube, and spontaneous, undisguised brushstrokes.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a35",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINTS",
+      "prompt": "What gives a traditional albumen photographic print its characteristic smooth, shiny surface?",
+      "options": [
+        "A coating made with egg white",
+        "A polished silver-coated copper support",
+        "A collodion-coated glass negative",
+        "An iron plate backing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Albumen prints use an egg-white coating; the Library of Congress notes that this produces their smooth, shiny surface.",
+      "source": {
+        "title": "Photographic Processes: Albumen Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_albumen.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a36",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which light-sensitive chemistry is used in the cyanotype process?",
+      "options": [
+        "Iron salts",
+        "Silver halides only",
+        "Mercury vapour",
+        "Carbon black suspended in gelatin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cyanotypes use light-sensitive iron salts rather than silver, and are known for their blue prints.",
+      "source": {
+        "title": "Photographic Processes: Cyanotypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_cyanotype.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e34",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Why did wet-plate collodion photography require photographers to develop plates quickly after exposure?",
+      "options": [
+        "The coated plate had to be processed while the emulsion was still wet",
+        "The glass support dissolved when exposed to daylight",
+        "The negative became positive only after several weeks",
+        "The silver image disappeared unless heated immediately"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress explains that wet plates had to be prepared, exposed and developed before the emulsion dried.",
+      "source": {
+        "title": "Taking Photographs During the Civil War — Library of Congress",
+        "url": "https://www.loc.gov/static/collections/civil-war-glass-negatives/articles-and-essays/taking-photographs-during-the-civil-war/"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e35",
+      "level": "expert",
+      "topic": "ART MOVEMENTS",
+      "prompt": "Which premise did early Cubist painters reject, according to the Metropolitan Museum of Art?",
+      "options": [
+        "That art should imitate nature through traditional perspective, modelling and foreshortening",
+        "That paintings could use geometric forms",
+        "That artists could depict more than one viewpoint",
+        "That a picture surface could be visibly structured"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Cubism as rejecting inherited imitation of nature and traditional perspective, modelling and foreshortening.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/it/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e36",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PRINTING",
+      "prompt": "What distinguishes a photogravure from a conventional silver-gelatin photographic print?",
+      "options": [
+        "It forms the image with ink from an etched metal plate",
+        "It forms the image directly on a silver-coated copper plate",
+        "It uses iron salts to create a blue image",
+        "It requires a transparent positive on glass"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes photogravure as a photomechanical process using an etched metal plate and ink.",
+      "source": {
+        "title": "Photographic Processes: Photogravures — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_photogravure.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m34",
+      "level": "master",
+      "topic": "ART THEORY",
+      "prompt": "In the Met’s account of Cézanne, what takes precedence over strict single-point perspective in the organization of pictured space?",
+      "options": [
+        "The relationship of one object to another",
+        "A single vanishing point governing every object",
+        "Uniform optical sharpness across the canvas",
+        "A fixed horizon line shared by all forms"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met notes that Cézanne allowed objects to be independent within pictorial space, with relationships between objects taking precedence over traditional single-point perspective.",
+      "source": {
+        "title": "Paul Cézanne (1839–1906) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m35",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "An archival print has a blue image formed using iron salts rather than silver compounds. Which process is the strongest identification?",
+      "options": [
+        "Cyanotype",
+        "Albumen print",
+        "Daguerreotype",
+        "Photogravure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress identifies cyanotypes by their iron-salt chemistry and characteristic blue image.",
+      "source": {
+        "title": "Photographic Processes: Cyanotypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_cyanotype.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m36",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "A print was produced by exposing a light-sensitive metal plate through a photographic negative, etching it, then printing with ink. Which process matches this sequence?",
+      "options": [
+        "Photogravure",
+        "Cyanotype",
+        "Albumen printing",
+        "Daguerreotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "Photogravure uses a light-sensitive metal plate exposed through a negative, etched and then printed with ink.",
+      "source": {
+        "title": "Photographic Processes: Photogravures — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_photogravure.html"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i34",
+      "level": "insane",
+      "topic": "ART HISTORIOGRAPHY",
+      "prompt": "Which description best captures the formal shift from Analytic to Synthetic Cubism in the Met’s account of geometric abstraction?",
+      "options": [
+        "From overlapping frontal surfaces organized by a linear grid toward flatly painted synthesized shapes and constructional elements",
+        "From flat geometric shapes toward strict Renaissance illusionism",
+        "From monochrome sculpture toward naturalistic landscape painting",
+        "From single-point perspective toward photographic depth of field"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Analytic Cubism through overlapping frontal surfaces and a linear grid, while Synthetic Cubism introduced flatly painted synthesized shapes and constructional elements.",
+      "source": {
+        "title": "Geometric Abstraction — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/geometric-abstraction"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i35",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "An 1860s field photographer must coat a glass plate, sensitize it, expose it, and develop it before the emulsion dries. Which process and operational constraint are indicated?",
+      "options": [
+        "Wet-plate collodion; the plate must be processed while wet",
+        "Gelatin dry plate; the plate must remain submerged",
+        "Daguerreotype; the copper plate must be printed from a negative",
+        "Cyanotype; the paper must be developed in a camera"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wet-plate collodion negatives were prepared on glass and had to be exposed and developed before the emulsion dried, often requiring a portable darkroom.",
+      "source": {
+        "title": "Taking Photographs During the Civil War — Library of Congress",
+        "url": "https://www.loc.gov/static/collections/civil-war-glass-negatives/articles-and-essays/taking-photographs-during-the-civil-war/"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i36",
+      "level": "insane",
+      "topic": "ART THEORY",
+      "prompt": "Which combination most accurately reflects the Met’s account of Fauvism’s relationship to early Cubism?",
+      "options": [
+        "Fauvist colour and brushwork broke with older conventions; renewed interest in Cézanne’s structural approach later led many artists toward Cubism",
+        "Fauvism emerged as a direct branch of Synthetic Cubism and rejected colour",
+        "Cubism preceded Fauvism and was abandoned in favour of academic realism",
+        "Fauvism and Cubism shared an identical programme of naturalistic perspective"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Fauvism’s bold colour and brushwork, then notes that renewed interest in Cézanne’s ordering of nature led many artists to move toward Cubism.",
+      "source": {
+        "title": "Fauvism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/fauvism"
+      },
+      "license": "Original educational wording; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a37",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC EXPERIMENTS",
+      "prompt": "What makes a photogram different from a conventional camera photograph?",
+      "options": [
+        "Objects are placed directly on photosensitive paper and exposed to light",
+        "A lens projects a scene onto a glass negative",
+        "A digital sensor records light through a colour filter array",
+        "A metal plate is etched and printed with ink"
+      ],
+      "correctIndex": 0,
+      "explanation": "A photogram is made without a camera negative: objects placed on photosensitive paper shape the exposure directly.",
+      "source": {
+        "title": "Photography at the Bauhaus — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/photography-at-the-bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a38",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINTS",
+      "prompt": "Which metal is central to the traditional platinum printing process described by the Library of Congress?",
+      "options": [
+        "Copper",
+        "Tin",
+        "Aluminium",
+        "Platinum"
+      ],
+      "correctIndex": 3,
+      "explanation": "Platinum printing uses platinum and/or palladium salts as the light-sensitive material, rather than silver.",
+      "source": {
+        "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a39",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINTS",
+      "prompt": "Since which period have gelatin-silver prints been the common black-and-white photographic print process?",
+      "options": [
+        "Only after 1975",
+        "Only during the 1850s",
+        "From the 1890s onward",
+        "From the 1830s only"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Library of Congress describes gelatin-silver prints as the common black-and-white process from the 1890s to the present.",
+      "source": {
+        "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a40",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "In a chiaroscuro woodcut, what is the role of the tone blocks?",
+      "options": [
+        "They emboss the paper without pigment",
+        "They add areas of tone alongside a line block",
+        "They cut the paper into a stencil",
+        "They replace ink with photographic emulsion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chiaroscuro woodcuts combine a line block with one or more tone blocks to create tonal areas.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e37",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "What was the defining practical advantage of Talbot's negative-positive approach over a unique direct-positive plate?",
+      "options": [
+        "One negative could be used to make multiple positive prints",
+        "It eliminated the need for light-sensitive chemistry",
+        "It produced colour photographs in a single exposure",
+        "It required no camera or optical device"
+      ],
+      "correctIndex": 0,
+      "explanation": "Talbot's paper-negative process enabled multiple positive prints, unlike the one-of-a-kind daguerreotype plate.",
+      "source": {
+        "title": "William Henry Fox Talbot and the Invention of Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/william-henry-fox-talbot-1800-1877-and-the-invention-of-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e38",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which material is used as the light-sensitive image-forming substance in platinum/palladium printing, according to the Library of Congress?",
+      "options": [
+        "Silver halides exclusively",
+        "Iron salts only",
+        "Carbon pigment suspended in oil",
+        "Platinum and/or palladium salts"
+      ],
+      "correctIndex": 3,
+      "explanation": "The process uses platinum and/or palladium salts rather than silver salts.",
+      "source": {
+        "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e39",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which combination of techniques is specifically associated with Surrealist photographic experimentation in the Met's account?",
+      "options": [
+        "Panoramic stitching and focus stacking",
+        "Colour-separation halftone printing only",
+        "Double exposure, combination printing, montage and solarization",
+        "Only straight printing with no darkroom intervention"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met identifies double exposure, combination printing, montage and solarization among Surrealist photographic procedures.",
+      "source": {
+        "title": "Photography and Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/de/essays/photography-and-surrealism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e40",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PRACTICE",
+      "prompt": "Why did Thomas Eakins value the camera as a teaching tool?",
+      "options": [
+        "He used it only to reproduce finished paintings commercially",
+        "He regarded it as a means to train close observation of the visible world",
+        "He used it primarily to automate colour mixing",
+        "He considered it a replacement for all drawing instruction"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met explains that Eakins treated the camera as a teaching aid comparable to anatomical drawing, training students to observe.",
+      "source": {
+        "title": "Thomas Eakins: Photography, 1880s–90s — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/thomas-eakins-1844-1916-photography-1880s-1890s"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m37",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC MATERIAL ANALYSIS",
+      "prompt": "An historical print is identified as a platinum print. Which combination of properties is consistent with the Library of Congress description?",
+      "options": [
+        "Platinum/palladium-based image chemistry and a long tonal scale",
+        "Silver-only chemistry and a metallic mirror surface",
+        "Iron-salt chemistry and a vivid blue image",
+        "Ink transferred from a relief-carved wooden block"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress notes platinum/palladium salts, a long tonal scale and high permanence as characteristic features.",
+      "source": {
+        "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m38",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC MATERIAL ANALYSIS",
+      "prompt": "A black-and-white print belongs to a process described as the dominant photographic print method from the 1890s onward. Which identification best fits?",
+      "options": [
+        "Daguerreotype",
+        "Cyanotype",
+        "Chiaroscuro woodcut",
+        "Gelatin silver"
+      ],
+      "correctIndex": 3,
+      "explanation": "Gelatin-silver prints became the common black-and-white photographic print process from the 1890s onward.",
+      "source": {
+        "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m39",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC THEORY",
+      "prompt": "Which statement best distinguishes a rayograph from an image enlarged from a camera negative?",
+      "options": [
+        "A rayograph is a metal-plate intaglio print",
+        "A rayograph requires a digital scanner to create its exposure",
+        "A rayograph is made directly on photosensitive paper with objects, not through a projected negative",
+        "A rayograph is always a colour transparency made in-camera"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met defines rayographs as cameraless photographs made by placing objects on photosensitive paper rather than projecting a negative through an enlarger.",
+      "source": {
+        "title": "Photography at the Bauhaus — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/photography-at-the-bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m40",
+      "level": "master",
+      "topic": "IMAGE-MAKING HISTORY",
+      "prompt": "A composite nineteenth-century photograph combines portions of several negatives into one seamless scene. Which historical technique does this describe?",
+      "options": [
+        "Albumen coating",
+        "Combination printing",
+        "Photogravure",
+        "Cyanotype"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes combination printing as joining portions of multiple negatives to fabricate a unified image.",
+      "source": {
+        "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2012/faking-it"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i37",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
+      "prompt": "An archival print has a long tonal scale, soft grey tonality and an image formed with platinum or palladium salts. Which process is the strongest identification?",
+      "options": [
+        "Platinum/palladium printing",
+        "Gelatin-silver printing",
+        "Daguerreotype",
+        "Chiaroscuro woodcut"
+      ],
+      "correctIndex": 0,
+      "explanation": "The material chemistry and tonal characteristics match the Library of Congress description of platinum/palladium prints.",
+      "source": {
+        "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i38",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
+      "prompt": "A cameraless image is made by placing translucent and opaque objects on photographic paper, then exposing and developing it. Which description is most precise?",
+      "options": [
+        "A combination print",
+        "A gelatin-silver negative",
+        "A chiaroscuro woodcut",
+        "A photogram or rayograph"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes photograms/rayographs as cameraless images made by placing objects directly on photosensitive paper.",
+      "source": {
+        "title": "Photography at the Bauhaus — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/photography-at-the-bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i39",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC HISTORIOGRAPHY",
+      "prompt": "A photograph's final composition contains separately exposed portions from different negatives, assembled to create an event-like tableau. Which interpretation aligns with the Met's account of pre-digital manipulation?",
+      "options": [
+        "It is a platinum print because multiple negatives were used",
+        "It is a photogram because no camera was involved",
+        "It is an example of combination printing used to construct a scene",
+        "It is necessarily an unaltered documentary exposure"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met documents combination printing as a pre-digital method for combining sections of multiple negatives into a fabricated scene.",
+      "source": {
+        "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2012/faking-it"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i40",
+      "level": "insane",
+      "topic": "VISUAL CULTURE ANALYSIS",
+      "prompt": "A photographer seeks an uncanny collision of dream and reality through multiple exposure, montage and solarization. Which movement's photographic practices does this most directly evoke?",
+      "options": [
+        "Dutch still-life naturalism",
+        "Surrealism",
+        "Pictorialism exclusively",
+        "Bauhaus functional typography"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met connects these procedures to Surrealist attempts to evoke the union of dream and reality.",
+      "source": {
+        "title": "Photography and Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/de/essays/photography-and-surrealism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a41",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINT PROCESSES",
+      "prompt": "Which ingredient gives a gum bichromate print its image colour?",
+      "options": [
+        "Silver halide crystals",
+        "A pigment mixed into the gum layer",
+        "Platinum metal deposited on copper",
+        "Dye-coated starch grains on glass"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gum bichromate uses pigment in a light-sensitive gum arabic layer; the pigment supplies the image tone.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a42",
+      "level": "advanced",
+      "topic": "COLOUR PHOTOGRAPHY HISTORY",
+      "prompt": "What formed the colour screen in an Autochrome plate?",
+      "options": [
+        "Three superimposed glass negatives",
+        "A silver mirror coating",
+        "Microscopic starch grains dyed red, green and blue",
+        "A sheet of coloured gelatin placed behind the lens"
+      ],
+      "correctIndex": 2,
+      "explanation": "Autochrome plates used microscopic starch grains dyed red, green and blue as a screen of colour particles.",
+      "source": {
+        "title": "Autochromes — Library of Congress",
+        "url": "https://www.loc.gov/collections/genthe/articles-and-essays/deterioration-and-preservation-of-negatives-autochromes-and-lantern-slides/autochromes/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a43",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINT PROCESSES",
+      "prompt": "In a traditional carbon print, what material carries the image pigment?",
+      "options": [
+        "A gelatin layer or tissue",
+        "A polished copper plate",
+        "A glass plate coated with collodion",
+        "An albumen-coated sheet of iron"
+      ],
+      "correctIndex": 0,
+      "explanation": "Carbon prints use a gelatin tissue containing light-sensitive carbon pigment; washing removes portions to form the image.",
+      "source": {
+        "title": "Photographic Processes: Carbon Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_carbon.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a44",
+      "level": "advanced",
+      "topic": "PHOTOCHROM PRINTING",
+      "prompt": "Photochrom prints were made by transferring a photographic image onto which kind of printing plates?",
+      "options": [
+        "Wood engraving and steel plates",
+        "Lithographic and chromographic plates",
+        "Etched copper intaglio plates only",
+        "Relief-carved linoleum blocks"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress describes photochroms as ink-based images made by photographic transfer of a negative onto litho and chromographic plates.",
+      "source": {
+        "title": "The Photochrom Process — Library of Congress",
+        "url": "https://www.loc.gov/pictures/collection/pgz/process.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e41",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "Which statement best explains why gum bichromate prints can resemble drawings or watercolours?",
+      "options": [
+        "They are always hand-painted after silver printing",
+        "Their image is formed by a lensless exposure of objects",
+        "They use a continuous-tone silver image beneath a varnish",
+        "Pigment in the gum layer can be physically manipulated during processing"
+      ],
+      "correctIndex": 3,
+      "explanation": "The gum bichromate process allows extensive physical manipulation, sometimes giving the result a drawing- or watercolour-like appearance.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e42",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "What is the key image-forming mechanism in a Woodburytype?",
+      "options": [
+        "A silver image developed within gelatin on paper",
+        "Pigmented gelatin pressed into a mould whose relief varies with the image",
+        "Iron salts exposed to ultraviolet light to make a blue print",
+        "Ink held in etched grooves on a copper plate"
+      ],
+      "correctIndex": 1,
+      "explanation": "A Woodburytype uses pigmented gelatin pressed into a mould; variations in gelatin thickness produce tonal gradation.",
+      "source": {
+        "title": "Photographic Processes: Woodburytypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_woodbury.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e43",
+      "level": "expert",
+      "topic": "COLOUR PHOTOGRAPHY HISTORY",
+      "prompt": "Which statement about a traditional Autochrome is correct?",
+      "options": [
+        "It is a unique positive transparency rather than a negative intended for multiple prints",
+        "It is a paper negative designed for contact printing",
+        "It is a colour ink print made from lithographic plates",
+        "It is a silver-coated copper direct-positive plate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes each Autochrome as a unique transparency image with no negative.",
+      "source": {
+        "title": "Autochromes — Library of Congress",
+        "url": "https://www.loc.gov/collections/genthe/articles-and-essays/deterioration-and-preservation-of-negatives-autochromes-and-lantern-slides/autochromes/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e44",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PRINT CHRONOLOGY",
+      "prompt": "According to the Library of Congress chronology, which process entered general use earliest?",
+      "options": [
+        "Gum bichromate prints",
+        "Gelatin-silver prints",
+        "Woodburytypes",
+        "Carbon prints"
+      ],
+      "correctIndex": 3,
+      "explanation": "The chronology dates carbon prints to about 1870, before Woodburytypes (1870–1900), gelatin-silver prints (1890s onward), and gum bichromate (1894 onward).",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m41",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS COMPARISON",
+      "prompt": "An archival print is non-silver, uses a pigmented gelatin tissue exposed beneath a negative, and forms its image as unexposed pigment is washed away. Which process fits?",
+      "options": [
+        "Woodburytype",
+        "Carbon print",
+        "Autochrome",
+        "Photochrom"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress describes carbon printing as using a light-sensitive carbon-pigment gelatin tissue, with washing removing portions to reveal the image.",
+      "source": {
+        "title": "Photographic Processes: Carbon Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_carbon.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m42",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS COMPARISON",
+      "prompt": "Which pairing correctly matches a process to its image-making material or structure?",
+      "options": [
+        "Autochrome — pigmented gelatin pressed into a mould",
+        "Woodburytype — dyed starch grains on glass",
+        "Gum bichromate — pigment in a light-sensitive gum arabic layer",
+        "Photochrom — platinum salts in a paper fibre"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gum bichromate combines gum arabic, bichromate sensitizer and pigment; the other pairings describe different processes or are incorrect.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m43",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS CHRONOLOGY",
+      "prompt": "A print is dated to the 1880s. Which process is within its Library of Congress period of general use?",
+      "options": [
+        "Gum bichromate only",
+        "Gelatin-silver only",
+        "Autochrome",
+        "Woodburytype"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Library of Congress dates Woodburytypes to 1870–1900; gum bichromate and gelatin-silver are dated from the 1890s, while Autochrome emerged in the twentieth century.",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m44",
+      "level": "master",
+      "topic": "PHOTOCHROM PRINTING",
+      "prompt": "Why is a photochrom print not simply a conventional colour photograph?",
+      "options": [
+        "Its image is printed with inks on lithographic and chromographic plates using a photographic transfer",
+        "It is a unique transparency made from RGB starch grains",
+        "It is a direct-positive image on a silver-coated copper plate",
+        "It is a cameraless exposure made by placing objects on paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "Photochroms are ink-based prints produced by transferring photographic information from a negative to lithographic and chromographic printing plates.",
+      "source": {
+        "title": "The Photochrom Process — Library of Congress",
+        "url": "https://www.loc.gov/pictures/collection/pgz/process.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i41",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
+      "prompt": "A nineteenth-century print shows continuous tonal gradation. Examination finds a moulded relief image in pigmented gelatin rather than ink held in etched grooves. Which process is indicated?",
+      "options": [
+        "Photogravure",
+        "Woodburytype",
+        "Carbon print",
+        "Gum bichromate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Woodburytypes use pigmented gelatin pressed into a mould; photogravure instead uses ink from an etched plate.",
+      "source": {
+        "title": "Photographic Processes: Woodburytypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_woodbury.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i42",
+      "level": "insane",
+      "topic": "COLOUR PHOTOGRAPHY PROCESS INFERENCE",
+      "prompt": "A historic colour transparency has no corresponding negative. Its glass support contains a microscopic RGB starch-grain screen beneath a silver-gelatin emulsion. What is it?",
+      "options": [
+        "Photochrom",
+        "Carbon print",
+        "Autochrome",
+        "Gum bichromate"
+      ],
+      "correctIndex": 2,
+      "explanation": "These are the defining construction details of the Autochrome process described by the Library of Congress.",
+      "source": {
+        "title": "Autochromes — Library of Congress",
+        "url": "https://www.loc.gov/collections/genthe/articles-and-essays/deterioration-and-preservation-of-negatives-autochromes-and-lantern-slides/autochromes/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i43",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
+      "prompt": "A printmaker wants a photographic process whose final image tone can be selected through pigment and whose surface may be extensively worked to create painterly effects. Which process best meets that brief?",
+      "options": [
+        "Gum bichromate",
+        "Daguerreotype",
+        "Autochrome",
+        "Woodburytype"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gum bichromate uses pigment in a gum layer and permits extensive physical manipulation, allowing painterly results.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i44",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS HISTORIOGRAPHY",
+      "prompt": "A curator must distinguish two non-silver nineteenth-century processes: one forms tones by washing away portions of pigmented gelatin tissue; the other presses pigmented gelatin into a mould to create tonal relief. Which identification is correct?",
+      "options": [
+        "Gum bichromate first; Autochrome second",
+        "Photochrom first; platinum printing second",
+        "Woodburytype first; carbon print second",
+        "Carbon print first; Woodburytype second"
+      ],
+      "correctIndex": 3,
+      "explanation": "Carbon printing forms an image by washing away portions of exposed pigmented gelatin tissue; Woodburytype uses pigmented gelatin pressed into a mould.",
+      "source": {
+        "title": "Photographic Processes: Carbon Prints and Woodburytypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_carbon.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a45",
+      "level": "advanced",
+      "topic": "STEREOSCOPIC PHOTOGRAPHY",
+      "prompt": "How do two stereograph photographs create an impression of three-dimensional depth when viewed correctly?",
+      "options": [
+        "They show the same scene from slightly different viewpoints, which the brain fuses",
+        "They are printed in complementary colours and viewed through red-blue filters",
+        "One image is a negative and the other a positive",
+        "They are illuminated alternately to simulate movement"
+      ],
+      "correctIndex": 0,
+      "explanation": "A stereograph presents two nearly identical views made from slightly different positions; viewed through a stereoscope, they combine perceptually to simulate binocular depth.",
+      "source": {
+        "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-industrialization-of-french-photography-after-1860"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a46",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "What visual effect is aquatint particularly suited to producing in an etching?",
+      "options": [
+        "Raised, uninked outlines only",
+        "Shaded tonal areas resembling washes",
+        "A continuous photographic positive",
+        "A raised embossed pattern with no ink"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aquatint creates shaded tonal areas in an etching; its fine etched network holds ink to produce wash-like tones.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a47",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "What was a major commercial advantage of the carte-de-visite format?",
+      "options": [
+        "Each portrait was a unique image on a silvered copper plate",
+        "It allowed colour transparencies to be projected without a lantern",
+        "Small portraits could be produced in quantity and distributed on card mounts",
+        "It eliminated the need for photographic negatives"
+      ],
+      "correctIndex": 2,
+      "explanation": "Disdéri's multiple-lens camera could make several exposures on one plate, which were printed together and cut into small card-mounted portraits.",
+      "source": {
+        "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-industrialization-of-french-photography-after-1860"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a48",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "What distinguishes a commercially prepared gelatin dry plate from a wet collodion plate?",
+      "options": [
+        "It must be coated and developed before it dries",
+        "It uses no light-sensitive chemistry",
+        "It is a paper negative sensitized only at the moment of exposure",
+        "It uses a gelatin binder and could be prepared commercially in advance"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dry plates used a gelatin binder with silver salts and were commercially prepared, making them more convenient than wet collodion plates.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e45",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Why did the introduction of commercially prepared albumen paper contribute to the industrialization of photography in the 1860s?",
+      "options": [
+        "It made every print a unique direct positive",
+        "It removed the need for negatives entirely",
+        "It replaced all chemical processing with mechanical engraving",
+        "It reduced the need for photographers to hand-coat paper using individual recipes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Commercially prepared albumen papers and supplies reduced the need for photographers to prepare papers themselves, supporting higher-volume production.",
+      "source": {
+        "title": "The Industrialization of French Photography after 1860 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-industrialization-of-french-photography-after-1860"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e46",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC SCIENCE",
+      "prompt": "In a developed-out photographic print, what happens after the brief exposure creates a latent image?",
+      "options": [
+        "The image is transformed into a visible metallic-silver image through chemical development",
+        "The paper is exposed to sunlight until the image appears without chemicals",
+        "The image is etched into copper and printed with ink",
+        "The paper is coated with dyed starch grains"
+      ],
+      "correctIndex": 0,
+      "explanation": "A developed-out print uses a brief exposure to create a latent image, which chemical development transforms into visible metallic silver.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e47",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "How does aquatint retain ink to produce tonal areas?",
+      "options": [
+        "A flat stone absorbs pigment into its pores",
+        "A fine network of acid-bitten channels around resin grains holds the ink",
+        "A woodblock transfers raised surfaces only",
+        "A gelatin relief mould transfers pigment directly to paper"
+      ],
+      "correctIndex": 1,
+      "explanation": "In aquatint, acid bites a fine network of lines around resin grains; the etched channels hold ink and print as tonal washes.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e48",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Which analytical method can help identify the elemental composition of photographic image materials without sampling the print?",
+      "options": [
+        "Destructive acid digestion",
+        "Gas chromatography of scraped emulsion",
+        "X-ray fluorescence spectroscopy",
+        "Mechanical abrasion testing"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes nondestructive X-ray fluorescence spectroscopy as a method for identifying elements such as silver, gold and platinum in photographs.",
+      "source": {
+        "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/understanding-photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m45",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS CHRONOLOGY",
+      "prompt": "A glass negative from the 1890s is described as a commercially prepared dry plate. Which technical change made this practical compared with wet collodion?",
+      "options": [
+        "The glass was replaced by polished copper",
+        "The negative was made without silver salts",
+        "The plate had to be freshly coated and developed before drying",
+        "The plate was coated with gelatin binder and sensitized with silver salts before use"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dry plates were commercially prepared glass plates coated with gelatin and silver salts, removing the wet collodion requirement for immediate preparation and processing.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m46",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PRINT ANALYSIS",
+      "prompt": "A print darkened gradually during prolonged exposure to light through a negative, without a chemical developer creating the visible image. How is this print classified?",
+      "options": [
+        "A developed-out print",
+        "A printed-out print",
+        "A photogravure",
+        "A Woodburytype"
+      ],
+      "correctIndex": 1,
+      "explanation": "A printed-out print darkens through prolonged exposure to light, converting silver salts to metallic silver without chemical development.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m47",
+      "level": "master",
+      "topic": "PRINTMAKING HISTORY",
+      "prompt": "Which description best distinguishes aquatint from line etching?",
+      "options": [
+        "Aquatint is a photographic process using silver salts",
+        "Aquatint uses raised wood surfaces to print outlines",
+        "Aquatint produces tonal washes through a granular etched ground rather than relying only on drawn lines",
+        "Aquatint transfers a drawing from limestone by water-repellent chemistry"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aquatint uses a granular resin ground and acid-biting to create tonal areas, unlike line etching's emphasis on drawn etched lines.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m48",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "What made Talbot's early photogravure work significant to his broader photographic project?",
+      "options": [
+        "It aimed to reproduce photographs with more permanent printer's ink rather than relying on silver salts",
+        "It introduced the first RGB starch-grain colour screen",
+        "It converted glass negatives into unique silver-copper plates",
+        "It replaced the camera with direct drawing on paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "Talbot pursued photogravure as a way to print photographic images in permanent printer's ink, partly responding to the fading and instability of some early photographic prints.",
+      "source": {
+        "title": "William Henry Fox Talbot (1800–1877) and the Invention of Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/william-henry-fox-talbot-1800-1877-and-the-invention-of-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i45",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS DIAGNOSIS",
+      "prompt": "A conservator observes a warm-toned nineteenth-century print that darkened through sunlight exposure, with no developer used to form the visible image. Which process category best describes the image formation?",
+      "options": [
+        "Developed-out silver print",
+        "Photogravure",
+        "Printed-out photographic print",
+        "Carbon transfer print"
+      ],
+      "correctIndex": 2,
+      "explanation": "Printed-out prints form the visible metallic-silver image through prolonged light exposure rather than chemical development.",
+      "source": {
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i46",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS DIAGNOSIS",
+      "prompt": "A museum scientist needs to distinguish a platinum print from an albumen print by elemental composition without taking a sample. Which result would most directly support the platinum identification?",
+      "options": [
+        "Detection of platinum in the image area by X-ray fluorescence",
+        "Detection of egg-white protein by visible-light photography",
+        "Evidence of dyed starch grains in the paper fibres",
+        "A raised ink-bearing relief in the surface"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes XRF as a nondestructive method that can identify platinum in a platinum print, while albumen prints contain silver and may also show gold from toning.",
+      "source": {
+        "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/understanding-photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i47",
+      "level": "insane",
+      "topic": "PRINTMAKING PROCESS INFERENCE",
+      "prompt": "A print displays broad, wash-like tonal passages. Microscopy reveals a granular resin ground and acid-bitten channels holding ink. Which process is indicated?",
+      "options": [
+        "Mezzotint",
+        "Aquatint",
+        "Lithography",
+        "Wood engraving"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aquatint uses resin grains and acid to create a fine network of ink-holding channels that print tonal washes.",
+      "source": {
+        "title": "The Printed Image in the West: Aquatint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-aquatint"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i48",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Two prints are compared: one has a matte surface and broad subtle tonal gradation; elemental analysis detects platinum dispersed in the paper fibres. Which identification is best supported?",
+      "options": [
+        "Albumen silver print",
+        "Photogravure",
+        "Daguerreotype",
+        "Platinum print"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes platinum prints as having platinum dispersed in paper fibres, a typically rich matte surface and a long tonal range.",
+      "source": {
+        "title": "Understanding Photographic Processes — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/understanding-photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a49",
+      "level": "advanced",
+      "topic": "CAMERALLESS PHOTOGRAPHY",
+      "prompt": "A glass negative is hand-drawn or scratched, then placed over sensitized paper and exposed. Which process is being used?",
+      "options": [
+        "Cliché-verre",
+        "Luminogram",
+        "Chemigram",
+        "Scannergram"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cliché-verre uses a hand-drawn or scratched glass negative to expose sensitized paper.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a50",
+      "level": "advanced",
+      "topic": "CONTEMPORARY PHOTOGRAPHIC PROCESSES",
+      "prompt": "An artist coats photographic paper with varnish and oils, then manipulates photographic chemicals in full light to create unpredictable marks. Which process best fits?",
+      "options": [
+        "C-type print",
+        "Chemigram",
+        "Radiograph",
+        "Dye-transfer print"
+      ],
+      "correctIndex": 1,
+      "explanation": "A chemigram is made by manipulating photographic paper directly with materials such as varnish or oils and photographic chemicals, often in full light.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a51",
+      "level": "advanced",
+      "topic": "COLOUR PHOTOGRAPHY",
+      "prompt": "Which process creates a common colour print using at least three light-sensitive emulsion layers, each recording a different primary-colour component?",
+      "options": [
+        "Salt print",
+        "Platinum print",
+        "C-type print",
+        "Collotype"
+      ],
+      "correctIndex": 2,
+      "explanation": "C-type prints use multiple emulsion layers sensitised to different primary colours; processing forms dyes in those layers.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a52",
+      "level": "advanced",
+      "topic": "DIGITAL IMAGE-MAKING",
+      "prompt": "In a flatbed scannergram, why can a three-dimensional object appear sharply focused only close to the scanner glass?",
+      "options": [
+        "The scanner uses a single-point flash",
+        "The object is recorded through a pinhole aperture",
+        "The scanner converts depth into stereo pairs",
+        "The scanner has a limited depth of field"
+      ],
+      "correctIndex": 3,
+      "explanation": "The V&A notes that the flatbed scanner's limited depth of field keeps objects in focus only very near the scanning surface.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e49",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC NEGATIVES",
+      "prompt": "A researcher finds a nineteenth-century paper negative whose fibres remain visible in the resulting image. Which process most plausibly produced it?",
+      "options": [
+        "Calotype",
+        "Daguerreotype",
+        "Autochrome",
+        "Woodburytype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The calotype used sensitized writing paper as its negative support; the paper fibres could show through and soften the resulting image.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e50",
+      "level": "expert",
+      "topic": "COLOUR PRINT PROCESSES",
+      "prompt": "Which workflow most accurately describes a traditional dye-transfer print?",
+      "options": [
+        "A single silver plate is polished and exposed directly in a camera",
+        "Three colour-separation negatives are used to transfer separate dyes to gelatin-coated paper",
+        "A glass plate is covered with dyed starch grains and viewed by transmitted light",
+        "Pigmented gelatin is pressed into a mould to create relief"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dye-transfer printing uses three separation negatives and transfers corresponding colour dyes to gelatin-coated paper.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e51",
+      "level": "expert",
+      "topic": "PHOTO-MECHANICAL PROCESSES",
+      "prompt": "In collotype printing, what physical change makes the gelatin image selectively accept printing ink?",
+      "options": [
+        "Exposed silver salts dissolve and leave copper channels",
+        "A resin ground melts into a continuous ink film",
+        "Exposed gelatin hardens and repels water while unexposed gelatin absorbs it",
+        "Pigment particles become magnetically charged"
+      ],
+      "correctIndex": 2,
+      "explanation": "In collotype, light hardens gelatin; after washing, the exposed areas repel water and accept ink, while unexposed gelatin absorbs water.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e52",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC LIGHT SOURCES",
+      "prompt": "A camera-less image records the pattern of light passing through objects held above, rather than touching, the photosensitive paper. What term does the V&A use for this variant of a photogram?",
+      "options": [
+        "Cliché-verre",
+        "Chemigram",
+        "Photoglyphic engraving",
+        "Luminogram"
+      ],
+      "correctIndex": 3,
+      "explanation": "A luminogram is formed by light falling directly on the paper, with objects between the light and paper filtering or blocking it without contact.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m49",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC REPRODUCTION",
+      "prompt": "A museum print has three gelatin emulsion layers, each sensitised to a different primary colour. During processing, dyes form within those layers. Which process is the best identification?",
+      "options": [
+        "Chromogenic C-type print",
+        "Dye-transfer print",
+        "Autochrome",
+        "Photochrom"
+      ],
+      "correctIndex": 0,
+      "explanation": "A C-type print forms dyes in its multilayer colour-sensitive emulsion; dye transfer instead transfers dyes from separate colour-separation matrices.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m50",
+      "level": "master",
+      "topic": "EARLY PHOTOGRAPHIC NEGATIVES",
+      "prompt": "Which feature most directly explains why a calotype negative could generate multiple positive photographs, unlike a daguerreotype?",
+      "options": [
+        "It was a unique polished metal plate viewed by reflected light",
+        "It was a transmissive paper negative suitable for repeated contact printing",
+        "It contained three colour-separation layers",
+        "It was a relief gelatin mould carrying pigment"
+      ],
+      "correctIndex": 1,
+      "explanation": "The calotype's negative-positive structure allowed multiple positive prints to be made from one paper negative.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m51",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC IMAGE STRUCTURE",
+      "prompt": "A conservator distinguishes an image formed by ink from one formed by pigmented gelatin. Which process is characterised by the latter, with tone varying according to gelatin thickness?",
+      "options": [
+        "Collotype",
+        "Photogravure",
+        "Woodburytype",
+        "C-type print"
+      ],
+      "correctIndex": 2,
+      "explanation": "Woodburytype images are formed in pigmented gelatin; variations in gelatin thickness create different tonal values.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m52",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PRINT MATERIALS",
+      "prompt": "A colour print is exceptionally vivid and was historically marketed as Cibachrome. What is its current process name in the V&A account?",
+      "options": [
+        "Autochrome",
+        "Dye transfer",
+        "Chromogenic C-type",
+        "Ilfochrome"
+      ],
+      "correctIndex": 3,
+      "explanation": "The V&A identifies dye-destruction prints as formerly called Cibachrome and now known as Ilfochrome.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i49",
+      "level": "insane",
+      "topic": "PHOTO-MECHANICAL REPRODUCTION",
+      "prompt": "A print's tones are formed by a gelatin relief rather than ink held in etched plate recesses. The gelatin is thicker in darker areas and thinner in lighter areas. Which process is indicated?",
+      "options": [
+        "Woodburytype",
+        "Photogravure",
+        "Collotype",
+        "Dye-transfer print"
+      ],
+      "correctIndex": 0,
+      "explanation": "Woodburytype forms the image in pigmented gelatin relief; photogravure instead uses etched copper plate recesses to hold ink.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i50",
+      "level": "insane",
+      "topic": "COLOUR SEPARATION",
+      "prompt": "A colour printmaker photographs an original through red, green and blue filters to create three separate negatives, then uses each to make a gelatin matrix. Which process follows this workflow?",
+      "options": [
+        "C-type printing",
+        "Dye-transfer printing",
+        "Autochrome",
+        "Dye-destruction printing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Traditional dye transfer begins with three colour-separation negatives and uses corresponding gelatin matrices to transfer dyes to the final paper.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i51",
+      "level": "insane",
+      "topic": "EARLY PHOTOGRAPHIC ETCHING",
+      "prompt": "A nineteenth-century plate is coated with light-sensitive bitumen. An image-bearing translucent engraving hardens selected areas in sunlight; solvent removes the rest before acid etching. Which process is described?",
+      "options": [
+        "Talbot's calotype",
+        "Herschel's cyanotype",
+        "Niépce's heliograph",
+        "Woodburytype"
+      ],
+      "correctIndex": 2,
+      "explanation": "Niépce's heliograph used light-hardened bitumen on a plate, followed by solvent removal and etching.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i52",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC IMAGE FORMATION",
+      "prompt": "A printmaker wants to distinguish a luminogram from a contact photogram. Which observation is decisive?",
+      "options": [
+        "The image contains a silver-coated copper support",
+        "The image is made from three separate colour-separation negatives",
+        "The final image is formed by ink in etched copper recesses",
+        "The objects modulate light while suspended above the paper rather than resting on it"
+      ],
+      "correctIndex": 3,
+      "explanation": "A luminogram's objects are positioned between the light source and paper and do not touch the photosensitive surface; a conventional photogram places objects on the material.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    }
+  ]
+}
