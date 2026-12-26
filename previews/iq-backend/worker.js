@@ -452,7 +452,7 @@ export class IQCore {
   }
   async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
     try {
-      const account = JSON.parse(this.env.FIREBASE_SERVICE_ACCOUNT_JSON || "null");
+      const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
       if (!account?.client_email || !account?.private_key) return false;
       const token = await serviceToken(account);
       const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
