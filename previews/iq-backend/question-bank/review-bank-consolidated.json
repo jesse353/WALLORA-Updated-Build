@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 50,
-    "expert": 50,
-    "master": 50,
-    "insane": 50
+    "advanced": 54,
+    "expert": 54,
+    "master": 54,
+    "insane": 54
   },
   "items": [
     {
@@ -4205,6 +4205,342 @@
       "source": {
         "title": "Vanitas Still Life — National Gallery of Art",
         "url": "https://www.nga.gov/artworks/93323-vanitas-still-life"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a81",
+      "level": "advanced",
+      "topic": "JAPANESE PRINTMAKING",
+      "prompt": "What does the term nishiki-e describe in the history of Japanese prints?",
+      "options": [
+        "Monochrome ink drawings",
+        "Polychrome woodblock prints",
+        "Gold-leaf Buddhist screens",
+        "Hand-coloured copper engravings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nishiki-e refers to full-colour Japanese woodblock prints enabled by developments in printing technology in the eighteenth century.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a82",
+      "level": "advanced",
+      "topic": "DRAWING TECHNIQUES",
+      "prompt": "Which drawing method uses intersecting sets of parallel lines to build tone and texture?",
+      "options": [
+        "Gesture drawing",
+        "Contour drawing",
+        "Scribbling",
+        "Crosshatching"
+      ],
+      "correctIndex": 3,
+      "explanation": "Crosshatching uses intersecting parallel lines to add tone and texture.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a83",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "In a traditional woodcut, which areas receive the ink that transfers to the paper?",
+      "options": [
+        "The raised surfaces left after carving",
+        "Only the recessed grooves",
+        "The entire uncarved back of the block",
+        "The paper's uncoated fibres"
+      ],
+      "correctIndex": 0,
+      "explanation": "Woodcut is a relief process: the raised surface is inked and pressed against paper.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a84",
+      "level": "advanced",
+      "topic": "ART HISTORY",
+      "prompt": "Which artist is especially associated with the Japanese ukiyo-e print The Great Wave off Kanagawa?",
+      "options": [
+        "Utagawa Hiroshige",
+        "Kitagawa Utamaro",
+        "Katsushika Hokusai",
+        "Tawaraya Sōtatsu"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Great Wave off Kanagawa is one of Hokusai's best-known ukiyo-e prints.",
+      "source": {
+        "title": "Making a Splash: Katsushika Hokusai — The Metropolitan Museum Store",
+        "url": "https://store.metmuseum.org/blog/making-a-splash-katsushika-hokusai"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e81",
+      "level": "expert",
+      "topic": "JAPANESE PRINT HISTORY",
+      "prompt": "What technological development helped make full-colour single-sheet ukiyo-e prints possible in 1765?",
+      "options": [
+        "The invention of lithographic limestone",
+        "The adoption of nishiki-e polychrome woodblock printing",
+        "The introduction of photographic negatives",
+        "The use of copperplate mezzotint"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met identifies 1765 as the year new technology enabled single-sheet prints in a range of colours.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e82",
+      "level": "expert",
+      "topic": "DRAWING ANALYSIS",
+      "prompt": "A drawing builds shadow with repeated parallel strokes, then overlays another set of parallel strokes at an angle. Which method is being used?",
+      "options": [
+        "Contour drawing",
+        "Gesture drawing",
+        "Scribbling",
+        "Crosshatching"
+      ],
+      "correctIndex": 3,
+      "explanation": "Crosshatching combines intersecting parallel lines to create tone and texture.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e83",
+      "level": "expert",
+      "topic": "RELIEF PRINTMAKING",
+      "prompt": "Why were early Western woodcuts often dominated by bold outlines and limited shading?",
+      "options": [
+        "Fine carved lines could break during cutting or printing",
+        "Woodblocks could only print blue pigment",
+        "The paper dissolved under thin lines",
+        "Relief printing required photographic emulsion"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met notes the difficulty of carving very thin lines and the risk that they would break under pressure.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e84",
+      "level": "expert",
+      "topic": "JAPONISME",
+      "prompt": "Which aspect of ukiyo-e prints influenced some late nineteenth-century European artists?",
+      "options": [
+        "Strict adherence to Renaissance one-point perspective",
+        "Use of only monochrome pigments",
+        "Unusual viewpoints and bold contours",
+        "Exclusive focus on religious altarpieces"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes European artists adopting unusual viewpoints, exaggerated colours and contours from Japanese prints.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m81",
+      "level": "master",
+      "topic": "PRINTMAKING PROCESS",
+      "prompt": "A printmaker carves away the areas that should remain white, inks the untouched raised surface, and transfers the image to paper. Which process is this?",
+      "options": [
+        "Intaglio etching",
+        "Woodcut relief printing",
+        "Lithography",
+        "Screenprinting"
+      ],
+      "correctIndex": 1,
+      "explanation": "In relief woodcut, the raised areas left after carving are inked to print the image.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m82",
+      "level": "master",
+      "topic": "UKIYO-E CHRONOLOGY",
+      "prompt": "Which development most directly distinguishes eighteenth-century nishiki-e from earlier Japanese prints that used fewer colours or hand-applied colour?",
+      "options": [
+        "A move from paper to canvas",
+        "The replacement of woodblocks by cameras",
+        "A shift from landscape to portraiture",
+        "Sophisticated polychrome printing from multiple colour blocks"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met explains that new technology made single-sheet prints in a range of colours possible in 1765.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m83",
+      "level": "master",
+      "topic": "DRAWING FORM",
+      "prompt": "An artist rapidly records the overall action and proportions of a moving figure with loose, economical marks before adding detail. Which drawing approach best fits?",
+      "options": [
+        "Gesture drawing",
+        "Crosshatching",
+        "Mechanical perspective",
+        "Pointillism"
+      ],
+      "correctIndex": 0,
+      "explanation": "The NGA describes gesture drawing as a loose, quick way to capture form, often with details added later.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m84",
+      "level": "master",
+      "topic": "JAPONISME ANALYSIS",
+      "prompt": "A European poster uses exaggerated contours, unusual cropping and expressive colour after exposure to Japanese prints. Which art-historical term describes this influence?",
+      "options": [
+        "Tenebrism",
+        "Pronkstilleven",
+        "Japonisme",
+        "Sfumato"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met documents how Japanese woodcuts influenced European artists' colour, contours and viewpoints.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i81",
+      "level": "insane",
+      "topic": "PRINT PROCESS ANALYSIS",
+      "prompt": "A block is carved so that non-printing areas are removed; ink is rolled only across the remaining high points before paper is pressed onto it. Which technical classification is correct?",
+      "options": [
+        "Planographic printing",
+        "Relief printing",
+        "Intaglio printing",
+        "Stencil printing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Woodcut is a relief process because the raised surface, rather than recessed lines, carries the ink.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i82",
+      "level": "insane",
+      "topic": "JAPANESE PRINT HISTORY",
+      "prompt": "A collector distinguishes early hand-coloured Japanese prints from later full-colour single-sheet prints. Which date does the Met identify with the technological shift that enabled nishiki-e?",
+      "options": [
+        "1603",
+        "1849",
+        "1765",
+        "1868"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met dates the emergence of the technology enabling full-colour single-sheet prints to 1765.",
+      "source": {
+        "title": "Woodblock Prints in the Ukiyo-e Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/woodblock-prints-in-the-ukiyo-e-style"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i83",
+      "level": "insane",
+      "topic": "DRAWING ANALYSIS",
+      "prompt": "A study uses short, intersecting parallel strokes that become denser in shadow and more widely spaced in lit areas. Which method most precisely describes the mark-making?",
+      "options": [
+        "Contour line",
+        "Gesture notation",
+        "Sgraffito",
+        "Crosshatching"
+      ],
+      "correctIndex": 3,
+      "explanation": "Crosshatching creates tone and texture through intersecting parallel lines.",
+      "source": {
+        "title": "Explore the Basics of Drawing — National Gallery of Art",
+        "url": "https://www.nga.gov/educational-resources/explore-basics-drawing"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i84",
+      "level": "insane",
+      "topic": "CROSS-CULTURAL ART HISTORY",
+      "prompt": "A late nineteenth-century European artist adapts the unusual viewpoints of ukiyo-e, while another borrows exaggerated colours and contours from Kabuki prints. Which broader influence links these developments?",
+      "options": [
+        "Japonisme",
+        "Neoclassicism",
+        "Pittura metafisica",
+        "Suprematism"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met's Japonisme essay traces these specific compositional and graphic influences from Japanese prints into European art.",
+      "source": {
+        "title": "Japonisme — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/japonisme"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
