@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 38,
-    "expert": 38,
-    "master": 38,
-    "insane": 38
+    "advanced": 42,
+    "expert": 42,
+    "master": 42,
+    "insane": 42
   },
   "items": [
     {
@@ -3197,6 +3197,342 @@
       "source": {
         "title": "Lithograph — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-lithograph"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a69",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which light-sensitive metals are used in traditional platinum printing?",
+      "options": [
+        "Platinum and/or palladium salts",
+        "Silver and mercury salts",
+        "Iron and copper salts",
+        "Gold and chromium salts"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes platinum prints as using platinum and/or palladium salts instead of silver.",
+      "source": {
+        "title": "Popular Photographic Print Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a70",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which process became the dominant black-and-white photographic print method from the 1890s onward?",
+      "options": [
+        "Albumen printing",
+        "Gelatin silver printing",
+        "Cyanotype",
+        "Daguerreotype"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress identifies gelatin silver prints as the most common black-and-white photographic print process since the 1890s.",
+      "source": {
+        "title": "Popular Photographic Print Processes: Gelatin Silver Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a71",
+      "level": "advanced",
+      "topic": "OPTICAL DEVICES IN ART",
+      "prompt": "What does a camera obscura project through a small aperture onto the opposite interior surface?",
+      "options": [
+        "An upright, laterally reversed image",
+        "An enlarged positive transparency",
+        "An inverted image",
+        "A spectral colour chart"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes the camera obscura as producing an inverted image on the opposite side of a darkened box or room.",
+      "source": {
+        "title": "Looking to Connect: Terms — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Looking_to_Connect_with_European_Paintings_Visual_Approaches_for_Teaching_in_the_Galleries.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a72",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which photographic print process was in general use before albumen prints became widespread around 1850?",
+      "options": [
+        "Gelatin silver prints",
+        "Photogravures",
+        "Platinum prints",
+        "Salted-paper prints"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Library of Congress chronology lists salted-paper prints around 1840–1860 and albumen prints from 1850–1895.",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e69",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "In a typical photographic print, what is the function of the binder layer?",
+      "options": [
+        "It holds the image-forming material to the support",
+        "It provides the camera lens aperture",
+        "It reverses the negative into a positive",
+        "It prevents all light from reaching the image"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress explains that gelatin, albumen or collodion binder holds the final image material to its support.",
+      "source": {
+        "title": "Information Leaflet on the Care, Handling, and Storage of Photographs — Library of Congress",
+        "url": "https://wwws.loc.gov/preservation/care/photolea.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e70",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "What tonal quality is especially associated with platinum prints in the Library of Congress description?",
+      "options": [
+        "A narrow range of saturated primary colours",
+        "A long scale of tonal values",
+        "A fixed cyanotype blue",
+        "A metallic mirror-like surface"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress notes that platinum prints can reproduce a long scale of tonal values.",
+      "source": {
+        "title": "Popular Photographic Print Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e71",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "Which three components are identified in the Library of Congress model of a typical photograph?",
+      "options": [
+        "Lens, shutter and aperture",
+        "Negative, enlarger and mount",
+        "Support, binder and final image material",
+        "Emulsion, viewfinder and film gate"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Library of Congress describes support, binder and final image material as the three basic components.",
+      "source": {
+        "title": "Information Leaflet on the Care, Handling, and Storage of Photographs — Library of Congress",
+        "url": "https://wwws.loc.gov/preservation/care/photolea.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e72",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC CHRONOLOGY",
+      "prompt": "The Library of Congress chronology dates the start of general use of platinum and palladium prints to approximately which year?",
+      "options": [
+        "1839",
+        "1850",
+        "1890",
+        "1873"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Library of Congress lists platinum and palladium prints as entering general use around 1873.",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m69",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "A print is described as using platinum or palladium salts rather than silver and is prized for a broad tonal scale. Which process is indicated?",
+      "options": [
+        "Platinum/palladium printing",
+        "Gelatin silver printing",
+        "Albumen printing",
+        "Cyanotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress identifies platinum and palladium salts as the image-forming materials and notes the long tonal scale.",
+      "source": {
+        "title": "Popular Photographic Print Processes: Platinum and Palladium Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m70",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "A conservator identifies a paper photograph whose image-forming silver particles are suspended in a gelatin binder. What process family does this indicate?",
+      "options": [
+        "Albumen print",
+        "Gelatin silver print",
+        "Platinum print",
+        "Salted-paper print"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress describes the majority of black-and-white paper photographs as silver particles in a gelatin matrix, commonly called silver gelatin prints.",
+      "source": {
+        "title": "The Preservation and Restoration of Photographic Materials — Library of Congress",
+        "url": "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/21/76/26/41/2021762641/2021762641.pdf#page=14"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m71",
+      "level": "master",
+      "topic": "OPTICAL IMAGE FORMATION",
+      "prompt": "In a camera obscura, why does the projected scene appear inverted?",
+      "options": [
+        "The surface chemically reverses the image",
+        "The aperture rotates the incoming light",
+        "Light rays cross as they pass through the small opening",
+        "The observer views the projection through a mirror"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met's camera obscura description specifies an inverted image formed on the opposite side of the aperture; the geometry of crossing rays accounts for the inversion.",
+      "source": {
+        "title": "Looking to Connect: Terms — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Looking_to_Connect_with_European_Paintings_Visual_Approaches_for_Teaching_in_the_Galleries.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m72",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which sequence follows the Library of Congress's approximate chronology from earliest to latest among these print processes?",
+      "options": [
+        "Albumen → salted paper → calotype → gelatin silver",
+        "Gelatin silver → photogravure → albumen → calotype",
+        "Salted paper → calotype → albumen → gelatin silver",
+        "Calotype → gelatin silver → salted paper → albumen"
+      ],
+      "correctIndex": 3,
+      "explanation": "The LOC chronology places salted paper around 1840, calotype from 1841, albumen from 1850, and gelatin silver from the 1890s.",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i69",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC MATERIALS ANALYSIS",
+      "prompt": "A conservator's cross-section shows paper support, a gelatin binder and metallic silver particles as the image material. Which identification best matches this structure?",
+      "options": [
+        "Gelatin silver print",
+        "Albumen print",
+        "Platinum print",
+        "Cyanotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress identifies silver particles in a gelatin matrix as the defining structure of silver gelatin prints.",
+      "source": {
+        "title": "The Preservation and Restoration of Photographic Materials — Library of Congress",
+        "url": "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/21/76/26/41/2021762641/2021762641.pdf#page=14"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i70",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS COMPARISON",
+      "prompt": "Two prints have similar monochrome appearance. One uses silver image particles in gelatin; the other uses platinum or palladium image-forming salts. Which pairing is correct?",
+      "options": [
+        "Albumen and cyanotype",
+        "Gelatin silver and platinum/palladium",
+        "Daguerreotype and tintype",
+        "Calotype and salted paper"
+      ],
+      "correctIndex": 1,
+      "explanation": "The LOC descriptions distinguish gelatin silver prints by silver particles in gelatin and platinum prints by platinum and/or palladium salts.",
+      "source": {
+        "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i71",
+      "level": "insane",
+      "topic": "OPTICAL SYSTEMS IN ART",
+      "prompt": "An artist uses a darkened chamber with a small aperture; a real scene appears inverted on the opposite wall, allowing details to be traced. Which device and image property are described?",
+      "options": [
+        "Camera lucida; upright virtual image",
+        "Magic lantern; projected slide",
+        "Camera obscura; inverted projection",
+        "Stereoscope; paired depth image"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met's definition of camera obscura describes a dark room or box, a small aperture and an inverted image on the opposite surface.",
+      "source": {
+        "title": "Looking to Connect: Terms — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Looking_to_Connect_with_European_Paintings_Visual_Approaches_for_Teaching_in_the_Galleries.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i72",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC CHRONOLOGY",
+      "prompt": "A collection contains albumen prints, platinum prints, photogravures and gelatin silver prints. Which process entered general use latest according to the LOC chronology?",
+      "options": [
+        "Albumen prints",
+        "Platinum prints",
+        "Photogravures",
+        "Gelatin silver prints"
+      ],
+      "correctIndex": 3,
+      "explanation": "The LOC chronology dates gelatin silver prints from the 1890s onward, later than the other listed processes.",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
