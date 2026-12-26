@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 178,
-    "expert": 178,
-    "master": 178,
-    "insane": 178
+    "advanced": 182,
+    "expert": 182,
+    "master": 182,
+    "insane": 182
   },
   "items": [
     {
@@ -14957,6 +14957,342 @@
       "source": {
         "title": "Byzantine Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a225",
+      "level": "advanced",
+      "topic": "INDIAN ART",
+      "prompt": "What is a mandala in many South Asian religious and artistic traditions?",
+      "options": [
+        "A diagrammatic representation of the cosmos",
+        "A type of bronze alloy",
+        "A royal tax record",
+        "A temple gateway"
+      ],
+      "correctIndex": 0,
+      "explanation": "A mandala is a symbolic diagram representing the cosmos and spiritual order.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a226",
+      "level": "advanced",
+      "topic": "INDIAN ART",
+      "prompt": "Which architectural element is the towering superstructure above the sanctum of many North Indian Hindu temples?",
+      "options": [
+        "Gopuram",
+        "Shikhara",
+        "Stupa",
+        "Torana"
+      ],
+      "correctIndex": 1,
+      "explanation": "The shikhara is the rising tower above the sanctum in North Indian temple architecture.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a227",
+      "level": "advanced",
+      "topic": "INDIAN ART",
+      "prompt": "What is a stupa primarily associated with?",
+      "options": [
+        "A royal palace",
+        "A Hindu temple kitchen",
+        "A Buddhist reliquary monument",
+        "A Mughal garden pavilion"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stupas are Buddhist monuments associated with relics and commemorative worship.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a228",
+      "level": "advanced",
+      "topic": "INDIAN ART",
+      "prompt": "Which material is especially associated with the famous Chola-period Nataraja bronzes?",
+      "options": [
+        "Marble",
+        "Terracotta",
+        "Ivory",
+        "Bronze"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chola artists produced celebrated bronze images, including Nataraja.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e225",
+      "level": "expert",
+      "topic": "INDIAN ART",
+      "prompt": "What is the function of the garbhagriha in a Hindu temple?",
+      "options": [
+        "The innermost sanctum housing the principal deity image",
+        "The outer gateway tower",
+        "The circumambulatory garden",
+        "The public market hall"
+      ],
+      "correctIndex": 0,
+      "explanation": "The garbhagriha is the sanctum at the heart of the temple.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e226",
+      "level": "expert",
+      "topic": "INDIAN ART",
+      "prompt": "Which architectural term refers to the monumental gateway tower common in South Indian temple complexes?",
+      "options": [
+        "Shikhara",
+        "Gopuram",
+        "Stupa",
+        "Vimana only"
+      ],
+      "correctIndex": 1,
+      "explanation": "A gopuram is a monumental entrance tower, especially associated with South Indian temple complexes.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e227",
+      "level": "expert",
+      "topic": "INDIAN ART",
+      "prompt": "Which Buddhist monument form is typically a hemispherical mound associated with relics?",
+      "options": [
+        "Chaitya hall",
+        "Vihara",
+        "Stupa",
+        "Mandapa"
+      ],
+      "correctIndex": 2,
+      "explanation": "A stupa is a reliquary monument, often with a hemispherical mound.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e228",
+      "level": "expert",
+      "topic": "INDIAN ART",
+      "prompt": "What does the Nataraja image of Shiva commonly symbolize?",
+      "options": [
+        "The historical founding of a dynasty",
+        "The harvest calendar only",
+        "A portrait of a temple donor",
+        "The cosmic dance of creation and destruction"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nataraja depicts Shiva's cosmic dance and the cycles of creation and destruction.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m225",
+      "level": "master",
+      "topic": "INDIAN ART",
+      "prompt": "A Hindu temple's innermost chamber contains the principal deity image. What is this chamber called?",
+      "options": [
+        "Garbhagriha",
+        "Mandapa",
+        "Gopuram",
+        "Prakara"
+      ],
+      "correctIndex": 0,
+      "explanation": "The garbhagriha is the sanctum containing the principal deity.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m226",
+      "level": "master",
+      "topic": "INDIAN ART",
+      "prompt": "A South Indian temple complex has a monumental, richly sculpted entrance tower. Which term is most appropriate?",
+      "options": [
+        "Shikhara",
+        "Gopuram",
+        "Stupa",
+        "Chaitya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gopurams are monumental gateway towers associated with South Indian temples.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m227",
+      "level": "master",
+      "topic": "INDIAN ART",
+      "prompt": "A Buddhist monument contains relic associations and is designed for circumambulation. Which form is it?",
+      "options": [
+        "Vihara",
+        "Mandapa",
+        "Stupa",
+        "Garbhagriha"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stupas are reliquary monuments around which devotees may circumambulate.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m228",
+      "level": "master",
+      "topic": "INDIAN ART",
+      "prompt": "A bronze image of Shiva dances within a ring of flames, one foot raised and the other pressing a dwarf figure. Which iconographic form is shown?",
+      "options": [
+        "Bodhisattva",
+        "Yaksha",
+        "Vishnu Anantashayana",
+        "Nataraja"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nataraja depicts Shiva's cosmic dance within a ring of flames.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i225",
+      "level": "insane",
+      "topic": "INDIAN ART",
+      "prompt": "A temple plan culminates in a sanctum that houses the central deity, while an axial tower rises above it in the northern style. Which pair is correct?",
+      "options": [
+        "Garbhagriha and shikhara",
+        "Gopuram and stupa",
+        "Mandapa and chaitya",
+        "Vihara and torana"
+      ],
+      "correctIndex": 0,
+      "explanation": "The garbhagriha is the sanctum; the shikhara rises above it in North Indian temple architecture.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i226",
+      "level": "insane",
+      "topic": "INDIAN ART",
+      "prompt": "A monumental gateway tower dominates the entrance to a South Indian temple enclosure. Which term identifies it?",
+      "options": [
+        "Shikhara",
+        "Gopuram",
+        "Stupa",
+        "Vimana"
+      ],
+      "correctIndex": 1,
+      "explanation": "The gopuram is the monumental gateway tower characteristic of many South Indian temple complexes.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i227",
+      "level": "insane",
+      "topic": "INDIAN ART",
+      "prompt": "A hemispherical Buddhist monument is surrounded by a path for ritual circumambulation. What is the monument's principal type?",
+      "options": [
+        "Chaitya",
+        "Vihara",
+        "Stupa",
+        "Mandapa"
+      ],
+      "correctIndex": 2,
+      "explanation": "A stupa is a Buddhist reliquary monument often approached through circumambulation.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i228",
+      "level": "insane",
+      "topic": "INDIAN ART",
+      "prompt": "A bronze Shiva image's surrounding ring of flames frames a dance that signifies cosmic cycles. Which interpretation is strongest?",
+      "options": [
+        "A royal coronation scene",
+        "A historical battle narrative",
+        "A seasonal agricultural rite only",
+        "Nataraja's cosmic dance of creation and destruction"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Nataraja image symbolizes Shiva's cosmic dance and the cycles of existence.",
+      "source": {
+        "title": "Indian Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
