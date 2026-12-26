@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 194,
-    "expert": 194,
-    "master": 194,
-    "insane": 194
+    "advanced": 200,
+    "expert": 200,
+    "master": 200,
+    "insane": 200
   },
   "items": [
     {
@@ -16300,6 +16300,510 @@
       "explanation": "Attribution evaluates authorship and the role of an artist's workshop.",
       "source": {
         "title": "Art and Conservation — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a241",
+      "level": "advanced",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What is negative space in a composition?",
+      "options": [
+        "The area around and between forms",
+        "The darkest pigment in a painting",
+        "The reverse side of a canvas",
+        "An empty frame"
+      ],
+      "correctIndex": 0,
+      "explanation": "Negative space is the unoccupied area surrounding or separating the main forms.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a242",
+      "level": "advanced",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What does a work's scale refer to?",
+      "options": [
+        "Its age",
+        "Its size in relation to other things or the viewer",
+        "Its market value",
+        "Its number of colours"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scale concerns size and the relationships between dimensions, objects, and viewers.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a243",
+      "level": "advanced",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What is the focal point of an artwork?",
+      "options": [
+        "The artist's signature",
+        "The frame's centre",
+        "The area that most strongly attracts the viewer's attention",
+        "The point where the canvas is stretched"
+      ],
+      "correctIndex": 2,
+      "explanation": "The focal point is the area that draws the viewer's attention most strongly.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a244",
+      "level": "advanced",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What is asymmetrical balance?",
+      "options": [
+        "A composition with identical halves",
+        "A composition with no visual weight",
+        "A composition using only circles",
+        "Balance achieved through different elements of unequal visual weight"
+      ],
+      "correctIndex": 3,
+      "explanation": "Asymmetrical balance uses unlike elements to create visual equilibrium.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a245",
+      "level": "advanced",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "Which term describes the path the viewer's eye follows through a composition?",
+      "options": [
+        "Visual movement",
+        "Provenance",
+        "Pigment load",
+        "Iconostasis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Visual movement describes how compositional elements guide the viewer's eye.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a246",
+      "level": "advanced",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What is a motif in visual art?",
+      "options": [
+        "A conservation solvent",
+        "A recurring visual element or theme",
+        "A type of frame joint",
+        "A museum accession code"
+      ],
+      "correctIndex": 1,
+      "explanation": "A motif is a recurring element, image, or theme in an artwork or body of work.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e241",
+      "level": "expert",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A composition balances a small, highly saturated red form against a much larger muted grey form. Which principle is being tested?",
+      "options": [
+        "Linear perspective",
+        "Provenance",
+        "Visual weight and asymmetrical balance",
+        "Fresco technique"
+      ],
+      "correctIndex": 2,
+      "explanation": "Visual weight depends on more than physical size; colour intensity can counterbalance larger areas.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e242",
+      "level": "expert",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What is the difference between scale and proportion?",
+      "options": [
+        "They are interchangeable terms",
+        "Scale concerns only colour",
+        "Proportion describes ownership history",
+        "Scale concerns size relationships; proportion concerns the relative size of parts"
+      ],
+      "correctIndex": 3,
+      "explanation": "Scale compares size in context; proportion concerns relationships among parts of a whole.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e243",
+      "level": "expert",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A repeated shape creates a predictable beat across a composition. Which design principle is most directly involved?",
+      "options": [
+        "Rhythm",
+        "Patina",
+        "Attribution",
+        "Chiaroscuro"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rhythm is created through repetition and variation of visual elements.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e244",
+      "level": "expert",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "What is the term for the relative lightness or darkness of a colour?",
+      "options": [
+        "Hue",
+        "Value",
+        "Chroma",
+        "Texture"
+      ],
+      "correctIndex": 1,
+      "explanation": "Value describes how light or dark a colour appears.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e245",
+      "level": "expert",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "Which term describes the intensity or purity of a colour?",
+      "options": [
+        "Value",
+        "Temperature",
+        "Chroma",
+        "Scale"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chroma refers to colour intensity or saturation.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e246",
+      "level": "expert",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A composition uses repeated elements with gradual changes in size and spacing. Which principle is most evident?",
+      "options": [
+        "Provenance",
+        "Iconography",
+        "Tenebrism",
+        "Progression"
+      ],
+      "correctIndex": 3,
+      "explanation": "Progression uses gradual changes in a repeated element to create visual development.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m241",
+      "level": "master",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A small bright object visually counterbalances a much larger dull object. Which concept best explains this?",
+      "options": [
+        "Visual weight",
+        "Linear perspective",
+        "Fresco secco",
+        "Attribution"
+      ],
+      "correctIndex": 0,
+      "explanation": "Visual weight depends on colour, contrast, position, and other factors beyond physical size.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m242",
+      "level": "master",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A painting's parts are arranged in a deliberate relationship of relative size. Which term describes that relationship?",
+      "options": [
+        "Scale",
+        "Proportion",
+        "Rhythm",
+        "Texture"
+      ],
+      "correctIndex": 1,
+      "explanation": "Proportion concerns the relative sizes of parts within a whole.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m243",
+      "level": "master",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A viewer's eye is guided from foreground to background by a sequence of repeated diagonal forms. Which compositional effect is most evident?",
+      "options": [
+        "Patina",
+        "Provenance",
+        "Visual movement",
+        "Impasto"
+      ],
+      "correctIndex": 2,
+      "explanation": "Repeated diagonals can guide the eye and create visual movement.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m244",
+      "level": "master",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A colour appears more vivid because it is placed beside its complementary colour. Which principle is at work?",
+      "options": [
+        "Foreshortening",
+        "Atmospheric perspective",
+        "Negative space",
+        "Simultaneous contrast"
+      ],
+      "correctIndex": 3,
+      "explanation": "Simultaneous contrast describes how neighbouring colours influence each other's appearance.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m245",
+      "level": "master",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "Which term describes the surface quality of an artwork, whether actual or implied?",
+      "options": [
+        "Texture",
+        "Value",
+        "Scale",
+        "Rhythm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Texture can be tactile or visually suggested.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m246",
+      "level": "master",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A design repeats a shape but changes its size in a controlled sequence. Which principle is being used?",
+      "options": [
+        "Symmetry",
+        "Progression",
+        "Tenebrism",
+        "Chiaroscuro"
+      ],
+      "correctIndex": 1,
+      "explanation": "Progression varies repeated elements gradually to create order and movement.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i241",
+      "level": "insane",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A small, high-contrast element balances a broad low-contrast field. Which explanation best accounts for the equilibrium?",
+      "options": [
+        "Equal physical dimensions",
+        "Identical colour temperatures",
+        "Unequal forms can balance through differences in visual weight",
+        "A single vanishing point"
+      ],
+      "correctIndex": 2,
+      "explanation": "Visual balance depends on perceptual weight, not simply equal area or size.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i242",
+      "level": "insane",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A painting's figures are proportionally accurate, but the entire composition is unusually small relative to the surrounding architecture. Which distinction matters?",
+      "options": [
+        "Proportion and scale are separate judgements",
+        "Scale and proportion mean exactly the same thing",
+        "Only the frame determines proportion",
+        "The work's provenance determines its scale"
+      ],
+      "correctIndex": 3,
+      "explanation": "Proportion concerns internal relationships; scale concerns size in relation to context.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i243",
+      "level": "insane",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A sequence of repeated forms gradually increases in size and compresses in spacing toward one corner. Which design principle is most specific?",
+      "options": [
+        "Progression",
+        "Chiaroscuro",
+        "Iconography",
+        "Patina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Progression describes systematic gradual change across repeated elements.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i244",
+      "level": "insane",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A neutral grey patch appears warmer beside blue and cooler beside orange. Which phenomenon explains the shift?",
+      "options": [
+        "Linear perspective",
+        "Simultaneous contrast",
+        "Foreshortening",
+        "Atmospheric perspective"
+      ],
+      "correctIndex": 1,
+      "explanation": "Simultaneous contrast changes perceived colour through the influence of neighbouring colours.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i245",
+      "level": "insane",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A composition's empty areas are shaped as carefully as the solid forms, defining their relationships and tension. Which concept is central?",
+      "options": [
+        "Chroma",
+        "Provenance",
+        "Negative space",
+        "Attribution"
+      ],
+      "correctIndex": 2,
+      "explanation": "Negative space is an active compositional element, not merely unused background.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
+        "url": "https://www.nga.gov/learn"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i246",
+      "level": "insane",
+      "topic": "VISUAL ANALYSIS",
+      "prompt": "A work uses repeated motifs to guide attention through the picture plane without a single central focal point. Which principle best describes the resulting eye path?",
+      "options": [
+        "Value",
+        "Texture",
+        "Scale",
+        "Visual movement"
+      ],
+      "correctIndex": 3,
+      "explanation": "Visual movement describes how the eye travels through a composition.",
+      "source": {
+        "title": "Art History and Visual Analysis — National Gallery of Art",
         "url": "https://www.nga.gov/learn"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
