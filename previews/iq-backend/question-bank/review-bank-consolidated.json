@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 34,
-    "expert": 34,
-    "master": 34,
-    "insane": 34
+    "advanced": 38,
+    "expert": 38,
+    "master": 38,
+    "insane": 38
   },
   "items": [
     {
@@ -2861,6 +2861,342 @@
       "source": {
         "title": "Dada — Tate",
         "url": "https://www.tate.org.uk/art/art-terms/d/dada"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a65",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which printmaking category includes woodcut and linocut?",
+      "options": [
+        "Relief",
+        "Intaglio",
+        "Planographic",
+        "Photogravure"
+      ],
+      "correctIndex": 0,
+      "explanation": "In relief printing, the raised areas of a block carry the ink; woodcut and linocut are relief processes.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a66",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "Which process is classified as planographic rather than relief or intaglio?",
+      "options": [
+        "Etching",
+        "Lithography",
+        "Drypoint",
+        "Woodcut"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lithography prints from a flat surface; the image and non-image areas are on the same plane.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a67",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "What is the principal tool used to cut fine lines directly into a metal plate in traditional engraving?",
+      "options": [
+        "Lithographic crayon",
+        "Squeegee",
+        "Burin",
+        "Mezzotint rocker"
+      ],
+      "correctIndex": 2,
+      "explanation": "An engraver uses a burin or graver to cut lines into the metal plate.",
+      "source": {
+        "title": "Printmaking: Terms and Techniques — Princeton University Art Museum",
+        "url": "https://artmuseum.princeton.edu/art/stories-perspectives/collection-publications-printmaking"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a68",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "In a linocut, what material replaces the wood block used in a woodcut?",
+      "options": [
+        "Copper",
+        "Limestone",
+        "Gelatin",
+        "Linoleum"
+      ],
+      "correctIndex": 3,
+      "explanation": "Linocut is a relief technique that substitutes a sheet of linoleum for a wood block.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e65",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "Why does an intaglio print often show a plate mark around the image?",
+      "options": [
+        "The press forces damp paper into the inked recesses and against the plate edges",
+        "The raised surface embosses the paper from above without pressure",
+        "The stone absorbs water and expands during printing",
+        "The plate is heated until the paper shrinks around it"
+      ],
+      "correctIndex": 0,
+      "explanation": "In intaglio, damp paper is pressed into the incised plate to pick up ink; the pressure can leave an impression of the plate edge.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e66",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "Which statement correctly describes mezzotint's tonal method?",
+      "options": [
+        "A flat stone is drawn on with greasy crayon",
+        "A roughened plate is gradually smoothed to create lighter areas from a dark ground",
+        "Acid bites only fine linear marks through a wax ground",
+        "Raised wood surfaces are inked while cut areas remain white"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mezzotint creates a dark tone by roughening the plate; burnishing or scraping smooths areas to produce lighter tones.",
+      "source": {
+        "title": "Mezzotint — The British Museum",
+        "url": "https://www.britishmuseum.org/collection/term/x18980"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e67",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "What is the defining action in screenprinting?",
+      "options": [
+        "Ink is held in grooves cut into a copper plate",
+        "A greasy image is drawn on a limestone surface",
+        "Ink is forced through open areas of a mesh stencil onto the support",
+        "A raised wood block transfers ink to paper"
+      ],
+      "correctIndex": 2,
+      "explanation": "Screenprinting pushes ink through open mesh areas defined by a stencil.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e68",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "Why are separate stones or matrices needed to make a multicolour lithograph by traditional methods?",
+      "options": [
+        "Each stone produces a separate photographic negative",
+        "Each stone is used to etch a different depth into a copper plate",
+        "Each matrix applies a different paper texture",
+        "Each matrix carries a different colour and must be registered to the same sheet"
+      ],
+      "correctIndex": 3,
+      "explanation": "Traditional colour lithography uses a separate stone or matrix for each colour, with careful registration between impressions.",
+      "source": {
+        "title": "Lithograph — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-lithograph"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m65",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A printmaker cuts away the areas intended to remain white, inks the remaining raised design and presses paper onto it. Which category is being used?",
+      "options": [
+        "Relief printing",
+        "Intaglio printing",
+        "Planographic printing",
+        "Photogravure"
+      ],
+      "correctIndex": 0,
+      "explanation": "Relief printing transfers ink from the raised parts of a block after non-printing areas have been cut away.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m66",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A print has a continuous range of tonal values created by roughening a copper plate and selectively burnishing it smooth. Which process is indicated?",
+      "options": [
+        "Aquatint",
+        "Mezzotint",
+        "Drypoint",
+        "Etching"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mezzotint begins with a roughened plate capable of printing dark tones; smoothing sections creates lighter values.",
+      "source": {
+        "title": "Mezzotint — The British Museum",
+        "url": "https://www.britishmuseum.org/collection/term/x18980"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m67",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "A print is produced from a flat plate where greasy image areas accept ink while damp non-image areas repel it. Which principle is essential?",
+      "options": [
+        "The absorption of ink into cut grooves",
+        "The transfer of pigment from raised gelatin",
+        "The repulsion between grease and water",
+        "The exposure of iron salts to sunlight"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lithography depends on the different behaviour of greasy image areas and water-receptive non-image areas.",
+      "source": {
+        "title": "Lithograph — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-lithograph"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m68",
+      "level": "master",
+      "topic": "PRINTMAKING",
+      "prompt": "Which process uses a mesh and stencil rather than a carved block, incised plate or flat stone?",
+      "options": [
+        "Engraving",
+        "Woodcut",
+        "Lithography",
+        "Screenprinting"
+      ],
+      "correctIndex": 3,
+      "explanation": "Screenprinting transfers ink through open mesh areas controlled by a stencil.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i65",
+      "level": "insane",
+      "topic": "PRINTMAKING ANALYSIS",
+      "prompt": "A print's dark areas show a granular pattern created by a roughened plate. Highlights appear where the plate was burnished until it no longer retained as much ink. Which technique is indicated?",
+      "options": [
+        "Mezzotint",
+        "Aquatint",
+        "Drypoint",
+        "Etching"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mezzotint's dark ground is produced by roughening the plate; burnishing reduces the roughness to create highlights.",
+      "source": {
+        "title": "Mezzotint — The British Museum",
+        "url": "https://www.britishmuseum.org/collection/term/x18980"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i66",
+      "level": "insane",
+      "topic": "PRINTMAKING ANALYSIS",
+      "prompt": "A print shows a reversed impression from a flat limestone matrix. Greasy drawn areas accept the roller ink while damp blank areas reject it. Which process and category are correct?",
+      "options": [
+        "Etching; intaglio",
+        "Lithography; planographic",
+        "Woodcut; relief",
+        "Aquatint; intaglio"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lithography is planographic because printing and non-printing areas are on one level; its grease-water chemistry controls ink adhesion.",
+      "source": {
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i67",
+      "level": "insane",
+      "topic": "PRINTMAKING ANALYSIS",
+      "prompt": "A print's lines were cut directly into copper by a burin, while another print's lines were bitten into the plate by acid through a protective ground. Which pairing is correct?",
+      "options": [
+        "Etching uses a burin; engraving uses acid",
+        "Both are relief processes",
+        "Engraving uses a burin; etching uses acid",
+        "Both are planographic processes"
+      ],
+      "correctIndex": 2,
+      "explanation": "Engraving cuts lines mechanically with a burin; etching uses acid to bite lines exposed through a ground.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i68",
+      "level": "insane",
+      "topic": "PRINTMAKING ANALYSIS",
+      "prompt": "A colour print was made by repeatedly running one sheet through a press, each time using a separate lithographic stone aligned to the same registration marks. What does this sequence describe?",
+      "options": [
+        "Single-plate mezzotint",
+        "Combination printing from photographic negatives",
+        "A two-block chiaroscuro woodcut",
+        "Traditional multicolour lithography"
+      ],
+      "correctIndex": 3,
+      "explanation": "Traditional multicolour lithography uses a separate stone for each colour and requires precise registration between impressions.",
+      "source": {
+        "title": "Lithograph — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-lithograph"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
