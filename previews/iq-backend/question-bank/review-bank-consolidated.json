@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 154,
-    "expert": 154,
-    "master": 154,
-    "insane": 154
+    "advanced": 158,
+    "expert": 158,
+    "master": 158,
+    "insane": 158
   },
   "items": [
     {
@@ -12943,6 +12943,342 @@
         "url": "https://www.moma.org/collection/terms"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a201",
+      "level": "advanced",
+      "topic": "ART MATERIALS",
+      "prompt": "What is a binder in paint?",
+      "options": [
+        "A substance that holds pigment particles together",
+        "A frame around the canvas",
+        "A tool for cutting paper",
+        "A protective glass cover"
+      ],
+      "correctIndex": 0,
+      "explanation": "A binder holds pigment particles together and helps the paint adhere to a surface.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a202",
+      "level": "advanced",
+      "topic": "ART MATERIALS",
+      "prompt": "Which pigment is traditionally associated with the vivid blue made from lapis lazuli?",
+      "options": [
+        "Malachite green",
+        "Ultramarine",
+        "Vermilion",
+        "Ochre"
+      ],
+      "correctIndex": 1,
+      "explanation": "Natural ultramarine was made from lapis lazuli and was historically highly valued.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a203",
+      "level": "advanced",
+      "topic": "ART MATERIALS",
+      "prompt": "What is gesso commonly used for in painting?",
+      "options": [
+        "To dissolve oil paint",
+        "To varnish a finished painting",
+        "To prepare and prime a support",
+        "To attach a frame"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gesso is a ground layer used to prepare a support for painting.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a204",
+      "level": "advanced",
+      "topic": "ART MATERIALS",
+      "prompt": "Which term describes a paint layer applied thickly so that brushstrokes remain visibly raised?",
+      "options": [
+        "Glazing",
+        "Scumbling",
+        "Sgraffito",
+        "Impasto"
+      ],
+      "correctIndex": 3,
+      "explanation": "Impasto is thickly applied paint that retains visible texture.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e201",
+      "level": "expert",
+      "topic": "ART MATERIALS",
+      "prompt": "What is the purpose of a ground layer beneath paint?",
+      "options": [
+        "To provide a prepared surface and influence adhesion and appearance",
+        "To make the frame waterproof",
+        "To replace the pigment",
+        "To create a transparent image"
+      ],
+      "correctIndex": 0,
+      "explanation": "The ground prepares the support and affects the adhesion and optical character of later layers.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e202",
+      "level": "expert",
+      "topic": "ART MATERIALS",
+      "prompt": "Which pigment is historically made from the mineral cinnabar?",
+      "options": [
+        "Azurite",
+        "Vermilion",
+        "Malachite",
+        "Lead white"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cinnabar is the mineral source of vermilion, a mercury sulfide pigment.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e203",
+      "level": "expert",
+      "topic": "ART MATERIALS",
+      "prompt": "What is a lake pigment?",
+      "options": [
+        "A pigment made only from volcanic ash",
+        "A pigment extracted from marble",
+        "A dye precipitated onto an inert substrate",
+        "A pigment created by mixing two oils"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lake pigments are made by precipitating a soluble dye onto an inert substrate.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e204",
+      "level": "expert",
+      "topic": "ART MATERIALS",
+      "prompt": "Which process describes applying a transparent paint layer over a dried underlayer?",
+      "options": [
+        "Impasto",
+        "Frottage",
+        "Drypoint",
+        "Glazing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glazing uses transparent or translucent layers over dried paint to modify colour and depth.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m201",
+      "level": "master",
+      "topic": "ART MATERIALS",
+      "prompt": "A conservator identifies a red pigment as mercury sulfide. Which historical pigment name corresponds to it?",
+      "options": [
+        "Vermilion",
+        "Ultramarine",
+        "Verdigris",
+        "Lead-tin yellow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vermilion is mercury sulfide and was historically produced from cinnabar.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m202",
+      "level": "master",
+      "topic": "ART MATERIALS",
+      "prompt": "A translucent colour layer is applied over a fully dried opaque passage to deepen its hue. Which technique is used?",
+      "options": [
+        "Scumbling",
+        "Glazing",
+        "Impasto",
+        "Sgraffito"
+      ],
+      "correctIndex": 1,
+      "explanation": "A glaze is a transparent or translucent layer applied over a dry underlayer.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m203",
+      "level": "master",
+      "topic": "ART MATERIALS",
+      "prompt": "A dye is fixed by precipitating it onto a mineral or other inert base to create a usable pigment. What is the result called?",
+      "options": [
+        "Fresco",
+        "Encaustic",
+        "Lake pigment",
+        "Tempera"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lake pigments are created by fixing dyes onto an inert substrate.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m204",
+      "level": "master",
+      "topic": "ART MATERIALS",
+      "prompt": "Which material is a traditional source of natural ultramarine pigment?",
+      "options": [
+        "Malachite",
+        "Cinnabar",
+        "Hematite",
+        "Lapis lazuli"
+      ],
+      "correctIndex": 3,
+      "explanation": "Natural ultramarine is derived from lapis lazuli.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i201",
+      "level": "insane",
+      "topic": "ART MATERIALS",
+      "prompt": "A cross-section shows a transparent blue layer over an opaque underpainting, changing the perceived colour without hiding the lower layer. Which technique is indicated?",
+      "options": [
+        "Glazing",
+        "Impasto",
+        "Fresco secco",
+        "Drypoint"
+      ],
+      "correctIndex": 0,
+      "explanation": "Glazing uses transparent layers to modify the appearance of underlying paint.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i202",
+      "level": "insane",
+      "topic": "ART MATERIALS",
+      "prompt": "A red pigment's chemical analysis identifies HgS. Which pigment is most likely present?",
+      "options": [
+        "Red ochre",
+        "Vermilion",
+        "Madder lake",
+        "Carmine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mercury sulfide (HgS) is the chemical composition of vermilion.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i203",
+      "level": "insane",
+      "topic": "ART MATERIALS",
+      "prompt": "A dye-based colourant is soluble before manufacture but is converted into an insoluble pigment by precipitation onto an inert base. What class of pigment is this?",
+      "options": [
+        "Earth pigment",
+        "Mineral pigment",
+        "Lake pigment",
+        "Carbon black"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lake pigments are produced by precipitating dyes onto an inert substrate.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i204",
+      "level": "insane",
+      "topic": "ART MATERIALS",
+      "prompt": "A painting's surface shows thick ridges of paint that cast small shadows under raking light. Which handling of paint best explains this?",
+      "options": [
+        "Glazing",
+        "Sfumato",
+        "Cloisonné",
+        "Impasto"
+      ],
+      "correctIndex": 3,
+      "explanation": "Impasto leaves thick, raised paint that produces visible surface texture.",
+      "source": {
+        "title": "Art Conservation and Materials — Getty Conservation Institute",
+        "url": "https://www.getty.edu/conservation/"
+      },
+      "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
       "approved": false
     }
