@@ -1,0 +1,35 @@
+# Batch 005 — Preliminary editorial audit (AI-assisted; not approval)
+
+Scope: Advanced a51–a60 and Expert e51–e60 (20 candidates). Source claims were checked against institutional references where available. This is not independent human editorial sign-off.
+
+## Candidate findings
+
+| ID | Finding | Disposition |
+|---|---|---|
+| a51 | V&A defines C-type prints as colour prints with at least three silver-salt emulsion layers, each sensitised to a different primary colour. | Supported; pending. |
+| a52 | V&A states scannergrams use flatbed scanners with limited depth of field; objects are sharply focused close to the glass. | Supported; pending. |
+| a53 | Met confirms the raised uncut surfaces of a woodcut print. | Fact supported, but duplicates the basic relief-surface concept in a83/a205. Replace or materially differentiate before approval. |
+| a54 | Met's New Vision essay supports abstract photograms, fragmented photomontage and modern typography in the 1920s–30s. | Supported; source URL updated to the English-language article. |
+| a55 | CIE explicitly defines V(λ) as photopic and V′(λ) as scotopic. | Supported; pending. |
+| a56 | Met supports Group f/64's emphasis on f/64 aperture, depth of field, sharp focus and previsualization. | Supported; pending. |
+| a57 | Met defines combination printing as combining portions of multiple negatives into one picture. | Fact supported, but overlaps m40's composite-negative concept. Replace or differentiate before approval. |
+| a58 | Met supports Pictorialists' use of soft-focus lenses, textured papers and hand-modifiable print surfaces. | Supported; pending. |
+| a59 | Met's Surrealism essay associates solarization with Surrealist photographic experimentation. | Supported; pending. |
+| a60 | Met confirms Cubists rejected traditional perspective, modelling and foreshortening. | Supported; pending. |
+| e51 | V&A explains that light hardens collotype gelatin; exposed areas repel water and accept ink while unexposed areas absorb water. | Supported; pending. |
+| e52 | V&A defines luminograms as images made by light falling directly on paper, with non-contact objects filtering or blocking light. | Supported; pending. |
+| e53 | Met explains the line block carries contours and crosshatching in chiaroscuro woodcuts, while tone blocks add tonal areas. | Supported; complementary to a40, but verify distinctness in final bank. |
+| e54 | CIE confirms V(λ) photopic and V′(λ) scotopic. | Fact supported, but repeats a55 and overlaps m53/i31. Replace before approval. |
+| e55 | Met confirms the Photo-Secession formed in 1902 and advocated photographic craftsmanship; Stieglitz promoted photography's artistic potential. | Supported; pending. |
+| e56 | V&A explains photogravure uses a copper plate etched to varying depths, with recesses holding differing quantities of ink. | Supported; pending. |
+| e57 | Met connects multiple exposures, montage and solarization to Surrealist photographic strategies. | Supported; broader than a59's specific solarization question, but check for conceptual clustering. |
+| e58 | Met's Faking It essay supports Pictorialism's expressive ambitions and soft-focus/modified-print techniques. | Supported; source updated to the directly supporting exhibition essay. |
+| e59 | Met supports optical mixture (mélange optique) as separate touches of pigment appearing more vibrant in the viewer's eye. | Supported; source URL updated to the direct Neo-Impressionism essay. This repeats the concept in m109/i33 and should be replaced or differentiated. |
+| e60 | Met's Geometric Abstraction essay supports the Analytic/Synthetic Cubism contrast described. | Supported; overlaps i34's Analytic-to-Synthetic distinction; replace or differentiate. |
+
+## Batch-level quality flags
+
+- Repeated concepts requiring replacement/differentiation: a53 (woodcut relief basics), a57 (combination printing), e54 (CIE observer functions), e59 (optical mixture), e60 (Analytic/Synthetic Cubism).
+- Related but potentially distinct pairs: a58/e58 (Pictorialism), a55/e54 (photometry; duplicate flagged), a40/e53 (chiaroscuro block roles), a59/e57 (solarization versus broader Surrealist strategy).
+- Three source records were updated: a54, e58 and e59.
+- No question was approved; approval fields remain untouched.
