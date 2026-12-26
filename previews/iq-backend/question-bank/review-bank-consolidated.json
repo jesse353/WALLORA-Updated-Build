@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 22,
-    "expert": 22,
-    "master": 22,
-    "insane": 22
+    "advanced": 26,
+    "expert": 26,
+    "master": 26,
+    "insane": 26
   },
   "items": [
     {
@@ -1853,6 +1853,342 @@
       "source": {
         "title": "An A to Z of photographic processes — Victoria and Albert Museum",
         "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a53",
+      "level": "advanced",
+      "topic": "RELIEF PRINTMAKING",
+      "prompt": "In a woodcut, which parts of the block transfer ink to the paper?",
+      "options": [
+        "The raised surfaces left after the surrounding wood is cut away",
+        "The recessed grooves cut below the block surface",
+        "Only areas coated with photosensitive gelatin",
+        "The porous end grain after acid etching"
+      ],
+      "correctIndex": 0,
+      "explanation": "Woodcut is a relief process: the raised, uncut surface is inked and pressed against paper.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a54",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC MODERNISM",
+      "prompt": "Which feature is characteristic of the New Vision in photography during the 1920s and 1930s?",
+      "options": [
+        "A strict return to academic history painting",
+        "Unconventional viewpoints, photomontage and abstract photograms",
+        "Exclusive use of soft-focus pastoral landscapes",
+        "A rejection of typography in photographic publications"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes New Vision photography through abstract photograms, fragmented photomontage and combinations with modern typography and graphic design.",
+      "source": {
+        "title": "New Vision Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/the-new-vision-of-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a55",
+      "level": "advanced",
+      "topic": "PHOTOMETRY",
+      "prompt": "Which CIE spectral luminous-efficiency function represents photopic vision?",
+      "options": [
+        "V′(λ)",
+        "K′(λ)",
+        "V(λ)",
+        "S(λ)"
+      ],
+      "correctIndex": 2,
+      "explanation": "The CIE physical photometry system uses V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a56",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC COMPOSITION",
+      "prompt": "What did Group f/64 photographers particularly emphasize in their photographic practice?",
+      "options": [
+        "Soft focus and hand-manipulated print surfaces",
+        "Composite tableaux assembled from several negatives",
+        "Abstract photograms made without a camera",
+        "Precise rendering of form and careful previsualization"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met associates Group f/64 with precise rendering of subject detail and previsualization using a view camera.",
+      "source": {
+        "title": "Group f/64 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/group-f64"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e53",
+      "level": "expert",
+      "topic": "CHiaroscuro PRINTMAKING",
+      "prompt": "In a chiaroscuro woodcut, what is the distinct function of the line block?",
+      "options": [
+        "It carries the contours and often the principal drawn structure",
+        "It supplies only the broadest middle-tone colour",
+        "It embosses the paper without depositing ink",
+        "It creates a continuous photographic halftone"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met explains that the line block carries contours and crosshatching, while one or more tone blocks provide additional tonal areas.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e54",
+      "level": "expert",
+      "topic": "PHOTOMETRIC OBSERVERS",
+      "prompt": "Which pair of CIE functions is used for the standard photopic and scotopic observers, respectively?",
+      "options": [
+        "V′(λ) and V(λ)",
+        "V(λ) and V′(λ)",
+        "K(λ) and S(λ)",
+        "X(λ) and Y(λ)"
+      ],
+      "correctIndex": 1,
+      "explanation": "CIE defines V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e55",
+      "level": "expert",
+      "topic": "PHOTO-SECESSION",
+      "prompt": "What was a central aim of the Photo-Secession, formed by Alfred Stieglitz and like-minded photographers in 1902?",
+      "options": [
+        "Replacing photography with industrial lithography",
+        "Promoting only documentary images without aesthetic intervention",
+        "Advocating photography's artistic potential and the craftsmanship of the medium",
+        "Establishing a standard for colour television reproduction"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes the Photo-Secession as advocating photography's artistic potential and emphasizing photographic craftsmanship.",
+      "source": {
+        "title": "Alfred Stieglitz (1864–1946) and American Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/alfred-stieglitz-1864-1946-and-american-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e56",
+      "level": "expert",
+      "topic": "PHOTO-MECHANICAL PRINTS",
+      "prompt": "What is the defining construction of a traditional photogravure printing plate?",
+      "options": [
+        "A glass plate coated with dyed starch grains",
+        "A gelatin relief mould carrying pigment without ink",
+        "A silver-coated copper plate exposed directly in a camera",
+        "A copper plate etched to varying depths so recesses hold different amounts of ink"
+      ],
+      "correctIndex": 3,
+      "explanation": "Photogravure transfers a photographic image to copper and etches tonal recesses that retain varying quantities of ink.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m53",
+      "level": "master",
+      "topic": "VISUAL PERCEPTION",
+      "prompt": "A photometer must compare light sources with different spectral distributions under low-light adaptation. Which CIE function is appropriate for the scotopic observer?",
+      "options": [
+        "V′(λ)",
+        "V(λ)",
+        "The photopic candela constant alone",
+        "The CIE 10° photopic function only"
+      ],
+      "correctIndex": 0,
+      "explanation": "The CIE physical photometry standard assigns V′(λ) to scotopic vision; V(λ) represents photopic vision.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m54",
+      "level": "master",
+      "topic": "PRINTMAKING ANALYSIS",
+      "prompt": "A print contains a black contour block plus separately printed areas of tone, imitating drawing on coloured paper with added highlights. Which process best explains it?",
+      "options": [
+        "Mezzotint",
+        "Chiaroscuro woodcut",
+        "Aquatint",
+        "Lithography"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chiaroscuro woodcuts combine a line block with tone blocks, adapting the tonal logic of chiaroscuro drawing.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m55",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC AESTHETICS",
+      "prompt": "A photographer uses a view camera's ground glass to evaluate the scene's forms and framing before exposure. Which term did Edward Weston use for this practice?",
+      "options": [
+        "Combination printing",
+        "Mélange optique",
+        "Previsualization",
+        "Solarization"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met notes that Weston called the view-camera practice of previewing and selecting the final form 'previsualization'.",
+      "source": {
+        "title": "Group f/64 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/group-f64"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m56",
+      "level": "master",
+      "topic": "MODERN PHOTOGRAPHIC PRACTICE",
+      "prompt": "Which combination best characterizes the New Vision's expansion of photographic language?",
+      "options": [
+        "Only long-exposure landscape photographs made with large-format cameras",
+        "A return to unique direct-positive metal plates",
+        "A strict separation of photographs from printed text",
+        "Abstract photograms, fragmented photomontage and modern graphic typography"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes New Vision as combining abstract photograms, photomontage and photography with modern typography and graphic design.",
+      "source": {
+        "title": "New Vision Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/the-new-vision-of-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i53",
+      "level": "insane",
+      "topic": "PHOTOMETRIC THEORY",
+      "prompt": "A source emits strongly in the blue-green region, but a measurement is intended to represent human vision under dark-adapted conditions. Which CIE standard-observer weighting should be applied?",
+      "options": [
+        "The scotopic luminous-efficiency function V′(λ)",
+        "The photopic luminous-efficiency function V(λ)",
+        "An unweighted radiant-power integral",
+        "The CIE 10° photopic observer only"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scotopic photometry uses V′(λ), reflecting the spectral sensitivity of the dark-adapted standard observer.",
+      "source": {
+        "title": "Photometry — The CIE System of Physical Photometry",
+        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i54",
+      "level": "insane",
+      "topic": "PRINTMAKING STRUCTURE",
+      "prompt": "A coloured woodcut has a contour-bearing key block and multiple blocks that print separate tonal fields. Which historical process and structural explanation are correct?",
+      "options": [
+        "Mezzotint; the line block creates highlights while tone blocks are burnished",
+        "Chiaroscuro woodcut; the line block carries contours while tone blocks supply tonal areas",
+        "Aquatint; the blocks create etched resin grain and intaglio recesses",
+        "Lithography; the blocks repel ink through chemical water-grease balance"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met's description of chiaroscuro woodcut identifies a line block for contours and one or more tone blocks for tonal fields.",
+      "source": {
+        "title": "The Printed Image in the West: Woodcut — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i55",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC MODERNISM",
+      "prompt": "A 1920s photographic work uses sharply cropped viewpoints, fragmented images, and typographic layout to express modern industrial culture. Which movement's vocabulary most directly fits?",
+      "options": [
+        "Pictorialism",
+        "Photo-Secession",
+        "New Vision photography",
+        "Straight photography of Group f/64"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met's New Vision account links experimental viewpoints, photomontage and modern typography to the visual culture of the 1920s and 1930s.",
+      "source": {
+        "title": "New Vision Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/the-new-vision-of-photography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i56",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC AESTHETICS",
+      "prompt": "A photographer uses a view camera to study the image on ground glass, selects framing and form before exposure, and pursues precise descriptive detail. Which group and concept are most closely associated with this method?",
+      "options": [
+        "Photo-Secession and combination printing",
+        "New Vision and photomontage",
+        "Pictorialism and gum-bichromate manipulation",
+        "Group f/64 and previsualization"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met links Group f/64 to view-camera ground-glass composition, previsualization and exact descriptive rendering.",
+      "source": {
+        "title": "Group f/64 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/group-f64"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
