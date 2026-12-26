@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 94,
-    "expert": 94,
-    "master": 94,
-    "insane": 94
+    "advanced": 98,
+    "expert": 98,
+    "master": 98,
+    "insane": 98
   },
   "items": [
     {
@@ -7901,6 +7901,342 @@
       "source": {
         "title": "Japonisme — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/japonisme"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a125",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which early photographic process produced a unique direct-positive image on a silver-plated copper sheet?",
+      "options": [
+        "Daguerreotype",
+        "Calotype",
+        "Albumen print",
+        "Cyanotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "A daguerreotype is a direct-positive image formed on a polished silver-coated copper plate.",
+      "source": {
+        "title": "Photographic Processes Video Series & Glossary — George Eastman Museum",
+        "url": "https://www.eastman.org/photographic-processes-video-series-glossary"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a126",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which process is associated with blue-toned photographic prints made using iron salts?",
+      "options": [
+        "Albumen printing",
+        "Cyanotype",
+        "Daguerreotype",
+        "Gelatin silver printing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cyanotypes use iron-based chemistry and characteristically produce blue images.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a127",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Who introduced the wet collodion photographic process in 1851?",
+      "options": [
+        "William Henry Fox Talbot",
+        "Louis Daguerre",
+        "Frederick Scott Archer",
+        "George Eastman"
+      ],
+      "correctIndex": 2,
+      "explanation": "Frederick Scott Archer introduced the wet collodion process in 1851.",
+      "source": {
+        "title": "Wet collodion negative (glass plate) — Royal Collection Trust",
+        "url": "https://www.rct.uk/group/381/content/explore/themes/photographic-technologies/wet-collodion-negative-glass-plate"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a128",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which material coated the paper in an albumen print?",
+      "options": [
+        "Gelatin",
+        "Collodion",
+        "Starch",
+        "Egg white"
+      ],
+      "correctIndex": 3,
+      "explanation": "Albumen prints used egg white, or albumen, together with light-sensitive silver salts.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e125",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "What fundamental advantage did the calotype negative-positive method have over the daguerreotype?",
+      "options": [
+        "One negative could produce multiple positive prints",
+        "It produced a direct positive on polished metal",
+        "It required no light-sensitive chemicals",
+        "It recorded colour directly onto paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "A paper calotype negative could be used to make multiple positive prints, unlike the one-off daguerreotype.",
+      "source": {
+        "title": "Photographic Processes Video Series & Glossary — George Eastman Museum",
+        "url": "https://www.eastman.org/photographic-processes-video-series-glossary"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e126",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Why did wet collodion photographers need to expose and develop a plate soon after coating it?",
+      "options": [
+        "The glass support dissolved in daylight",
+        "The collodion plate lost much of its sensitivity when it dried",
+        "The silver image vanished if the camera lens was closed",
+        "The paper backing had to remain submerged"
+      ],
+      "correctIndex": 1,
+      "explanation": "The plate had to be exposed while still wet; drying caused a substantial loss of sensitivity.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e127",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "What was the principal support for a wet collodion negative?",
+      "options": [
+        "Paper",
+        "Silver-plated copper",
+        "Glass",
+        "Iron"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wet collodion negatives were made on glass plates coated with collodion and sensitized with silver salts.",
+      "source": {
+        "title": "Wet collodion negative (glass plate) — Royal Collection Trust",
+        "url": "https://www.rct.uk/group/381/content/explore/themes/photographic-technologies/wet-collodion-negative-glass-plate"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e128",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which feature is characteristic of a daguerreotype's viewing surface?",
+      "options": [
+        "A matte paper fibre texture",
+        "A blue iron-based image",
+        "A transparent glass negative",
+        "A highly reflective, mirror-like surface"
+      ],
+      "correctIndex": 3,
+      "explanation": "The polished silver surface of a daguerreotype is reflective and can appear mirror-like.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m125",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "A conservator identifies a paper negative whose fibres soften fine detail, but which can generate multiple positive prints. Which process is most likely?",
+      "options": [
+        "Calotype",
+        "Daguerreotype",
+        "Tintype",
+        "Ambrotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The calotype is a paper-negative process; paper fibres can give its resulting prints a softer appearance.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m126",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "A nineteenth-century portrait is a direct positive on a thin black-lacquered iron sheet. Which process best fits this support and image structure?",
+      "options": [
+        "Albumen print",
+        "Tintype (ferrotype)",
+        "Cyanotype",
+        "Salted-paper print"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tintypes are direct-positive photographs made on a sensitized iron support, often darkened or japanned.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m127",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Why did wet collodion negatives generally record finer detail than paper calotype negatives?",
+      "options": [
+        "They were always enlarged before exposure",
+        "They used no negative at all",
+        "The image-forming layer was carried on a smooth glass support rather than fibrous paper",
+        "They were developed with coloured dyes"
+      ],
+      "correctIndex": 2,
+      "explanation": "The smooth glass support avoided the softening effect of paper fibres and enabled fine detail.",
+      "source": {
+        "title": "Caring for photographic materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m128",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "Which printing method commonly used albumen-coated paper in combination with a wet collodion glass negative?",
+      "options": [
+        "Cyanotype contact printing",
+        "Daguerreotype plating",
+        "Tintype transfer",
+        "Albumen silver printing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Albumen paper was commonly contact-printed from wet collodion glass negatives.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i125",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS IDENTIFICATION",
+      "prompt": "An uncased photograph shows a dull positive image on a thin iron sheet, with creamy highlights. Which identification best fits the material evidence?",
+      "options": [
+        "Tintype",
+        "Daguerreotype",
+        "Calotype",
+        "Cyanotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tintypes use a sensitized iron support and often show a dull positive image with creamy highlights.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i126",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "A collection contains a fragile, highly reflective plate image that cannot be used as a conventional negative to print a series of copies. Which process is the strongest match?",
+      "options": [
+        "Calotype",
+        "Daguerreotype",
+        "Wet collodion negative",
+        "Albumen print"
+      ],
+      "correctIndex": 1,
+      "explanation": "The daguerreotype is a unique direct-positive plate image rather than a reusable negative.",
+      "source": {
+        "title": "Photographic Processes Video Series & Glossary — George Eastman Museum",
+        "url": "https://www.eastman.org/photographic-processes-video-series-glossary"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i127",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "A photograph has a smooth paper surface with warm yellow highlights and reddish-brown dense areas. Which historical process is most consistent with these visual characteristics?",
+      "options": [
+        "Cyanotype",
+        "Salted paper print",
+        "Albumen print",
+        "Gelatin dry plate"
+      ],
+      "correctIndex": 2,
+      "explanation": "Albumen prints commonly show yellow highlights and reddish-brown tones in denser image areas.",
+      "source": {
+        "title": "Photographic Processes — Western Australian Museum",
+        "url": "https://manual.museum.wa.gov.au/conservation-and-care-collections-2017/photographs/photographic-processes/index.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i128",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "A photographer wants a sharp glass negative that can produce several paper positives, but must work with a portable darkroom because the plate must remain wet. Which process meets all these conditions?",
+      "options": [
+        "Daguerreotype",
+        "Tintype",
+        "Calotype",
+        "Wet collodion"
+      ],
+      "correctIndex": 3,
+      "explanation": "Wet collodion created detailed glass negatives that could yield multiple prints, but coating, exposure, and development had to occur while the plate remained wet.",
+      "source": {
+        "title": "Wet collodion negative (glass plate) — Royal Collection Trust",
+        "url": "https://www.rct.uk/group/381/content/explore/themes/photographic-technologies/wet-collodion-negative-glass-plate"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
