@@ -623,18 +623,18 @@
       "id": "e38",
       "level": "expert",
       "topic": "PHOTOGRAPHIC HISTORY",
-      "prompt": "Why did palladium printing become a practical alternative to platinum printing during the First World War?",
+      "prompt": "What wartime circumstance led printers to substitute palladium-containing papers for platinum papers?",
       "options": [
-        "Platinum became expensive and difficult to obtain",
-        "Palladium produced colour transparencies in one exposure",
-        "Platinum paper could no longer be exposed through negatives",
-        "Palladium eliminated the need for chemical development"
+        "Platinum scarcity during World War I",
+        "A ban on photographic negatives",
+        "The invention of colour transparency film",
+        "The disappearance of gelatin-coated paper"
       ],
       "correctIndex": 0,
-      "explanation": "The National Gallery of Art explains that palladium was used as a cheaper alternative when platinum became expensive and difficult to obtain during World War I.",
+      "explanation": "The Met notes that scarcity of platinum during World War I led to the substitution of silver-platinum and palladium papers.",
       "source": {
-        "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
-        "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
+        "title": "Photography: Processes, Preservation, and Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/photography-processes-preservation-conservation"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -927,8 +927,8 @@
       "correctIndex": 1,
       "explanation": "The Library of Congress describes photochroms as ink-based images made by photographic transfer of a negative onto litho and chromographic plates.",
       "source": {
-        "title": "The Photochrom Process — Library of Congress",
-        "url": "https://www.loc.gov/pictures/collection/pgz/process.html"
+        "title": "Photochrom Process — Library of Congress",
+        "url": "https://www.loc.gov/collections/photochrom-prints/articles-and-essays/photochrom-process/"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -1557,8 +1557,8 @@
       "correctIndex": 1,
       "explanation": "A chemigram is made by manipulating photographic paper directly with materials such as varnish or oils and photographic chemicals, often in full light.",
       "source": {
-        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+        "title": "Cameraless Photography — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/cameraless-photography"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
