@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 102,
-    "expert": 102,
-    "master": 102,
-    "insane": 102
+    "advanced": 106,
+    "expert": 106,
+    "master": 106,
+    "insane": 106
   },
   "items": [
     {
@@ -8573,6 +8573,342 @@
       "source": {
         "title": "Conservation — Museum of Modern Art",
         "url": "https://www.moma.org/research/conservation/"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a133",
+      "level": "advanced",
+      "topic": "ARCHITECTURE HISTORY",
+      "prompt": "Which ancient Greek architectural order is identified by its capital decorated with volutes?",
+      "options": [
+        "Doric",
+        "Ionic",
+        "Corinthian",
+        "Tuscan"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Ionic order is distinguished by scroll-like volutes on its capital.",
+      "source": {
+        "title": "The Art of Architecture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a134",
+      "level": "advanced",
+      "topic": "ARCHITECTURE HISTORY",
+      "prompt": "Which architectural order is most associated with capitals decorated by acanthus leaves?",
+      "options": [
+        "Doric",
+        "Ionic",
+        "Corinthian",
+        "Composite"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Corinthian capital is decorated with stylized acanthus leaves.",
+      "source": {
+        "title": "The Art of Architecture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a135",
+      "level": "advanced",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "Which architect is strongly associated with the phrase and design principle 'form follows function'?",
+      "options": [
+        "Louis Sullivan",
+        "Antoni Gaudí",
+        "Frank Gehry",
+        "Andrea Palladio"
+      ],
+      "correctIndex": 0,
+      "explanation": "Louis Sullivan's writings helped popularize the principle that a building's form should express its function.",
+      "source": {
+        "title": "Architecture and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a136",
+      "level": "advanced",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "Which movement emphasized functional design, geometric forms, and the use of modern industrial materials?",
+      "options": [
+        "Rococo",
+        "Gothic Revival",
+        "Arts and Crafts",
+        "International Style"
+      ],
+      "correctIndex": 3,
+      "explanation": "The International Style favored functional planning, geometric clarity, and modern materials such as steel and glass.",
+      "source": {
+        "title": "The International Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-international-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e133",
+      "level": "expert",
+      "topic": "ARCHITECTURE HISTORY",
+      "prompt": "In classical architecture, what is an entablature?",
+      "options": [
+        "The upper horizontal structure supported by columns",
+        "The triangular space inside a pediment",
+        "The circular opening at the top of a dome",
+        "The lowest step of a temple platform"
+      ],
+      "correctIndex": 0,
+      "explanation": "The entablature is the horizontal superstructure above columns, typically comprising architrave, frieze, and cornice.",
+      "source": {
+        "title": "The Art of Architecture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e134",
+      "level": "expert",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "Which feature is characteristic of Frank Lloyd Wright's Prairie houses?",
+      "options": [
+        "Tall medieval towers and pointed arches",
+        "Strong horizontal lines and integration with the landscape",
+        "A strict ban on natural materials",
+        "Classical domes over central courtyards"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wright's Prairie houses emphasize horizontal lines, open plans, and a relationship with the surrounding landscape.",
+      "source": {
+        "title": "Frank Lloyd Wright — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/flwr/hd_flwr.htm"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e135",
+      "level": "expert",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "Which architect designed the Barcelona Pavilion of 1929?",
+      "options": [
+        "Walter Gropius",
+        "Le Corbusier",
+        "Ludwig Mies van der Rohe",
+        "Alvar Aalto"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mies van der Rohe designed the German Pavilion for the 1929 Barcelona International Exposition.",
+      "source": {
+        "title": "The International Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-international-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e136",
+      "level": "expert",
+      "topic": "BAUHAUS",
+      "prompt": "Which statement best summarizes the Bauhaus educational ambition?",
+      "options": [
+        "To restore medieval guild restrictions and reject industry",
+        "To train artists only in oil painting",
+        "To separate fine art completely from craft",
+        "To unite art, craft, and technology in design education"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Bauhaus sought to bring fine art, craft, and industrial production into productive collaboration.",
+      "source": {
+        "title": "Bauhaus — Museum of Modern Art",
+        "url": "https://www.moma.org/artists/453"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m133",
+      "level": "master",
+      "topic": "ARCHITECTURE HISTORY",
+      "prompt": "A classical temple façade has columns with plain, cushion-like capitals and no volutes or acanthus leaves. Which order is most likely?",
+      "options": [
+        "Doric",
+        "Ionic",
+        "Corinthian",
+        "Composite"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doric capitals are comparatively plain, typically consisting of an echinus and abacus.",
+      "source": {
+        "title": "The Art of Architecture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m134",
+      "level": "master",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "Which design concept is most directly associated with Le Corbusier's Five Points of a New Architecture?",
+      "options": [
+        "Load-bearing exterior masonry walls as the only structural system",
+        "Pilotis elevating the building above the ground",
+        "A prohibition on roof terraces",
+        "Small punched windows in thick stone walls"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pilotis are one of Le Corbusier's Five Points, raising the building on supporting columns.",
+      "source": {
+        "title": "Architecture and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m135",
+      "level": "master",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "What is the principal structural advantage of a curtain wall in modern high-rise construction?",
+      "options": [
+        "It replaces the need for a structural frame",
+        "It makes every floor load-bearing masonry",
+        "It encloses the building without serving as the primary load-bearing structure",
+        "It prevents all thermal transfer"
+      ],
+      "correctIndex": 2,
+      "explanation": "A curtain wall is a non-load-bearing exterior enclosure attached to the building's structural frame.",
+      "source": {
+        "title": "The International Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-international-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m136",
+      "level": "master",
+      "topic": "ARCHITECTURE HISTORY",
+      "prompt": "Which element is the central vertical support around which a spiral staircase may wind?",
+      "options": [
+        "Keystone",
+        "Flying buttress",
+        "Tracery",
+        "Newel"
+      ],
+      "correctIndex": 3,
+      "explanation": "A newel is the central or supporting post associated with a winding staircase, depending on its form.",
+      "source": {
+        "title": "The Art of Architecture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i133",
+      "level": "insane",
+      "topic": "ARCHITECTURE ANALYSIS",
+      "prompt": "A building uses a steel frame, a non-load-bearing glass exterior, open interior planning, and a flat roof. Which architectural language does this combination most strongly evoke?",
+      "options": [
+        "International Style",
+        "Baroque",
+        "Romanesque Revival",
+        "Beaux-Arts"
+      ],
+      "correctIndex": 0,
+      "explanation": "The International Style is associated with steel-frame construction, curtain walls, open plans, and flat roofs.",
+      "source": {
+        "title": "The International Style — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-international-style"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i134",
+      "level": "insane",
+      "topic": "ARCHITECTURE STRUCTURE",
+      "prompt": "A classical façade contains a horizontal architrave, sculpted frieze, and projecting cornice above its columns. What is this complete assembly called?",
+      "options": [
+        "Pediment",
+        "Entablature",
+        "Stylobate",
+        "Cella"
+      ],
+      "correctIndex": 1,
+      "explanation": "The entablature is the full horizontal assembly above columns, including architrave, frieze, and cornice.",
+      "source": {
+        "title": "The Art of Architecture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i135",
+      "level": "insane",
+      "topic": "MODERN ARCHITECTURE",
+      "prompt": "An architect raises the main living volume on pilotis, frees the ground plane, and uses a roof garden. Which designer's theoretical framework is being applied?",
+      "options": [
+        "Frank Lloyd Wright",
+        "Ludwig Mies van der Rohe",
+        "Le Corbusier",
+        "Louis Sullivan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pilotis and the roof garden are among Le Corbusier's Five Points of a New Architecture.",
+      "source": {
+        "title": "Architecture and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/architecture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i136",
+      "level": "insane",
+      "topic": "BAUHAUS DESIGN",
+      "prompt": "A design school links workshop practice, industrial materials, typography, furniture, and architecture rather than treating them as isolated disciplines. Which historical model is most relevant?",
+      "options": [
+        "Royal Academy classical curriculum",
+        "Arts and Crafts medieval revival only",
+        "École des Beaux-Arts atelier system",
+        "Bauhaus"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Bauhaus model integrated art, craft, and technology across workshops and design disciplines.",
+      "source": {
+        "title": "Bauhaus — Museum of Modern Art",
+        "url": "https://www.moma.org/artists/453"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
