@@ -1,0 +1,20 @@
+# WALLORA IQ — Preliminary editorial audit, batch 003
+
+**Scope:** IDs a37–a39 (Advanced)  
+**Audit date:** 2026-12-26  
+**Audit type:** AI-assisted preliminary source and item-quality review; **not human editorial sign-off**.  
+**Approval effect:** None. Candidate records remain unapproved and CSV decisions remain pending.
+
+| ID | Source verification | Preliminary content assessment | Outcome |
+|---|---|---|---|
+| a37 | The Met essay “Photography at the Bauhaus” (https://www.metmuseum.org/essays/photography-at-the-bauhaus) directly defines a photogram as placing objects on photographic paper and exposing them to light. | Keyed answer is directly supported. The camera-based and photomechanical alternatives are clearly different methods. | **Preliminarily supported.** |
+| a38 | The Library of Congress page “Popular Photographic Print Processes: Platinum and Palladium Prints” (https://wwws.loc.gov/rr/print/coll/589_platinum.html) says platinum and/or palladium salts are used instead of silver as the light-sensitive material. | Platinum is a valid answer for platinum printing, but the source treats platinum and palladium together. The prompt says “traditional platinum printing process,” while the options omit palladium. Recommend tightening the wording to “Which metal gives the process its name?” or adding palladium as a paired alternative only if the learning objective is specifically the sensitizer chemistry. **Do not approve as currently phrased without editorial resolution.** | **Revise for precision.** |
+| a39 | The Library of Congress page “Popular Photographic Print Processes: Gelatin Silver Prints” (https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html) says gelatin-silver prints have been the most common black-and-white photographic print process since the 1890s. | Keyed answer is supported. “From the 1890s onward” is a reasonable concise rendering of “since the 1890s.” Other periods are clearly wrong. | **Preliminarily supported.** |
+
+## Required follow-up before human review
+
+1. Revise a38 to remove the ambiguity around platinum/palladium chemistry.
+2. A named human editor must independently verify each item, record the relevant source passage and complete all eight review checks in `editorial-review-queue.csv`.
+3. Do not populate reviewer identity, review timestamp, pass/fail fields, or approved decisions based on this preliminary audit.
+
+**Batch 003 result:** 2 preliminarily supported; 1 requires revision; 0 human-approved; 0 exported to the approved bank.
