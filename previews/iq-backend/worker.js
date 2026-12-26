@@ -79,10 +79,30 @@ async function loadQuestionBank(env) {
   return bank;
 }
 function hasFirebaseServiceAccount(env) {
-  try {
-    const account = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON || "null");
-    return !!(account?.client_email && account?.private_key);
-  } catch { return false; }
+  return inspectFirebaseServiceAccount(env).ready;
+}
+function inspectFirebaseServiceAccount(env) {
+  const raw = env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  const present = typeof raw === "string" && raw.trim().length > 0;
+  let account = null;
+  let jsonValid = false;
+  if (present) {
+    try { account = JSON.parse(raw); jsonValid = !!account && typeof account === "object" && !Array.isArray(account); }
+    catch {}
+  }
+  const clientEmailPresent = jsonValid && typeof account.client_email === "string" && account.client_email.trim().length > 0;
+  const privateKeyPresent = jsonValid && typeof account.private_key === "string" && account.private_key.trim().length > 0;
+  const privateKeyPemFormatted = privateKeyPresent &&
+    account.private_key.includes("-----BEGIN PRIVATE KEY-----") &&
+    account.private_key.includes("-----END PRIVATE KEY-----");
+  return {
+    secretPresent: present,
+    jsonValid,
+    clientEmailPresent,
+    privateKeyPresent,
+    privateKeyPemFormatted,
+    ready: clientEmailPresent && privateKeyPresent && privateKeyPemFormatted,
+  };
 }
 async function getReadiness(env) {
   const approvedPerLevel = {};
@@ -139,6 +159,11 @@ export default {
       if (url.pathname === "/health" && request.method === "GET") {
         const readiness = await getReadiness(env);
         return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+      }
+      // Authenticated diagnostic: reports credential shape only, never credential values.
+      if (url.pathname === "/diagnostics/firebase" && request.method === "GET") {
+        await auth(request);
+        return json({ service: "wallora-iq-ranked-api", status: "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
       }
       const identity = await auth(request);
       const result = await env.IQ_CORE.getByName(identity.uid).fetch(new Request("https://iq-core" + url.pathname + url.search, {
