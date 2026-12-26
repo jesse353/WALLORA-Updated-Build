@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 130,
-    "expert": 130,
-    "master": 130,
-    "insane": 130
+    "advanced": 134,
+    "expert": 134,
+    "master": 134,
+    "insane": 134
   },
   "items": [
     {
@@ -10925,6 +10925,342 @@
       "source": {
         "title": "Impressionism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a177",
+      "level": "advanced",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist painted A Sunday on La Grande Jatte?",
+      "options": [
+        "Georges Seurat",
+        "Vincent van Gogh",
+        "Paul Gauguin",
+        "Henri de Toulouse-Lautrec"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seurat's monumental painting is a landmark of Neo-Impressionist practice.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a178",
+      "level": "advanced",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist is associated with the series of paintings of sunflowers?",
+      "options": [
+        "Paul Cézanne",
+        "Vincent van Gogh",
+        "Edgar Degas",
+        "Camille Pissarro"
+      ],
+      "correctIndex": 1,
+      "explanation": "Van Gogh painted several celebrated still lifes of sunflowers.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a179",
+      "level": "advanced",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist is associated with the development of cloisonnism?",
+      "options": [
+        "Claude Monet",
+        "Pierre-Auguste Renoir",
+        "Émile Bernard",
+        "John Constable"
+      ],
+      "correctIndex": 2,
+      "explanation": "Émile Bernard and related artists used bold outlines and areas of flat colour in cloisonnist works.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a180",
+      "level": "advanced",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist is known for paintings made in Tahiti and a search for non-European visual sources?",
+      "options": [
+        "Paul Signac",
+        "Henri Matisse",
+        "Georges Seurat",
+        "Paul Gauguin"
+      ],
+      "correctIndex": 3,
+      "explanation": "Gauguin's work in Tahiti is associated with his search for alternative artistic and cultural sources.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e177",
+      "level": "expert",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "What is pointillism?",
+      "options": [
+        "A technique using small dots or points of colour",
+        "A method of carving relief in stone",
+        "A system of one-point perspective",
+        "A type of fresco plaster"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pointillism applies small distinct dots or touches of colour that blend optically.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e178",
+      "level": "expert",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist is strongly associated with the Mont Sainte-Victoire series?",
+      "options": [
+        "Paul Gauguin",
+        "Paul Cézanne",
+        "Vincent van Gogh",
+        "Henri Rousseau"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cézanne repeatedly painted Mont Sainte-Victoire, exploring structure and perception.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e179",
+      "level": "expert",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist's work is associated with the use of intense colour and expressive brushwork in Starry Night?",
+      "options": [
+        "Georges Seurat",
+        "Henri de Toulouse-Lautrec",
+        "Vincent van Gogh",
+        "Paul Signac"
+      ],
+      "correctIndex": 2,
+      "explanation": "Van Gogh's Starry Night is known for its expressive handling of colour and brushwork.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e180",
+      "level": "expert",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "What was a central aim of Cézanne's approach to painting?",
+      "options": [
+        "To eliminate structure in favour of chance",
+        "To reproduce photographs exactly",
+        "To avoid depicting natural forms",
+        "To build forms through organized colour and underlying structure"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cézanne sought to organize observed forms through colour relationships and structural simplification.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m177",
+      "level": "master",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "A painter applies tiny distinct dots of pure colour that combine optically at a distance. Which movement is most closely associated with this method?",
+      "options": [
+        "Neo-Impressionism",
+        "Fauvism",
+        "Cubism",
+        "Surrealism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Neo-Impressionists such as Seurat developed systematic approaches to optical colour mixing.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m178",
+      "level": "master",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "A landscape reduces trees and mountains to interlocking geometric masses. Which artist's approach is most closely associated with this structural treatment?",
+      "options": [
+        "Claude Monet",
+        "Paul Cézanne",
+        "Édouard Manet",
+        "Berthe Morisot"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cézanne's landscapes often organize nature through simplified geometric forms and colour planes.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m179",
+      "level": "master",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which term describes the bold dark contours and flat colour areas associated with works by Émile Bernard and Paul Gauguin?",
+      "options": [
+        "Tenebrism",
+        "Sfumato",
+        "Cloisonnism",
+        "Chiaroscuro"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cloisonnism uses bold outlines enclosing relatively flat areas of colour.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m180",
+      "level": "master",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist is associated with the painting Where Do We Come From? What Are We? Where Are We Going?",
+      "options": [
+        "Paul Cézanne",
+        "Vincent van Gogh",
+        "Georges Seurat",
+        "Paul Gauguin"
+      ],
+      "correctIndex": 3,
+      "explanation": "Gauguin painted the large philosophical composition in Tahiti.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i177",
+      "level": "insane",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "A painter uses a systematic arrangement of discrete colour points based on theories of optical mixing. Which artist is the strongest attribution?",
+      "options": [
+        "Georges Seurat",
+        "Paul Cézanne",
+        "Henri Rousseau",
+        "Odilon Redon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seurat developed a systematic Neo-Impressionist method using small points or strokes of colour.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i178",
+      "level": "insane",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "A painter repeatedly studies a mountain, simplifying its forms into cylinders, spheres, and cones. Which artist's ideas are most closely evoked?",
+      "options": [
+        "Paul Gauguin",
+        "Paul Cézanne",
+        "Vincent van Gogh",
+        "Henri de Toulouse-Lautrec"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cézanne's structural approach to nature is often described through geometric simplification.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i179",
+      "level": "insane",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "A canvas uses dark contour lines to separate flat patches of non-naturalistic colour, resembling cloisonné enamel. Which style is indicated?",
+      "options": [
+        "Divisionism",
+        "Futurism",
+        "Cloisonnism",
+        "Orphism"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cloisonnism takes its name from the outlined compartments of cloisonné work.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i180",
+      "level": "insane",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which distinction best separates Cézanne's structural concerns from Seurat's optical system?",
+      "options": [
+        "Both are primarily concerned with historical narrative",
+        "Cézanne developed pointillism while Seurat developed cubism",
+        "Seurat avoided colour theory entirely",
+        "Cézanne organized forms structurally while Seurat systematized optical colour division"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cézanne emphasized pictorial structure; Seurat pursued systematic optical colour effects.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
