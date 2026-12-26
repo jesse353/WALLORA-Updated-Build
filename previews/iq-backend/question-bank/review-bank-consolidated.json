@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 78,
-    "expert": 78,
-    "master": 78,
-    "insane": 78
+    "advanced": 82,
+    "expert": 82,
+    "master": 82,
+    "insane": 82
   },
   "items": [
     {
@@ -6557,6 +6557,342 @@
       "source": {
         "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a109",
+      "level": "advanced",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which 1874 painting by Claude Monet gave the Impressionist movement its name?",
+      "options": [
+        "Impression, Sunrise",
+        "The Starry Night",
+        "The Card Players",
+        "A Bar at the Folies-Bergère"
+      ],
+      "correctIndex": 0,
+      "explanation": "The title Impression, Sunrise was used by critic Louis Leroy in a review, and the name Impressionism followed.",
+      "source": {
+        "title": "Impressionism: Art and Modernity — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a110",
+      "level": "advanced",
+      "topic": "NEO-IMPRESSIONISM",
+      "prompt": "Which artist is most closely associated with developing Pointillism through small, methodically placed dots of pure colour?",
+      "options": [
+        "Paul Cézanne",
+        "Georges Seurat",
+        "Paul Gauguin",
+        "Edgar Degas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seurat developed a systematic technique using small dabs of pure colour, later known as Pointillism.",
+      "source": {
+        "title": "Georges-Pierre Seurat — MoMA",
+        "url": "https://www.moma.org/artists/5358-georges-pierre-seurat"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a111",
+      "level": "advanced",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which artist is associated with building forms from simplified geometric planes and facets, helping lay foundations for Cubism?",
+      "options": [
+        "Claude Monet",
+        "Pierre-Auguste Renoir",
+        "Paul Cézanne",
+        "Berthe Morisot"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cézanne's treatment of nature through geometric forms and planes helped prepare the way for Cubism.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a112",
+      "level": "advanced",
+      "topic": "IMPRESSIONIST TECHNIQUE",
+      "prompt": "Which feature is characteristic of many Impressionist paintings described by the Met?",
+      "options": [
+        "Flat gold backgrounds and linear outlines",
+        "Smooth, invisible brushwork and strict local colour",
+        "Exclusive use of black and white",
+        "Short, broken brushstrokes and emphasis on changing light"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes short, broken brushstrokes, pure colour and the effects of light as central Impressionist features.",
+      "source": {
+        "title": "Impressionism: Art and Modernity — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e109",
+      "level": "expert",
+      "topic": "IMPRESSIONIST ART HISTORY",
+      "prompt": "Why did the critic Louis Leroy use the word 'impression' when discussing Monet's 1874 painting?",
+      "options": [
+        "He mocked it as an unfinished sketch-like impression rather than a finished painting",
+        "He believed it was a finished academic history painting",
+        "He was naming a new pigment invented by Monet",
+        "He was describing its use of photographic collage"
+      ],
+      "correctIndex": 0,
+      "explanation": "Leroy criticized Impression, Sunrise as an impression or sketch, and the label became associated with the artists.",
+      "source": {
+        "title": "Impressionism: Art and Modernity — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism-art-and-modernity"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e110",
+      "level": "expert",
+      "topic": "NEO-IMPRESSIONIST THEORY",
+      "prompt": "What did Neo-Impressionists mean by optical mixture (mélange optique)?",
+      "options": [
+        "Pigments are chemically fused before painting",
+        "Colours are separated into adjacent touches so the viewer's eye optically combines them",
+        "A varnish is mixed with powdered glass",
+        "The image is projected through a prism onto the canvas"
+      ],
+      "correctIndex": 1,
+      "explanation": "Neo-Impressionists believed separate touches of pigment could combine perceptually in the viewer's eye, producing greater vibrancy.",
+      "source": {
+        "title": "Georges Seurat and Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/fr/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e111",
+      "level": "expert",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which critic coined the broad term 'Post-Impressionists' for the 1910 London exhibition Manet and the Post-Impressionists?",
+      "options": [
+        "Charles Baudelaire",
+        "Louis Leroy",
+        "Roger Fry",
+        "Félix Fénéon"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met credits critic and artist Roger Fry with coining the term for his 1910 exhibition.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e112",
+      "level": "expert",
+      "topic": "MONET SERIES",
+      "prompt": "What did Monet's Haystacks series allow him to investigate by returning to the same subject under changing conditions?",
+      "options": [
+        "The anatomy of a single figure",
+        "The rules of one-point perspective",
+        "The mechanics of bronze casting",
+        "The passage of time and shifting effects of light and atmosphere"
+      ],
+      "correctIndex": 3,
+      "explanation": "Monet's serial paintings explore how a motif changes with light and time, and were intended to be considered as a group.",
+      "source": {
+        "title": "Monet's Years at Giverny: Beyond Impressionism — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Monets_Years_at_Giverny_Beyond_Impressionism.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m109",
+      "level": "master",
+      "topic": "NEO-IMPRESSIONISM",
+      "prompt": "Which distinction best separates Pointillism from the broader method of Divisionism as described by the Met?",
+      "options": [
+        "Pointillism uses precise dots; Divisionism separates colour into individual strokes or touches",
+        "Pointillism is a form of sculpture; Divisionism is an architectural style",
+        "Pointillism uses only monochrome; Divisionism uses only gold",
+        "Pointillism is an oil binder; Divisionism is a printing press"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met distinguishes the use of individual pigment strokes as Divisionism and precise dots as Pointillism.",
+      "source": {
+        "title": "Neo-Impressionism: The Circle of Paul Signac — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2001/paul-signac-circle"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m110",
+      "level": "master",
+      "topic": "POST-IMPRESSIONISM",
+      "prompt": "Which group of four artists does the Met identify as key early figures responding independently to Impressionism?",
+      "options": [
+        "Monet, Renoir, Degas and Pissarro",
+        "Gauguin, Seurat, Van Gogh and Cézanne",
+        "Picasso, Braque, Gris and Léger",
+        "Matisse, Derain, Vlaminck and Dufy"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met names Gauguin, Seurat, Van Gogh and Cézanne among the artists now grouped as Post-Impressionists.",
+      "source": {
+        "title": "Post-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/post-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m111",
+      "level": "master",
+      "topic": "IMPRESSIONIST PAINTING",
+      "prompt": "Why might Monet paint several canvases of the same motif at once?",
+      "options": [
+        "To compare different types of fresco plaster",
+        "To produce identical copies for print editions",
+        "To record how the appearance changes as the light shifts",
+        "To avoid making compositional decisions"
+      ],
+      "correctIndex": 2,
+      "explanation": "Monet worked on multiple canvases as changing light altered the appearance of the subject.",
+      "source": {
+        "title": "Monet's Years at Giverny: Beyond Impressionism — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Monets_Years_at_Giverny_Beyond_Impressionism.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m112",
+      "level": "master",
+      "topic": "SEURAT AND MODERN ART",
+      "prompt": "Which compositional quality does MoMA identify in Seurat's A Sunday on La Grande Jatte?",
+      "options": [
+        "A random arrangement without spatial structure",
+        "A flat medieval gold ground",
+        "A single-point photographic blur",
+        "A geometric organization that guides the eye into diminishing perspective"
+      ],
+      "correctIndex": 3,
+      "explanation": "MoMA describes the figures as positioned to establish diminishing perspective within a carefully structured composition.",
+      "source": {
+        "title": "Georges-Pierre Seurat — MoMA",
+        "url": "https://www.moma.org/artists/5358-georges-pierre-seurat"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i109",
+      "level": "insane",
+      "topic": "NEO-IMPRESSIONIST OPTICS",
+      "prompt": "A painter places small touches of contrasting pure pigments side by side, expecting them to fuse perceptually at viewing distance. Which theoretical principle underpins this method?",
+      "options": [
+        "Optical mixture (mélange optique)",
+        "Sfumato",
+        "Atmospheric perspective",
+        "Tenebrism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Neo-Impressionist theory held that adjacent colour touches could combine in the viewer's eye rather than being premixed on the palette.",
+      "source": {
+        "title": "Georges Seurat and Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/fr/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i110",
+      "level": "insane",
+      "topic": "POST-IMPRESSIONIST FORM",
+      "prompt": "A painter reduces trees, figures and architecture to geometric facets and coloured planes, treating the relation of parts to the whole as essential. Which artist's approach is most closely associated with this development?",
+      "options": [
+        "Claude Monet",
+        "Paul Cézanne",
+        "Edgar Degas",
+        "Mary Cassatt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cézanne's geometric reduction of nature and emphasis on the relation of parts to the whole helped lay foundations for Cubism.",
+      "source": {
+        "title": "Impressionist and Post-Impressionist Art — The Israel Museum",
+        "url": "https://www.imj.org.il/en/exhibitions/impressionist-and-post-impressionist-art"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i111",
+      "level": "insane",
+      "topic": "MONET'S SERIAL METHOD",
+      "prompt": "What is the deeper conceptual implication of Monet's insistence that Haystacks paintings be seen as a series rather than isolated canvases?",
+      "options": [
+        "The series was designed to document a single fixed lighting condition",
+        "Each canvas was intended to be a mechanical duplicate",
+        "A single image cannot fully convey the changing passage of time and its effects on perception",
+        "The paintings were studies for a single history-painting commission"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met explains that Monet considered the series as a whole because one isolated moment could not convey the passage of time.",
+      "source": {
+        "title": "Monet's Years at Giverny: Beyond Impressionism — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Monets_Years_at_Giverny_Beyond_Impressionism.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i112",
+      "level": "insane",
+      "topic": "NEO-IMPRESSIONISM HISTORY",
+      "prompt": "Which statement best captures the Neo-Impressionists' departure from Impressionist spontaneity?",
+      "options": [
+        "They rejected all outdoor subjects and modern life",
+        "They abandoned colour in favour of monochrome line",
+        "They returned exclusively to medieval tempera techniques",
+        "They pursued a more measured, systematic method grounded in colour science and optics"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes Neo-Impressionists as replacing spontaneous handling with a measured technique informed by scientific study of optics.",
+      "source": {
+        "title": "Georges Seurat and Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/fr/essays/georges-seurat-1859-1891-and-neo-impressionism"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
