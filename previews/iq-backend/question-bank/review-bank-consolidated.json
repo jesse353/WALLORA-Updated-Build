@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 66,
-    "expert": 66,
-    "master": 66,
-    "insane": 66
+    "advanced": 70,
+    "expert": 70,
+    "master": 70,
+    "insane": 70
   },
   "items": [
     {
@@ -5549,6 +5549,342 @@
       "source": {
         "title": "Nok Terracottas — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a97",
+      "level": "advanced",
+      "topic": "STILL-LIFE HISTORY",
+      "prompt": "In which region did still life first flourish as an independent genre in the early seventeenth century?",
+      "options": [
+        "The Netherlands",
+        "Scandinavia",
+        "The Balkans",
+        "The British Isles"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies the Netherlands as the first major center where still life flourished independently in the early 1600s.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a98",
+      "level": "advanced",
+      "topic": "VANITAS SYMBOLISM",
+      "prompt": "In a seventeenth-century vanitas still life, what idea is a pocket watch most likely to symbolize?",
+      "options": [
+        "Military victory",
+        "The fleeting nature of earthly pleasures and time",
+        "The artist's guild membership",
+        "The permanence of wealth"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met notes that a pocket watch can symbolize the fleeting nature of earthly pleasures.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a99",
+      "level": "advanced",
+      "topic": "NORTHERN MANNERISM",
+      "prompt": "Which visual feature is associated with Antwerp Mannerist painting?",
+      "options": [
+        "Restrained monochrome and static figures",
+        "Strict rejection of architectural fantasy",
+        "Dramatic gestures and lavish costumes",
+        "Exclusive use of geometric abstraction"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met lists dramatic gestures, lavish costumes and imaginative architecture among Antwerp Mannerist traits.",
+      "source": {
+        "title": "Northern Mannerism in the Early Sixteenth Century — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/northern-mannerism-in-the-early-sixteenth-century"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a100",
+      "level": "advanced",
+      "topic": "ART HISTORY",
+      "prompt": "Which artist is known for the engraving Melencolia I and the woodcut series Apocalypse?",
+      "options": [
+        "Donatello",
+        "Jan van Eyck",
+        "Pieter Claesz",
+        "Albrecht Dürer"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes Dürer's major contributions across engraving and woodcut printmaking.",
+      "source": {
+        "title": "Albrecht Dürer (1471–1528) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/albrecht-durer-1471-1528"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e97",
+      "level": "expert",
+      "topic": "STILL-LIFE SYMBOLISM",
+      "prompt": "A Dutch still life includes a skull, an extinguished candle and a timepiece. What overarching theme links these objects?",
+      "options": [
+        "The transience of life and worldly possessions",
+        "The triumph of civic government",
+        "The discovery of linear perspective",
+        "The prosperity of maritime navigation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vanitas still lifes use objects such as skulls and timepieces to prompt reflection on mortality and the fleeting nature of earthly goods.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e98",
+      "level": "expert",
+      "topic": "NORTHERN MANNERISM",
+      "prompt": "Which economic and cultural factor helped Antwerp become a center for Northern Mannerist workshops?",
+      "options": [
+        "Its isolation from international commerce",
+        "Its role as a major commercial hub attracting artists and trade",
+        "Its ban on artist guilds",
+        "Its exclusive dependence on papal commissions"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met links Antwerp's importance to its economic position and extensive trade and cultural contacts.",
+      "source": {
+        "title": "Northern Mannerism in the Early Sixteenth Century — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/northern-mannerism-in-the-early-sixteenth-century"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e99",
+      "level": "expert",
+      "topic": "DÜRER PRINTMAKING",
+      "prompt": "How did Albrecht Dürer change the status of printmaking, according to the Met?",
+      "options": [
+        "He restricted prints to book illustration",
+        "He replaced all woodcuts with oil paintings",
+        "He treated it as an independent art form and expanded its expressive range",
+        "He abandoned engraving for sculpture"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met credits Dürer with elevating printmaking to an independent art form and expanding its tonal and dramatic range.",
+      "source": {
+        "title": "Albrecht Dürer (1471–1528) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/albrecht-durer-1471-1528"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e100",
+      "level": "expert",
+      "topic": "STILL-LIFE GENRES",
+      "prompt": "What social development does the Met connect to the rise of Northern European still-life painting?",
+      "options": [
+        "The decline of urban life",
+        "The shift from cities to nomadic pastoralism",
+        "The disappearance of international trade",
+        "Urbanization and growing emphasis on homes, possessions and commerce"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met connects the genre's growth with urbanization and the increasing prominence of domestic life, possessions and commerce.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m97",
+      "level": "master",
+      "topic": "STILL-LIFE ART HISTORY",
+      "prompt": "Which painting by Jacques de Gheyn II, dated 1603, is cited by the Met as an explicitly didactic vanitas work?",
+      "options": [
+        "Vanitas Still Life",
+        "The Night Watch",
+        "The Milkmaid",
+        "The Ambassadors"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met identifies de Gheyn's Vanitas Still Life of 1603 as an obviously didactic example.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m98",
+      "level": "master",
+      "topic": "NORTHERN MANNERISM",
+      "prompt": "Which guild is mentioned by the Met as an institution that attracted artists to Antwerp?",
+      "options": [
+        "Guild of Saint Cecilia",
+        "Guild of Saint Luke",
+        "Guild of Saint George",
+        "Guild of Saint Thomas"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met notes that many artists joined Antwerp's Guild of Saint Luke.",
+      "source": {
+        "title": "Northern Mannerism in the Early Sixteenth Century — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/northern-mannerism-in-the-early-sixteenth-century"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m99",
+      "level": "master",
+      "topic": "DÜRER TECHNIQUE",
+      "prompt": "Which combination of printmaking media is central to Dürer's reputation as a Renaissance printmaker?",
+      "options": [
+        "Mezzotint and photogravure",
+        "Lithography and screenprint",
+        "Engraving and woodcut",
+        "Aquatint and linocut"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met discusses Dürer's woodcut book illustrations and his revolutionary impact on printmaking.",
+      "source": {
+        "title": "Albrecht Dürer (1471–1528) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/albrecht-durer-1471-1528"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m100",
+      "level": "master",
+      "topic": "STILL-LIFE INTERPRETATION",
+      "prompt": "A painting displays costly shellfish, fruit and luxury objects but also includes a watch. Which reading best matches the Met's interpretation of such imagery?",
+      "options": [
+        "Only a celebration of abundance, with no symbolic layer",
+        "A rejection of domestic material culture",
+        "A literal inventory of a merchant's taxes",
+        "A display of luxury that can also allude to the short-lived nature of pleasure"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met notes that luxury still lifes may combine material display with symbols of fleeting pleasure.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i97",
+      "level": "insane",
+      "topic": "STILL-LIFE HISTORIOGRAPHY",
+      "prompt": "Which distinction does the Met make between early still-life motifs and the later independent genre?",
+      "options": [
+        "Still-life motifs existed earlier, but the genre as an independent specialty flourished in the Netherlands in the early 1600s",
+        "Still life was invented in France in the 1400s",
+        "Earlier religious paintings never included symbolic objects",
+        "Independent still life began only with photography"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met distinguishes earlier motifs embedded in other works from the independent specialty that flourished in the Netherlands in the early seventeenth century.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i98",
+      "level": "insane",
+      "topic": "ANTWERP MANNERISM ANALYSIS",
+      "prompt": "A sixteenth-century Antwerp panel combines elaborate costume, theatrical gesture and hybrid Gothic-Renaissance architecture. Which stylistic category is most apt?",
+      "options": [
+        "Dutch Golden Age realism",
+        "Northern Mannerism",
+        "French Neoclassicism",
+        "Italian Macchiaioli"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met identifies theatrical gestures, lavish costumes and imaginative architecture as characteristics of Antwerp Mannerism.",
+      "source": {
+        "title": "Northern Mannerism in the Early Sixteenth Century — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/northern-mannerism-in-the-early-sixteenth-century"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i99",
+      "level": "insane",
+      "topic": "DÜRER ART-HISTORICAL IMPACT",
+      "prompt": "What is the significance of Dürer's printmaking legacy in the Met's account?",
+      "options": [
+        "He introduced the first movable-type press",
+        "He limited printmaking to devotional woodcuts",
+        "He expanded tonal and dramatic possibilities and gave prints a new conceptual foundation",
+        "He replaced the print market with court portrait commissions"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met emphasizes Dürer's expansion of printmaking's tonal and dramatic range and its conceptual ambition.",
+      "source": {
+        "title": "Albrecht Dürer (1471–1528) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/albrecht-durer-1471-1528"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i100",
+      "level": "insane",
+      "topic": "NORTHERN EUROPEAN ART ECONOMY",
+      "prompt": "Which chain best reflects the Met's explanation for the growth of independent still-life painting in the Netherlands?",
+      "options": [
+        "Industrial photography → mass reproduction → invention of still life",
+        "Monastic isolation → rejection of commerce → decline of secular imagery",
+        "Royal centralization → disappearance of merchant patrons → end of panel painting",
+        "Urbanization → stronger focus on domestic life and possessions → flourishing still-life specialty"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met links urban growth and material culture to the flourishing of still-life painting as an independent genre.",
+      "source": {
+        "title": "Still-Life Painting in Northern Europe, 1600–1800 — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/still-life-painting-in-northern-europe-1600-1800"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
