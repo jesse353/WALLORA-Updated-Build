@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 114,
-    "expert": 114,
-    "master": 114,
-    "insane": 114
+    "advanced": 118,
+    "expert": 118,
+    "master": 118,
+    "insane": 118
   },
   "items": [
     {
@@ -9581,6 +9581,342 @@
       "source": {
         "title": "African Art — Princeton University Art Museum",
         "url": "https://artmuseum.princeton.edu/art/curatorial-areas/african-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a161",
+      "level": "advanced",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "What is the principal function of a canopic jar in ancient Egyptian funerary practice?",
+      "options": [
+        "To hold a deceased person's preserved organs",
+        "To store temple incense",
+        "To measure Nile flood levels",
+        "To mix pigments"
+      ],
+      "correctIndex": 0,
+      "explanation": "Canopic jars were used to contain organs removed during mummification.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a162",
+      "level": "advanced",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "Which writing system used pictorial signs in ancient Egypt?",
+      "options": [
+        "Cuneiform",
+        "Hieroglyphs",
+        "Linear B",
+        "Ogham"
+      ],
+      "correctIndex": 1,
+      "explanation": "Egyptian hieroglyphs combine signs representing sounds, words, and ideas.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a163",
+      "level": "advanced",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "What is a ushabti figure?",
+      "options": [
+        "A royal crown",
+        "A temple column",
+        "A funerary figurine intended to perform labor for the deceased",
+        "A type of papyrus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ushabtis were placed in tombs to serve the deceased in the afterlife.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a164",
+      "level": "advanced",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "Which material was commonly used for Egyptian writing surfaces?",
+      "options": [
+        "Parchment",
+        "Silk",
+        "Bamboo slips",
+        "Papyrus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Papyrus was made from the pith of the papyrus plant and used as a writing surface.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e161",
+      "level": "expert",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "Why were Egyptian figures often represented with the head and legs in profile but the torso frontal?",
+      "options": [
+        "The composite viewpoint presented characteristic aspects of the body clearly",
+        "Artists lacked knowledge of anatomy",
+        "The convention was designed to imitate photography",
+        "It was used only for unfinished sketches"
+      ],
+      "correctIndex": 0,
+      "explanation": "The composite convention presents each body part from its most recognizable viewpoint.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e162",
+      "level": "expert",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "What was the primary purpose of the ka statue in an Egyptian tomb?",
+      "options": [
+        "To record the deceased's taxes",
+        "To provide a bodily image or dwelling for the person's vital essence",
+        "To mark the direction of the Nile",
+        "To serve as a tomb entrance"
+      ],
+      "correctIndex": 1,
+      "explanation": "A ka statue could serve as a physical focus for the deceased's ka and offerings.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e163",
+      "level": "expert",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "Which stone is especially associated with many Egyptian obelisks?",
+      "options": [
+        "Limestone",
+        "Gypsum",
+        "Red granite",
+        "Soapstone"
+      ],
+      "correctIndex": 2,
+      "explanation": "Many surviving Egyptian obelisks were carved from hard granite, including red granite.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e164",
+      "level": "expert",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "What is the principal architectural form of an Egyptian pyramid complex's mortuary temple?",
+      "options": [
+        "A Roman basilica",
+        "A Gothic nave",
+        "A Greek amphitheatre",
+        "A temple associated with the king's funerary cult"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mortuary temples supported rituals and offerings for the deceased king.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m161",
+      "level": "master",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "A tomb contains small servant figures intended to undertake tasks for the deceased in the afterlife. What are these objects?",
+      "options": [
+        "Ushabtis",
+        "Canopic jars",
+        "Scarabs",
+        "Ostraca"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ushabtis were funerary figures believed to perform work on behalf of the deceased.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m162",
+      "level": "master",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "Why were canopic jars often associated with protective deities?",
+      "options": [
+        "They were used as musical instruments",
+        "The preserved organs were placed under divine protection",
+        "They marked the tomb's cardinal direction",
+        "They contained the deceased's written biography"
+      ],
+      "correctIndex": 1,
+      "explanation": "Canopic equipment and its associated protective deities safeguarded the deceased's organs.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m163",
+      "level": "master",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "What does the Egyptian composite figure convention prioritize?",
+      "options": [
+        "Optical realism from one fixed viewpoint",
+        "Atmospheric perspective",
+        "Legibility and complete presentation of important body parts",
+        "Randomized body proportions"
+      ],
+      "correctIndex": 2,
+      "explanation": "The convention prioritizes clear representation rather than a single optical viewpoint.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m164",
+      "level": "master",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "What is an ostracon in the context of ancient Egyptian writing?",
+      "options": [
+        "A royal sarcophagus",
+        "A ceremonial crown",
+        "A stone obelisk",
+        "A potsherd or limestone flake used as a writing surface"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ostraca were fragments of pottery or limestone used for notes, sketches, and records.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i161",
+      "level": "insane",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "A tomb's wall painting shows a person's shoulders frontally, face in profile, and legs in profile. Which principle best explains this arrangement?",
+      "options": [
+        "Composite representation combining viewpoints for legibility",
+        "Single-point perspective",
+        "Strict optical naturalism",
+        "Foreshortened aerial perspective"
+      ],
+      "correctIndex": 0,
+      "explanation": "Egyptian composite representation combined viewpoints to communicate recognizable features.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i162",
+      "level": "insane",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "An Egyptian funerary assemblage includes a set of vessels for organs and figures intended to perform labor in the afterlife. Which pairing is correct?",
+      "options": [
+        "Ushabtis—organs; canopic jars—labor",
+        "Canopic jars—organs; ushabtis—labor",
+        "Scarabs—organs; obelisks—labor",
+        "Papyrus—organs; ostraca—labor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Canopic jars held organs; ushabtis were intended to perform tasks for the deceased.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i163",
+      "level": "insane",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "A conservator finds a short administrative note written on a broken pottery fragment rather than papyrus. What is the most accurate term for the support?",
+      "options": [
+        "Cartonnage",
+        "Faience",
+        "Ostracon",
+        "Shabti"
+      ],
+      "correctIndex": 2,
+      "explanation": "An ostracon is a pottery sherd or limestone flake used for writing or drawing.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i164",
+      "level": "insane",
+      "topic": "ANCIENT EGYPT",
+      "prompt": "A sculpted royal image was commissioned for a tomb so offerings and ritual attention could be directed toward a durable representation of the deceased. Which concept is most relevant?",
+      "options": [
+        "The ka statue as a ritual focus",
+        "The obelisk as a calendar",
+        "The ushabti as a portrait bust",
+        "The pyramidion as a writing tablet"
+      ],
+      "correctIndex": 3,
+      "explanation": "The ka statue provided a durable image associated with the deceased's vital essence and funerary cult.",
+      "source": {
+        "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
