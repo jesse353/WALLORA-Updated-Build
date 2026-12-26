@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 26,
-    "expert": 26,
-    "master": 26,
-    "insane": 26
+    "advanced": 30,
+    "expert": 30,
+    "master": 30,
+    "insane": 30
   },
   "items": [
     {
@@ -2189,6 +2189,342 @@
       "source": {
         "title": "Group f/64 — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/group-f64"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a57",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC MANIPULATION",
+      "prompt": "What does combination printing involve?",
+      "options": [
+        "Combining portions of two or more negatives in one final image",
+        "Printing one negative repeatedly on separate sheets",
+        "Using three emulsion layers to make a colour print",
+        "Exposing a single plate without a camera"
+      ],
+      "correctIndex": 0,
+      "explanation": "Combination printing combines parts of multiple negatives to construct one image.",
+      "source": {
+        "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2012/faking-it"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a58",
+      "level": "advanced",
+      "topic": "PICTORIALISM",
+      "prompt": "Which approach was commonly used by Pictorialist photographers to give prints a painterly appearance?",
+      "options": [
+        "Extreme sharpness and neutral scientific recording only",
+        "Soft focus, textured papers and hand-modified print surfaces",
+        "Digital compositing and pixel-level retouching",
+        "Exclusive use of colour separation negatives"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes Pictorialists as using soft-focus lenses, textured papers and processes that allowed hand modification of prints.",
+      "source": {
+        "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2012/faking-it"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a59",
+      "level": "advanced",
+      "topic": "SURREALIST PHOTOGRAPHY",
+      "prompt": "Which photographic technique can create a partly reversed tonal effect associated with Surrealist experimentation?",
+      "options": [
+        "Cyanotype",
+        "Albumen printing",
+        "Solarization",
+        "Photogravure"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met identifies solarization among the experimental procedures used by Surrealist photographers.",
+      "source": {
+        "title": "Photography and Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/photography-and-surrealism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a60",
+      "level": "advanced",
+      "topic": "CUBISM",
+      "prompt": "Which conventional pictorial device did early Cubist painters reject along with the idea that art should simply copy nature?",
+      "options": [
+        "All use of geometric forms",
+        "Every depiction of objects",
+        "The use of overlapping shapes",
+        "Traditional perspective, modelling and foreshortening"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met states that Cubist painters rejected inherited imitation of nature and traditional perspective, modelling and foreshortening.",
+      "source": {
+        "title": "Cubism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/cubism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e57",
+      "level": "expert",
+      "topic": "SURREALIST PHOTOGRAPHY",
+      "prompt": "A photograph combines two exposures, a montage of separate images and solarization to make an ordinary scene uncanny. Which artistic movement most directly informs this strategy?",
+      "options": [
+        "Surrealism",
+        "Group f/64",
+        "New Objectivity",
+        "Pictorialism"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met connects double exposure, montage, combination printing and solarization with Surrealist efforts to unite dream and reality.",
+      "source": {
+        "title": "Photography and Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/photography-and-surrealism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e58",
+      "level": "expert",
+      "topic": "PICTORIALIST AESTHETICS",
+      "prompt": "What was the central artistic ambition of Pictorialism in the Met's account?",
+      "options": [
+        "To make photographs function only as objective scientific records",
+        "To establish photography's expressive and fine-art potential beyond literal reproduction",
+        "To replace photographic printing with wood engraving",
+        "To standardize every photograph's tonal scale"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pictorialists sought to demonstrate that photography's value extended beyond reproducing the visible world.",
+      "source": {
+        "title": "Pictorialism in America — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/pictorialism-in-america"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e59",
+      "level": "expert",
+      "topic": "NEO-IMPRESSIONISM",
+      "prompt": "What optical effect did Neo-Impressionists seek by placing separate touches of colour next to one another?",
+      "options": [
+        "Subtractive mixing on the painter's palette before application",
+        "A photographic halftone generated by a screen",
+        "Optical mixture, or mélange optique, in the viewer's eye",
+        "A uniform monochrome underpainting"
+      ],
+      "correctIndex": 2,
+      "explanation": "Neo-Impressionists believed separate interwoven pigment touches could create greater vibrancy through optical mixture in the observer's eye.",
+      "source": {
+        "title": "Georges Seurat (1859–1891) and Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e60",
+      "level": "expert",
+      "topic": "CUBIST SPACE",
+      "prompt": "Which description best fits the Analytic Cubist phase as characterized in the Met's account of geometric abstraction?",
+      "options": [
+        "Flat synthesized shapes and constructional collage elements",
+        "Naturalistic modelling within a single vanishing-point system",
+        "Soft-focus atmospheric depth",
+        "Overlapping frontal planes held together by a linear grid"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes Analytic Cubism through overlapping frontal surfaces organized by a linear grid; Synthetic Cubism later introduced synthesized shapes and constructional elements.",
+      "source": {
+        "title": "Geometric Abstraction — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/geometric-abstraction"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m57",
+      "level": "master",
+      "topic": "ARTISTIC PHOTOGRAPHY",
+      "prompt": "A photographer wants the print itself to show visible hand intervention and painterly surface qualities, not merely a manipulated scene. Which historical approach is most consistent?",
+      "options": [
+        "Pictorialism",
+        "Straight photography",
+        "New Objectivity",
+        "Photojournalism"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pictorialists used textured papers and processes that permitted the print surface to be modified by hand.",
+      "source": {
+        "title": "Pictorialism in America — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/pictorialism-in-america"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m58",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC CONSTRUCTION",
+      "prompt": "A composite image is built from separately exposed sections of several negatives, with seams concealed to form a seamless tableau. What is the precise historical term?",
+      "options": [
+        "Solarization",
+        "Combination printing",
+        "Cliché-verre",
+        "Photogenic drawing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Combination printing joins portions of multiple negatives into a single constructed photograph.",
+      "source": {
+        "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2012/faking-it"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m59",
+      "level": "master",
+      "topic": "NEO-IMPRESSIONIST THEORY",
+      "prompt": "Which statement distinguishes optical mixture from ordinary palette mixing in Neo-Impressionist painting?",
+      "options": [
+        "All pigments are physically mixed into one colour before painting",
+        "Colour is created only by transparent photographic filters",
+        "Separate colour touches remain distinct on the canvas and are blended perceptually by the viewer",
+        "The artist applies one neutral grey layer over all colours"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mélange optique relies on the viewer's perception combining adjacent separate pigment touches, rather than pigments being fully mixed on the palette.",
+      "source": {
+        "title": "Georges Seurat (1859–1891) and Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m60",
+      "level": "master",
+      "topic": "CUBIST CHRONOLOGY",
+      "prompt": "According to the Met, which sequence correctly identifies the major phases of Cubism?",
+      "options": [
+        "Synthetic Cubism followed by Analytic Cubism",
+        "Fauvism followed by Pictorialism",
+        "New Vision followed by Photo-Secession",
+        "Analytic Cubism followed by Synthetic Cubism"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met dates the peak of Analytic Cubism around 1910 and Synthetic Cubism to 1912–14.",
+      "source": {
+        "title": "Geometric Abstraction — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/geometric-abstraction"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i57",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC AESTHETICS",
+      "prompt": "A printmaker seeks the hand-worked, textured surface associated with Pictorialism, while retaining a photographic negative as the source image. Which combination best fits the movement's practice?",
+      "options": [
+        "Soft-focus optics, textured printing papers and hand-modifiable processes",
+        "Deep-focus precision, neutral tonal rendering and no print intervention",
+        "Only photomontage with typography and abstract photograms",
+        "Direct-positive metal plates with no negative"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes Pictorialist techniques as soft focus, textured paper and processes that permit manual modification of the print surface.",
+      "source": {
+        "title": "Faking It: Manipulated Photography Before Photoshop — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2012/faking-it"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i58",
+      "level": "insane",
+      "topic": "CUBIST ANALYSIS",
+      "prompt": "A painting breaks objects into overlapping frontal planes organized by a linear grid, while retaining a fragmented relationship to recognizable subject matter. Which phase is indicated?",
+      "options": [
+        "Synthetic Cubism",
+        "Analytic Cubism",
+        "Fauvism",
+        "Neo-Impressionism"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met characterizes Analytic Cubism by overlapping frontal surfaces held together by a linear grid; Synthetic Cubism later introduces flatter synthesized forms and constructional elements.",
+      "source": {
+        "title": "Geometric Abstraction — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/geometric-abstraction"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i59",
+      "level": "insane",
+      "topic": "SURREALIST IMAGE-MAKING",
+      "prompt": "An artist wants to evoke dream and reality through the camera's illusionism, combining rotation, distortion and multiple exposures. Which theoretical aim best explains the strategy?",
+      "options": [
+        "Preserving a neutral and measurable record of external reality",
+        "Reproducing the exact tonal values of a single observed scene",
+        "Dislodging ordinary appearances to access the imagination and unconscious",
+        "Demonstrating the superiority of linear perspective"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes Surrealist photography as using manipulation and uncanny procedures to evoke dreams, the unconscious and the union of dream and reality.",
+      "source": {
+        "title": "Photography and Surrealism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/essays/photography-and-surrealism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i60",
+      "level": "insane",
+      "topic": "ART THEORY AND PHOTOGRAPHY",
+      "prompt": "A critic argues that photography is indexically bound to the external world, while painting should address its own flat, bounded surface and marks. Which critical framework is being invoked in the Met's discussion of photography after 1960?",
+      "options": [
+        "The CIE standard observer system",
+        "The Neo-Impressionist theory of optical mixture",
+        "The Pictorialist defence of hand-worked prints",
+        "Clement Greenberg's modernist account of medium specificity"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met's expanded-field essay summarizes Greenberg's view of painting as focused on its own flat surface and medium-specific qualities, contrasted with photography's indexical relation to the world.",
+      "source": {
+        "title": "Photography in the Expanded Field — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/photography-in-the-expanded-field-painting-performance-and-the-neo-avant-garde"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
