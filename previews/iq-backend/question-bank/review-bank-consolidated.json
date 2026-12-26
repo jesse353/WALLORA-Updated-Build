@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 74,
-    "expert": 74,
-    "master": 74,
-    "insane": 74
+    "advanced": 78,
+    "expert": 78,
+    "master": 78,
+    "insane": 78
   },
   "items": [
     {
@@ -6221,6 +6221,342 @@
       "source": {
         "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a105",
+      "level": "advanced",
+      "topic": "PRINT CULTURE",
+      "prompt": "What new possibility did European printmaking create around 1400?",
+      "options": [
+        "Producing many substantially identical images from one carved wood or metal matrix",
+        "Printing photographs in colour",
+        "Projecting moving images onto walls",
+        "Casting bronze statues from paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met describes printmaking around 1400 as enabling hundreds or thousands of similar images from one matrix.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a106",
+      "level": "advanced",
+      "topic": "NETHERLANDISH ART",
+      "prompt": "Which city was a favored residence of the dukes of Burgundy during the early Netherlandish period?",
+      "options": [
+        "Antwerp",
+        "Bruges",
+        "Florence",
+        "Nuremberg"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met identifies Bruges as a favored residence of the dukes of Burgundy.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a107",
+      "level": "advanced",
+      "topic": "NOK SCULPTURE",
+      "prompt": "What material is central to the figurative sculptures associated with the Nok culture?",
+      "options": [
+        "Cast iron",
+        "Marble",
+        "Terracotta",
+        "Porcelain"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nok figurative sculptures are terracotta works made from local clays and related materials.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a108",
+      "level": "advanced",
+      "topic": "RENAISSANCE ART THEORY",
+      "prompt": "Which Renaissance humanist wrote the influential treatise On Painting (De Pictura)?",
+      "options": [
+        "Lorenzo Ghiberti",
+        "Giorgio Vasari",
+        "Filippo Brunelleschi",
+        "Leon Battista Alberti"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met teaching resource identifies Alberti's On Painting as an influential treatise and primary source for Renaissance art.",
+      "source": {
+        "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e105",
+      "level": "expert",
+      "topic": "PRINT CULTURE",
+      "prompt": "What role did prints play in the spread of Renaissance interest in classical antiquity?",
+      "options": [
+        "They circulated images and knowledge of ancient Roman buildings and sculpture",
+        "They replaced all written scholarship",
+        "They prevented artists from studying ancient objects",
+        "They were used only as private devotional objects"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met notes that prints helped circulate knowledge of ancient Roman architecture and sculpture across Europe.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e106",
+      "level": "expert",
+      "topic": "NETHERLANDISH ART HISTORY",
+      "prompt": "Which pair of cities does the Met identify as especially important centers for early Netherlandish painting holdings and production?",
+      "options": [
+        "Rome and Naples",
+        "Bruges and Antwerp",
+        "Paris and Lyon",
+        "Madrid and Seville"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met notes Bruges as a Burgundian residence and Antwerp as a major commercial hub, both central to its early Netherlandish discussion.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e107",
+      "level": "expert",
+      "topic": "NOK CULTURE",
+      "prompt": "What limits scholarly understanding of many Nok terracotta objects, according to the Met?",
+      "options": [
+        "Their inscriptions have all been erased",
+        "They were all made from imported marble",
+        "Many were found without documented archaeological context",
+        "They were discovered only in modern art galleries"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met cautions that finds lacking archaeological context constrain interpretation of Nok terracottas.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e108",
+      "level": "expert",
+      "topic": "RENAISSANCE ART THEORY",
+      "prompt": "How did Alberti's On Painting contribute to the status of painting during the Renaissance?",
+      "options": [
+        "It replaced all workshop training with printmaking",
+        "It argued that painting should remain anonymous manual labour",
+        "It prohibited the study of geometry",
+        "It helped articulate painting as a liberal art with intellectual foundations"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met's teaching resource describes Alberti's treatise as influential in elevating painting's intellectual status.",
+      "source": {
+        "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m105",
+      "level": "master",
+      "topic": "PRINT HISTORY",
+      "prompt": "Which development followed early European printmaking and further expanded the possibilities for reproducing written knowledge?",
+      "options": [
+        "The introduction of movable type in the mid-fifteenth century",
+        "The invention of oil paint in the seventeenth century",
+        "The rise of photography in the nineteenth century",
+        "The use of canvas in Roman antiquity"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met links movable type in the mid-fifteenth century with the production of the first printed books.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m106",
+      "level": "master",
+      "topic": "EARLY NETHERLANDISH PATRONAGE",
+      "prompt": "Why did paintings by early Netherlandish masters circulate widely among European patrons?",
+      "options": [
+        "They were all produced as inexpensive mass posters",
+        "Their technical virtuosity and vivid naturalism were highly prized",
+        "They rejected portraiture and devotional subjects",
+        "They were made exclusively for Italian monasteries"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met notes that princes and merchants sought these works for their verisimilitude, technical skill and expressive power.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m107",
+      "level": "master",
+      "topic": "NOK ART HISTORY",
+      "prompt": "Which statement best reflects the Met's description of Nok as an early center of artistic production?",
+      "options": [
+        "It was a nineteenth-century photography school",
+        "It was a medieval European bronze foundry",
+        "It was among the earliest centers of ironworking and terracotta figure production in the region",
+        "It was an ancient Greek marble quarry"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met describes Nok as one of the earliest African centers of ironworking and terracotta figure production.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m108",
+      "level": "master",
+      "topic": "RENAISSANCE HUMANISM",
+      "prompt": "Which concept is most closely associated with Alberti's description of the ideal Renaissance individual as l'uomo universale?",
+      "options": [
+        "The solitary monk who rejects worldly learning",
+        "The anonymous artisan restricted to one craft",
+        "The courtier who avoids mathematics and science",
+        "The universal person skilled across multiple disciplines"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met resource explains Alberti's term as the universal individual, combining multiple intellectual and practical abilities.",
+      "source": {
+        "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i105",
+      "level": "insane",
+      "topic": "PRINT HISTORY ANALYSIS",
+      "prompt": "A researcher argues that printmaking changed the social circulation of images, not merely the number of objects produced. Which evidence most strongly supports the claim?",
+      "options": [
+        "Prints spread artistic inventions, styles and knowledge of antiquity to wider audiences",
+        "Prints were unique objects locked in private palaces",
+        "Prints were made only for a single patron and destroyed after use",
+        "Printmaking prevented the circulation of books"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met explains that prints publicized painters' inventions, spread styles and circulated knowledge of classical antiquity.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i106",
+      "level": "insane",
+      "topic": "NETHERLANDISH VISUAL ANALYSIS",
+      "prompt": "A panel's mirror and fictive frame appear to breach the boundary between depicted space and the viewer's room. Which artistic aim does the Met associate with such devices?",
+      "options": [
+        "To flatten the image into pure abstraction",
+        "To invite viewers into the painted world through trompe-l'oeil effects",
+        "To conceal the painting's religious subject",
+        "To imitate the texture of carved stone only"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes mirrors and fictive frames as devices that break the barrier between image and viewer's space.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i107",
+      "level": "insane",
+      "topic": "NOK ARCHAEOLOGY",
+      "prompt": "Why should stylistic interpretation of Nok terracotta heads remain cautious when archaeological provenance is uncertain?",
+      "options": [
+        "All Nok sculptures are modern replicas",
+        "Terracotta cannot survive underground",
+        "Without documented find contexts, chronology and cultural associations are harder to establish",
+        "The works contain no formal characteristics to analyze"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met highlights the lack of excavation context as a major limitation on understanding Nok works.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i108",
+      "level": "insane",
+      "topic": "RENAISSANCE THEORY",
+      "prompt": "Which pairing correctly connects the Renaissance treatise with its author and subject?",
+      "options": [
+        "Book of the Courtier — Jan van Eyck — oil painting",
+        "Lives of the Artists — Filippo Brunelleschi — sculpture",
+        "The Four Books of Architecture — Masaccio — perspective",
+        "De Pictura — Leon Battista Alberti — painting"
+      ],
+      "correctIndex": 3,
+      "explanation": "Leon Battista Alberti wrote On Painting (De Pictura), an influential treatise on painting.",
+      "source": {
+        "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
