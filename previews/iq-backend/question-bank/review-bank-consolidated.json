@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 106,
-    "expert": 106,
-    "master": 106,
-    "insane": 106
+    "advanced": 110,
+    "expert": 110,
+    "master": 110,
+    "insane": 110
   },
   "items": [
     {
@@ -8909,6 +8909,342 @@
       "source": {
         "title": "Bauhaus — Museum of Modern Art",
         "url": "https://www.moma.org/artists/453"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a137",
+      "level": "advanced",
+      "topic": "GREEK SCULPTURE",
+      "prompt": "Which material was widely used for large-scale ancient Greek sculptures and cast through the lost-wax process?",
+      "options": [
+        "Bronze",
+        "Paper",
+        "Wrought iron",
+        "Glass"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bronze casting, including lost-wax techniques, was used for many ancient Greek sculptures.",
+      "source": {
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a138",
+      "level": "advanced",
+      "topic": "SCULPTURE MATERIALS",
+      "prompt": "What is the term for a sculpture carved from a single block of stone or wood?",
+      "options": [
+        "Assemblage",
+        "Carving",
+        "Casting",
+        "Welding"
+      ],
+      "correctIndex": 1,
+      "explanation": "Carving removes material from a solid block to reveal the sculptural form.",
+      "source": {
+        "title": "The Materials of Sculpture — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a139",
+      "level": "advanced",
+      "topic": "ROMAN SCULPTURE",
+      "prompt": "Which type of Roman sculpture was especially used to commemorate individuals and preserve likenesses?",
+      "options": [
+        "Abstract mobiles",
+        "Landscape reliefs",
+        "Portrait busts",
+        "Ceramic tiles"
+      ],
+      "correctIndex": 2,
+      "explanation": "Portrait busts were a prominent Roman form for commemorating individuals and displaying likenesses.",
+      "source": {
+        "title": "Roman Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a140",
+      "level": "advanced",
+      "topic": "SCULPTURE MATERIALS",
+      "prompt": "Which sculptural process involves pouring a liquid material into a mould and allowing it to harden?",
+      "options": [
+        "Carving",
+        "Modeling",
+        "Repoussé",
+        "Casting"
+      ],
+      "correctIndex": 3,
+      "explanation": "Casting forms an object by pouring a material into a mould and letting it solidify.",
+      "source": {
+        "title": "The Materials of Sculpture — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e137",
+      "level": "expert",
+      "topic": "GREEK SCULPTURE",
+      "prompt": "What is contrapposto in classical sculpture?",
+      "options": [
+        "A stance in which weight rests mainly on one leg, creating a counterbalanced pose",
+        "A method of joining bronze sections with rivets",
+        "A relief technique in which figures project fully from a background",
+        "A system for measuring the depth of marble"
+      ],
+      "correctIndex": 0,
+      "explanation": "Contrapposto shifts the body's weight onto one leg, producing a more natural, dynamic balance.",
+      "source": {
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e138",
+      "level": "expert",
+      "topic": "SCULPTURE MATERIALS",
+      "prompt": "In bronze sculpture, what is the purpose of the lost-wax process?",
+      "options": [
+        "To carve the finished figure directly from a bronze ingot",
+        "To create a wax model that is replaced by molten metal during casting",
+        "To apply a photographic image to the bronze surface",
+        "To remove the patina from an existing bronze"
+      ],
+      "correctIndex": 1,
+      "explanation": "In lost-wax casting, a wax model is encased in a mould; the wax is melted out and molten metal takes its place.",
+      "source": {
+        "title": "The Materials of Sculpture — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e139",
+      "level": "expert",
+      "topic": "ROMAN SCULPTURE",
+      "prompt": "Which earlier artistic tradition strongly influenced Roman idealized depictions of gods and athletes?",
+      "options": [
+        "Gothic",
+        "Baroque",
+        "Greek",
+        "Byzantine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Roman sculptors adopted and adapted many Greek models, especially for gods, athletes, and idealized figures.",
+      "source": {
+        "title": "Roman Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e140",
+      "level": "expert",
+      "topic": "SCULPTURE MATERIALS",
+      "prompt": "What is a relief sculpture?",
+      "options": [
+        "A sculpture that can only be viewed from above",
+        "A sculpture made exclusively of transparent material",
+        "A freestanding work with no fixed background",
+        "A sculpted image that projects from a supporting background"
+      ],
+      "correctIndex": 3,
+      "explanation": "Relief sculpture projects from a background surface, with forms remaining attached to it.",
+      "source": {
+        "title": "Sculpture — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m137",
+      "level": "master",
+      "topic": "GREEK SCULPTURE",
+      "prompt": "A marble statue's hips tilt as weight settles onto one leg, while the shoulders counterbalance the pelvis. Which formal device is being used?",
+      "options": [
+        "Contrapposto",
+        "Foreshortening",
+        "Tessellation",
+        "Chiaroscuro"
+      ],
+      "correctIndex": 0,
+      "explanation": "Contrapposto organizes the body around an asymmetrical weight shift and counterbalancing axes.",
+      "source": {
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m138",
+      "level": "master",
+      "topic": "SCULPTURE MATERIALS",
+      "prompt": "Why can bronze casting allow sculptors to create complex projecting forms that would be difficult to carve in stone?",
+      "options": [
+        "Bronze is always lighter than air",
+        "Casting can form undercuts and extended elements within a mould",
+        "Bronze cannot fracture under any condition",
+        "The process eliminates the need for a model"
+      ],
+      "correctIndex": 1,
+      "explanation": "Casting can reproduce complex forms and undercuts that may be structurally difficult to carve from a solid stone block.",
+      "source": {
+        "title": "The Materials of Sculpture — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m139",
+      "level": "master",
+      "topic": "ROMAN SCULPTURE",
+      "prompt": "What does the term verism describe in Roman portraiture?",
+      "options": [
+        "A preference for smooth, youthful idealization only",
+        "The use of coloured glass in portrait heads",
+        "An emphasis on individualized, often age-marked facial features",
+        "A ban on depicting political leaders"
+      ],
+      "correctIndex": 2,
+      "explanation": "Veristic portraiture emphasizes individualized features, including wrinkles and signs of age, rather than idealized youth.",
+      "source": {
+        "title": "Roman Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m140",
+      "level": "master",
+      "topic": "SCULPTURE MATERIALS",
+      "prompt": "In direct carving, what is the sculptor's main working principle?",
+      "options": [
+        "Build a form by adding clay to a metal armature",
+        "Pour molten material into a reusable mould",
+        "Assemble prefabricated parts with screws",
+        "Remove material from the chosen block to reveal the form"
+      ],
+      "correctIndex": 3,
+      "explanation": "Direct carving subtracts material from a block, unlike additive modeling or casting.",
+      "source": {
+        "title": "The Materials of Sculpture — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i137",
+      "level": "insane",
+      "topic": "SCULPTURE ANALYSIS",
+      "prompt": "A bronze figure is shown with one leg bearing most of the body's weight and the torso subtly counter-rotating. Which interpretation best explains the pose's significance in classical Greek sculpture?",
+      "options": [
+        "It uses contrapposto to suggest natural bodily balance and potential movement",
+        "It is a strict frontal pose designed to eliminate bodily motion",
+        "It is a relief convention used only on sarcophagi",
+        "It indicates the figure was made from assembled wooden parts"
+      ],
+      "correctIndex": 0,
+      "explanation": "Contrapposto creates a lifelike distribution of weight and a sense of potential movement through opposing body axes.",
+      "source": {
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i138",
+      "level": "insane",
+      "topic": "SCULPTURE TECHNOLOGY",
+      "prompt": "A bronze object's mould was built around a wax model, the wax drained away, and molten bronze poured into the cavity. Which process is described?",
+      "options": [
+        "Sandstone point carving",
+        "Lost-wax casting",
+        "Repoussé hammering",
+        "Woodblock printing"
+      ],
+      "correctIndex": 1,
+      "explanation": "The wax is sacrificed to create the cavity that receives the molten bronze.",
+      "source": {
+        "title": "The Materials of Sculpture — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i139",
+      "level": "insane",
+      "topic": "ROMAN PORTRAITURE",
+      "prompt": "A Roman portrait head emphasizes a subject's wrinkles, sagging cheeks, and individualized features instead of youthful perfection. Which stylistic tendency does this exemplify?",
+      "options": [
+        "Idealism",
+        "Hellenistic theatricality",
+        "Verism",
+        "Mannerism"
+      ],
+      "correctIndex": 2,
+      "explanation": "Verism is associated with individualized and often unsparing realism in Roman portraiture.",
+      "source": {
+        "title": "Roman Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-sculpture"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i140",
+      "level": "insane",
+      "topic": "SCULPTURE FORM",
+      "prompt": "A sculpted figure is attached to a vertical stone slab, and its forms project only partially from the background. How should the work be classified?",
+      "options": [
+        "Freestanding sculpture",
+        "Kinetic sculpture",
+        "Assemblage",
+        "Relief sculpture"
+      ],
+      "correctIndex": 3,
+      "explanation": "Relief sculpture remains connected to a background plane, with figures projecting to varying degrees.",
+      "source": {
+        "title": "Sculpture — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/sculpture"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
