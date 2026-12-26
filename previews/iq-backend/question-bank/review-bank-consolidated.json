@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 150,
-    "expert": 150,
-    "master": 150,
-    "insane": 150
+    "advanced": 154,
+    "expert": 154,
+    "master": 154,
+    "insane": 154
   },
   "items": [
     {
@@ -12605,6 +12605,342 @@
       "source": {
         "title": "Photography — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a197",
+      "level": "advanced",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which school founded in Germany in 1919 sought to unite art, craft, and technology?",
+      "options": [
+        "Bauhaus",
+        "De Stijl",
+        "Arts and Crafts",
+        "Futurism"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Bauhaus was founded in Weimar in 1919 and pursued integration of art, craft, and technology.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a198",
+      "level": "advanced",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which Dutch movement is associated with Piet Mondrian and strict geometric abstraction?",
+      "options": [
+        "Dada",
+        "De Stijl",
+        "Surrealism",
+        "Art Nouveau"
+      ],
+      "correctIndex": 1,
+      "explanation": "De Stijl emphasized geometric abstraction and primary colours, with Mondrian as a key figure.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a199",
+      "level": "advanced",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which designer is closely associated with the Barcelona chair?",
+      "options": [
+        "Le Corbusier",
+        "Marcel Breuer",
+        "Ludwig Mies van der Rohe",
+        "Charles Rennie Mackintosh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mies van der Rohe designed the Barcelona chair for the 1929 International Exposition.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a200",
+      "level": "advanced",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which movement emphasized functional design and the integration of art with industrial production?",
+      "options": [
+        "Rococo",
+        "Symbolism",
+        "Mannerism",
+        "Bauhaus"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Bauhaus aimed to connect artistic practice, craft, and industrial design.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e197",
+      "level": "expert",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which Bauhaus figure is associated with the preliminary course and colour theory teaching?",
+      "options": [
+        "Johannes Itten",
+        "Walter Gropius",
+        "Hannes Meyer",
+        "László Moholy-Nagy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Johannes Itten developed and taught the influential Bauhaus preliminary course.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e198",
+      "level": "expert",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which designer created the Wassily Chair, using tubular steel?",
+      "options": [
+        "Ludwig Mies van der Rohe",
+        "Marcel Breuer",
+        "Eileen Gray",
+        "Gerrit Rietveld"
+      ],
+      "correctIndex": 1,
+      "explanation": "Marcel Breuer designed the tubular-steel chair later known as the Wassily Chair.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e199",
+      "level": "expert",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which design movement used horizontal and vertical lines with primary colours as a visual language?",
+      "options": [
+        "Constructivism",
+        "Futurism",
+        "De Stijl",
+        "Art Deco"
+      ],
+      "correctIndex": 2,
+      "explanation": "De Stijl used a reduced vocabulary of straight lines, rectangles, and primary colours.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e200",
+      "level": "expert",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which architect designed the Villa Savoye, a key example of modernist architecture?",
+      "options": [
+        "Frank Lloyd Wright",
+        "Walter Gropius",
+        "Mies van der Rohe",
+        "Le Corbusier"
+      ],
+      "correctIndex": 3,
+      "explanation": "Le Corbusier designed Villa Savoye, illustrating several of his Five Points.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m197",
+      "level": "master",
+      "topic": "MODERN DESIGN",
+      "prompt": "A chair uses bent tubular steel to create a lightweight frame and a visually open structure. Which designer is most closely associated with this Bauhaus-era innovation?",
+      "options": [
+        "Marcel Breuer",
+        "Antoni Gaudí",
+        "William Morris",
+        "Victor Horta"
+      ],
+      "correctIndex": 0,
+      "explanation": "Breuer explored tubular steel furniture, including the chair later known as the Wassily Chair.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m198",
+      "level": "master",
+      "topic": "MODERN DESIGN",
+      "prompt": "A painting is built from black horizontal and vertical lines with rectangular fields of red, yellow, and blue. Which movement does it evoke?",
+      "options": [
+        "Futurism",
+        "De Stijl",
+        "Dada",
+        "Surrealism"
+      ],
+      "correctIndex": 1,
+      "explanation": "De Stijl works often use orthogonal grids and primary-colour rectangles.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m199",
+      "level": "master",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which of Le Corbusier's Five Points raises a building above ground on supporting columns?",
+      "options": [
+        "Free façade",
+        "Ribbon window",
+        "Pilotis",
+        "Roof garden"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pilotis elevate the building and free the ground plane.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m200",
+      "level": "master",
+      "topic": "MODERN DESIGN",
+      "prompt": "What was the Bauhaus's intended relationship between art and industrial production?",
+      "options": [
+        "To prohibit machine production",
+        "To preserve art as entirely separate from daily life",
+        "To return all design to medieval guild practice",
+        "To develop design that could engage with modern industry"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Bauhaus sought to shape modern environments by linking design education and industrial production.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i197",
+      "level": "insane",
+      "topic": "MODERN DESIGN",
+      "prompt": "A furniture design uses a cantilevered tubular-steel frame to support a seat without conventional rear legs. Which designer's experiments are most relevant?",
+      "options": [
+        "Marcel Breuer",
+        "Louis Sullivan",
+        "Antoni Gaudí",
+        "Charles Rennie Mackintosh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Breuer and other modern designers explored tubular steel and cantilevered furniture structures.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i198",
+      "level": "insane",
+      "topic": "MODERN DESIGN",
+      "prompt": "A building is raised on pilotis, has a free façade, ribbon windows, and a roof garden. Which architect's theoretical framework does this explicitly reference?",
+      "options": [
+        "Walter Gropius",
+        "Le Corbusier",
+        "Frank Lloyd Wright",
+        "Louis Kahn"
+      ],
+      "correctIndex": 1,
+      "explanation": "These features correspond to Le Corbusier's Five Points of a New Architecture.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i199",
+      "level": "insane",
+      "topic": "MODERN DESIGN",
+      "prompt": "A design manifesto reduces composition to orthogonal lines and primary colours, rejecting ornamental representation. Which historical movement is the closest match?",
+      "options": [
+        "Bauhaus typography",
+        "Russian Suprematism",
+        "De Stijl",
+        "Art Nouveau"
+      ],
+      "correctIndex": 2,
+      "explanation": "De Stijl promoted geometric abstraction using horizontal and vertical lines and primary colours.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i200",
+      "level": "insane",
+      "topic": "MODERN DESIGN",
+      "prompt": "Which statement best captures the Bauhaus pedagogical ambition beyond training individual fine artists?",
+      "options": [
+        "To teach only monumental sculpture",
+        "To separate craft from industrial design",
+        "To reject architecture as an art form",
+        "To integrate workshops, material knowledge, design, and architecture"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Bauhaus joined workshop training and artistic experimentation with architecture and modern design.",
+      "source": {
+        "title": "Modern Art and Design — Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
