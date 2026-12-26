@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 98,
-    "expert": 98,
-    "master": 98,
-    "insane": 98
+    "advanced": 102,
+    "expert": 102,
+    "master": 102,
+    "insane": 102
   },
   "items": [
     {
@@ -8237,6 +8237,342 @@
       "source": {
         "title": "Wet collodion negative (glass plate) — Royal Collection Trust",
         "url": "https://www.rct.uk/group/381/content/explore/themes/photographic-technologies/wet-collodion-negative-glass-plate"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a129",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Which environmental condition is generally most important for slowing chemical deterioration in photographic materials?",
+      "options": [
+        "High and fluctuating humidity",
+        "Stable, cool storage conditions",
+        "Continuous bright display lighting",
+        "Frequent handling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cool, stable storage and controlled humidity help slow deterioration in many photographic materials.",
+      "source": {
+        "title": "Caring for Photographic Materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a130",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Why should photographs generally be handled by their edges while wearing clean gloves when appropriate?",
+      "options": [
+        "To avoid transferring oils and dirt to image surfaces",
+        "To increase the paper's flexibility",
+        "To make the emulsion more reflective",
+        "To prevent the photograph from fading instantly"
+      ],
+      "correctIndex": 0,
+      "explanation": "Handling practices aim to reduce fingerprints, oils, dirt, and physical damage; the appropriate glove choice depends on the material.",
+      "source": {
+        "title": "Photograph Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/photograph-conservation"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a131",
+      "level": "advanced",
+      "topic": "MUSEUM CONSERVATION",
+      "prompt": "What is the central purpose of preventive conservation in a museum?",
+      "options": [
+        "Repainting damaged works to look new",
+        "Replacing original materials with modern equivalents",
+        "Reducing risks of damage through suitable environmental and handling conditions",
+        "Making every object permanently immobile"
+      ],
+      "correctIndex": 2,
+      "explanation": "Preventive conservation reduces risks through environmental control, handling, storage, display, and transport planning.",
+      "source": {
+        "title": "Conservation — Museum of Modern Art",
+        "url": "https://www.moma.org/research/conservation/"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a132",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "Which component of a traditional photographic print contains the image-forming material?",
+      "options": [
+        "The frame",
+        "The display mount",
+        "The storage folder",
+        "The image-bearing layer or emulsion"
+      ],
+      "correctIndex": 3,
+      "explanation": "The image-bearing layer, often called the emulsion, contains the light-sensitive or image-forming material.",
+      "source": {
+        "title": "Photographic Processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e129",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Why can high relative humidity be especially harmful to many photographic collections?",
+      "options": [
+        "It can encourage mould growth and accelerate some chemical deterioration",
+        "It permanently increases image sharpness",
+        "It converts silver images into colour transparencies",
+        "It removes all pollutants from storage air"
+      ],
+      "correctIndex": 0,
+      "explanation": "Excess humidity can support mould and contribute to chemical and physical deterioration in photographic materials.",
+      "source": {
+        "title": "Caring for Photographic Materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e130",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "What is the conservation concern with storing photographs in direct contact with unsuitable acidic paper or board?",
+      "options": [
+        "It improves archival permanence",
+        "Acid migration can contribute to staining and deterioration",
+        "It strengthens gelatin emulsions",
+        "It prevents all oxidation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Acidic enclosures can transfer harmful substances and contribute to discoloration or degradation.",
+      "source": {
+        "title": "Caring for Photographic Materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e131",
+      "level": "expert",
+      "topic": "MUSEUM CONSERVATION",
+      "prompt": "Which museum practice is an example of preventive rather than interventive conservation?",
+      "options": [
+        "Filling a loss in a painting's paint layer",
+        "Removing an old varnish from a canvas",
+        "Monitoring light levels and limiting exposure of light-sensitive objects",
+        "Reconstructing a broken sculpture"
+      ],
+      "correctIndex": 2,
+      "explanation": "Monitoring and controlling light exposure reduces future damage without directly treating the object.",
+      "source": {
+        "title": "Conservation — Museum of Modern Art",
+        "url": "https://www.moma.org/research/conservation/"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e132",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Why are photographs often stored in chemically stable, unbuffered enclosures when the process or material is uncertain?",
+      "options": [
+        "Unbuffered materials are always cheaper",
+        "They deliberately raise the photograph's pH",
+        "They make silver images darker",
+        "They avoid introducing alkaline buffering that may be unsuitable for some photographic processes"
+      ],
+      "correctIndex": 3,
+      "explanation": "Some photographic processes can be adversely affected by alkaline reserves, so enclosure choice should reflect the identified process.",
+      "source": {
+        "title": "Caring for Photographic Materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m129",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "A photograph's gelatin image layer is tacky after prolonged exposure to damp conditions. Which risk is most directly implicated?",
+      "options": [
+        "Softening or swelling of the gelatin binder",
+        "Conversion of gelatin into glass",
+        "Instantaneous bleaching of all silver",
+        "Formation of a metal support"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gelatin is moisture-sensitive and can swell or soften under high humidity, making the surface vulnerable.",
+      "source": {
+        "title": "Caring for Photographic Materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m130",
+      "level": "master",
+      "topic": "MUSEUM CONSERVATION",
+      "prompt": "A museum reduces the duration and intensity of illumination for a light-sensitive work on paper. Which conservation principle is it applying?",
+      "options": [
+        "Increasing display lux to stabilize pigments",
+        "Managing cumulative light exposure",
+        "Using humidity as a substitute for lighting controls",
+        "Eliminating the need for condition checks"
+      ],
+      "correctIndex": 1,
+      "explanation": "Light damage is cumulative; reducing intensity and exposure time lowers the total dose received.",
+      "source": {
+        "title": "Conservation — Museum of Modern Art",
+        "url": "https://www.moma.org/research/conservation/"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m131",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "Why is it important to identify the photographic process before selecting a treatment or storage enclosure?",
+      "options": [
+        "All photographic processes react identically to water",
+        "The process determines the photograph's market value only",
+        "Different image materials and supports have different chemical sensitivities",
+        "Identification is needed only for framing"
+      ],
+      "correctIndex": 2,
+      "explanation": "Photographic processes differ in their supports, binders, image materials, and sensitivities, so care must be tailored accordingly.",
+      "source": {
+        "title": "Photographic Processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m132",
+      "level": "master",
+      "topic": "MUSEUM CONSERVATION",
+      "prompt": "Which combination best reflects an integrated preventive-conservation program for a travelling artwork?",
+      "options": [
+        "Bright lighting, open handling, and rapid packing",
+        "One fixed humidity target regardless of material",
+        "Routine cleaning by untrained visitors",
+        "Risk assessment, suitable packing, environmental monitoring, and controlled handling"
+      ],
+      "correctIndex": 3,
+      "explanation": "Preventive care includes planning for travel, packing, environmental conditions, handling, and risk reduction.",
+      "source": {
+        "title": "Conservation — Museum of Modern Art",
+        "url": "https://www.moma.org/research/conservation/"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i129",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC CONSERVATION",
+      "prompt": "A curator discovers that an unidentified historic print is sensitive to alkaline conditions. Which immediate storage decision is most defensible until the process is identified?",
+      "options": [
+        "Use a chemically stable, unbuffered enclosure and consult a photograph conservator",
+        "Place it between alkaline boards to neutralize all acidity",
+        "Laminate it to prevent moisture exchange",
+        "Expose it to strong light to test its stability"
+      ],
+      "correctIndex": 0,
+      "explanation": "When process sensitivity is uncertain, chemically stable unbuffered housing is a cautious interim choice pending specialist assessment.",
+      "source": {
+        "title": "Caring for Photographic Materials — Canadian Conservation Institute",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/photographic-materials.html"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i130",
+      "level": "insane",
+      "topic": "PREVENTIVE CONSERVATION",
+      "prompt": "A work on paper receives 50 lux for 8 hours each day. If the museum halves the daily display time but keeps illuminance unchanged, what happens to its daily light exposure?",
+      "options": [
+        "It doubles",
+        "It is halved",
+        "It remains unchanged",
+        "It falls to zero"
+      ],
+      "correctIndex": 1,
+      "explanation": "Light exposure is related to illuminance multiplied by exposure time; halving the duration halves the daily lux-hour dose.",
+      "source": {
+        "title": "Conservation — Museum of Modern Art",
+        "url": "https://www.moma.org/research/conservation/"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i131",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "A conservator sees a photograph with a brittle support and a fragile image layer. Why is flattening it under heavy weights an unsafe first response?",
+      "options": [
+        "Weight always reverses chemical deterioration",
+        "It guarantees colour restoration",
+        "Mechanical pressure may crack, abrade, or delaminate vulnerable layers",
+        "It converts the support into an archival material"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fragile supports and image layers can be damaged by pressure; condition assessment and specialist treatment should precede intervention.",
+      "source": {
+        "title": "Photograph Conservation — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/photograph-conservation"
+      },
+      "license": "Text rewritten as an original educational question; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i132",
+      "level": "insane",
+      "topic": "MUSEUM CONSERVATION",
+      "prompt": "A museum's collection contains photographs, works on paper, sculpture, and time-based media. Which conservation structure best addresses their differing needs?",
+      "options": [
+        "One universal treatment protocol for all media",
+        "A policy based only on object market value",
+        "Conservation limited to visible damage after it occurs",
+        "Specialist conservation teams supported by scientific research and preventive planning"
+      ],
+      "correctIndex": 3,
+      "explanation": "Institutions such as MoMA use specialist conservation areas and scientific research because media require different preservation approaches.",
+      "source": {
+        "title": "Conservation — Museum of Modern Art",
+        "url": "https://www.moma.org/research/conservation/"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
