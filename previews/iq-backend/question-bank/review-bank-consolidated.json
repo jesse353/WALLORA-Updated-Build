@@ -4615,12 +4615,12 @@
       "topic": "PAINTING MATERIALS",
       "prompt": "Which paint medium generally dries more slowly than egg tempera and allows more extended blending?",
       "options": [
-        "Oil paint",
-        "Fresco buon",
         "Dry pastel",
+        "Fresco buon",
+        "Oil paint",
         "Water-based ink"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "explanation": "The NGA contrasts quickly drying egg tempera with oil paint, which permits more thorough blending.",
       "source": {
         "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
@@ -4784,11 +4784,11 @@
       "prompt": "An artist must complete a small section rapidly because the binder hardens soon after application. Which traditional medium best explains this constraint?",
       "options": [
         "Oil paint",
-        "Egg tempera",
+        "Fresco secco varnish",
         "Acrylic glazing",
-        "Fresco secco varnish"
+        "Egg tempera"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "Egg yolk dries quickly, so tempera painters worked rapidly in small areas.",
       "source": {
         "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
@@ -4868,11 +4868,11 @@
       "prompt": "An artist seeks prolonged blending and soft transitions rather than the rapid, small-area workflow associated with egg tempera. Which medium best serves that goal in the NGA's Renaissance comparison?",
       "options": [
         "Egg tempera",
-        "Oil paint",
+        "Dry pastel",
         "Woodblock ink",
-        "Dry pastel"
+        "Oil paint"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "explanation": "The NGA contrasts the fast drying of egg tempera with oil's ability to blend colours and brushstrokes more thoroughly.",
       "source": {
         "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
