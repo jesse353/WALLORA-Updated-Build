@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 86,
-    "expert": 86,
-    "master": 86,
-    "insane": 86
+    "advanced": 90,
+    "expert": 90,
+    "master": 90,
+    "insane": 90
   },
   "items": [
     {
@@ -7229,6 +7229,342 @@
       "source": {
         "title": "Abstract Expressionism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a117",
+      "level": "advanced",
+      "topic": "DADA",
+      "prompt": "In which city did the Dada movement emerge during World War I?",
+      "options": [
+        "Zurich",
+        "Berlin",
+        "Paris",
+        "Vienna"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dada emerged in neutral Zurich during World War I.",
+      "source": {
+        "title": "MoMA Glossary: Dada",
+        "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a118",
+      "level": "advanced",
+      "topic": "SURREALISM",
+      "prompt": "Who published the first Surrealist Manifesto in 1924?",
+      "options": [
+        "Salvador Dalí",
+        "André Breton",
+        "Max Ernst",
+        "Paul Éluard"
+      ],
+      "correctIndex": 1,
+      "explanation": "André Breton published the first Surrealist Manifesto in 1924.",
+      "source": {
+        "title": "MoMA Research Guide: Surrealism",
+        "url": "https://research.moma.org/surrealism/home"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a119",
+      "level": "advanced",
+      "topic": "BAUHAUS",
+      "prompt": "In which German city was the Bauhaus school founded in 1919?",
+      "options": [
+        "Berlin",
+        "Dessau",
+        "Weimar",
+        "Munich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Walter Gropius founded the Bauhaus in Weimar in 1919.",
+      "source": {
+        "title": "Bauhaus — MoMA",
+        "url": "https://www.moma.org/collection/terms/bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a120",
+      "level": "advanced",
+      "topic": "DADA",
+      "prompt": "Which artist is closely associated with the readymade concept through works such as Fountain?",
+      "options": [
+        "Man Ray",
+        "Jean Arp",
+        "Kurt Schwitters",
+        "Marcel Duchamp"
+      ],
+      "correctIndex": 3,
+      "explanation": "Marcel Duchamp's readymades challenged conventional definitions of art and artistic skill.",
+      "source": {
+        "title": "MoMA: Marcel Duchamp and the Readymade",
+        "url": "https://www.moma.org/learn/moma_learning/themes/dada/marcel-duchamp-and-the-readymade/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e117",
+      "level": "expert",
+      "topic": "SURREALISM",
+      "prompt": "Which psychological field strongly informed Surrealist interest in dreams and the unconscious?",
+      "options": [
+        "Psychoanalysis",
+        "Behaviourism",
+        "Phrenology",
+        "Gestalt engineering"
+      ],
+      "correctIndex": 0,
+      "explanation": "Surrealists drew on psychoanalytic ideas, especially Freud's writings on dreams and the unconscious.",
+      "source": {
+        "title": "MoMA Research Guide: Surrealism",
+        "url": "https://research.moma.org/surrealism/home"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e118",
+      "level": "expert",
+      "topic": "DADA",
+      "prompt": "What was the Cabaret Voltaire in Zurich's role in early Dada?",
+      "options": [
+        "A state academy for realist painting",
+        "A venue for experimental performances, poetry and artistic events",
+        "A commercial gallery devoted to Cubism",
+        "A school for architectural restoration"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Cabaret Voltaire hosted the performances and gatherings associated with the beginnings of Zurich Dada.",
+      "source": {
+        "title": "MoMA Glossary: Dada",
+        "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e119",
+      "level": "expert",
+      "topic": "BAUHAUS",
+      "prompt": "Which principle best describes the Bauhaus ambition to bring together?",
+      "options": [
+        "Archaeology and classical philology",
+        "Only painting and poetry",
+        "Fine art, craft and design",
+        "Landscape gardening and opera"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Bauhaus sought to reunite artistic practice, craft and industrial design.",
+      "source": {
+        "title": "MoMA: Bauhaus",
+        "url": "https://www.moma.org/collection/terms/bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e120",
+      "level": "expert",
+      "topic": "SURREALISM",
+      "prompt": "What is the Surrealist technique of producing a collective drawing by successive contributors called?",
+      "options": [
+        "Frottage",
+        "Décalcomanie",
+        "Grattage",
+        "Cadavre exquis (exquisite corpse)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cadavre exquis is a collaborative game in which participants add to a composition without fully seeing earlier contributions.",
+      "source": {
+        "title": "MoMA Modern Art and Ideas: Dada and Surrealism",
+        "url": "https://www.moma.org/pdfs/moma_learning/docs/MAI5_Full.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m117",
+      "level": "master",
+      "topic": "DADA",
+      "prompt": "Which Dada artist developed Merz as a personal artistic practice incorporating fragments of everyday materials?",
+      "options": [
+        "Kurt Schwitters",
+        "Tristan Tzara",
+        "Hugo Ball",
+        "Francis Picabia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kurt Schwitters used the term Merz for his collage-based practice incorporating found printed and discarded materials.",
+      "source": {
+        "title": "MoMA Glossary: Dada",
+        "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m118",
+      "level": "master",
+      "topic": "SURREALISM",
+      "prompt": "Which Surrealist method involves rubbing a textured surface with pencil or another medium to generate chance patterns?",
+      "options": [
+        "Photomontage",
+        "Frottage",
+        "Pointillism",
+        "Impasto"
+      ],
+      "correctIndex": 1,
+      "explanation": "Max Ernst developed frottage by taking rubbings from textured surfaces to prompt imagery.",
+      "source": {
+        "title": "MoMA Modern Art and Ideas: Dada and Surrealism",
+        "url": "https://www.moma.org/pdfs/moma_learning/docs/MAI5_Full.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m119",
+      "level": "master",
+      "topic": "BAUHAUS",
+      "prompt": "Who was the founding director of the Bauhaus in 1919?",
+      "options": [
+        "Ludwig Mies van der Rohe",
+        "Hannes Meyer",
+        "Walter Gropius",
+        "Marcel Breuer"
+      ],
+      "correctIndex": 2,
+      "explanation": "Walter Gropius founded the Bauhaus and served as its first director.",
+      "source": {
+        "title": "MoMA: Bauhaus",
+        "url": "https://www.moma.org/collection/terms/bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m120",
+      "level": "master",
+      "topic": "SURREALISM",
+      "prompt": "Which artist is especially associated with the Surrealist painting The Persistence of Memory?",
+      "options": [
+        "René Magritte",
+        "Joan Miró",
+        "Yves Tanguy",
+        "Salvador Dalí"
+      ],
+      "correctIndex": 3,
+      "explanation": "Salvador Dalí painted The Persistence of Memory in 1931.",
+      "source": {
+        "title": "MoMA Modern Art and Ideas: Dada and Surrealism",
+        "url": "https://www.moma.org/pdfs/moma_learning/docs/MAI5_Full.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i117",
+      "level": "insane",
+      "topic": "DADA THEORY",
+      "prompt": "A work uses a chance-based collage of unrelated printed fragments to undermine conventional artistic order. Which Dada strategy does this most directly enact?",
+      "options": [
+        "Using chance and spontaneity to challenge accepted conventions",
+        "Reasserting academic hierarchy",
+        "Reconstructing classical ideal proportions",
+        "Applying scientific colour division"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dadaists used chance, spontaneity and collage to challenge conventional order and logic.",
+      "source": {
+        "title": "MoMA Glossary: Dada",
+        "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i118",
+      "level": "insane",
+      "topic": "SURREALISM THEORY",
+      "prompt": "A drawing is produced through unplanned marks intended to bypass conscious control and access unconscious associations. Which Surrealist idea is most directly involved?",
+      "options": [
+        "Analytic perspective",
+        "Automatic drawing or automatism",
+        "Divisionist colour theory",
+        "Constructivist engineering"
+      ],
+      "correctIndex": 1,
+      "explanation": "Surrealists experimented with automatic drawing as a way to explore involuntary mental processes.",
+      "source": {
+        "title": "MoMA Research Guide: Surrealism",
+        "url": "https://research.moma.org/surrealism/home"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i119",
+      "level": "insane",
+      "topic": "BAUHAUS DESIGN",
+      "prompt": "A design curriculum integrates typography, furniture, architecture and workshop-based making. Which historical institution most directly provides the model?",
+      "options": [
+        "Royal Academy of Arts",
+        "Salon des Indépendants",
+        "Bauhaus",
+        "Académie des Beaux-Arts"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Bauhaus integrated fine art, craft, architecture and design in its teaching and workshops.",
+      "source": {
+        "title": "MoMA: Bauhaus",
+        "url": "https://www.moma.org/collection/terms/bauhaus"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i120",
+      "level": "insane",
+      "topic": "DADA HISTORY",
+      "prompt": "Why did Dada's anti-rational gestures resonate with artists working during World War I?",
+      "options": [
+        "They were designed to support wartime propaganda",
+        "They promoted a return to imperial court portraiture",
+        "They aimed to restore religious icon painting as the only valid art",
+        "They expressed disillusionment with the social values and logic associated with the catastrophe of war"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dada's irreverence and rejection of accepted logic reflected artists' disillusionment with the values that had contributed to war.",
+      "source": {
+        "title": "MoMA Modern Art and Ideas: Dada and Surrealism",
+        "url": "https://www.moma.org/pdfs/moma_learning/docs/MAI5_Full.pdf"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
