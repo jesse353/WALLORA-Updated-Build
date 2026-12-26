@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "batchId": "iq-editorial-004",
+  "status": "source-checked-awaiting-independent-editorial-review",
+  "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null.",
+  "items": [
+    {
+      "id": "a41",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINT PROCESSES",
+      "prompt": "Which ingredient gives a gum bichromate print its image colour?",
+      "options": [
+        "Silver halide crystals",
+        "A pigment mixed into the gum layer",
+        "Platinum metal deposited on copper",
+        "Dye-coated starch grains on glass"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gum bichromate uses pigment in a light-sensitive gum arabic layer; the pigment supplies the image tone.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a42",
+      "level": "advanced",
+      "topic": "COLOUR PHOTOGRAPHY HISTORY",
+      "prompt": "What formed the colour screen in an Autochrome plate?",
+      "options": [
+        "Three superimposed glass negatives",
+        "A silver mirror coating",
+        "Microscopic starch grains dyed red, green and blue",
+        "A sheet of coloured gelatin placed behind the lens"
+      ],
+      "correctIndex": 2,
+      "explanation": "Autochrome plates used microscopic starch grains dyed red, green and blue as a screen of colour particles.",
+      "source": {
+        "title": "Autochromes — Library of Congress",
+        "url": "https://www.loc.gov/collections/genthe/articles-and-essays/deterioration-and-preservation-of-negatives-autochromes-and-lantern-slides/autochromes/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a43",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC PRINT PROCESSES",
+      "prompt": "In a traditional carbon print, what material carries the image pigment?",
+      "options": [
+        "A gelatin layer or tissue",
+        "A polished copper plate",
+        "A glass plate coated with collodion",
+        "An albumen-coated sheet of iron"
+      ],
+      "correctIndex": 0,
+      "explanation": "Carbon prints use a gelatin tissue containing light-sensitive carbon pigment; washing removes portions to form the image.",
+      "source": {
+        "title": "Photographic Processes: Carbon Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_carbon.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a44",
+      "level": "advanced",
+      "topic": "PHOTOCHROM PRINTING",
+      "prompt": "Photochrom prints were made by transferring a photographic image onto which kind of printing plates?",
+      "options": [
+        "Wood engraving and steel plates",
+        "Lithographic and chromographic plates",
+        "Etched copper intaglio plates only",
+        "Relief-carved linoleum blocks"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress describes photochroms as ink-based images made by photographic transfer of a negative onto litho and chromographic plates.",
+      "source": {
+        "title": "The Photochrom Process — Library of Congress",
+        "url": "https://www.loc.gov/pictures/collection/pgz/process.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e41",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC MATERIALS",
+      "prompt": "Which statement best explains why gum bichromate prints can resemble drawings or watercolours?",
+      "options": [
+        "They are always hand-painted after silver printing",
+        "Their image is formed by a lensless exposure of objects",
+        "They use a continuous-tone silver image beneath a varnish",
+        "Pigment in the gum layer can be physically manipulated during processing"
+      ],
+      "correctIndex": 3,
+      "explanation": "The gum bichromate process allows extensive physical manipulation, sometimes giving the result a drawing- or watercolour-like appearance.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e42",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PROCESS ANALYSIS",
+      "prompt": "What is the key image-forming mechanism in a Woodburytype?",
+      "options": [
+        "A silver image developed within gelatin on paper",
+        "Pigmented gelatin pressed into a mould whose relief varies with the image",
+        "Iron salts exposed to ultraviolet light to make a blue print",
+        "Ink held in etched grooves on a copper plate"
+      ],
+      "correctIndex": 1,
+      "explanation": "A Woodburytype uses pigmented gelatin pressed into a mould; variations in gelatin thickness produce tonal gradation.",
+      "source": {
+        "title": "Photographic Processes: Woodburytypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_woodbury.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e43",
+      "level": "expert",
+      "topic": "COLOUR PHOTOGRAPHY HISTORY",
+      "prompt": "Which statement about a traditional Autochrome is correct?",
+      "options": [
+        "It is a unique positive transparency rather than a negative intended for multiple prints",
+        "It is a paper negative designed for contact printing",
+        "It is a colour ink print made from lithographic plates",
+        "It is a silver-coated copper direct-positive plate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes each Autochrome as a unique transparency image with no negative.",
+      "source": {
+        "title": "Autochromes — Library of Congress",
+        "url": "https://www.loc.gov/collections/genthe/articles-and-essays/deterioration-and-preservation-of-negatives-autochromes-and-lantern-slides/autochromes/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e44",
+      "level": "expert",
+      "topic": "PHOTOGRAPHIC PRINT CHRONOLOGY",
+      "prompt": "According to the Library of Congress chronology, which process entered general use earliest?",
+      "options": [
+        "Gum bichromate prints",
+        "Gelatin-silver prints",
+        "Woodburytypes",
+        "Carbon prints"
+      ],
+      "correctIndex": 3,
+      "explanation": "The chronology dates carbon prints to about 1870, before Woodburytypes (1870–1900), gelatin-silver prints (1890s onward), and gum bichromate (1894 onward).",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m41",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS COMPARISON",
+      "prompt": "An archival print is non-silver, uses a pigmented gelatin tissue exposed beneath a negative, and forms its image as unexposed pigment is washed away. Which process fits?",
+      "options": [
+        "Woodburytype",
+        "Carbon print",
+        "Autochrome",
+        "Photochrom"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Library of Congress describes carbon printing as using a light-sensitive carbon-pigment gelatin tissue, with washing removing portions to reveal the image.",
+      "source": {
+        "title": "Photographic Processes: Carbon Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_carbon.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m42",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS COMPARISON",
+      "prompt": "Which pairing correctly matches a process to its image-making material or structure?",
+      "options": [
+        "Autochrome — pigmented gelatin pressed into a mould",
+        "Woodburytype — dyed starch grains on glass",
+        "Gum bichromate — pigment in a light-sensitive gum arabic layer",
+        "Photochrom — platinum salts in a paper fibre"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gum bichromate combines gum arabic, bichromate sensitizer and pigment; the other pairings describe different processes or are incorrect.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m43",
+      "level": "master",
+      "topic": "PHOTOGRAPHIC PROCESS CHRONOLOGY",
+      "prompt": "A print is dated to the 1880s. Which process is within its Library of Congress period of general use?",
+      "options": [
+        "Gum bichromate only",
+        "Gelatin-silver only",
+        "Autochrome",
+        "Woodburytype"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Library of Congress dates Woodburytypes to 1870–1900; gum bichromate and gelatin-silver are dated from the 1890s, while Autochrome emerged in the twentieth century.",
+      "source": {
+        "title": "Photographic Processes: Chronological Listing — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_chronology.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m44",
+      "level": "master",
+      "topic": "PHOTOCHROM PRINTING",
+      "prompt": "Why is a photochrom print not simply a conventional colour photograph?",
+      "options": [
+        "Its image is printed with inks on lithographic and chromographic plates using a photographic transfer",
+        "It is a unique transparency made from RGB starch grains",
+        "It is a direct-positive image on a silver-coated copper plate",
+        "It is a cameraless exposure made by placing objects on paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "Photochroms are ink-based prints produced by transferring photographic information from a negative to lithographic and chromographic printing plates.",
+      "source": {
+        "title": "The Photochrom Process — Library of Congress",
+        "url": "https://www.loc.gov/pictures/collection/pgz/process.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i41",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
+      "prompt": "A nineteenth-century print shows continuous tonal gradation. Examination finds a moulded relief image in pigmented gelatin rather than ink held in etched grooves. Which process is indicated?",
+      "options": [
+        "Photogravure",
+        "Woodburytype",
+        "Carbon print",
+        "Gum bichromate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Woodburytypes use pigmented gelatin pressed into a mould; photogravure instead uses ink from an etched plate.",
+      "source": {
+        "title": "Photographic Processes: Woodburytypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_woodbury.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i42",
+      "level": "insane",
+      "topic": "COLOUR PHOTOGRAPHY PROCESS INFERENCE",
+      "prompt": "A historic colour transparency has no corresponding negative. Its glass support contains a microscopic RGB starch-grain screen beneath a silver-gelatin emulsion. What is it?",
+      "options": [
+        "Photochrom",
+        "Carbon print",
+        "Autochrome",
+        "Gum bichromate"
+      ],
+      "correctIndex": 2,
+      "explanation": "These are the defining construction details of the Autochrome process described by the Library of Congress.",
+      "source": {
+        "title": "Autochromes — Library of Congress",
+        "url": "https://www.loc.gov/collections/genthe/articles-and-essays/deterioration-and-preservation-of-negatives-autochromes-and-lantern-slides/autochromes/"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i43",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS INFERENCE",
+      "prompt": "A printmaker wants a photographic process whose final image tone can be selected through pigment and whose surface may be extensively worked to create painterly effects. Which process best meets that brief?",
+      "options": [
+        "Gum bichromate",
+        "Daguerreotype",
+        "Autochrome",
+        "Woodburytype"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gum bichromate uses pigment in a gum layer and permits extensive physical manipulation, allowing painterly results.",
+      "source": {
+        "title": "Photographic Processes: Gum Bichromate Prints — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_gum.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i44",
+      "level": "insane",
+      "topic": "PHOTOGRAPHIC PROCESS HISTORIOGRAPHY",
+      "prompt": "A curator must distinguish two non-silver nineteenth-century processes: one forms tones by washing away portions of pigmented gelatin tissue; the other presses pigmented gelatin into a mould to create tonal relief. Which identification is correct?",
+      "options": [
+        "Gum bichromate first; Autochrome second",
+        "Photochrom first; platinum printing second",
+        "Woodburytype first; carbon print second",
+        "Carbon print first; Woodburytype second"
+      ],
+      "correctIndex": 3,
+      "explanation": "Carbon printing forms an image by washing away portions of exposed pigmented gelatin tissue; Woodburytype uses pigmented gelatin pressed into a mould.",
+      "source": {
+        "title": "Photographic Processes: Carbon Prints and Woodburytypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_carbon.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    }
+  ]
+}
