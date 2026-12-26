@@ -538,16 +538,16 @@
     {
       "id": "a38",
       "level": "advanced",
-      "topic": "PHOTOGRAPHIC PRINTS",
-      "prompt": "Which metal's salts, alone or alongside palladium salts, are used in the process known as platinum printing?",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "According to the Library of Congress, during approximately which period was platinum printing in general use?",
       "options": [
-        "Copper",
-        "Tin",
-        "Aluminium",
-        "Platinum"
+        "1830–1850",
+        "1873–1920",
+        "1925–1960",
+        "1965–1990"
       ],
-      "correctIndex": 3,
-      "explanation": "Platinum printing uses platinum salts, sometimes with palladium salts, as the light-sensitive material; the process is named for platinum.",
+      "correctIndex": 1,
+      "explanation": "The Library of Congress dates the process's general use to approximately 1873–1920.",
       "source": {
         "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
         "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
@@ -622,16 +622,16 @@
     {
       "id": "e38",
       "level": "expert",
-      "topic": "PHOTOGRAPHIC PROCESSES",
-      "prompt": "Which material is used as the light-sensitive image-forming substance in platinum/palladium printing, according to the Library of Congress?",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Why did palladium printing become a practical alternative to platinum printing during the First World War?",
       "options": [
-        "Silver halides exclusively",
-        "Iron salts only",
-        "Carbon pigment suspended in oil",
-        "Platinum and/or palladium salts"
+        "Platinum became expensive and difficult to obtain",
+        "Palladium produced colour transparencies in one exposure",
+        "Platinum paper could no longer be exposed through negatives",
+        "Palladium eliminated the need for chemical development"
       ],
-      "correctIndex": 3,
-      "explanation": "The process uses platinum and/or palladium salts rather than silver salts.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery of Art explains that palladium was used as a cheaper alternative when platinum became expensive and difficult to obtain during World War I.",
       "source": {
         "title": "Photographic Processes: Platinum and Palladium Prints — Library of Congress",
         "url": "https://wwws.loc.gov/rr/print/coll/589_platinum.html"
