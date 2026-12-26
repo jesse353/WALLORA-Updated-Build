@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 126,
-    "expert": 126,
-    "master": 126,
-    "insane": 126
+    "advanced": 130,
+    "expert": 130,
+    "master": 130,
+    "insane": 130
   },
   "items": [
     {
@@ -10589,6 +10589,342 @@
       "source": {
         "title": "Baroque Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/baroque-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a173",
+      "level": "advanced",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which artist painted Impression, Sunrise, the work associated with the naming of Impressionism?",
+      "options": [
+        "Claude Monet",
+        "Edgar Degas",
+        "Paul Cézanne",
+        "Édouard Manet"
+      ],
+      "correctIndex": 0,
+      "explanation": "Monet's Impression, Sunrise was shown in the 1874 exhibition that gave the movement its name.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a174",
+      "level": "advanced",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which artist is especially associated with paintings of ballet dancers and rehearsal rooms?",
+      "options": [
+        "Pierre-Auguste Renoir",
+        "Edgar Degas",
+        "Camille Pissarro",
+        "Alfred Sisley"
+      ],
+      "correctIndex": 1,
+      "explanation": "Degas frequently depicted dancers, rehearsals, and the backstage world of ballet.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a175",
+      "level": "advanced",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which subject was frequently explored by Impressionist painters?",
+      "options": [
+        "Medieval battle scenes only",
+        "Ancient mythological cycles only",
+        "Modern urban and leisure life",
+        "Abstract geometric diagrams"
+      ],
+      "correctIndex": 2,
+      "explanation": "Impressionists often depicted contemporary urban life, leisure, and changing landscapes.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a176",
+      "level": "advanced",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which painting practice helped Impressionists capture changing outdoor light?",
+      "options": [
+        "Using only monochrome underpainting",
+        "Painting exclusively from memory indoors",
+        "Avoiding visible brushwork",
+        "Working directly from observation outdoors"
+      ],
+      "correctIndex": 3,
+      "explanation": "Painting en plein air allowed artists to respond to changing natural light and atmosphere.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e173",
+      "level": "expert",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which artist is associated with the series of paintings of Rouen Cathedral under changing light?",
+      "options": [
+        "Claude Monet",
+        "Paul Gauguin",
+        "Georges Seurat",
+        "Henri de Toulouse-Lautrec"
+      ],
+      "correctIndex": 0,
+      "explanation": "Monet's Rouen Cathedral series studies the same subject under varied atmospheric and lighting conditions.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e174",
+      "level": "expert",
+      "topic": "IMPRESSIONISM",
+      "prompt": "What does the French phrase en plein air mean in painting?",
+      "options": [
+        "In the studio",
+        "In the open air",
+        "In monochrome",
+        "On a prepared wall"
+      ],
+      "correctIndex": 1,
+      "explanation": "En plein air refers to working outdoors directly in the landscape.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e175",
+      "level": "expert",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which artist's paintings of modern Parisian life include scenes of cafés, theatres, and dance halls?",
+      "options": [
+        "Jean-François Millet",
+        "Gustave Courbet",
+        "Édouard Manet",
+        "Nicolas Poussin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Manet's work engaged with contemporary Parisian life and modern social settings.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e176",
+      "level": "expert",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which artist is known for the series of haystacks painted under different conditions?",
+      "options": [
+        "Berthe Morisot",
+        "Mary Cassatt",
+        "Camille Pissarro",
+        "Claude Monet"
+      ],
+      "correctIndex": 3,
+      "explanation": "Monet's Haystacks series explores changing light, weather, and time.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m173",
+      "level": "master",
+      "topic": "IMPRESSIONISM",
+      "prompt": "A painter returns repeatedly to the same cathedral façade at different times of day. What is the central investigation?",
+      "options": [
+        "The effect of changing light and atmosphere on perception",
+        "The reconstruction of medieval building methods",
+        "The use of a single fixed local colour",
+        "The rejection of outdoor observation"
+      ],
+      "correctIndex": 0,
+      "explanation": "The series compares how light and atmospheric conditions alter the appearance of a constant subject.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m174",
+      "level": "master",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which artist was a key figure in the Impressionist circle and is known for scenes of women reading and domestic life?",
+      "options": [
+        "Rosa Bonheur",
+        "Berthe Morisot",
+        "Élisabeth Vigée Le Brun",
+        "Angelica Kauffman"
+      ],
+      "correctIndex": 1,
+      "explanation": "Berthe Morisot was a central Impressionist painter, often depicting domestic and contemporary life.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m175",
+      "level": "master",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which compositional feature is common in Degas's depictions of dancers?",
+      "options": [
+        "Strict central symmetry in every scene",
+        "Monumental religious iconography",
+        "Unusual cropping and oblique viewpoints",
+        "Flat gold backgrounds"
+      ],
+      "correctIndex": 2,
+      "explanation": "Degas often used unconventional framing and viewpoints influenced by photography and Japanese prints.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m176",
+      "level": "master",
+      "topic": "IMPRESSIONISM",
+      "prompt": "What is a common effect of broken colour in Impressionist painting?",
+      "options": [
+        "It creates a uniform enamel-like surface",
+        "It eliminates optical mixing",
+        "It removes all tonal variation",
+        "It allows adjacent strokes to blend perceptually at viewing distance"
+      ],
+      "correctIndex": 3,
+      "explanation": "Separate strokes of colour can mix optically in the viewer's perception.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i173",
+      "level": "insane",
+      "topic": "IMPRESSIONISM",
+      "prompt": "An artist paints a series of the same subject at different hours, emphasizing transient optical effects rather than stable outline. Which strategy is most central?",
+      "options": [
+        "Serial observation of changing light",
+        "Historical reconstruction",
+        "Academic contour drawing",
+        "Symbolist allegory"
+      ],
+      "correctIndex": 0,
+      "explanation": "Impressionist serial painting can investigate how changing light transforms the observed subject.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i174",
+      "level": "insane",
+      "topic": "IMPRESSIONISM",
+      "prompt": "A painting's cropped viewpoint and asymmetrical framing resemble a spontaneous snapshot. Which influence is often discussed in relation to this compositional approach?",
+      "options": [
+        "Roman mosaics",
+        "Photography and Japanese prints",
+        "Byzantine icons",
+        "Neoclassical relief sculpture"
+      ],
+      "correctIndex": 1,
+      "explanation": "Photography and Japanese prints helped shape modern compositional experiments among artists such as Degas.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i175",
+      "level": "insane",
+      "topic": "IMPRESSIONISM",
+      "prompt": "A painter uses short strokes of distinct hues rather than fully blending them on the palette. What perceptual effect may result?",
+      "options": [
+        "The image becomes entirely monochrome",
+        "The strokes become physically transparent",
+        "Optical colour mixing at normal viewing distance",
+        "The composition loses all spatial coherence"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distinct adjacent strokes may visually combine when viewed from an appropriate distance.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i176",
+      "level": "insane",
+      "topic": "IMPRESSIONISM",
+      "prompt": "Which distinction best separates Impressionist practice from the academic ideal of a highly finished studio painting?",
+      "options": [
+        "Impressionists never used drawing",
+        "Impressionists avoided contemporary subjects",
+        "Impressionists rejected colour entirely",
+        "Many Impressionists emphasized direct observation, modern subjects, and visible brushwork"
+      ],
+      "correctIndex": 3,
+      "explanation": "Impressionism often prioritized direct observation, contemporary life, and the visible handling of paint.",
+      "source": {
+        "title": "Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/impressionism"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
