@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 146,
-    "expert": 146,
-    "master": 146,
-    "insane": 146
+    "advanced": 150,
+    "expert": 150,
+    "master": 150,
+    "insane": 150
   },
   "items": [
     {
@@ -12269,6 +12269,342 @@
       "source": {
         "title": "Abstract Expressionism — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/abstract-expressionism"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a193",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which photographic process produces a positive image on a silver-plated copper sheet?",
+      "options": [
+        "Daguerreotype",
+        "Cyanotype",
+        "Albumen print",
+        "Calotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The daguerreotype forms a unique positive image on a silver-plated copper plate.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a194",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which process is known for producing characteristic blue images?",
+      "options": [
+        "Platinum print",
+        "Cyanotype",
+        "Daguerreotype",
+        "Tintype"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cyanotypes use iron salts and produce Prussian-blue images.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a195",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which photographic process uses egg white as a binder for the light-sensitive image layer?",
+      "options": [
+        "Salt print",
+        "Gelatin silver print",
+        "Albumen print",
+        "Carbon print"
+      ],
+      "correctIndex": 2,
+      "explanation": "Albumen prints use egg-white albumen to bind the photographic image material to paper.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a196",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which artist is associated with the early photographic series The Pencil of Nature?",
+      "options": [
+        "Nadar",
+        "Julia Margaret Cameron",
+        "Roger Fenton",
+        "William Henry Fox Talbot"
+      ],
+      "correctIndex": 3,
+      "explanation": "Talbot published The Pencil of Nature, an early photographically illustrated book.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e193",
+      "level": "expert",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "What is a calotype?",
+      "options": [
+        "An early paper-negative photographic process",
+        "A positive image on silver-plated copper",
+        "A direct-positive iron process",
+        "A colour transparency process"
+      ],
+      "correctIndex": 0,
+      "explanation": "Talbot's calotype created a paper negative from which multiple positive prints could be made.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e194",
+      "level": "expert",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which process is associated with the wet collodion negative on glass?",
+      "options": [
+        "Daguerreotype",
+        "Wet collodion process",
+        "Cyanotype",
+        "Photogravure"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wet collodion used collodion-coated glass plates sensitized and exposed while wet.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e195",
+      "level": "expert",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "What is a tintype made on?",
+      "options": [
+        "A paper support",
+        "A glass plate",
+        "A thin metal sheet, typically iron",
+        "A silk support"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tintypes are direct-positive photographs made on thin metal sheets, commonly iron.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e196",
+      "level": "expert",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which process creates a photographic image through a light-sensitive gelatin layer containing silver salts?",
+      "options": [
+        "Albumen printing",
+        "Cyanotype",
+        "Daguerreotype",
+        "Gelatin silver printing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Gelatin silver prints use silver salts suspended in a gelatin emulsion.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m193",
+      "level": "master",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which early process enabled multiple positive prints to be made from a single paper negative?",
+      "options": [
+        "Calotype",
+        "Daguerreotype",
+        "Tintype",
+        "Ambrotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The calotype's paper negative could be used to make multiple positive prints.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m194",
+      "level": "master",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Why did the wet collodion process require photographers to prepare and expose plates while they were still wet?",
+      "options": [
+        "The plates needed to be frozen",
+        "The sensitized collodion layer had to remain wet for exposure and development",
+        "The glass had to be coated after development",
+        "The image formed only in sunlight after drying"
+      ],
+      "correctIndex": 1,
+      "explanation": "The wet collodion plate had to be exposed and developed before the collodion dried.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m195",
+      "level": "master",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "What is the key distinction between a daguerreotype and a calotype?",
+      "options": [
+        "Both are paper negatives",
+        "Both are direct positives on iron",
+        "Daguerreotype is a unique plate positive; calotype is a paper negative process",
+        "Calotype is a colour slide process"
+      ],
+      "correctIndex": 2,
+      "explanation": "Daguerreotypes are unique direct-positive plates; calotypes produce paper negatives for printing.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m196",
+      "level": "master",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "Which photographer is particularly known for soft-focus portraits made with the wet collodion process?",
+      "options": [
+        "Ansel Adams",
+        "Henri Cartier-Bresson",
+        "Dorothea Lange",
+        "Julia Margaret Cameron"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cameron made celebrated portrait photographs using wet collodion glass plates.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i193",
+      "level": "insane",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "An early photograph is a unique, highly detailed positive image on a reflective silver-coated copper plate. Which process is it?",
+      "options": [
+        "Daguerreotype",
+        "Calotype",
+        "Albumen print",
+        "Cyanotype"
+      ],
+      "correctIndex": 0,
+      "explanation": "The daguerreotype is a unique direct-positive image on a silvered copper plate.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i194",
+      "level": "insane",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "A photographer makes a paper negative and uses it to produce several positive prints. Which early process is being used?",
+      "options": [
+        "Ambrotype",
+        "Calotype",
+        "Tintype",
+        "Daguerreotype"
+      ],
+      "correctIndex": 1,
+      "explanation": "The calotype's paper negative made multiple positive prints possible.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i195",
+      "level": "insane",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "A historic photograph is a direct positive on a thin iron sheet with a dark coating. Which process is the best identification?",
+      "options": [
+        "Wet collodion glass negative",
+        "Albumen print",
+        "Tintype",
+        "Platinum print"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tintypes are direct-positive photographs made on thin iron sheets.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i196",
+      "level": "insane",
+      "topic": "PHOTOGRAPHY",
+      "prompt": "A print has a paper support coated with albumen before sensitization and exposure. Which process produced it?",
+      "options": [
+        "Cyanotype",
+        "Carbon print",
+        "Salt print",
+        "Albumen print"
+      ],
+      "correctIndex": 3,
+      "explanation": "Albumen paper uses egg-white albumen as the binder layer for the photographic image.",
+      "source": {
+        "title": "Photography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
