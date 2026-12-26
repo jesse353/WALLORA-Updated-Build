@@ -83,3 +83,16 @@ test("server security and isolation invariants remain in place", async () => {
   assert.doesNotMatch(source, /id: "o" \+ i/);
   assert.doesNotMatch(source, /https:\/\/wallorawall\.com/);
 });
+
+import { parseFirebaseServiceAccount } from "./worker.js";
+
+test("parses Firebase service-account JSON with escaped or literal PEM line breaks", () => {
+  const escaped = JSON.stringify({ client_email: "iq@example.iam.gserviceaccount.com", private_key: "-----BEGIN PRIVATE KEY-----\\nABC\\n-----END PRIVATE KEY-----" });
+  const literal = escaped.replace(/\\\\n/g, "\n");
+  for (const source of [escaped, "\\uFEFF" + escaped, literal]) {
+    const parsed = parseFirebaseServiceAccount(source);
+    assert.equal(parsed.client_email, "iq@example.iam.gserviceaccount.com");
+    assert.match(parsed.private_key, /BEGIN PRIVATE KEY/);
+    assert.match(parsed.private_key, /END PRIVATE KEY/);
+  }
+});
