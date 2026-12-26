@@ -157,7 +157,7 @@ function cleanQuestion(q, level) {
   if (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt))) return null;
   return q;
 }
-export { LEVELS, rankFor, cleanQuestion };
+export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount };
 async function auth(request) {
   const value = request.headers.get("authorization") || "";
   if (!value.startsWith("Bearer ")) throw new Error("signed_out");
