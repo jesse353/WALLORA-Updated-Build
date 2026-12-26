@@ -80,7 +80,7 @@ async function loadQuestionBank(env) {
 }
 function parseFirebaseServiceAccount(raw) {
   if (typeof raw !== "string" || !raw.trim()) return null;
-  const source = raw.replace(/^\\uFEFF/, "").trim();
+  const source = raw.replace(/^\uFEFF/, "").trim();
   try {
     const value = JSON.parse(source);
     return value && typeof value === "object" && !Array.isArray(value) ? value : null;
@@ -91,15 +91,15 @@ function parseFirebaseServiceAccount(raw) {
   let repaired = "", inString = false, escaped = false;
   for (let i = 0; i < source.length; i++) {
     const ch = source[i];
-    if (inString && (ch === "\\n" || ch === "\\r")) {
-      repaired += ch === "\\n" ? "\\\\n" : "\\\\r";
+    if (inString && (ch === "\n" || ch === "\r")) {
+      repaired += ch === "\n" ? "\\n" : "\\r";
       escaped = false;
       continue;
     }
     repaired += ch;
     if (inString) {
       if (escaped) escaped = false;
-      else if (ch === "\\\\") escaped = true;
+      else if (ch === "\\") escaped = true;
       else if (ch === '"') inString = false;
     } else if (ch === '"') inString = true;
   }
