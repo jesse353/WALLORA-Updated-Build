@@ -4153,12 +4153,12 @@
       "topic": "DUTCH ART-HISTORICAL ANALYSIS",
       "prompt": "A still life combines luxurious imported objects with an unusually brilliant palette and an emphasis on abundance. Which classification is most precise in the NGA's discussion of Dutch still-life painting?",
       "options": [
-        "Bodegón",
         "Pronkstilleven",
+        "Bodegón",
         "Vanitas",
         "Giornata"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "The NGA teaching resource distinguishes sumptuous pronkstilleven from quieter breakfast and banquet still lifes.",
       "source": {
         "title": "Dutch Painting — National Gallery of Art",
