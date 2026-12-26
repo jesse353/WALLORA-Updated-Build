@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 30,
-    "expert": 30,
-    "master": 30,
-    "insane": 30
+    "advanced": 34,
+    "expert": 34,
+    "master": 34,
+    "insane": 34
   },
   "items": [
     {
@@ -2525,6 +2525,342 @@
       "source": {
         "title": "Photography in the Expanded Field — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/photography-in-the-expanded-field-painting-performance-and-the-neo-avant-garde"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a61",
+      "level": "advanced",
+      "topic": "PRINTMAKING HISTORY",
+      "prompt": "Which printmaking process transfers an image from a flat stone or metal plate using the incompatibility of grease and water?",
+      "options": [
+        "Lithography",
+        "Woodcut",
+        "Mezzotint",
+        "Drypoint"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lithography relies on the mutual repulsion of grease and water on a prepared flat surface.",
+      "source": {
+        "title": "Lithography — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/lithography"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a62",
+      "level": "advanced",
+      "topic": "PRINTMAKING",
+      "prompt": "In intaglio printing, where does the ink that forms the image primarily reside?",
+      "options": [
+        "Only on the raised surface of the plate",
+        "In incised or etched recesses below the plate surface",
+        "Inside the paper fibres before printing",
+        "In a gelatin layer transferred from a mould"
+      ],
+      "correctIndex": 1,
+      "explanation": "Intaglio prints from ink held in lines or recesses cut into the plate.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a63",
+      "level": "advanced",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "Which photographic process was developed by Sir John Herschel and is known for producing a distinctive blue image?",
+      "options": [
+        "Calotype",
+        "Daguerreotype",
+        "Cyanotype",
+        "Albumen print"
+      ],
+      "correctIndex": 2,
+      "explanation": "Herschel developed the cyanotype process, which produces its characteristic blue through iron-based chemistry.",
+      "source": {
+        "title": "An A to Z of photographic processes — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/photographic-processes"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a64",
+      "level": "advanced",
+      "topic": "ART HISTORY",
+      "prompt": "Which movement is associated with artists such as Kazimir Malevich and the use of basic geometric forms to pursue non-objective art?",
+      "options": [
+        "Fauvism",
+        "Dada",
+        "Impressionism",
+        "Suprematism"
+      ],
+      "correctIndex": 3,
+      "explanation": "Suprematism, associated with Malevich, emphasized basic geometric forms and non-objective visual language.",
+      "source": {
+        "title": "Suprematism — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/s/suprematism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e61",
+      "level": "expert",
+      "topic": "INTAGLIO PRINTMAKING",
+      "prompt": "A print shows a fine, slightly burr-like line created by drawing directly into a copper plate with a sharp needle, without an acid bath. Which process is indicated?",
+      "options": [
+        "Drypoint",
+        "Etching",
+        "Aquatint",
+        "Engraving"
+      ],
+      "correctIndex": 0,
+      "explanation": "Drypoint creates lines by directly scratching the plate; the displaced metal burr can hold ink and create a soft line.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e62",
+      "level": "expert",
+      "topic": "PRINTMAKING",
+      "prompt": "Which statement distinguishes etching from engraving?",
+      "options": [
+        "Etching uses only raised surfaces; engraving uses water-based lithographic stones",
+        "Etching uses acid to bite exposed metal through a resistant ground; engraving cuts lines directly with a burin",
+        "Etching transfers dye from gelatin; engraving exposes a photographic negative",
+        "Etching is always a relief process; engraving is always a planographic process"
+      ],
+      "correctIndex": 1,
+      "explanation": "In etching, acid bites lines through a protective ground; engraving is made by cutting into the plate with a burin.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e63",
+      "level": "expert",
+      "topic": "MODERN ART",
+      "prompt": "What was a defining characteristic of Dada as an artistic response to the First World War?",
+      "options": [
+        "A return to classical harmony and academic idealization",
+        "A strict focus on optical colour mixture",
+        "Anti-rational, anti-establishment experimentation that challenged conventional art",
+        "A movement devoted exclusively to plein-air landscape painting"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dada emerged as an anti-establishment response to the war and challenged accepted ideas of art, reason and cultural authority.",
+      "source": {
+        "title": "Dada — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/d/dada"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e64",
+      "level": "expert",
+      "topic": "ART HISTORY",
+      "prompt": "Which concept is central to Constructivist art as it developed in post-revolutionary Russia?",
+      "options": [
+        "Art as an imitation of ideal natural beauty",
+        "Art as a private expression of spiritual symbolism only",
+        "Art as the faithful reproduction of historical scenes",
+        "Art as a practical, material and socially engaged construction"
+      ],
+      "correctIndex": 3,
+      "explanation": "Constructivism emphasized materials, construction and art's potential social function rather than autonomous decorative expression.",
+      "source": {
+        "title": "Constructivism — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/c/constructivism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m61",
+      "level": "master",
+      "topic": "INTAGLIO IDENTIFICATION",
+      "prompt": "A copper plate is covered with an acid-resistant ground; the artist draws through it, and acid bites the exposed lines. Which process is used?",
+      "options": [
+        "Etching",
+        "Drypoint",
+        "Wood engraving",
+        "Lithography"
+      ],
+      "correctIndex": 0,
+      "explanation": "The drawn lines expose metal through a ground; acid bites those lines into the plate to form an intaglio image.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m62",
+      "level": "master",
+      "topic": "PRINTMAKING ANALYSIS",
+      "prompt": "A printmaker wants broad tonal areas using a granular resin ground that is acid-bitten into a plate. Which process is most appropriate?",
+      "options": [
+        "Drypoint",
+        "Aquatint",
+        "Woodcut",
+        "Lithography"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aquatint uses a granular ground and acid to create areas of tone in intaglio printing.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m63",
+      "level": "master",
+      "topic": "MODERN ART",
+      "prompt": "An artwork consists of geometric shapes and industrial materials arranged as a constructed object, with emphasis on material and social purpose. Which movement is most closely associated?",
+      "options": [
+        "Symbolism",
+        "Rococo",
+        "Constructivism",
+        "Impressionism"
+      ],
+      "correctIndex": 2,
+      "explanation": "Constructivism foregrounded material construction and the social role of artistic production.",
+      "source": {
+        "title": "Constructivism — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/c/constructivism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m64",
+      "level": "master",
+      "topic": "AVANT-GARDE ART",
+      "prompt": "Which artistic strategy is most closely associated with Dada photomontage?",
+      "options": [
+        "Painting directly from nature with short visible brushstrokes",
+        "Using a single camera negative to produce a neutral documentary print",
+        "Arranging pigments as evenly spaced optical dots",
+        "Combining fragments of photographs and printed material into disruptive new compositions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dada artists used photomontage to recombine mass-media images and challenge conventional visual and political narratives.",
+      "source": {
+        "title": "Dada — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/d/dada"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i61",
+      "level": "insane",
+      "topic": "INTAGLIO PROCESS ANALYSIS",
+      "prompt": "A plate is prepared with a fine resin dust ground. Acid creates a field of tiny recesses, producing wash-like tonal areas rather than only linear marks. Which process best fits?",
+      "options": [
+        "Aquatint",
+        "Drypoint",
+        "Burin engraving",
+        "Lithography"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aquatint uses a granular resin ground and acid to form tonal fields in an intaglio plate.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i62",
+      "level": "insane",
+      "topic": "PRINTMAKING MECHANICS",
+      "prompt": "A print's lines have a soft, velvety edge. Microscopy shows a raised metal burr alongside grooves made by a needle, and there is no evidence of acid biting. Which process is indicated?",
+      "options": [
+        "Etching",
+        "Drypoint",
+        "Aquatint",
+        "Wood engraving"
+      ],
+      "correctIndex": 1,
+      "explanation": "The burr displaced by the drypoint needle retains ink and gives the line its characteristic soft quality.",
+      "source": {
+        "title": "Printmaking in the West: Intaglio — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/printmaking-in-the-west-intaglio"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i63",
+      "level": "insane",
+      "topic": "MODERN ART THEORY",
+      "prompt": "An artist rejects the autonomous easel painting and instead treats art as material construction intended to participate in reorganizing everyday social life. Which movement's principles are most directly reflected?",
+      "options": [
+        "Suprematism",
+        "Pictorialism",
+        "Constructivism",
+        "Fauvism"
+      ],
+      "correctIndex": 2,
+      "explanation": "Constructivism emphasized material production and art's social function, distinguishing it from purely autonomous aesthetic objects.",
+      "source": {
+        "title": "Constructivism — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/c/constructivism"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i64",
+      "level": "insane",
+      "topic": "AVANT-GARDE HISTORY",
+      "prompt": "An artist responds to wartime culture by using chance, absurdity and collage to attack established artistic and social conventions. Which movement is most directly indicated?",
+      "options": [
+        "Neoclassicism",
+        "Impressionism",
+        "Arts and Crafts",
+        "Dada"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dada's anti-rational and anti-establishment strategies emerged in response to the First World War.",
+      "source": {
+        "title": "Dada — Tate",
+        "url": "https://www.tate.org.uk/art/art-terms/d/dada"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
