@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 62,
-    "expert": 62,
-    "master": 62,
-    "insane": 62
+    "advanced": 66,
+    "expert": 66,
+    "master": 66,
+    "insane": 66
   },
   "items": [
     {
@@ -5213,6 +5213,342 @@
       "source": {
         "title": "Florence and Central Italy, 1400–1600 — The Metropolitan Museum of Art",
         "url": "https://artistproject.metmuseum.org/toah/ht/08/eustc.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a93",
+      "level": "advanced",
+      "topic": "PRINTMAKING HISTORY",
+      "prompt": "Which process involves drawing through a ground on a metal plate so acid can bite the exposed lines?",
+      "options": [
+        "Etching",
+        "Woodcut",
+        "Lithography",
+        "Screenprinting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Etching developed from metal-decoration practices and uses acid to bite lines exposed through a protective ground.",
+      "source": {
+        "title": "The Renaissance of Etching — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2019/renaissance-of-etching"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a94",
+      "level": "advanced",
+      "topic": "EARLY NETHERLANDISH ART",
+      "prompt": "Which painter completed the Ghent Altarpiece in 1432 with his brother Hubert traditionally associated with the project?",
+      "options": [
+        "Rogier van der Weyden",
+        "Jan van Eyck",
+        "Petrus Christus",
+        "Hans Memling"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met identifies Jan van Eyck's Ghent Altarpiece as completed in 1432.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a95",
+      "level": "advanced",
+      "topic": "RENAISSANCE DRAWING",
+      "prompt": "In Renaissance workshops, what was a quick preliminary drawing used to explore a composition generally called?",
+      "options": [
+        "Cartoon",
+        "Engraving",
+        "Sketch",
+        "Sinopia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Renaissance artists used quick sketches to formulate broad ideas before resolving details.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a96",
+      "level": "advanced",
+      "topic": "ART HISTORY",
+      "prompt": "Which culture is associated with the ancient terracotta sculptures discovered near the Jos Plateau in Nigeria?",
+      "options": [
+        "Ife",
+        "Benin",
+        "Igbo-Ukwu",
+        "Nok"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes Nok terracottas as an early figurative sculptural tradition in what is now Nigeria.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e93",
+      "level": "expert",
+      "topic": "INTAGLIO PRINTMAKING",
+      "prompt": "What distinguishes etching from woodcut in the way the image is formed?",
+      "options": [
+        "The image is drawn through a ground on a metal plate and bitten by acid",
+        "The image is carved in raised wood",
+        "The image is transferred through a mesh stencil",
+        "The image is painted directly onto paper"
+      ],
+      "correctIndex": 0,
+      "explanation": "Etching is essentially drawing on a metal plate; acid bites the exposed lines.",
+      "source": {
+        "title": "The Renaissance of Etching — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2019/renaissance-of-etching"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e94",
+      "level": "expert",
+      "topic": "NETHERLANDISH PAINTING",
+      "prompt": "What quality is especially emphasized in early Netherlandish painting according to the Met?",
+      "options": [
+        "Monumental abstraction without detail",
+        "Microscopic naturalistic detail and convincing surfaces",
+        "Exclusive use of fresco",
+        "Rejection of domestic and secular subjects"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met highlights naturalistic detail, reflective surfaces and vivid verisimilitude in early Netherlandish works.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e95",
+      "level": "expert",
+      "topic": "RENAISSANCE WORKSHOP PRACTICE",
+      "prompt": "Why did Renaissance artists increasingly use paper for drawing from the late fourteenth century onward?",
+      "options": [
+        "To print books using movable type",
+        "To replace all painted panels with paper",
+        "To explore ideas and develop designs for paintings and sculpture",
+        "To prepare plaster walls for fresco"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met notes that paper became a tool for exploring ideas for painting and sculpture designs, not merely copying finished works.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e96",
+      "level": "expert",
+      "topic": "AFRICAN ART HISTORY",
+      "prompt": "What discovery first brought Nok terracottas to wider attention in 1943?",
+      "options": [
+        "A bronze plaque in Benin City",
+        "A carved ivory mask in Lagos",
+        "A stone palace relief near Ife",
+        "A terracotta head found during tin mining near Nok"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met recounts that tin mining near the village of Nok revealed a terracotta head in 1943.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m93",
+      "level": "master",
+      "topic": "ETCHING HISTORY",
+      "prompt": "Which early printmaker and armor decorator is identified by the Met as a pioneer in adapting etching to printmaking?",
+      "options": [
+        "Daniel Hopfer",
+        "Lucas Cranach the Elder",
+        "Andrea Mantegna",
+        "Martin Schongauer"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met's exhibition traces early etching from the workshop of German printmaker and armor decorator Daniel Hopfer.",
+      "source": {
+        "title": "The Renaissance of Etching — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2019/renaissance-of-etching"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m94",
+      "level": "master",
+      "topic": "NETHERLANDISH ART HISTORY",
+      "prompt": "Which pair of artists does the Met identify as the most renowned painters of the early Netherlandish period?",
+      "options": [
+        "Pieter Bruegel and Albrecht Dürer",
+        "Jan van Eyck and Rogier van der Weyden",
+        "Hieronymus Bosch and Frans Hals",
+        "Rembrandt and Vermeer"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met names Jan van Eyck and Rogier van der Weyden among the most renowned early Netherlandish painters.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m95",
+      "level": "master",
+      "topic": "PRINT CULTURE",
+      "prompt": "What made the spread of paper mills in Germany and Italy important to early European printmaking?",
+      "options": [
+        "It made oil paint dry more slowly",
+        "It replaced metal plates with stone",
+        "It made paper more widely available for producing prints",
+        "It eliminated the need for carved matrices"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met links the opening of paper mills in Germany and Italy in the 1390s with the feasibility of early printmaking.",
+      "source": {
+        "title": "The Printed Image in the West: History and Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/essays/the-printed-image-in-the-west-history-and-techniques"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m96",
+      "level": "master",
+      "topic": "NORTHERN MANNERISM",
+      "prompt": "Which city became a major center for Northern Mannerist painting and its export market in the early sixteenth century?",
+      "options": [
+        "Florence",
+        "Prague",
+        "Seville",
+        "Antwerp"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes Antwerp as the movement's most clearly defined center and a major economic hub.",
+      "source": {
+        "title": "Northern Mannerism in the Early Sixteenth Century — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/northern-mannerism-in-the-early-sixteenth-century"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i93",
+      "level": "insane",
+      "topic": "PRINTMAKING TECHNICAL HISTORY",
+      "prompt": "Why did etching's relative accessibility broaden participation in Renaissance printmaking compared with engraving?",
+      "options": [
+        "It used acid-biting of drawn lines, reducing the specialized burin skill needed for engraving",
+        "It required no matrix or press",
+        "It printed directly from a painted canvas",
+        "It could only be produced by armor guilds"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Met notes that etching's relative ease opened printmaking to a wider range of artists than engraving and woodcut.",
+      "source": {
+        "title": "The Renaissance of Etching — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/de/met-publications/the-renaissance-of-etching"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i94",
+      "level": "insane",
+      "topic": "EARLY NETHERLANDISH VISUALITY",
+      "prompt": "A painting uses reflective mirrors, fictive frames and minute surface detail to make the depicted world seem continuous with the viewer's space. Which tradition does this most strongly evoke?",
+      "options": [
+        "Analytical Cubism",
+        "Early Netherlandish painting",
+        "High Renaissance Roman fresco",
+        "Abstract Expressionism"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met describes early Netherlandish artists using reflective surfaces and fictive frames to draw viewers into the painted space.",
+      "source": {
+        "title": "Early Netherlandish Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/early-netherlandish-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i95",
+      "level": "insane",
+      "topic": "ART HISTORIOGRAPHY",
+      "prompt": "Which statement best captures the Met's distinction between early Renaissance use of paper and simple copying?",
+      "options": [
+        "Paper drawings were exclusively commercial engravings",
+        "Paper was used only to reproduce finished altarpieces",
+        "Paper was used increasingly as a medium for exploratory thought and design development",
+        "Paper replaced all workshop models by 1400"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Met emphasizes drawing as a record of artists thinking through designs for paintings and sculptures.",
+      "source": {
+        "title": "Renaissance Drawings: Material and Function — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ko/essays/renaissance-drawings-material-and-function"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i96",
+      "level": "insane",
+      "topic": "AFRICAN SCULPTURE HISTORY",
+      "prompt": "Which caution does the Met emphasize when interpreting Nok terracottas?",
+      "options": [
+        "Their makers used no fired clay",
+        "They were produced only after European contact",
+        "They were all excavated from royal tombs with complete records",
+        "The archaeological context of many finds is poorly documented, limiting interpretation"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met notes that many works were unearthed without archaeological context, limiting understanding of Nok terracottas.",
+      "source": {
+        "title": "Nok Terracottas — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
