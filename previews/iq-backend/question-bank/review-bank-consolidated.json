@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 174,
-    "expert": 174,
-    "master": 174,
-    "insane": 174
+    "advanced": 178,
+    "expert": 178,
+    "master": 178,
+    "insane": 178
   },
   "items": [
     {
@@ -14621,6 +14621,342 @@
       "source": {
         "title": "Roman Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a221",
+      "level": "advanced",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which medium is especially associated with the glittering interiors of many Byzantine churches?",
+      "options": [
+        "Mosaic",
+        "Oil on canvas",
+        "Lithography",
+        "Watercolour"
+      ],
+      "correctIndex": 0,
+      "explanation": "Byzantine church interiors often used mosaics with gold backgrounds.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a222",
+      "level": "advanced",
+      "topic": "BYZANTINE ART",
+      "prompt": "What is an icon in Eastern Christian art?",
+      "options": [
+        "A secular landscape",
+        "A sacred image of a holy figure or event",
+        "A type of architectural column",
+        "A funerary mask"
+      ],
+      "correctIndex": 1,
+      "explanation": "Icons are sacred images used in devotional and liturgical contexts.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a223",
+      "level": "advanced",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which city was the capital of the Byzantine Empire for most of its history?",
+      "options": [
+        "Athens",
+        "Rome",
+        "Constantinople",
+        "Alexandria"
+      ],
+      "correctIndex": 2,
+      "explanation": "Constantinople served as the Byzantine imperial capital.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a224",
+      "level": "advanced",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which architectural feature is strongly associated with the Hagia Sophia?",
+      "options": [
+        "A timber pyramid roof",
+        "A Gothic rib vault",
+        "A Roman triumphal arch",
+        "A monumental dome carried by pendentives"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hagia Sophia's great dome is supported through pendentives.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e221",
+      "level": "expert",
+      "topic": "BYZANTINE ART",
+      "prompt": "What is a pendentive in architecture?",
+      "options": [
+        "A curved triangular surface that helps transition from a square bay to a dome",
+        "A projecting stone gargoyle",
+        "A type of column base",
+        "A carved frieze above an arch"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pendentives allow a circular dome to rest over a square or polygonal space.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e222",
+      "level": "expert",
+      "topic": "BYZANTINE ART",
+      "prompt": "What is the principal function of an iconostasis in an Eastern Christian church?",
+      "options": [
+        "To support the dome",
+        "A screen separating the sanctuary from the nave, often bearing icons",
+        "To collect rainwater",
+        "To serve as a baptismal font"
+      ],
+      "correctIndex": 1,
+      "explanation": "The iconostasis is a screen that separates the sanctuary from the main body of the church.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e223",
+      "level": "expert",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which surface effect is often created by gold tesserae set at varied angles in Byzantine mosaics?",
+      "options": [
+        "A matte, uniform field",
+        "A painted illusion of wood grain",
+        "A shimmering response to changing light",
+        "A transparent stained-glass effect"
+      ],
+      "correctIndex": 2,
+      "explanation": "Angled gold tesserae reflect light differently, creating a shimmering surface.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e224",
+      "level": "expert",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which statement best describes the role of icons in Orthodox Christian practice?",
+      "options": [
+        "They were used only as secular decoration",
+        "They were prohibited from devotional settings",
+        "They functioned only as historical records",
+        "They served as objects of veneration and devotional focus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Icons have a devotional role and are venerated in Orthodox traditions.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m221",
+      "level": "master",
+      "topic": "BYZANTINE ART",
+      "prompt": "A dome rests over a square bay through four curved triangular surfaces. What are these supports called?",
+      "options": [
+        "Pendentives",
+        "Flying buttresses",
+        "Triforia",
+        "Corbels"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pendentives transition between a square base and a circular dome.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m222",
+      "level": "master",
+      "topic": "BYZANTINE ART",
+      "prompt": "A church screen separates the sanctuary from the nave and is decorated with sacred images. What is it called?",
+      "options": [
+        "Narthex",
+        "Iconostasis",
+        "Apse",
+        "Ambulatory"
+      ],
+      "correctIndex": 1,
+      "explanation": "An iconostasis is an icon-bearing screen in Eastern Christian churches.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m223",
+      "level": "master",
+      "topic": "BYZANTINE ART",
+      "prompt": "Why do gold mosaic backgrounds often appear to change as a viewer moves through a Byzantine church?",
+      "options": [
+        "The gold pigment chemically changes",
+        "The wall is illuminated by moving projectors",
+        "Tesserae reflect light at different angles",
+        "The mosaic is printed on transparent film"
+      ],
+      "correctIndex": 2,
+      "explanation": "The angled tesserae create changing reflections as the viewer and light move.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m224",
+      "level": "master",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which term describes a sacred image used in Orthodox Christian devotion?",
+      "options": [
+        "Diptych",
+        "Reliquary",
+        "Paten",
+        "Icon"
+      ],
+      "correctIndex": 3,
+      "explanation": "An icon is a sacred image of Christ, the Virgin, saints, or religious events.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i221",
+      "level": "insane",
+      "topic": "BYZANTINE ART",
+      "prompt": "A square crossing bay supports a circular dome through curved triangular surfaces. Which structural system is present?",
+      "options": [
+        "Pendentives",
+        "Flying buttresses",
+        "Corbelling",
+        "Trabeation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pendentives provide the geometric transition from a square bay to a dome.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i222",
+      "level": "insane",
+      "topic": "BYZANTINE ART",
+      "prompt": "A gold mosaic seems to flicker as daylight changes and worshippers move. Which material arrangement most directly creates this effect?",
+      "options": [
+        "A uniformly painted gold surface",
+        "Gold tesserae set at varied angles",
+        "A single polished bronze plate",
+        "A translucent glass curtain wall"
+      ],
+      "correctIndex": 1,
+      "explanation": "Varied tessera angles produce shifting reflections and a lively surface.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i223",
+      "level": "insane",
+      "topic": "BYZANTINE ART",
+      "prompt": "Which pairing correctly matches the architectural feature with its function?",
+      "options": [
+        "Iconostasis—dome support",
+        "Pendentive—sanctuary screen",
+        "Pendentive—transition from square bay to dome",
+        "Apse—freestanding bell tower"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pendentives make the transition between a square space and a circular dome.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i224",
+      "level": "insane",
+      "topic": "BYZANTINE ART",
+      "prompt": "A devotional panel depicts a holy figure frontally, with a gold ground and an inscription. Which art-historical category is most likely?",
+      "options": [
+        "Roman domestic portrait",
+        "Baroque genre painting",
+        "Impressionist landscape",
+        "Byzantine or Orthodox icon"
+      ],
+      "correctIndex": 3,
+      "explanation": "Icons are devotional images often marked by frontal figures, inscriptions, and symbolic grounds.",
+      "source": {
+        "title": "Byzantine Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/byzantine-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
