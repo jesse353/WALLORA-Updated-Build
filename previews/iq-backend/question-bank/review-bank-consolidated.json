@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 118,
-    "expert": 118,
-    "master": 118,
-    "insane": 118
+    "advanced": 122,
+    "expert": 122,
+    "master": 122,
+    "insane": 122
   },
   "items": [
     {
@@ -9917,6 +9917,342 @@
       "source": {
         "title": "The Art of Ancient Egypt — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-ancient-egypt"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a165",
+      "level": "advanced",
+      "topic": "RENAISSANCE",
+      "prompt": "What is a predella in an altarpiece?",
+      "options": [
+        "The painted or sculpted panel beneath the main panel",
+        "The frame's outermost moulding",
+        "A dome above the altar",
+        "A type of canvas support"
+      ],
+      "correctIndex": 0,
+      "explanation": "A predella is the lower section of an altarpiece, often containing small narrative scenes.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a166",
+      "level": "advanced",
+      "topic": "RENAISSANCE",
+      "prompt": "Which artist is closely associated with the painting The Birth of Venus?",
+      "options": [
+        "Leonardo da Vinci",
+        "Sandro Botticelli",
+        "Raphael",
+        "Giotto"
+      ],
+      "correctIndex": 1,
+      "explanation": "Botticelli painted The Birth of Venus, a celebrated work of the Florentine Renaissance.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a167",
+      "level": "advanced",
+      "topic": "RENAISSANCE",
+      "prompt": "What is a cartoon in Renaissance artistic practice?",
+      "options": [
+        "A humorous print",
+        "A finished oil painting",
+        "A full-scale preparatory drawing for a work",
+        "A small bronze statuette"
+      ],
+      "correctIndex": 2,
+      "explanation": "A cartoon is a full-scale drawing used to transfer a composition to another surface.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a168",
+      "level": "advanced",
+      "topic": "RENAISSANCE",
+      "prompt": "Which Renaissance artist painted the School of Athens?",
+      "options": [
+        "Titian",
+        "Donatello",
+        "Masaccio",
+        "Raphael"
+      ],
+      "correctIndex": 3,
+      "explanation": "Raphael painted the School of Athens in the Vatican rooms.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e165",
+      "level": "expert",
+      "topic": "RENAISSANCE",
+      "prompt": "What is the function of a sinopia in traditional fresco practice?",
+      "options": [
+        "An underdrawing made with a reddish earth pigment",
+        "A final varnish layer",
+        "A tool for carving marble",
+        "A gold-leaf adhesive"
+      ],
+      "correctIndex": 0,
+      "explanation": "A sinopia is a preparatory drawing, often in red earth pigment, associated with fresco painting.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e166",
+      "level": "expert",
+      "topic": "RENAISSANCE",
+      "prompt": "Which technique transfers a full-scale cartoon to wet plaster by pressing or pouncing?",
+      "options": [
+        "Sgraffito",
+        "A method such as pouncing or tracing from a cartoon",
+        "Chasing",
+        "Repoussé"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cartoons could be transferred by pouncing or related tracing methods before painting.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e167",
+      "level": "expert",
+      "topic": "RENAISSANCE",
+      "prompt": "Which sculptor created the bronze David now associated with the early Renaissance in Florence?",
+      "options": [
+        "Lorenzo Ghiberti",
+        "Andrea del Verrocchio",
+        "Donatello",
+        "Luca della Robbia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Donatello's bronze David is a landmark of early Renaissance sculpture.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e168",
+      "level": "expert",
+      "topic": "RENAISSANCE",
+      "prompt": "What does the term 'alla prima' mean in painting?",
+      "options": [
+        "Applying paint only with a palette knife",
+        "Painting exclusively on dry plaster",
+        "Building an image through many months of glazes",
+        "Completing a passage in one sitting while the paint remains wet"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alla prima is a direct painting approach completed wet-into-wet.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m165",
+      "level": "master",
+      "topic": "RENAISSANCE",
+      "prompt": "A fresco's preparatory drawing is visible as a reddish outline transferred to the plaster. What is this underdrawing commonly called?",
+      "options": [
+        "Sinopia",
+        "Pentimento",
+        "Cartouche",
+        "Imprimatura"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinopia refers to the reddish preparatory drawing associated with fresco.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m166",
+      "level": "master",
+      "topic": "RENAISSANCE",
+      "prompt": "A full-scale paper design is perforated along its contours and dusted with pigment to transfer the design. What is this transfer method?",
+      "options": [
+        "Scumbling",
+        "Pouncing",
+        "Glazing",
+        "Burnishing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pouncing transfers a design by tapping pigment through perforations in a cartoon.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m167",
+      "level": "master",
+      "topic": "RENAISSANCE",
+      "prompt": "Which material is most associated with Luca della Robbia's glazed terracotta sculpture?",
+      "options": [
+        "Bronze",
+        "Porphyry",
+        "Terracotta with a durable glazed surface",
+        "Ivory"
+      ],
+      "correctIndex": 2,
+      "explanation": "Luca della Robbia developed a celebrated practice of glazed terracotta sculpture.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m168",
+      "level": "master",
+      "topic": "RENAISSANCE",
+      "prompt": "What is a pentimento in a painting?",
+      "options": [
+        "A decorative border",
+        "A preparatory cartoon",
+        "A type of varnish",
+        "A visible change made by the artist during the work's development"
+      ],
+      "correctIndex": 3,
+      "explanation": "A pentimento is an alteration or change made during the creation of an artwork.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i165",
+      "level": "insane",
+      "topic": "RENAISSANCE",
+      "prompt": "Infrared examination reveals an artist altered the position of a hand after the initial composition was painted. What term describes this change?",
+      "options": [
+        "Pentimento",
+        "Sinopia",
+        "Predella",
+        "Burin"
+      ],
+      "correctIndex": 0,
+      "explanation": "A pentimento is an alteration made by the artist during the development of the work.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i166",
+      "level": "insane",
+      "topic": "RENAISSANCE",
+      "prompt": "A conservator identifies tiny pigment deposits transferred through perforations in a full-scale design. Which workshop procedure most likely produced them?",
+      "options": [
+        "Drypoint",
+        "Pouncing",
+        "Chiaroscuro",
+        "Intaglio"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pouncing uses a perforated cartoon and powdered pigment to transfer contours.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i167",
+      "level": "insane",
+      "topic": "RENAISSANCE",
+      "prompt": "A fresco has a reddish preparatory drawing beneath the painted surface. Which distinction is correct?",
+      "options": [
+        "Pentimento is the drawing; sinopia is the varnish",
+        "Predella is the drawing; cartoon is the frame",
+        "Sinopia is the preparatory drawing; cartoon is the full-scale design",
+        "Alla prima is the drawing; sinopia is the finished painting"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sinopia describes the preparatory drawing; a cartoon is a full-scale design used for transfer.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i168",
+      "level": "insane",
+      "topic": "RENAISSANCE",
+      "prompt": "A painter completes a passage wet-into-wet in one working session rather than layering dried glazes over weeks. Which method is being used?",
+      "options": [
+        "Fresco secco",
+        "Tempera grassa",
+        "Sfumato",
+        "Alla prima"
+      ],
+      "correctIndex": 3,
+      "explanation": "Alla prima is a direct wet-into-wet painting method.",
+      "source": {
+        "title": "Renaissance Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/renaissance-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
