@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 170,
-    "expert": 170,
-    "master": 170,
-    "insane": 170
+    "advanced": 174,
+    "expert": 174,
+    "master": 174,
+    "insane": 174
   },
   "items": [
     {
@@ -14285,6 +14285,342 @@
       "source": {
         "title": "Ancient Greek Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a217",
+      "level": "advanced",
+      "topic": "ROMAN ART",
+      "prompt": "What is an oculus in Roman architecture?",
+      "options": [
+        "A circular opening at the top of a dome",
+        "A carved column capital",
+        "A type of mosaic",
+        "A triumphal arch"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Pantheon's oculus is a famous circular opening at the crown of its dome.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a218",
+      "level": "advanced",
+      "topic": "ROMAN ART",
+      "prompt": "Which building material helped Roman builders create durable concrete structures?",
+      "options": [
+        "Adobe only",
+        "Pozzolanic volcanic ash mixed with lime",
+        "Woven reeds",
+        "Unfired clay tablets"
+      ],
+      "correctIndex": 1,
+      "explanation": "Roman concrete often used volcanic pozzolana, which contributed to its durability.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a219",
+      "level": "advanced",
+      "topic": "ROMAN ART",
+      "prompt": "What is a Roman triumphal arch primarily intended to commemorate?",
+      "options": [
+        "A harvest festival",
+        "A private domestic meal",
+        "Military victory or imperial achievement",
+        "A theatrical performance"
+      ],
+      "correctIndex": 2,
+      "explanation": "Triumphal arches commemorated victories and important imperial events.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a220",
+      "level": "advanced",
+      "topic": "ROMAN ART",
+      "prompt": "Which architectural type was commonly used as a large public bath complex in ancient Rome?",
+      "options": [
+        "Basilica",
+        "Amphitheatre",
+        "Mausoleum",
+        "Thermae"
+      ],
+      "correctIndex": 3,
+      "explanation": "Thermae were large Roman public bath complexes.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e217",
+      "level": "expert",
+      "topic": "ROMAN ART",
+      "prompt": "What is the function of the oculus in the Pantheon?",
+      "options": [
+        "It admits light and provides an opening at the dome's apex",
+        "It supports the dome from below",
+        "It channels water into the foundations",
+        "It conceals the coffered ceiling"
+      ],
+      "correctIndex": 0,
+      "explanation": "The oculus is the central opening at the top of the Pantheon dome.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e218",
+      "level": "expert",
+      "topic": "ROMAN ART",
+      "prompt": "What is a Roman basilica in its civic context?",
+      "options": [
+        "A temple dedicated exclusively to one deity",
+        "A large public hall used for legal, commercial, and civic activities",
+        "A private imperial tomb",
+        "A military barracks"
+      ],
+      "correctIndex": 1,
+      "explanation": "Roman basilicas served as major civic halls for legal and commercial functions.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e219",
+      "level": "expert",
+      "topic": "ROMAN ART",
+      "prompt": "What is a common function of Roman portrait busts?",
+      "options": [
+        "To depict only mythological beings",
+        "To serve as architectural roof supports",
+        "To commemorate and represent specific individuals",
+        "To mark the boundaries of farmland"
+      ],
+      "correctIndex": 2,
+      "explanation": "Portrait busts conveyed the likeness and status of identifiable individuals.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e220",
+      "level": "expert",
+      "topic": "ROMAN ART",
+      "prompt": "Which technique creates an image by setting small pieces of coloured stone or glass into mortar?",
+      "options": [
+        "Fresco",
+        "Intaglio",
+        "Repoussé",
+        "Mosaic"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mosaics are assembled from small tesserae set into a bedding material.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m217",
+      "level": "master",
+      "topic": "ROMAN ART",
+      "prompt": "A dome's central circular opening admits daylight into the interior. What is this architectural feature called?",
+      "options": [
+        "Oculus",
+        "Apse",
+        "Narthex",
+        "Atrium"
+      ],
+      "correctIndex": 0,
+      "explanation": "An oculus is a circular opening, famously used in the Pantheon.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m218",
+      "level": "master",
+      "topic": "ROMAN ART",
+      "prompt": "A public Roman building contains a large central hall used for civic and legal business. Which building type is it?",
+      "options": [
+        "Thermae",
+        "Basilica",
+        "Insula",
+        "Domus"
+      ],
+      "correctIndex": 1,
+      "explanation": "The basilica was a large public hall for civic and legal activities.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m219",
+      "level": "master",
+      "topic": "ROMAN ART",
+      "prompt": "A wall image is assembled from small tesserae of coloured stone and glass. Which medium is it?",
+      "options": [
+        "Fresco",
+        "Encaustic",
+        "Mosaic",
+        "Sgraffito"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mosaic imagery is created by assembling small pieces called tesserae.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m220",
+      "level": "master",
+      "topic": "ROMAN ART",
+      "prompt": "What is a Roman insula?",
+      "options": [
+        "An imperial palace",
+        "A country villa",
+        "A temple precinct",
+        "A multi-storey apartment building"
+      ],
+      "correctIndex": 3,
+      "explanation": "Insulae were multi-storey residential buildings in Roman cities.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i217",
+      "level": "insane",
+      "topic": "ROMAN ART",
+      "prompt": "A building's dome contains a central opening that reduces the structure's weight while admitting daylight. Which feature is described?",
+      "options": [
+        "Oculus",
+        "Apse",
+        "Coffer",
+        "Pediment"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Pantheon's oculus is both a source of light and an opening at the dome's crown.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i218",
+      "level": "insane",
+      "topic": "ROMAN ART",
+      "prompt": "A Roman civic hall has a long rectangular plan and an internal nave-like space used for legal proceedings. Which typology best fits?",
+      "options": [
+        "Thermae",
+        "Basilica",
+        "Amphitheatre",
+        "Circus"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Roman basilica was a civic building type used for legal and commercial activity.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i219",
+      "level": "insane",
+      "topic": "ROMAN ART",
+      "prompt": "A Roman urban dwelling block contains multiple floors of rental apartments rather than a single elite household. What is its likely designation?",
+      "options": [
+        "Domus",
+        "Villa",
+        "Insula",
+        "Atrium"
+      ],
+      "correctIndex": 2,
+      "explanation": "An insula was a multi-storey apartment building common in Roman cities.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
+      },
+      "license": "Original educational wording based on cited museum learning resources; no source image used.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i220",
+      "level": "insane",
+      "topic": "ROMAN ART",
+      "prompt": "Which material innovation is central to understanding the scale and durability of many Roman vaults and domes?",
+      "options": [
+        "Timber framing alone",
+        "Mudbrick without mortar",
+        "Dry-stone corbelling only",
+        "Concrete using lime and volcanic aggregate"
+      ],
+      "correctIndex": 3,
+      "explanation": "Roman concrete, often incorporating pozzolanic volcanic material, enabled large-scale vaulted construction.",
+      "source": {
+        "title": "Roman Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
