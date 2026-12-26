@@ -4,10 +4,10 @@
   "status": "source-checked-awaiting-independent-editorial-review",
   "editorialPolicy": "Draft candidates only. Every item requires independent fact-check, ambiguity and distractor review, duplicate scan, difficulty calibration and named reviewer approval before approved=true. reviewedAt remains null. These candidates do not count toward ranked readiness.",
   "counts": {
-    "advanced": 58,
-    "expert": 58,
-    "master": 58,
-    "insane": 58
+    "advanced": 62,
+    "expert": 62,
+    "master": 62,
+    "insane": 62
   },
   "items": [
     {
@@ -4877,6 +4877,342 @@
       "source": {
         "title": "The Inquiring Eye: European Renaissance Art — National Gallery of Art",
         "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a89",
+      "level": "advanced",
+      "topic": "FRESCO TECHNIQUE",
+      "prompt": "In true buon fresco, when are water-based pigments applied to the wall?",
+      "options": [
+        "Directly onto wet intonaco",
+        "After the plaster has fully dried",
+        "Before the rough plaster is added",
+        "Only after a varnish layer"
+      ],
+      "correctIndex": 0,
+      "explanation": "In buon fresco, pigments are applied to the wet final plaster layer, intonaco, and become bound as it dries.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a90",
+      "level": "advanced",
+      "topic": "PERSPECTIVE",
+      "prompt": "In a landscape, distant hills appear paler and bluer than nearby objects. Which technique creates this impression of depth?",
+      "options": [
+        "Foreshortening",
+        "Atmospheric perspective",
+        "Isometric projection",
+        "Chiaroscuro"
+      ],
+      "correctIndex": 1,
+      "explanation": "Atmospheric perspective uses changes in colour and clarity to suggest distance.",
+      "source": {
+        "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a91",
+      "level": "advanced",
+      "topic": "FRESCO WORKFLOW",
+      "prompt": "What is a giorn before the painting surface is completed?",
+      "options": [
+        "A pigment made from crushed lapis",
+        "A full-scale paper cartoon",
+        "A section of plaster prepared for one day's work",
+        "A varnish applied to dry paint"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fresco compositions are painted in giornate, sections of intonaco sized for a day's work.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "a92",
+      "level": "advanced",
+      "topic": "RENAISSANCE ART",
+      "prompt": "Which painter's Trinity fresco in Santa Maria Novella is noted by the Met for applying Brunelleschi's theories of linear perspective?",
+      "options": [
+        "Giotto",
+        "Fra Angelico",
+        "Sandro Botticelli",
+        "Masaccio"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met's chronology identifies Masaccio's Trinity fresco as an application of Brunelleschi's linear-perspective theories.",
+      "source": {
+        "title": "Florence and Central Italy, 1400–1600 — The Metropolitan Museum of Art",
+        "url": "https://artistproject.metmuseum.org/toah/ht/08/eustc.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e89",
+      "level": "expert",
+      "topic": "FRESCO MATERIALS",
+      "prompt": "Which plaster layer receives the pigments in true fresco painting?",
+      "options": [
+        "Intonaco",
+        "Arriccio",
+        "Sinopia",
+        "Gesso"
+      ],
+      "correctIndex": 0,
+      "explanation": "The smooth intonaco layer is applied for the day's work and receives pigments while wet.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e90",
+      "level": "expert",
+      "topic": "FRESCO CONSERVATION",
+      "prompt": "Why are additions painted a secco generally less durable than true buon fresco?",
+      "options": [
+        "They contain no mineral pigments",
+        "They sit on dry plaster and may flake away",
+        "They are made only with oil binders",
+        "They are always applied over varnish"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met notes that embellishments on dry plaster are less durable and tend to flake over time.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e91",
+      "level": "expert",
+      "topic": "PERSPECTIVE ANALYSIS",
+      "prompt": "A painter makes distant forms progressively paler and bluer to evoke atmospheric distance. Which method is being used?",
+      "options": [
+        "Foreshortening",
+        "One-point perspective",
+        "Atmospheric perspective",
+        "Orthographic projection"
+      ],
+      "correctIndex": 2,
+      "explanation": "Atmospheric perspective imitates the effect of atmosphere on distant objects, making them appear paler and often bluer.",
+      "source": {
+        "title": "The Art of the Renaissance — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/es/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "e92",
+      "level": "expert",
+      "topic": "ROMAN PAINTING",
+      "prompt": "Which Roman wall-painting style is especially associated with painted architectural illusion, projection and recession?",
+      "options": [
+        "First Style",
+        "Fourth Style",
+        "Third Style",
+        "Second Style"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met describes the Second Style as using painted architecture, shading and perspective to simulate spatial projection and recession.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m89",
+      "level": "master",
+      "topic": "FRESCO PROCESS",
+      "prompt": "A fresco team completes only the portion of a wall that can be painted before the plaster sets, then prepares a fresh section the next day. What is each day's section called?",
+      "options": [
+        "Giornata",
+        "Cartoon",
+        "Sinopia",
+        "Arriccio"
+      ],
+      "correctIndex": 0,
+      "explanation": "A giornata is the area of intonaco laid and painted in one day's work.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m90",
+      "level": "master",
+      "topic": "FRESCO LAYER SEQUENCE",
+      "prompt": "Which sequence correctly describes the basic preparation of a traditional Italian fresco wall?",
+      "options": [
+        "Intonaco, sinopia, arriccio, pigment",
+        "Arriccio, sinopia, intonaco, pigment",
+        "Sinopia, varnish, canvas, pigment",
+        "Pigment, arriccio, varnish, intonaco"
+      ],
+      "correctIndex": 1,
+      "explanation": "The wall receives coarse arriccio, the design is drawn as sinopia, then smooth intonaco is applied and painted while wet.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m91",
+      "level": "master",
+      "topic": "ROMAN ART HISTORY",
+      "prompt": "In the Met's account of Roman wall painting, which style simulates costly marble on painted plaster?",
+      "options": [
+        "Third Style",
+        "Second Style",
+        "First Style",
+        "Fourth Style"
+      ],
+      "correctIndex": 2,
+      "explanation": "The First Style is characterized largely by painted imitation of marble and masonry surfaces.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "m92",
+      "level": "master",
+      "topic": "LINEAR PERSPECTIVE",
+      "prompt": "Which early Renaissance artist's Trinity fresco is specifically associated with Brunelleschi's theories of linear perspective?",
+      "options": [
+        "Cimabue",
+        "Gentile da Fabriano",
+        "Simone Martini",
+        "Masaccio"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met identifies Masaccio's Trinity as a landmark application of Brunelleschi's perspective theories.",
+      "source": {
+        "title": "Florence and Central Italy, 1400–1600 — The Metropolitan Museum of Art",
+        "url": "https://artistproject.metmuseum.org/toah/ht/08/eustc.html"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i89",
+      "level": "insane",
+      "topic": "FRESCO CHEMISTRY",
+      "prompt": "In buon fresco, what process helps bind pigment into the wall as the plaster dries?",
+      "options": [
+        "Carbonation of the lime plaster",
+        "Evaporation of an oil varnish",
+        "Melting of a wax binder",
+        "Crystallization of egg albumen"
+      ],
+      "correctIndex": 0,
+      "explanation": "As the plaster dries, a chemical process involving lime binds the pigment into the wall surface.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i90",
+      "level": "insane",
+      "topic": "FRESCO CONSERVATION",
+      "prompt": "A mural's paint layer was applied after the intonaco had dried. Compared with true buon fresco, what is the principal conservation weakness described by the Met?",
+      "options": [
+        "It cannot contain blue pigments",
+        "It is prone to flaking from the dry plaster",
+        "It becomes transparent in sunlight",
+        "It dissolves immediately in clean water"
+      ],
+      "correctIndex": 1,
+      "explanation": "The Met explains that a secco additions are less durable because paint tends to flake from dry plaster.",
+      "source": {
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i91",
+      "level": "insane",
+      "topic": "ROMAN PAINTING ANALYSIS",
+      "prompt": "A Roman room's walls appear to open into fictive colonnades and projecting architecture, created through painted shading and perspective. Which style best fits?",
+      "options": [
+        "First Style",
+        "Third Style",
+        "Second Style",
+        "Fourth Style"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Second Style used pictorial perspective and shading to create illusionistic architecture and spatial recession.",
+      "source": {
+        "title": "Roman Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/roman-painting"
+      },
+      "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
+      "reviewedAt": null,
+      "approved": false
+    },
+    {
+      "id": "i92",
+      "level": "insane",
+      "topic": "PERSPECTIVE HISTORY",
+      "prompt": "Which work is identified by the Met as an early landmark applying Brunelleschi's linear-perspective theories to painting?",
+      "options": [
+        "Giotto's Arena Chapel cycle",
+        "Botticelli's Primavera",
+        "Raphael's School of Athens",
+        "Masaccio's Trinity fresco"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Met chronology links Masaccio's Trinity fresco with the application of Brunelleschi's linear perspective.",
+      "source": {
+        "title": "Florence and Central Italy, 1400–1600 — The Metropolitan Museum of Art",
+        "url": "https://artistproject.metmuseum.org/toah/ht/08/eustc.html"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
