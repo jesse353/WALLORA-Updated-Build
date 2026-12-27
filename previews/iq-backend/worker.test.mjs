@@ -136,3 +136,32 @@ test("readiness distinguishes an unavailable R2 bank from an empty approved bank
   assert.ok(readiness.blockers.includes("question_bank_unavailable"));
   assert.ok(readiness.blockers.includes("reviewed_question_bank_incomplete"));
 });
+
+test("loads the canonical editorial bank object with an items array", async () => {
+  const bank = Array.from({ length: 200 }, (_, i) => ({
+    ...candidate,
+    id: "approved_" + String(i).padStart(3, "0"),
+  }));
+  const { getReadiness } = await import("./worker.js");
+  const env = {
+    FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
+      client_email: "iq@example.iam.gserviceaccount.com",
+      private_key: "-----BEGIN PRIVATE KEY-----\\nABC\\n-----END PRIVATE KEY-----",
+    }),
+    IQ_BANK: { get: async () => ({ json: async () => ({ schemaVersion: 1, bankId: "wallora-iq-editorial-bank", items: bank }) }) },
+  };
+  const readiness = await getReadiness(env);
+  assert.equal(readiness.approvedPerLevel.advanced, 200);
+  assert.equal(readiness.ready, false);
+  assert.ok(readiness.blockers.includes("reviewed_question_bank_incomplete"));
+});
+
+test("rejects an unsupported question-bank envelope", async () => {
+  const { getReadiness } = await import("./worker.js");
+  const env = {
+    FIREBASE_SERVICE_ACCOUNT_JSON: "",
+    IQ_BANK: { get: async () => ({ json: async () => ({ questions: [candidate] }) }) },
+  };
+  const readiness = await getReadiness(env);
+  assert.ok(readiness.blockers.includes("question_bank_unavailable"));
+});
