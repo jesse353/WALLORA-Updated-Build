@@ -198,9 +198,9 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - A separate synthetic test Worker, R2 bucket and Durable Object namespaces are deployed. Open `https://wallora-iq-preview.walloraapp.workers.dev/?test=1` to use the fake 20-question-per-level fixture. Test scores are isolated and do not write to Firestore.
 - The default preview uses the real ranked API. It will refuse to start while the real 800-question bank remains unapproved; no editorial approval flags were changed.
 - Cloudflare deployment versions currently serving 100% traffic:
-  - IQ UI Worker `wallora-iq-preview`: `178fe193-0dc8-424a-bcfb-76cbc0edd01b`.
-  - Ranked API preview `wallora-iq-ranked-api-preview`: `99d335a6-7c0d-4037-a637-801bdb9a44a8`.
-  - Synthetic test API `wallora-iq-ranked-test-preview`: `b2a3127d-21fd-48a2-a320-ff0eeede3720`.
+  - IQ UI Worker `wallora-iq-preview`: `db5a3b26-19f1-4a22-a1f7-e92c30f349e0`.
+  - Ranked API preview `wallora-iq-ranked-api-preview`: `f442f545-949a-4995-be72-7115d12d65b6`.
+  - Synthetic test API `wallora-iq-ranked-test-preview`: `543857f4-14fa-4db2-b3ff-4f9009c9a9c7`.
 - The test Worker uses private bucket `wallora-iq-test-bank` and separate Durable Object namespaces. The 800 real editorial candidates remain in `wallora-iq-preview-bank`, all unapproved.
 - Remaining manual verification: add/confirm `wallora-iq-preview.walloraapp.workers.dev` in Firebase Authentication → Settings → Authorized domains; complete email/Google sign-in on the preview; verify `/api/iq/health` and challenge flow through the Cloudflare service bindings; simulate expired token, duplicate submit, refresh and network interruption; and verify real Firestore mirror writes using the actual service-account secret.
 - External browser access to the Workers.dev endpoints was unavailable during this run. Cloudflare accepted the deployments and settings were re-read, but browser execution and actual Firestore connectivity are not claimed as verified.
