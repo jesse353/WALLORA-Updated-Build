@@ -11632,19 +11632,19 @@
     {
       "id": "a186",
       "level": "advanced",
-      "topic": "SURREALISM",
-      "prompt": "Which artist is associated with the painting The Treachery of Images?",
+      "topic": "MAGritte AND LANGUAGE",
+      "prompt": "What French sentence appears beneath the pipe in René Magritte's The Treachery of Images?",
       "options": [
-        "Salvador Dalí",
-        "René Magritte",
-        "André Masson",
-        "Paul Delvaux"
+        "Ceci n'est pas une pipe",
+        "L'art est la vie",
+        "La réalité est ailleurs",
+        "Je ne suis pas un objet"
       ],
-      "correctIndex": 1,
-      "explanation": "René Magritte painted The Treachery of Images, which includes the phrase 'Ceci n'est pas une pipe'.",
+      "correctIndex": 0,
+      "explanation": "The painting's caption, 'Ceci n'est pas une pipe' ('This is not a pipe'), challenges the assumption that an image is the object it depicts.",
       "source": {
-        "title": "Surrealism — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/surrealism"
+        "title": "The Treachery of Images — LACMA Collections",
+        "url": "https://collections.lacma.org/object/31931"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12665,19 +12665,19 @@
     {
       "id": "a199",
       "level": "advanced",
-      "topic": "MODERN DESIGN",
-      "prompt": "Which designer is closely associated with the Barcelona chair?",
+      "topic": "MODERN FURNITURE DESIGN",
+      "prompt": "According to MoMA, which materials form the Barcelona Chair's principal frame and upholstery?",
       "options": [
-        "Le Corbusier",
-        "Marcel Breuer",
-        "Ludwig Mies van der Rohe",
-        "Charles Rennie Mackintosh"
+        "Stainless-steel bars and leather",
+        "Bent plywood and wool",
+        "Cast iron and cane",
+        "Chrome-plated brass and velvet"
       ],
-      "correctIndex": 2,
-      "explanation": "Mies van der Rohe designed the Barcelona chair for the 1929 International Exposition.",
+      "correctIndex": 0,
+      "explanation": "MoMA lists stainless-steel bars and leather upholstery as the Barcelona Chair's materials.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Ludwig Mies van der Rohe. Barcelona Chair. Designed 1929 — MoMA",
+        "url": "https://www.moma.org/collection/works/4369"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13022,19 +13022,19 @@
     {
       "id": "a204",
       "level": "advanced",
-      "topic": "ART MATERIALS",
-      "prompt": "Which term describes a paint layer applied thickly so that brushstrokes remain visibly raised?",
+      "topic": "PAINTING TECHNIQUES",
+      "prompt": "What is the purpose of glazing in painting?",
       "options": [
-        "Glazing",
-        "Scumbling",
-        "Sgraffito",
-        "Impasto"
+        "To apply a transparent layer that modifies the colour or tone beneath it",
+        "To build a thick opaque layer with raised brushwork",
+        "To scratch through a wet upper layer to reveal the ground",
+        "To transfer a drawing by pressing charcoal through perforations"
       ],
-      "correctIndex": 3,
-      "explanation": "Impasto is thickly applied paint that retains visible texture.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery of Art defines glazing as applying transparent layers of paint that influence the colours or tonalities of the layers below.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Technical Glossary — National Gallery of Art",
+        "url": "https://www.nga.gov/research/publications/technical-glossary"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13782,19 +13782,19 @@
     {
       "id": "e212",
       "level": "expert",
-      "topic": "ANCIENT NEAR EAST",
-      "prompt": "What was the primary architectural role of a ziggurat?",
+      "topic": "MESOPOTAMIAN ARCHITECTURE",
+      "prompt": "According to the Met's account of Mesopotamian ziggurats, what kind of structure surmounted the stepped tower?",
       "options": [
-        "A royal tomb",
-        "A city wall",
-        "A public theatre",
-        "A monumental temple platform"
+        "A shrine",
+        "A royal tomb chamber",
+        "A public law court",
+        "A columned market hall"
       ],
-      "correctIndex": 3,
-      "explanation": "Ziggurats were monumental platforms associated with temples and religious practice.",
+      "correctIndex": 0,
+      "explanation": "The Met describes ziggurats as large mud-brick stepped towers surmounted by a shrine.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Mesopotamia, 8000–2000 B.C. — The Metropolitan Museum of Art",
+        "url": "https://artistproject.metmuseum.org/toah/ht/02/wam.html"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14496,19 +14496,19 @@
     {
       "id": "m218",
       "level": "master",
-      "topic": "ROMAN ART",
-      "prompt": "A public Roman building contains a large central hall used for civic and legal business. Which building type is it?",
+      "topic": "ROMAN ARCHITECTURE",
+      "prompt": "What semicircular space was typically placed at one end of a Roman basilica?",
       "options": [
-        "Thermae",
-        "Basilica",
-        "Insula",
-        "Domus"
+        "Apse",
+        "Atrium",
+        "Peristyle",
+        "Cella"
       ],
-      "correctIndex": 1,
-      "explanation": "The basilica was a large public hall for civic and legal activities.",
+      "correctIndex": 0,
+      "explanation": "The Met's Roman art glossary describes a basilica as a long hall with an apse at one end.",
       "source": {
-        "title": "Roman Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/roman-art"
+        "title": "Roman Art: A Resource for Educators — The Metropolitan Museum of Art",
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Roman_Art_A_Resource_for_Educators.pdf"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
