@@ -50,7 +50,8 @@ window.addEventListener('unhandledrejection',function(e){try{var b=document.quer
 .daily-saved-row button{font-size:12px;color:var(--amber);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
 
 
-</style></head><body>
+</style><link rel="stylesheet" href="./wallora-iq.css">
+</head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1115,7 +1116,7 @@ function forYou12(){const cats=new Set(S.favs.map(i=>byId(i)?.cat));let l=WALLS.
  const first=['sakura','coast','skyline'].map(byId).filter(w=>!S.favs.includes(w.id)||S.favs.length<0);
  l.sort((a,b)=>b.sv-a.sv);const pick=[];['sakura','coast','skyline'].forEach(i=>{if(pick.length<3)pick.push(byId(i))});
  const fresh=l.filter(w=>!pick.includes(w));return S.favs.length>5?l.slice(0,3):pick.concat(fresh).slice(0,3)}
-function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
+function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',window.WALLORA_IQ.card()+photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
 function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  const st=[['dl',S.saved.length,'Saved'],['sparkle',S.designs.length,'Created'],['heart',S.favs.length,'Favorites'],['layers',S.cols.length,'Collections']];
  const qa=[['explore','mountain','Explore','Discover stunning wallpapers','peaks','go'],['create','wand','Create','Turn your ideas into wallpapers','flow','go'],['living','play','Living','Animated & live wallpapers','lotus','go'],['comm','users','Community','Share, get inspired and connect','falls','xt']];
@@ -3305,5 +3306,6 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
  }catch(err){console.error('WALLORA startup error',err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
 })();
 </script>
+<script src="./wallora-iq.js"></script>
 
 </body></html>
