@@ -6,10 +6,10 @@ This is an isolated Cloudflare Worker package. It is not connected to the live W
 
 - **Firebase authentication:** verifies Firebase ID tokens using Google's Secure Token JWKS and checks project audience, issuer, signature, subject, expiry, issue time and auth time.
 - **Per-user Durable Object:** `IQCore` is addressed by Firebase UID. It stores that user's attempts, XP, accuracy, weekly score, rate limits and pending Firestore mirror jobs. One user's submissions do not serialize every other user's game.
-- **Per-difficulty global allocator:** `IQAllocator` has one actor for each level. It reserves unique question IDs globally so different accounts do not receive the same question concepts while unseen approved content remains.
+- **Per-difficulty global allocator:** `IQAllocator` has one actor for each level. It creates short-lived question reservations so concurrent accounts cannot receive the same concepts. A reservation becomes globally consumed only when the user starts the round; expired or abandoned pre-start rounds release their reserved IDs.
 - **Server-held answers:** the client receives prompts and answer text with cryptographically random opaque option IDs. Correctness mappings, explanations and source metadata remain server-side.
 - **Server scoring:** the server calculates accuracy, XP and rank. No client-supplied score, XP, rank or correctness is accepted.
-- **Replay/abuse controls:** one active attempt per account, rate-limited challenge creation, expiring unstarted attempts, one-time attempt submission, option/question membership validation, and no score for zero correct answers.
+- **Replay/abuse controls:** one active attempt per account, rate-limited challenge creation, expiring unstarted attempts, one-time attempt submission, option/question membership validation, and no score for zero correct answers. Unstarted/abandoned challenges do not permanently burn globally allocated questions.
 - **Leaderboards:** Global and Weekly read verified Firestore aggregates. Friends reads mutual follows from the existing `publicProfiles/{uid}/following/{targetUid}` and `publicProfiles/{uid}/followers/{followerUid}` subcollections. Display identity is limited to public `displayName`, `username` and `avatarUrl`; raw UIDs are never returned.
 - **Firestore persistence:** verified attempts go to `iqAttempts/{attemptId}`, lifetime aggregates to `iqProfiles/{uid}`, and UTC-week aggregates to `iqWeekly/{weekStart}/entries/{uid}`. Failed mirrors remain queued in that user's Durable Object and are retried by alarms.
 
@@ -44,7 +44,7 @@ The accompanying `firestore-iq.rules.fragment` denies direct client SDK access t
 - Master: 160 seconds
 - Insane: 200 seconds
 
-The challenge is allocated first. The client calls `/api/iq/start` only when the first question is ready to appear; that server timestamp starts one continuous countdown for all 20 questions. There are no per-question resets, pauses or bonus time. The API allows a small five-second network submission grace after the deadline, but speed bonus reaches zero at the actual level duration.
+The challenge is reserved first. The client calls `/api/iq/start` only when the first question is ready to appear; the allocator commits the reservation at that point, and that server timestamp starts one continuous countdown for all 20 questions. If the user never starts, the reservation expires or is released and its questions return to the pool. There are no per-question resets, pauses or bonus time. The API allows a small five-second network submission grace after the deadline, but speed bonus reaches zero at the actual level duration.
 
 XP is awarded only for correct answers. Each correct answer earns the level's base XP; a speed bonus is scaled by both remaining time and accuracy. Zero correct answers earn zero XP.
 
@@ -65,7 +65,7 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 1. Complete the 800-question editorial bank and independent review.
 2. Configure the Worker secrets in an isolated Cloudflare preview; no secrets are committed here.
 3. Merge and audit Firestore rules, and review the service account's least-privilege IAM.
-4. Run real two-account staging tests for allocation collisions, timer boundaries, concurrent submissions, replay, Firestore retry recovery and all three leaderboard scopes.
+4. Run real two-account staging tests for concurrent reservation collisions, abandoned-round release, timer boundaries, concurrent submissions, replay, Firestore retry recovery and all three leaderboard scopes.
 5. Connect the current IQ preview to this API and test the complete browser-to-Worker-to-Firestore flow.
 6. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
 
@@ -87,3 +87,13 @@ The preview is **not production-ready**. Do not connect it to production or uplo
 ## CI validation
 
 The GitHub Actions validation workflow checks the canonical `review-bank-consolidated.json` file and its matching `editorial-review-queue.csv`. It verifies 800 unique pending candidates (200 per level), source and answer-option structure, and row-for-row synchronization. Source batch JSON files and the consolidated bank are not combined into one count, because the consolidated bank intentionally repeats the same question IDs represented in the source batches. Passing CI validates data structure and synchronization only; it does not grant editorial approval or production readiness.
+
+
+## Allocator reservation hardening — 2026-12-27
+
+- Global question allocation now uses a two-phase reservation model: reserve on challenge creation, commit only when `/api/iq/start` begins the round, and release on abandoned/expired pre-start challenges or allocation failures.
+- Concurrent reservations are excluded from each other as well as from already committed question IDs, preventing two users from receiving the same concept before either starts.
+- Expired reservations are cleaned before new allocation. The pool only cycles after every approved concept has been committed and no active reservations remain.
+- Added a behavioral unit test using a 200-question approved fixture. It verifies two concurrent reservations do not overlap, starting a round commits its 20 concepts, releasing an abandoned round returns its concepts to the pool, and later allocations do not repeat committed concepts.
+- GitHub Actions run #172 passed Worker syntax, all 12 backend unit tests, and the consolidated 800-candidate editorial bank/review-queue validation.
+- This change is committed on `feat/wallora-discovery`. It has not yet been deployed to the isolated Cloudflare preview; the live WALLORA Worker and production routes remain untouched.
