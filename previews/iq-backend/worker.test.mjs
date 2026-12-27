@@ -297,6 +297,10 @@ test("ranked browser preview delegates all questions and scoring to the server",
   assert.match(source, /\/api\/iq\/leaderboard\?scope=/);
   assert.match(source, /\/api\/iq\/diagnostics\/firestore/);
   assert.match(source, /checkFirestore\(\)/);
+  assert.match(source, /runSyntheticChecks\(\)/);
+  assert.match(source, /Synthetic offline interruption/);
+  assert.match(source, /Expired-token rejection/);
+  assert.match(source, /Double-submit idempotency/);
   assert.match(source, /data-scope="global"/);
   assert.match(source, /data-scope="weekly"/);
   assert.match(source, /data-scope="friends"/);
