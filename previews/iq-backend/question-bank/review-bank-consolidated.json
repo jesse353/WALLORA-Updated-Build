@@ -638,7 +638,9 @@
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "Stieglitz’s Practices and Processes — National Gallery of Art",
+      "sourceUrl": "https://www.nga.gov/research/publications/alfred-stieglitz-key-set/stieglitzs-practices-and-processes"
     },
     {
       "id": "e39",
