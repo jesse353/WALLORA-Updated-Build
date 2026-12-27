@@ -40,3 +40,8 @@ References:
 - https://www.metmuseum.org/essays/thomas-eakins-1844-1916-photography-1880s-1890s
 
 All five remain unapproved and pending human editorial review.
+
+
+## Duplicate correction — candidate a193
+
+A193 previously repeated the daguerreotype identification tested by several other candidates. It has been rewritten to test the distinct ambrotype mechanism: an underexposed collodion glass negative appears positive when backed with dark material. The Library of Congress source is linked directly in both the candidate bank and editorial queue. The question remains unapproved and pending human review.
