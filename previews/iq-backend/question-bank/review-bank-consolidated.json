@@ -708,18 +708,18 @@
     {
       "id": "m38",
       "level": "master",
-      "topic": "PHOTOGRAPHIC MATERIAL ANALYSIS",
-      "prompt": "A black-and-white print belongs to a process described as the dominant photographic print method from the 1890s onward. Which identification best fits?",
+      "topic": "GELATIN SILVER PRINT TONALITY",
+      "prompt": "According to the Library of Congress, what tonal difference commonly distinguishes developing-out gelatin silver prints from printing-out prints?",
       "options": [
-        "Daguerreotype",
-        "Cyanotype",
-        "Chiaroscuro woodcut",
-        "Gelatin silver"
+        "Developing-out prints are cool black and white; printing-out prints usually have warm tones",
+        "Developing-out prints are always blue; printing-out prints are always red",
+        "Developing-out prints are sepia; printing-out prints are monochrome green",
+        "Developing-out prints are transparent; printing-out prints are opaque"
       ],
-      "correctIndex": 3,
-      "explanation": "Gelatin-silver prints became the common black-and-white photographic print process from the 1890s onward.",
+      "correctIndex": 0,
+      "explanation": "The Library of Congress describes developing-out gelatin silver prints as cool black-and-white images and printing-out prints as usually warm-toned.",
       "source": {
-        "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
+        "title": "Popular Photographic Print Processes: Gelatin Silver Prints — Library of Congress",
         "url": "https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
