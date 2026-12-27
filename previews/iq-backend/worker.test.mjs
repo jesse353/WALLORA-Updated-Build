@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LEVELS, rankFor, cleanQuestion } from "./worker.js";
+import { LEVELS, rankFor, cleanQuestion, getReadiness } from "./worker.js";
 
 const candidate = {
   id: "a_test_001",
@@ -95,4 +95,44 @@ test("parses Firebase service-account JSON with escaped or literal PEM line brea
     assert.match(parsed.private_key, /BEGIN PRIVATE KEY/);
     assert.match(parsed.private_key, /END PRIVATE KEY/);
   }
+});
+
+test("readiness rejects duplicate approved question IDs across difficulty levels", async () => {
+  const levels = Object.keys(LEVELS);
+  const bank = [];
+  for (const level of levels) {
+    for (let i = 0; i < 200; i++) {
+      bank.push({
+        ...candidate,
+        id: level === "expert" && i === 0 ? "advanced_000" : level + "_" + String(i).padStart(3, "0"),
+        level,
+      });
+    }
+  }
+  const env = {
+    FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
+      client_email: "iq@example.iam.gserviceaccount.com",
+      private_key: "-----BEGIN PRIVATE KEY-----\\nABC\\n-----END PRIVATE KEY-----",
+    }),
+    IQ_BANK: { get: async () => ({ json: async () => bank }) },
+  };
+  const readiness = await getReadiness(env);
+  assert.equal(readiness.ready, false);
+  assert.ok(readiness.blockers.includes("question_bank_duplicate_ids"));
+  assert.ok(readiness.blockers.includes("reviewed_question_bank_incomplete"));
+  assert.equal(readiness.approvedPerLevel.expert, 199);
+});
+
+test("readiness distinguishes an unavailable R2 bank from an empty approved bank", async () => {
+  const env = {
+    FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({
+      client_email: "iq@example.iam.gserviceaccount.com",
+      private_key: "-----BEGIN PRIVATE KEY-----\\nABC\\n-----END PRIVATE KEY-----",
+    }),
+    IQ_BANK: { get: async () => null },
+  };
+  const readiness = await getReadiness(env);
+  assert.equal(readiness.ready, false);
+  assert.ok(readiness.blockers.includes("question_bank_unavailable"));
+  assert.ok(readiness.blockers.includes("reviewed_question_bank_incomplete"));
 });
