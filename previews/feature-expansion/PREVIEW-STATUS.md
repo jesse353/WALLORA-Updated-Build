@@ -187,3 +187,21 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - The R2 bank still contains 800 candidates (200 per level), all `approved: false` with `reviewedAt: null`. Ranked readiness therefore remains blocked and the API must serve no ranked questions.
 - Still outstanding before a real end-to-end test: independent human editorial approval of the 800 concepts, proof that the Firebase service-account credential actually authenticates and writes to Firestore, Firestore rules/IAM audit, two-account challenge/timer/replay/persistence/leaderboard staging, and connection of the finished API to the separate IQ frontend preview.
 - The preview health endpoint could not be independently retrieved through the available external browser path. Cloudflare deployment and binding metadata are verified; runtime health and real Firestore connectivity are not claimed.
+
+
+## WALLORA IQ ranked integration update — 2026-12-27
+
+- The old browser-only question bank and local scoring prototype has been replaced in the isolated IQ preview by a Firebase-authenticated ranked interface.
+- The preview Worker forwards same-origin `/api/iq/*` routes through Cloudflare service bindings to the ranked API Worker. It also proxies `/api/iq/health` so the page can report backend readiness without inventing question counts.
+- The browser sends Firebase ID tokens with requests, obtains server-issued questions/options, stores only selected opaque option IDs and active attempt ID in session storage, and submits answers for server-side scoring.
+- The ranked API now supports refresh recovery via `GET /api/iq/resume`, original deadline recovery, idempotent start, and duplicate-submit/completed-result recovery. The server timer does not reset on question changes or refresh.
+- A separate synthetic test Worker, R2 bucket and Durable Object namespaces are deployed. Open `https://wallora-iq-preview.walloraapp.workers.dev/?test=1` to use the fake 20-question-per-level fixture. Test scores are isolated and do not write to Firestore.
+- The default preview uses the real ranked API. It will refuse to start while the real 800-question bank remains unapproved; no editorial approval flags were changed.
+- Cloudflare deployment versions currently serving 100% traffic:
+  - IQ UI Worker `wallora-iq-preview`: `178fe193-0dc8-424a-bcfb-76cbc0edd01b`.
+  - Ranked API preview `wallora-iq-ranked-api-preview`: `99d335a6-7c0d-4037-a637-801bdb9a44a8`.
+  - Synthetic test API `wallora-iq-ranked-test-preview`: `b2a3127d-21fd-48a2-a320-ff0eeede3720`.
+- The test Worker uses private bucket `wallora-iq-test-bank` and separate Durable Object namespaces. The 800 real editorial candidates remain in `wallora-iq-preview-bank`, all unapproved.
+- Remaining manual verification: add/confirm `wallora-iq-preview.walloraapp.workers.dev` in Firebase Authentication → Settings → Authorized domains; complete email/Google sign-in on the preview; verify `/api/iq/health` and challenge flow through the Cloudflare service bindings; simulate expired token, duplicate submit, refresh and network interruption; and verify real Firestore mirror writes using the actual service-account secret.
+- External browser access to the Workers.dev endpoints was unavailable during this run. Cloudflare accepted the deployments and settings were re-read, but browser execution and actual Firestore connectivity are not claimed as verified.
+- No live WALLORA website route, production Worker, main-app source or production database was changed.
