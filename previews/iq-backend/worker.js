@@ -169,7 +169,7 @@ async function getReadiness(env) {
     approvedPerLevel[level] = count;
   }
   const blockers = [];
-  if (!hasFirebaseServiceAccount(env)) blockers.push("firebase_service_account_missing");
+  if (env.IQ_TEST_MODE !== "true" && !hasFirebaseServiceAccount(env)) blockers.push("firebase_service_account_missing");
   if (bankLoadFailed) blockers.push("question_bank_unavailable");
   if (duplicateIds) blockers.push("question_bank_duplicate_ids");
   const requiredPerLevel = env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
