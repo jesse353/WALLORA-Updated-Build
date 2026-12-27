@@ -409,7 +409,14 @@ export class IQCore {
     const committed = await this.env.IQ_ALLOCATOR.getByName(row.level).fetch(new Request("https://iq-allocator/commit", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: row.id }),
     }));
-    if (!committed.ok) return json({ error: "question_reservation_expired" }, 409);
+    if (!committed.ok) {
+      const raced = this.sql.exec("SELECT * FROM attempts WHERE id=? AND uid=?", row.id, uid).toArray()[0];
+      if (raced?.status === "open") {
+        const racedPayload = JSON.parse(raced.payload);
+        return json({ attemptId: raced.id, startedAt: raced.issued, deadlineAt: raced.issued + racedPayload.duration, expiresAt: raced.expires, durationSeconds: racedPayload.duration / 1000, resumed: true });
+      }
+      return json({ error: "question_reservation_expired" }, 409);
+    }
     this.sql.exec("UPDATE attempts SET status=? , issued=?, expires=? WHERE id=? AND status=?", "open", now, expires, row.id, "ready");
     return json({ startedAt: now, deadlineAt: now + payload.duration, expiresAt: expires, durationSeconds: payload.duration / 1000 });
   }
