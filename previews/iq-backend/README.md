@@ -1,6 +1,6 @@
 # WALLORA IQ ranked API — isolated preview source
 
-This is an isolated Cloudflare Worker package. It is not connected to the live WALLORA Worker, public domain routes, or the current browser-only IQ preview. Its CORS allowlist is limited to the IQ preview origin.
+This is an isolated Cloudflare Worker package. It is connected only to the isolated WALLORA IQ preview through Cloudflare service bindings; it is not connected to the live WALLORA Worker, public domain routes, or production app. The ranked UI calls same-origin `/api/iq/*` routes on the preview Worker, which forwards them to this API. The API CORS allowlist remains limited to the IQ preview origin.
 
 ## Architecture
 
@@ -57,6 +57,7 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 - `POST /api/iq/challenge` — `{ "level": "advanced" }`
 - `POST /api/iq/start` — `{ "attemptId": "..." }`
 - `POST /api/iq/submit` — `{ "attemptId": "...", "answers": [{ "questionId": "...", "optionId": "opaque-option-id" }] }`
+- `GET /api/iq/resume` — recovers an active challenge and its original server deadline; pass `?attemptId=...` to recover a completed result after a lost submit response.
 - `GET /api/iq/profile`
 - `GET /api/iq/leaderboard?scope=global|weekly|friends`
 
@@ -66,8 +67,9 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 2. Configure the Worker secrets in an isolated Cloudflare preview; no secrets are committed here.
 3. Merge and audit Firestore rules, and review the service account's least-privilege IAM.
 4. Run real two-account staging tests for concurrent reservation collisions, abandoned-round release, timer boundaries, concurrent submissions, replay, Firestore retry recovery and all three leaderboard scopes.
-5. Connect the current IQ preview to this API and test the complete browser-to-Worker-to-Firestore flow.
-6. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
+5. The isolated IQ preview UI is now wired to Firebase Auth and the ranked API through Cloudflare service bindings. Complete browser/device verification of Firebase sign-in, authorized-domain status, API routing, two-account concurrency, refresh recovery and network interruption.
+6. Verify the real Firebase service-account secret contents and Firestore writes from an authenticated staging round; secret-binding presence alone is not proof.
+7. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
 
 
 ## Environment status — 2026-12-27
@@ -101,3 +103,16 @@ The GitHub Actions validation workflow checks the canonical `review-bank-consoli
 - The reservation hardening was deployed to the isolated Cloudflare preview Worker `wallora-iq-ranked-api-preview` at 100% traffic (version `ad1f2ffb-63a6-498c-8d1c-f3ca9206de91`, deployment `fd2e0a6f-9151-4145-93e3-9fda90331259`). Cloudflare settings were re-read after upload and the existing `IQ_CORE`, `IQ_ALLOCATOR`, private R2, origin, bank-version and Firebase secret bindings remained intact. The live WALLORA Worker and production routes remain untouched.
 
 - The delayed Firestore recovery test covers out-of-order retries, monotonic lifetime XP/weekly XP, attempt counts, and timestamp comparisons. Passing unit tests do not replace live Firestore staging verification.
+
+
+## Ranked preview integration — 2026-12-27
+
+- The old local question bank, eight-phrase variant generator, browser-side correctness key and local score calculation have been removed from `previews/discovery/index.html`.
+- Firebase Web Auth signs in with email/password or Google. Each ranked API call obtains a Firebase ID token and sends it as `Authorization: Bearer ...`; a 401/403 triggers one forced token refresh and retry.
+- The preview Worker now forwards same-origin `/api/iq/*` requests through Cloudflare service bindings to `wallora-iq-ranked-api-preview`. `/api/iq/health` is proxied to the backend health endpoint. The test-mode path `/__test-api/api/iq/*` forwards to a separate test Worker.
+- The backend now stores the server-issued client question payload for recovery, exposes `GET /api/iq/resume`, returns the original server deadline, makes start retry-safe, and returns a stored result on duplicate submission. A completed result can be recovered after refresh using the saved attempt ID.
+- The client stores only selected opaque option IDs and the active attempt ID in session storage. Correct answers, scoring, XP and rank remain server-side. The timer continues while the user navigates away from the challenge screen.
+- A separate `wallora-iq-ranked-test-preview` Worker uses the separate `wallora-iq-test-bank` R2 bucket and separate Durable Object namespaces. It has 20 synthetic questions per level, skips Firestore writes, and labels results `test_fixture_only`. It cannot read or modify the 800 editorial candidates in `wallora-iq-preview-bank`.
+- Open the preview with `?test=1` to use synthetic data. The default preview still points at the real ranked API, which correctly refuses to issue a challenge while the editorial bank remains unapproved.
+- Cloudflare settings were re-read after deployment. The existing real API preview's Firebase secret binding, R2 binding, Durable Object namespaces, bank key/version and CORS origin were preserved. The legacy preview allocator binding was retained on the UI Worker, but the old `/api/allocate` route is no longer exposed by its fetch handler.
+- Not yet verified from a real browser session: Firebase Authorized Domains for `wallora-iq-preview.walloraapp.workers.dev`, successful Firebase sign-in from that origin, browser-to-Worker service-binding invocation, actual Firestore writes, and the full simulated network interruption/two-account flow. Do not call the complete integration end-to-end tested until those checks pass.
