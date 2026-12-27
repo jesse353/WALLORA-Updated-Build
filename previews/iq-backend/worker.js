@@ -70,9 +70,15 @@ function shuffle(values) {
   return a;
 }
 function rankFor(xp) { let result = RANKS[0][0]; for (const [name, min] of RANKS) if (xp >= min) result = name; return result; }
-function shouldApplyFirestoreSnapshot(existingUpdatedAt, incomingUpdatedAt) {
-  const existing = Date.parse(existingUpdatedAt || "");
-  const incoming = Date.parse(incomingUpdatedAt || "");
+function shouldApplyFirestoreSnapshot(existingFields, incomingData) {
+  const monotonicFields = ["lifetimeXp", "weeklyXp", "attempts", "correct", "total", "best"];
+  for (const field of monotonicFields) {
+    const existingValue = Number(existingFields?.[field]?.integerValue);
+    const incomingValue = Number(incomingData?.[field]);
+    if (Number.isFinite(existingValue) && Number.isFinite(incomingValue) && existingValue > incomingValue) return false;
+  }
+  const existing = Date.parse(existingFields?.updatedAt?.stringValue || "");
+  const incoming = Date.parse(incomingData?.updatedAt || "");
   return !Number.isFinite(existing) || !Number.isFinite(incoming) || incoming >= existing;
 }
 async function loadQuestionBank(env) {
@@ -525,7 +531,7 @@ export class IQCore {
         if (!existing.ok) return false;
         const existingDocument = await existing.json();
         const existingUpdatedAt = existingDocument.fields?.updatedAt?.stringValue;
-        if (data.updatedAt && existingUpdatedAt && !shouldApplyFirestoreSnapshot(existingUpdatedAt, data.updatedAt)) return true;
+        if (!shouldApplyFirestoreSnapshot(existingDocument.fields || {}, data)) return true;
         const updated = await fetch(documentUrl, { method: "PATCH", headers, body });
         return updated.ok;
       };
