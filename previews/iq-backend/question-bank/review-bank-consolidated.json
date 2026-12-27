@@ -2262,19 +2262,19 @@
     {
       "id": "a60",
       "level": "advanced",
-      "topic": "CUBISM",
-      "prompt": "Which conventional pictorial device did early Cubist painters reject along with the idea that art should simply copy nature?",
+      "topic": "CUBIST COMPOSITION",
+      "prompt": "What visual strategy allows a Cubist painting to show different sides or viewpoints of an object within one composition?",
       "options": [
-        "All use of geometric forms",
-        "Every depiction of objects",
-        "The use of overlapping shapes",
-        "Traditional perspective, modelling and foreshortening"
+        "Combining multiple viewpoints in a single image",
+        "Using one fixed vanishing point throughout",
+        "Modelling every object with chiaroscuro",
+        "Maintaining a single, unchanging frontal view"
       ],
-      "correctIndex": 3,
-      "explanation": "The Met states that Cubist painters rejected inherited imitation of nature and traditional perspective, modelling and foreshortening.",
+      "correctIndex": 0,
+      "explanation": "Smarthistory identifies multiple perspectives as a hallmark of Cubism, allowing different views of an object to appear simultaneously.",
       "source": {
-        "title": "Cubism — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/es/essays/cubism"
+        "title": "Cubism and multiple perspectives — Smarthistory",
+        "url": "https://smarthistory.org/cubism-and-multiple-perspectives/"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -4992,19 +4992,19 @@
     {
       "id": "e90",
       "level": "expert",
-      "topic": "FRESCO PREPARATION",
-      "prompt": "In traditional buon fresco, what is the name of the final smooth plaster layer onto which the artist applies pigment while it is wet?",
+      "topic": "FRESCO UNDERDRAWING",
+      "prompt": "In the traditional fresco sequence described by the Met, what is the red-earth-pigment underdrawing brushed onto the coarse arriccio layer called?",
       "options": [
-        "Arriccio",
         "Sinopia",
         "Intonaco",
-        "Giornata"
+        "Giornata",
+        "Spolvero"
       ],
-      "correctIndex": 2,
-      "explanation": "The National Gallery identifies intonaco as the final smooth plaster layer; in buon fresco, pigment is applied to it while wet.",
+      "correctIndex": 0,
+      "explanation": "The Met describes the design being drawn or brushed in red earth pigment, called sinopia, onto the arriccio before the intonaco is applied.",
       "source": {
-        "title": "Fresco — National Gallery, London",
-        "url": "https://www.nationalgallery.org.uk/paintings/glossary/fresco"
+        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -5202,19 +5202,19 @@
     {
       "id": "i92",
       "level": "insane",
-      "topic": "PERSPECTIVE HISTORY",
-      "prompt": "Which work is identified by the Met as an early landmark applying Brunelleschi's linear-perspective theories to painting?",
+      "topic": "LINEAR PERSPECTIVE",
+      "prompt": "In linear perspective, what is the point on the horizon toward which parallel lines appear to converge?",
       "options": [
-        "Giotto's Arena Chapel cycle",
-        "Botticelli's Primavera",
-        "Raphael's School of Athens",
-        "Masaccio's Trinity fresco"
+        "Vanishing point",
+        "Station point",
+        "Picture plane",
+        "Orthogonal axis"
       ],
-      "correctIndex": 3,
-      "explanation": "The Met chronology links Masaccio's Trinity fresco with the application of Brunelleschi's linear perspective.",
+      "correctIndex": 0,
+      "explanation": "The vanishing point is the point toward which receding parallel lines appear to converge in a perspective construction.",
       "source": {
-        "title": "Florence and Central Italy, 1400–1600 — The Metropolitan Museum of Art",
-        "url": "https://artistproject.metmuseum.org/toah/ht/08/eustc.html"
+        "title": "Masaccio, Holy Trinity — Smarthistory",
+        "url": "https://smarthistory.org/masaccio-holy-trinity/"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -7470,19 +7470,19 @@
     {
       "id": "m120",
       "level": "master",
-      "topic": "SURREALISM",
-      "prompt": "Which artist is especially associated with the Surrealist painting The Persistence of Memory?",
+      "topic": "SURREALIST IMAGE ANALYSIS",
+      "prompt": "Which recurring object in Salvador Dalí's The Persistence of Memory is depicted in a soft, sagging state?",
       "options": [
-        "René Magritte",
-        "Joan Miró",
-        "Yves Tanguy",
-        "Salvador Dalí"
+        "Pocket watches",
+        "Hourglasses made of stone",
+        "Mechanical metronomes",
+        "Pendulum clocks fixed to walls"
       ],
-      "correctIndex": 3,
-      "explanation": "Salvador Dalí painted The Persistence of Memory in 1931.",
+      "correctIndex": 0,
+      "explanation": "MoMA describes the painting's limp, melting watches as a central feature of its dreamlike imagery.",
       "source": {
-        "title": "MoMA Modern Art and Ideas: Dada and Surrealism",
-        "url": "https://www.moma.org/pdfs/moma_learning/docs/MAI5_Full.pdf"
+        "title": "Salvador Dalí. The Persistence of Memory. 1931 — Museum of Modern Art",
+        "url": "https://www.moma.org/audio/67"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -13341,19 +13341,19 @@
     {
       "id": "a207",
       "level": "advanced",
-      "topic": "PRINTMAKING",
-      "prompt": "Which printmaking method uses a flat stone or metal plate and the repulsion of grease and water?",
+      "topic": "PLANOGRAPHIC PRINTMAKING",
+      "prompt": "What does the term planographic mean when classifying a printmaking process such as lithography?",
       "options": [
-        "Wood engraving",
-        "Etching",
-        "Lithography",
-        "Mezzotint"
+        "The image is printed from a flat surface rather than raised or incised areas",
+        "The image is transferred only from raised surfaces",
+        "The image is printed from ink held in engraved recesses",
+        "The image is built by exposing light-sensitive emulsion"
       ],
-      "correctIndex": 2,
-      "explanation": "Lithography is based on the chemical opposition of grease and water on a flat surface.",
+      "correctIndex": 0,
+      "explanation": "The V&A defines planographic printing as printing from a flat surface, unlike relief and intaglio processes.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -15147,19 +15147,19 @@
     {
       "id": "m225",
       "level": "master",
-      "topic": "INDIAN ART",
-      "prompt": "A Hindu temple's innermost chamber contains the principal deity image. What is this chamber called?",
+      "topic": "HINDU TEMPLE ARCHITECTURE",
+      "prompt": "In a Hindu temple, what is the function of the mandapa in front of the garbhagriha?",
       "options": [
-        "Garbhagriha",
-        "Mandapa",
-        "Gopuram",
-        "Prakara"
+        "It is a pillared hall where devotees assemble for worship and related activities",
+        "It is the innermost sanctum containing the principal deity image",
+        "It is the monumental tower over the entrance gateway",
+        "It is the water tank used for ritual purification"
       ],
       "correctIndex": 0,
-      "explanation": "The garbhagriha is the sanctum containing the principal deity.",
+      "explanation": "The mandapa is a pillared hall for the assembly of devotees, distinct from the garbhagriha, which houses the deity.",
       "source": {
-        "title": "Indian Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+        "title": "Sacred Ensembles of the Hoysala — UNESCO World Heritage Centre (Glossary)",
+        "url": "https://whc.unesco.org/document/192643j"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -15252,19 +15252,19 @@
     {
       "id": "i226",
       "level": "insane",
-      "topic": "INDIAN ART",
-      "prompt": "A monumental gateway tower dominates the entrance to a South Indian temple enclosure. Which term identifies it?",
+      "topic": "SOUTH INDIAN TEMPLE ARCHITECTURE",
+      "prompt": "In South Indian temple architecture, what is the name of the towered roof above the garbhagriha, distinct from the gopuram entrance gateway?",
       "options": [
-        "Shikhara",
-        "Gopuram",
-        "Stupa",
-        "Vimana"
+        "Vimana",
+        "Mandapa",
+        "Antarala",
+        "Prakara"
       ],
-      "correctIndex": 1,
-      "explanation": "The gopuram is the monumental gateway tower characteristic of many South Indian temple complexes.",
+      "correctIndex": 0,
+      "explanation": "The vimana is the tower above the sanctum; the gopuram is the monumental gateway tower at the entrance to the temple enclosure.",
       "source": {
-        "title": "Indian Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/about-the-met/collection-areas/asian-art/indian-art"
+        "title": "South Indian Temple Architecture — CEC-UGC",
+        "url": "https://www.cec-ugc.nic.in/webpath/curriculum/Module/FART/Paper22/11/downloads/script.pdf"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
