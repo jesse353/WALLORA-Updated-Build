@@ -7701,23 +7701,25 @@
     {
       "id": "e123",
       "level": "expert",
-      "topic": "HOKUSAI",
-      "prompt": "The Great Wave belongs to which Hokusai print series?",
+      "topic": "JAPANESE PRINTMAKING",
+      "prompt": "What printmaking medium was used to produce Hokusai's The Great Wave off Kanagawa?",
       "options": [
-        "One Hundred Views of Edo",
-        "Thirty-six Views of Mount Fuji",
-        "Fifty-three Stations of the Tokaido",
-        "Eight Views of Omi"
+        "Etching on copper",
+        "Polychrome woodblock printing",
+        "Lithography on limestone",
+        "Engraving on steel"
       ],
       "correctIndex": 1,
-      "explanation": "Under the Wave off Kanagawa is part of Hokusai's Thirty-six Views of Mount Fuji, produced around 1830–32.",
+      "explanation": "The Met identifies The Great Wave as a polychrome woodblock print made with ink and colour on paper.",
       "source": {
         "title": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/hokusai-great-wave"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
+      "sourceUrl": "https://www.metmuseum.org/essays/hokusai-great-wave"
     },
     {
       "id": "e124",
@@ -7911,23 +7913,25 @@
     {
       "id": "a125",
       "level": "advanced",
-      "topic": "PHOTOGRAPHIC PROCESSES",
-      "prompt": "Which early photographic process produced a unique direct-positive image on a silver-plated copper sheet?",
+      "topic": "PHOTOGRAPHIC HISTORY",
+      "prompt": "According to the Library of Congress, during approximately which years were daguerreotypes in general use?",
       "options": [
-        "Daguerreotype",
-        "Calotype",
-        "Albumen print",
-        "Cyanotype"
+        "1780–1800",
+        "1839–1860",
+        "1875–1900",
+        "1910–1935"
       ],
-      "correctIndex": 0,
-      "explanation": "A daguerreotype is a direct-positive image formed on a polished silver-coated copper plate.",
+      "correctIndex": 1,
+      "explanation": "The Library of Congress dates the general use of daguerreotypes to approximately 1839–1860.",
       "source": {
         "title": "Photographic Processes Video Series & Glossary — George Eastman Museum",
         "url": "https://www.eastman.org/photographic-processes-video-series-glossary"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "Popular Photographic Print Processes: Daguerreotypes — Library of Congress",
+      "sourceUrl": "https://wwws.loc.gov/rr/print/coll/589_daguerre.html"
     },
     {
       "id": "a126",
@@ -12533,23 +12537,25 @@
     {
       "id": "i193",
       "level": "insane",
-      "topic": "PHOTOGRAPHY",
-      "prompt": "An early photograph is a unique, highly detailed positive image on a reflective silver-coated copper plate. Which process is it?",
+      "topic": "PHOTOGRAPHIC MATERIAL ANALYSIS",
+      "prompt": "Why can a daguerreotype appear positive from one viewing position and negative from another?",
       "options": [
-        "Daguerreotype",
-        "Calotype",
-        "Albumen print",
-        "Cyanotype"
+        "Its highly reflective silver surface changes how light reaches the viewer",
+        "The plate contains two separate images printed on opposite sides",
+        "The image is chemically reversed each time the case is opened",
+        "A paper negative is placed behind the plate and moved during viewing"
       ],
       "correctIndex": 0,
-      "explanation": "The daguerreotype is a unique direct-positive image on a silvered copper plate.",
+      "explanation": "The Library of Congress describes the daguerreotype's highly reflective surface; its appearance depends on reflected light and viewing conditions.",
       "source": {
         "title": "Photography — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "Popular Photographic Print Processes: Daguerreotypes — Library of Congress",
+      "sourceUrl": "https://wwws.loc.gov/rr/print/coll/589_daguerre.html"
     },
     {
       "id": "i194",
