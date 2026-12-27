@@ -281,6 +281,9 @@ test("ranked API exposes server-owned resume and retry-safe submission routes", 
   assert.match(source, /completed: true, result: JSON.parse\(row.result\)/);
   assert.match(source, /this\.env\.IQ_TEST_MODE === "true"\) return "test_only"/);
   assert.match(source, /error\.message === "token_expired"/);
+  assert.match(source, /api\/iq\/diagnostics\/firestore/);
+  assert.match(source, /readOnly: true/);
+  assert.match(source, /firestore_disabled_in_test_mode/);
 });
 
 test("ranked browser preview delegates all questions and scoring to the server", async () => {
@@ -292,6 +295,8 @@ test("ranked browser preview delegates all questions and scoring to the server",
   assert.match(source, /\/api\/iq\/submit/);
   assert.match(source, /\/api\/iq\/resume/);
   assert.match(source, /\/api\/iq\/leaderboard\?scope=/);
+  assert.match(source, /\/api\/iq\/diagnostics\/firestore/);
+  assert.match(source, /checkFirestore\(\)/);
   assert.match(source, /data-scope="global"/);
   assert.match(source, /data-scope="weekly"/);
   assert.match(source, /data-scope="friends"/);
