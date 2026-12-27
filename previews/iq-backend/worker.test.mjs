@@ -277,6 +277,7 @@ test("ranked API exposes server-owned resume and retry-safe submission routes", 
   assert.match(source, /row\.status === "complete" && row\.result/);
   assert.match(source, /alreadySubmitted: true/);
   assert.match(source, /row.status === "complete" && row.result/);
+  assert.match(source, /raced\?\.status === "open"/);
   assert.match(source, /completed: true, result: JSON.parse\(row.result\)/);
   assert.match(source, /this\.env\.IQ_TEST_MODE === "true"\) return "test_only"/);
   assert.match(source, /error\.message === "token_expired"/);
