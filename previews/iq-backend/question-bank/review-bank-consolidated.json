@@ -12279,23 +12279,25 @@
     {
       "id": "a193",
       "level": "advanced",
-      "topic": "PHOTOGRAPHY",
-      "prompt": "Which photographic process produces a positive image on a silver-plated copper sheet?",
+      "topic": "PHOTOGRAPHIC PROCESSES",
+      "prompt": "What makes an ambrotype's underexposed collodion glass negative appear as a positive image?",
       "options": [
-        "Daguerreotype",
-        "Cyanotype",
-        "Albumen print",
-        "Calotype"
+        "A dark backing placed behind the glass",
+        "A silver mirror coating applied to the front",
+        "A second exposure made through a paper negative",
+        "A transparent varnish that reverses the tones"
       ],
       "correctIndex": 0,
-      "explanation": "The daguerreotype forms a unique positive image on a silver-plated copper plate.",
+      "explanation": "The Library of Congress explains that an ambrotype is an underexposed collodion glass negative; dark material placed behind it makes the image appear positive.",
       "source": {
         "title": "Photography — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "Photographic Processes: Ambrotypes — Library of Congress",
+      "sourceUrl": "https://wwws.loc.gov/rr/print/coll/589_ambrotype.html"
     },
     {
       "id": "a194",
