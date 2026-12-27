@@ -90,3 +90,12 @@ All three remain unapproved and pending independent editorial review.
 | e90 | Identify intonaco as the final smooth plaster layer painted while wet, replacing a near-identical a secco durability question. | National Gallery, https://www.nationalgallery.org.uk/paintings/glossary/fresco |
 
 All three remain unapproved and pending independent editorial review.
+
+
+## Duplicate scan follow-up — gelatin silver print concepts
+
+| ID | Revised objective | Source |
+|---|---|---|
+| m38 | Distinguish the usual tones of developing-out versus printing-out gelatin silver papers, replacing a repeated question about the process's historical dominance. | Library of Congress, https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html |
+
+A high lexical-similarity pair a214/a215 was reviewed and retained: a214 tests black-figure pottery, while a215 tests the contrasting red-figure technique. Similar wording masks opposite answers and distinct processes. Both remain pending independent editorial review.
