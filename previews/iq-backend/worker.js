@@ -172,8 +172,9 @@ async function getReadiness(env) {
   if (!hasFirebaseServiceAccount(env)) blockers.push("firebase_service_account_missing");
   if (bankLoadFailed) blockers.push("question_bank_unavailable");
   if (duplicateIds) blockers.push("question_bank_duplicate_ids");
-  if (Object.values(approvedPerLevel).some(count => count < 200)) blockers.push("reviewed_question_bank_incomplete");
-  return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel: 200 };
+  const requiredPerLevel = env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
+  if (Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
+  return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, testMode: env.IQ_TEST_MODE === "true" };
 }
 function cleanQuestion(q, level) {
   if (!q || q.level !== level || q.approved !== true) return null;
@@ -287,7 +288,7 @@ export class IQCore {
     return true;
   }
   async challenge(uid, request) {
-    if (!hasFirebaseServiceAccount(this.env)) return json({ error: "ranked_persistence_unavailable", message: "Ranked attempts are disabled until Firebase persistence is configured." }, 503);
+    if (this.env.IQ_TEST_MODE !== "true" && !hasFirebaseServiceAccount(this.env)) return json({ error: "ranked_persistence_unavailable", message: "Ranked attempts are disabled until Firebase persistence is configured." }, 503);
     if (!this.rateLimit(uid)) return json({ error: "rate_limited" }, 429);
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     const level = body.level;
@@ -448,9 +449,9 @@ export class IQCore {
     const explanation = payload.questions.map(qid => ({ questionId: qid, correct: submitted.get(qid) === payload.answers[qid].correct, explanation: payload.answers[qid].explanation, source: payload.answers[qid].source }));
     this.sql.exec("INSERT OR REPLACE INTO pending_sync(id,uid,level,result,profile,week,weeklyXp) VALUES(?,?,?,?,?,?,?)", row.id, uid, row.level, JSON.stringify(result), JSON.stringify(syncProfile), weekKey, weekly + xp);
     const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, syncProfile, weekKey, weekly + xp);
-    if (mirror) this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
+    if (mirror === true || mirror === "test_only") this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
     else await this.ctx.storage.setAlarm(Date.now() + 30000);
-    const responsePayload = { ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" };
+    const responsePayload = { ...result, explanations: explanation, persistence: mirror === true ? "firebase_synced" : mirror === "test_only" ? "test_fixture_only" : "firebase_sync_pending" };
     this.sql.exec("UPDATE attempts SET result=? WHERE id=? AND status='complete'", JSON.stringify(responsePayload), row.id);
     return json(responsePayload, 200);
   }
@@ -542,6 +543,7 @@ export class IQCore {
     }
   }
   async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
+    if (this.env.IQ_TEST_MODE === "true") return "test_only";
     try {
       const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
       if (!account?.client_email || !account?.private_key) return false;
@@ -619,9 +621,10 @@ export class IQAllocator {
     }
     let bank; try { bank = await loadQuestionBank(this.env); } catch { return json({ error: "question_bank_unavailable" }, 503); }
     const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
+    const minimumApproved = this.env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
     const ids = new Set(approved.map(q => q.id));
     if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
-    if (approved.length < 200) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: 200, available: approved.length }, 503);
+    if (approved.length < minimumApproved) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: minimumApproved, available: approved.length, testMode: this.env.IQ_TEST_MODE === "true" }, 503);
     const seen = new Set(this.sql.exec("SELECT qid FROM global_seen WHERE level=?", level).toArray().map(row => row.qid));
     const reservedRows = this.sql.exec("SELECT ids FROM reservations WHERE level=?", level).toArray();
     const reserved = new Set(reservedRows.flatMap(row => JSON.parse(row.ids)));
