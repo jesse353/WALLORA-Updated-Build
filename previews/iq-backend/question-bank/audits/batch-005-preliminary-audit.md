@@ -57,3 +57,14 @@ The corresponding bank and CSV review-queue entries were updated together. No ap
 | i193 | Explain why a daguerreotype's appearance can change with reflected light and viewing position. | Library of Congress, https://wwws.loc.gov/rr/print/coll/589_daguerre.html |
 
 These replace repeated artist/series/process-identification prompts with separate historical, technical and material-analysis objectives. All remain unapproved and pending human review.
+
+
+## Further duplicate-concept repairs — printmaking, composite photography and Neo-Impressionism
+
+| ID | Revised objective | Source |
+|---|---|---|
+| a53 | Distinguish wood engraving by its use of end-grain hard boxwood, rather than repeating the basic relief-printing ink surface. | The Met, https://resources.metmuseum.org/resources/metpublications/pdf/The_Metropolitan_Museum_of_Art_Guide_to_the_Collections_Prints.pdf |
+| a57 | Explain why Gustave Le Gray printed separate sea and sky negatives: limited emulsion sensitivity made balanced exposure difficult. | The Met, https://www.metmuseum.org/art/collection/search/261941 |
+| e59 | Identify Félix Fénéon as the critic who coined “Neo-Impressionism” in 1886, replacing a repeated optical-mixture concept. | The Met, https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism |
+
+All three remain unapproved. CSV review flags and reviewer fields remain pending/blank; no human approval is implied.
