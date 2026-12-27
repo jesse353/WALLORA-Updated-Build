@@ -247,3 +247,49 @@ test("delayed Firestore retries cannot overwrite newer IQ profile or weekly snap
   assert.equal(shouldApplyFirestoreSnapshot({}, { updatedAt: older, lifetimeXp: 10, attempts: 1 }), true);
   assert.equal(shouldApplyFirestoreSnapshot({ updatedAt: { stringValue: "invalid" } }, { updatedAt: older }), true);
 });
+
+
+test("synthetic fixture bank is isolated and can support a complete preview round", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const fixture = JSON.parse(await readFile(new URL("./test-fixtures/synthetic-bank.json", import.meta.url), "utf8"));
+  assert.equal(fixture.version, "synthetic-test-only");
+  assert.match(fixture.notice, /FAKE TEST DATA ONLY/);
+  assert.equal(fixture.items.length, 80);
+  const counts = Object.fromEntries(Object.keys(LEVELS).map(level => [level, fixture.items.filter(q => q.level === level).length]));
+  assert.deepEqual(counts, { advanced: 20, expert: 20, master: 20, insane: 20 });
+  assert.ok(fixture.items.every(q => q.synthetic === true && q.approved === true));
+  const readiness = await getReadiness({
+    IQ_TEST_MODE: "true",
+    IQ_BANK: { get: async () => ({ json: async () => fixture }) },
+  });
+  assert.equal(readiness.ready, true);
+  assert.equal(readiness.testMode, true);
+  assert.equal(readiness.requiredPerLevel, 20);
+});
+
+test("ranked API exposes server-owned resume and retry-safe submission routes", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./worker.js", import.meta.url), "utf8");
+  assert.match(source, /url\.pathname === "\/api\/iq\/resume"/);
+  assert.match(source, /clientQuestions: ordered/);
+  assert.match(source, /async resume\(uid\)/);
+  assert.match(source, /deadlineAt: row\.issued \+ payload\.duration/);
+  assert.match(source, /row\.status === "complete" && row\.result/);
+  assert.match(source, /alreadySubmitted: true/);
+  assert.match(source, /this\.env\.IQ_TEST_MODE === "true"\) return "test_only"/);
+  assert.match(source, /error\.message === "token_expired"/);
+});
+
+test("ranked browser preview delegates all questions and scoring to the server", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../discovery/index.html", import.meta.url), "utf8");
+  assert.match(source, /getIdToken\(force\)/);
+  assert.match(source, /\/api\/iq\/challenge/);
+  assert.match(source, /\/api\/iq\/start/);
+  assert.match(source, /\/api\/iq\/submit/);
+  assert.match(source, /\/api\/iq\/resume/);
+  assert.doesNotMatch(source, /const bank\s*=\s*\[/);
+  assert.doesNotMatch(source, /const questionBank\s*=/);
+  assert.doesNotMatch(source, /correctIndex/);
+  assert.doesNotMatch(source, /localStorage\.setItem\([^)]*score/i);
+});
