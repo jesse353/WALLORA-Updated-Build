@@ -33,3 +33,16 @@ Scope: Advanced a51–a60 and Expert e51–e60 (20 candidates). Source claims we
 - Related but potentially distinct pairs: a58/e58 (Pictorialism), a55/e54 (photometry; duplicate flagged), a40/e53 (chiaroscuro block roles), a59/e57 (solarization versus broader Surrealist strategy).
 - Three source records were updated: a54, e58 and e59.
 - No question was approved; approval fields remain untouched.
+
+
+## Duplicate-concept repairs — lake pigments and panel formats
+
+The following repeated prompts were rewritten to assess separate learning objectives. Each remains pending and unapproved.
+
+| ID | New objective | Source |
+|---|---|---|
+| i203 | Why a soluble dye is precipitated onto an inert substrate: conversion into an insoluble pigment. | Royal Society of Chemistry, https://edu.rsc.org/resources/how-to-make-a-lake-pigment-paint/1951.article |
+| m203 | How a lake pigment's substrate affects transparency, working properties and permanence. | National Gallery, https://www.nationalgallery.org.uk/research/publications/technical-bulletin/the-technology-of-red-lake-pigment-manufacture-study-of-the-dyestuff-substrate |
+| m239 | Identify the larger-than-triptych multi-panel altarpiece format as a polyptych. | National Gallery, https://www.nationalgallery.org.uk/paintings/glossary/polyptychs |
+
+The corresponding bank and CSV review-queue entries were updated together. No approval flags or reviewer fields were changed.
