@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LEVELS, rankFor, cleanQuestion, getReadiness, IQAllocator } from "./worker.js";
+import { LEVELS, rankFor, cleanQuestion, getReadiness, IQAllocator, shouldApplyFirestoreSnapshot } from "./worker.js";
 
 const candidate = {
   id: "a_test_001",
@@ -234,4 +234,15 @@ test("global IQ allocator reserves concurrently, commits started rounds, and rel
   const third = await thirdResponse.json();
   assert.equal(third.ids.length, 20);
   assert.equal(third.ids.some(id => first.ids.includes(id)), false);
+});
+
+
+test("delayed Firestore retries cannot overwrite newer IQ profile or weekly snapshots", () => {
+  const older = "2026-12-27T18:00:00.000Z";
+  const newer = "2026-12-27T18:01:00.000Z";
+  assert.equal(shouldApplyFirestoreSnapshot(newer, older), false);
+  assert.equal(shouldApplyFirestoreSnapshot(older, newer), true);
+  assert.equal(shouldApplyFirestoreSnapshot(newer, newer), true);
+  assert.equal(shouldApplyFirestoreSnapshot(null, older), true);
+  assert.equal(shouldApplyFirestoreSnapshot("invalid", older), true);
 });
