@@ -174,3 +174,16 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - Cloudflare confirms the preview Worker currently has **no secrets configured**. The R2 bucket's `r2.dev` public domain is disabled and its `approved-bank.json` object contains only `[]`. This is a deliberate fail-closed placeholder, not playable or approved content.
 - GitHub Actions run **51832098262** completed successfully: Worker syntax, backend unit tests and all editorial-candidate structural checks passed.
 - Browser-to-Worker-to-Firebase end-to-end tests are not yet possible: the service-account secret and 800 approved questions are missing, and the existing browser IQ prototype has not yet been connected. Do not present the preview API as production-ready.
+
+
+## WALLORA IQ ranked API — isolated backend preview update — 2026-12-27
+
+- The separate Cloudflare Worker `wallora-iq-ranked-api-preview` now includes Firebase token verification, server-held answer maps, server-side scoring, the continuous 80/120/160/200-second challenge timers, Durable Object attempt state, and Firestore mirrors.
+- Global question allocation now uses temporary reservations. A round consumes its 20 concepts only when the first question starts; abandoned/expired pre-start reservations are released, and concurrent users cannot reserve overlapping concepts.
+- Firestore retry recovery now uses one immutable completion timestamp per attempt and prevents delayed snapshots from reducing lifetime XP, weekly XP, attempts, correct answers, total answers or personal bests.
+- Cloudflare preview deployment version: `7954f2e5-03c6-4ae2-bfe4-55014d646b00`, at 100% preview traffic. The existing Durable Object, R2, origin, bank-version and Firebase secret bindings were verified after upload.
+- GitHub Actions run #181 passed Worker syntax, all 15 backend unit tests and the consolidated 800-candidate bank/review-queue validation.
+- The backend remains deliberately separate from the existing `wallora-iq-preview` browser prototype and from the live WALLORA website. No production Worker, route, domain, main-app code or native app was changed.
+- The R2 bank still contains 800 candidates (200 per level), all `approved: false` with `reviewedAt: null`. Ranked readiness therefore remains blocked and the API must serve no ranked questions.
+- Still outstanding before a real end-to-end test: independent human editorial approval of the 800 concepts, proof that the Firebase service-account credential actually authenticates and writes to Firestore, Firestore rules/IAM audit, two-account challenge/timer/replay/persistence/leaderboard staging, and connection of the finished API to the separate IQ frontend preview.
+- The preview health endpoint could not be independently retrieved through the available external browser path. Cloudflare deployment and binding metadata are verified; runtime health and real Firestore connectivity are not claimed.
