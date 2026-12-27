@@ -3332,7 +3332,7 @@ function status(t,bad){const n=$('iqStatus');if(n){n.textContent=t||'';n.classLi
 function err(code){return ({reviewed_bank_not_ready:'Ranked play is paused while the question bank awaits editorial approval. No unapproved questions will be served.',ranked_persistence_unavailable:'Ranked play is paused until server-side profile persistence is verified.',attempt_in_progress:'You already have a challenge in progress. Resume it instead of starting another.',question_bank_unavailable:'The approved question bank is temporarily unavailable.',not_enough_unseen_questions:'There are not enough unseen approved questions for this round.',attempt_expired:'The server countdown has expired.',attempt_already_submitted:'This challenge has already been submitted.'})[code]||code||'The ranked service is temporarily unavailable.'}
 async function api(path,method,body){
  const u=user();if(!u)throw Error('Sign in to WALLORA first. IQ uses your existing WALLORA account.');
- const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/__test-api':'')+'/api/iq'+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
+ const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/api/__test/iq':'/api/iq')+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
  let r;try{r=await send(false)}catch(e){throw Error('Could not reach the ranked service. Your saved answers have been kept; retry when connected.')}
  if(r.status===401||r.status===403)r=await send(true);
  let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(err(d.error));return d;
@@ -3389,7 +3389,7 @@ async function leaderboard(scope){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-iq]');if(!b)return;const a=b.dataset.iq;
- if(a==='open'){e.preventDefault();open()}else if(a==='close'){if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;closeL()}
+ if(a==='open'){e.preventDefault();open()}else if(a==='close'){if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;const layer=$('layer');if(layer)layer.classList.remove('iq-layer');closeL()}
  else if(a==='level'){IQ.level=b.dataset.level;home()}
  else if(a==='start'){start()}
  else if(a==='answer'){const q=IQ.questions[IQ.index];if(q){IQ.answers[q.id]=b.dataset.id;saveAnswers();quiz()}}
