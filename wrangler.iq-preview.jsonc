@@ -20,6 +20,10 @@
     {
       "binding": "WALLORA_IQ_API",
       "service": "wallora-iq-ranked-api-preview"
+    },
+    {
+      "binding": "WALLORA_IQ_TEST_API",
+      "service": "wallora-iq-ranked-test-preview"
     }
   ]
 }
