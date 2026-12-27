@@ -70,6 +70,11 @@ function shuffle(values) {
   return a;
 }
 function rankFor(xp) { let result = RANKS[0][0]; for (const [name, min] of RANKS) if (xp >= min) result = name; return result; }
+function shouldApplyFirestoreSnapshot(existingUpdatedAt, incomingUpdatedAt) {
+  const existing = Date.parse(existingUpdatedAt || "");
+  const incoming = Date.parse(incomingUpdatedAt || "");
+  return !Number.isFinite(existing) || !Number.isFinite(incoming) || incoming >= existing;
+}
 async function loadQuestionBank(env) {
   if (!env.IQ_BANK || typeof env.IQ_BANK.get !== "function") throw new Error("question_bank_binding_missing");
   const object = await env.IQ_BANK.get(env.IQ_BANK_OBJECT_KEY || "approved-bank.json");
@@ -178,7 +183,7 @@ function cleanQuestion(q, level) {
   if (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt))) return null;
   return q;
 }
-export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount, getReadiness };
+export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount, getReadiness, shouldApplyFirestoreSnapshot };
 async function auth(request) {
   const value = request.headers.get("authorization") || "";
   if (!value.startsWith("Bearer ")) throw new Error("signed_out");
@@ -394,15 +399,16 @@ export class IQCore {
     const week = new Date(now); week.setUTCHours(0,0,0,0); week.setUTCDate(week.getUTCDate() - ((week.getUTCDay() + 6) % 7));
     const weekKey = week.toISOString().slice(0,10);
     const weekly = this.sql.exec("SELECT xp FROM weekly WHERE week=? AND uid=?", weekKey, uid).toArray()[0]?.xp || 0;
-    const result = { score: correct, total, accuracy, xpAwarded: xp, lifetimeXp: next.xp, rank: rankFor(next.xp), elapsedMs, level: row.level, verified: true };
+    const result = { score: correct, total, accuracy, xpAwarded: xp, lifetimeXp: next.xp, rank: rankFor(next.xp), elapsedMs, level: row.level, verified: true, completedAt: new Date(now).toISOString() };
+    const syncProfile = { ...next, updatedAt: result.completedAt };
     // The Durable Object serializes submissions; status transition prevents replay.
     this.sql.exec("UPDATE attempts SET status='complete', result=? WHERE id=? AND status='open'", JSON.stringify(result), row.id);
     this.sql.exec("INSERT INTO profiles(uid,xp,attempts,correct,total,best) VALUES(?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET xp=excluded.xp,attempts=excluded.attempts,correct=excluded.correct,total=excluded.total,best=excluded.best",
       uid, next.xp, next.attempts, next.correct, next.total, next.best);
     this.sql.exec("INSERT INTO weekly(week,uid,xp) VALUES(?,?,?) ON CONFLICT(week,uid) DO UPDATE SET xp=xp+excluded.xp", weekKey, uid, xp);
     const explanation = payload.questions.map(qid => ({ questionId: qid, correct: submitted.get(qid) === payload.answers[qid].correct, explanation: payload.answers[qid].explanation, source: payload.answers[qid].source }));
-    this.sql.exec("INSERT OR REPLACE INTO pending_sync(id,uid,level,result,profile,week,weeklyXp) VALUES(?,?,?,?,?,?,?)", row.id, uid, row.level, JSON.stringify(result), JSON.stringify(next), weekKey, weekly + xp);
-    const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, next, weekKey, weekly + xp);
+    this.sql.exec("INSERT OR REPLACE INTO pending_sync(id,uid,level,result,profile,week,weeklyXp) VALUES(?,?,?,?,?,?,?)", row.id, uid, row.level, JSON.stringify(result), JSON.stringify(syncProfile), weekKey, weekly + xp);
+    const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, syncProfile, weekKey, weekly + xp);
     if (mirror) this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
     else await this.ctx.storage.setAlarm(Date.now() + 30000);
     return json({ ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" }, 200);
@@ -517,6 +523,9 @@ export class IQCore {
           return created.ok;
         }
         if (!existing.ok) return false;
+        const existingDocument = await existing.json();
+        const existingUpdatedAt = existingDocument.fields?.updatedAt?.stringValue;
+        if (data.updatedAt && existingUpdatedAt && !shouldApplyFirestoreSnapshot(existingUpdatedAt, data.updatedAt)) return true;
         const updated = await fetch(documentUrl, { method: "PATCH", headers, body });
         return updated.ok;
       };
@@ -526,8 +535,9 @@ export class IQCore {
       const username = publicFields.username?.stringValue || "";
       const avatarUrl = /^https:\/\//.test(publicFields.avatarUrl?.stringValue || "") ? publicFields.avatarUrl.stringValue : "";
       const a = await write("iqAttempts/"+attemptId,{uid,level,status:"verified",score:result.score,total:result.total,accuracy:result.accuracy,xpAwarded:result.xpAwarded,elapsedMs:result.elapsedMs,completedAt:new Date().toISOString()});
-      const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,displayName,username,avatarUrl,updatedAt:new Date().toISOString()});
-      const w = await write("iqWeekly/"+week+"/entries/"+uid,{weeklyXp,weekStartUtc:week,displayName,username,avatarUrl});
+      const snapshotTime = profile.updatedAt || result.completedAt || new Date().toISOString();
+      const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,displayName,username,avatarUrl,updatedAt:snapshotTime});
+      const w = await write("iqWeekly/"+week+"/entries/"+uid,{weeklyXp,weekStartUtc:week,displayName,username,avatarUrl,updatedAt:snapshotTime});
       return a && p && w;
     } catch { return false; }
   }
