@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080808"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WALLORA"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/wallora-icon.svg?v=3"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4"><script>
+<!doctype html><html><head>
+<!-- WALLORA IQ integrated preview build --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080808"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WALLORA"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/wallora-icon.svg?v=3"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4"><script>
 window.addEventListener('error',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA script error: '+(e.message||'unknown error')+' ('+(e.filename||'inline')+':'+(e.lineno||0)+')';}catch(_){}});
 window.addEventListener('unhandledrejection',function(e){try{var b=document.querySelector('#boot span');if(b)b.textContent='WALLORA startup promise error: '+String(e.reason&&e.reason.message||e.reason||'unknown error');}catch(_){}});
 </script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* legibility over pale artwork */
@@ -50,7 +51,12 @@ window.addEventListener('unhandledrejection',function(e){try{var b=document.quer
 .daily-saved-row button{font-size:12px;color:var(--amber);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
 
 
-</style></head><body>
+</style><style id="wallora-iq-inline-styles">
+.iq-home-card{display:flex;flex-direction:column;gap:12px;width:100%;margin:16px 0;padding:20px;border:1px solid rgba(242,162,77,.3);border-radius:22px;text-align:left;color:#f6eadc;background:linear-gradient(135deg,#20140d,#100d0b 60%,#090807);box-shadow:inset 0 1px rgba(255,232,205,.08)}.iq-card-top,.iq-card-top b{display:flex;justify-content:space-between;color:#f2a24d;font-size:10px;letter-spacing:.16em}.iq-home-card strong{font:30px Georgia,serif}.iq-home-card em{font-style:normal;color:#f2a24d}.iq-home-card>span:nth-of-type(2){font-size:12px;color:#b9a691}.iq-home-card small{padding-top:12px;border-top:1px solid rgba(255,184,110,.16);font-size:9px;letter-spacing:.12em;color:#f2a24d}.iq-layer .sheet{max-height:94dvh;overflow:auto;padding:0!important;background:#0b0907;border:1px solid rgba(255,184,110,.18);border-radius:24px 24px 0 0}.iq-panel{padding:22px 18px calc(28px + env(safe-area-inset-bottom));color:#f6eadc;background:radial-gradient(ellipse at 95% 0%,rgba(145,72,25,.16),transparent 42%),#0b0907;min-height:65vh}.iq-head{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,184,110,.15);padding-bottom:16px}.iq-head small,.iq-intro small,.iq-result>small{font-size:9px;letter-spacing:.2em;color:#f2a24d}.iq-head h2{font:30px Georgia,serif;margin:7px 0 4px}.iq-head p,.iq-intro p{font-size:12px;color:#b9a691;margin:0}.iq-close{width:36px;height:36px;border:1px solid rgba(255,184,110,.2);border-radius:50%;background:#17100b;color:#f6eadc;font-size:22px}.iq-intro{padding:24px 0 18px}.iq-intro h3{font:34px/1.03 Georgia,serif;margin:10px 0}.iq-levels{display:grid;grid-template-columns:1fr 1fr;gap:9px}.iq-level{display:flex;justify-content:space-between;align-items:center;padding:14px 10px;border:1px solid rgba(255,184,110,.15);border-radius:13px;background:#15100c;color:#f6eadc}.iq-level.active{border-color:#f2a24d;background:rgba(242,162,77,.1)}.iq-level b{font-size:10px;letter-spacing:.1em}.iq-level small{font-size:9px;color:#b9a691}.iq-actions{display:grid;gap:9px;margin-top:16px}.iq-primary,.iq-secondary{width:100%;padding:15px;border-radius:13px;font-size:10px;letter-spacing:.12em;text-align:left}.iq-primary{border:1px solid #f2a24d;background:linear-gradient(110deg,#f2a24d,#d8792b);color:#160e08;font-weight:800}.iq-secondary{border:1px solid rgba(255,184,110,.2);background:#15100c;color:#f6eadc}.iq-status{min-height:18px;margin-top:12px;font-size:11px;color:#b9a691}.iq-status.bad{color:#ff9b87}.iq-quiz-top{display:flex;justify-content:space-between;padding:22px 0 12px;color:#f2a24d;font-size:10px}.iq-quiz-top b{font:25px ui-monospace,monospace}.iq-progress{height:3px;background:#2b2118}.iq-progress i{display:block;height:100%;background:#f2a24d}.iq-meta{margin:22px 0 12px;font-size:9px;letter-spacing:.12em;color:#f2a24d}.iq-question{font:25px/1.25 Georgia,serif;margin:0 0 20px}.iq-options{display:grid;gap:9px}.iq-option{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid rgba(255,184,110,.14);border-radius:13px;background:#15100c;color:#f6eadc;font-size:12px}.iq-option.selected{border-color:#f2a24d;background:rgba(242,162,77,.1)}.iq-option b{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:8px;background:#24180f;color:#f2a24d}.iq-next{display:flex;align-items:center;gap:10px;margin-top:20px}.iq-next small{font-size:8px;color:#9d8a76;letter-spacing:.1em}.iq-next .iq-primary{flex:1}.iq-result{text-align:center;padding:36px 0 12px}.iq-score{font:68px Georgia,serif;color:#f2a24d;margin:18px 0 4px}.iq-score span{font-size:22px;color:#9d8a76}.iq-result h3{font:28px Georgia,serif}.iq-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,184,110,.14);border-radius:14px;padding:15px 5px}.iq-stats div{display:grid;gap:5px}.iq-stats b{font-size:18px;color:#f2a24d}.iq-stats small{font-size:8px;color:#9d8a76}.iq-result p{font-size:11px;color:#b9a691;margin:20px 0}.iq-board-head{display:flex;justify-content:space-between;margin:18px 0 8px;font-size:10px}.iq-board-head button{border:0;background:none;color:#9d8a76;font-size:9px}.iq-board-head button.active{color:#f2a24d}.iq-row{display:flex;gap:12px;padding:12px 3px;border-bottom:1px solid rgba(255,184,110,.1);font-size:12px}.iq-row b{color:#f2a24d}.iq-row span{flex:1}.iq-row strong{font-size:10px}@media(min-width:650px){.iq-layer .sheet{border-radius:24px;align-self:center;margin:auto}.iq-layer .back{background:rgba(0,0,0,.8)}.iq-panel{padding:26px 30px}}
+.iq-profile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:15px 0;padding:12px 8px;border:1px solid rgba(255,184,110,.14);border-radius:14px;background:rgba(255,232,205,.035)}.iq-profile div{display:grid;gap:4px;min-width:0;text-align:center}.iq-profile b{font-size:15px;color:#f2a24d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.iq-profile small{font-size:7px;letter-spacing:.09em;color:#9d8a76}.iq-profile-note{grid-column:1/-1;font-size:10px;color:#9d8a76;text-align:center}
+</style>
+<link rel="stylesheet" href="./wallora-iq.css?v=1">
+</head><body>
 <title>Wallora</title>
 <meta name="claude:search" content="Wallora is a mobile wallpaper app prototype with five tabs: Home, Explore, Create, Living and Profile. People browse and save wallpapers, design their own with mood, colour and glow controls, preview living wallpapers that change with time, weather and touch, and manage collections. Dark amber design, similar to a wallpaper and personalisation app for Android phones.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -551,6 +557,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <script src="./wallora-daily.js"></script>
 <script type="module" src="./wallora-push.js"></script>
 <script type="module" src="./wallora-wallets.js"></script>
+<script src="./wallora-iq.js"></script>
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -1115,7 +1122,7 @@ function forYou12(){const cats=new Set(S.favs.map(i=>byId(i)?.cat));let l=WALLS.
  const first=['sakura','coast','skyline'].map(byId).filter(w=>!S.favs.includes(w.id)||S.favs.length<0);
  l.sort((a,b)=>b.sv-a.sv);const pick=[];['sakura','coast','skyline'].forEach(i=>{if(pick.length<3)pick.push(byId(i))});
  const fresh=l.filter(w=>!pick.includes(w));return S.favs.length>5?l.slice(0,3):pick.concat(fresh).slice(0,3)}
-function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
+function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',(window.WALLORA_IQ&&window.WALLORA_IQ.card?window.WALLORA_IQ.card():'')+photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
 function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  const st=[['dl',S.saved.length,'Saved'],['sparkle',S.designs.length,'Created'],['heart',S.favs.length,'Favorites'],['layers',S.cols.length,'Collections']];
  const qa=[['explore','mountain','Explore','Discover stunning wallpapers','peaks','go'],['create','wand','Create','Turn your ideas into wallpapers','flow','go'],['living','play','Living','Animated & live wallpapers','lotus','go'],['comm','users','Community','Share, get inspired and connect','falls','xt']];
@@ -3303,6 +3310,98 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
   setInterval(()=>{document.querySelectorAll('[data-clk=t]').forEach(e=>e.textContent=hhmm());document.querySelectorAll('[data-clk=d]').forEach(e=>e.textContent=dstr())},15000);
   setInterval(()=>{if(S.auto.on&&S.tab==='home'&&!$('#layer.on'))render()},60000);
  }catch(err){console.error('WALLORA startup error',err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
+})();
+</script>
+<script>
+/* WALLORA IQ integrated feature. Reuses WALLORA's existing Firebase session. */
+(function(){
+'use strict';
+const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global'};
+const levels=['advanced','expert','master','insane'];
+const testMode=location.hostname==='wallora-iq-integrated-preview.walloraapp.workers.dev'&&new URLSearchParams(location.search).get('test')==='1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const user=()=>((typeof FB!=='undefined'&&FB.user)||(typeof FB!=='undefined'&&FB.auth&&FB.auth.currentUser)||null);
+const saved=()=>{try{return sessionStorage.getItem('wallora.iq.activeAttempt')||''}catch(e){return ''}};
+const saveId=id=>{try{if(id)sessionStorage.setItem('wallora.iq.activeAttempt',id);else sessionStorage.removeItem('wallora.iq.activeAttempt')}catch(e){}};
+const akey=()=>IQ.attemptId?'wallora.iq.answers.'+IQ.attemptId:'';
+const saveAnswers=()=>{try{if(akey())sessionStorage.setItem(akey(),JSON.stringify(IQ.answers))}catch(e){}};
+const restoreAnswers=()=>{try{IQ.answers=JSON.parse(sessionStorage.getItem(akey())||'{}')||{}}catch(e){IQ.answers={}}};
+const clearAnswers=()=>{try{if(akey())sessionStorage.removeItem(akey())}catch(e){}};
+function status(t,bad){const n=$('iqStatus');if(n){n.textContent=t||'';n.classList.toggle('bad',!!bad)}}
+function err(code){return ({reviewed_bank_not_ready:'Ranked play is paused while the question bank awaits editorial approval. No unapproved questions will be served.',ranked_persistence_unavailable:'Ranked play is paused until server-side profile persistence is verified.',attempt_in_progress:'You already have a challenge in progress. Resume it instead of starting another.',question_bank_unavailable:'The approved question bank is temporarily unavailable.',not_enough_unseen_questions:'There are not enough unseen approved questions for this round.',attempt_expired:'The server countdown has expired.',attempt_already_submitted:'This challenge has already been submitted.'})[code]||code||'The ranked service is temporarily unavailable.'}
+async function api(path,method,body){
+ const u=user();if(!u)throw Error('Sign in to WALLORA first. IQ uses your existing WALLORA account.');
+ const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/api/__test/iq':'/api/iq')+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
+ let r;try{r=await send(false)}catch(e){throw Error('Could not reach the ranked service. Your saved answers have been kept; retry when connected.')}
+ if(r.status===401||r.status===403)r=await send(true);
+ let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(err(d.error));return d;
+}
+function card(){return '<button class="iq-home-card" type="button" data-iq="open"><span class="iq-card-top"><span>WALLORA ORIGINAL</span><b>↗</b></span><strong>WALLORA <em>IQ</em></strong><span>Challenge your knowledge. Build your rank. Earn XP.</span><small>ENTER THE CHALLENGE · 20 QUESTIONS · 4 LEVELS</small></button>'}
+function open(){
+ if(!user()){toast('Sign in to WALLORA first to access IQ.');if(typeof showGate==='function')showGate('welcome');return}
+ IQ.attemptId=saved();IQ.questions=[];IQ.answers={};IQ.index=0;IQ.busy=false;
+ sheet('<div class="iq-panel"><div class="iq-head"><div><small>WALLORA / INTELLIGENCE</small><h2>WALLORA IQ</h2><p>Think sharp. Move fast. Earn your rank.</p>'+(testMode?'<span class="iq-test-badge">SYNTHETIC TEST MODE · ISOLATED DATA</span>':'')+'</div><button class="iq-close" data-iq="close">×</button></div><div id="iqView"></div></div>');
+ $('layer').classList.add('iq-layer');home();
+}
+function home(){
+ const v=$('iqView');if(!v)return;
+ v.innerHTML='<div id="iqProfile" class="iq-profile"><span>Loading your IQ stats…</span></div><div class="iq-intro"><small>YOUR KNOWLEDGE. YOUR RANK.</small><h3>Ready to test<br>your edge?</h3><p>One continuous countdown. Twenty questions. Server-verified scoring and XP.</p></div><div class="iq-levels">'+levels.map(l=>'<button class="iq-level '+(IQ.level===l?'active':'')+'" data-iq="level" data-level="'+l+'"><b>'+l.toUpperCase()+'</b><small>'+({advanced:'80 seconds',expert:'120 seconds',master:'160 seconds',insane:'200 seconds'}[l])+'</small></button>').join('')+'</div><div class="iq-actions"><button class="iq-primary" data-iq="start">'+(IQ.attemptId?'RESUME CHALLENGE':'START RANKED CHALLENGE')+' ↗</button><button class="iq-secondary" data-iq="leaderboard">VIEW LEADERBOARD</button></div><p id="iqStatus" class="iq-status">'+(IQ.attemptId?'You have an active challenge. Resume it on its original countdown.':'')+'</p><div id="iqBoard"></div>';
+ refreshProfile();
+}
+async function refreshProfile(){const n=$('iqProfile');if(!n)return;try{const p=await api('/profile','GET');n.innerHTML='<div><b>'+Number(p.lifetimeXp||0).toLocaleString()+'</b><small>LIFETIME XP</small></div><div><b>'+esc(p.rank||'Novice')+'</b><small>CURRENT RANK</small></div><div><b>'+Number(p.attempts||0)+'</b><small>ROUNDS</small></div><div><b>'+(p.accuracy==null?'—':esc(p.accuracy)+'%')+'</b><small>ACCURACY</small></div>';}catch(e){n.innerHTML='<span class="iq-profile-note">Your IQ stats will appear here once the ranked service is available.</span>';}}
+function quiz(){
+ const q=IQ.questions[IQ.index],v=$('iqView');if(!q||!v)return;
+ v.innerHTML='<div class="iq-quiz-top"><small>'+esc(IQ.level.toUpperCase())+' / RANKED</small><b id="iqTimer">--:--</b></div><div class="iq-progress"><i style="width:'+(IQ.index/IQ.questions.length*100)+'%"></i></div><div class="iq-meta">QUESTION '+String(IQ.index+1).padStart(2,'0')+' / '+String(IQ.questions.length).padStart(2,'0')+' · '+esc(q.topic||'WALLORA IQ')+'</div><h3 class="iq-question">'+esc(q.prompt)+'</h3><div class="iq-options">'+q.options.map((o,i)=>'<button class="iq-option '+(IQ.answers[q.id]===o.id?'selected':'')+'" data-iq="answer" data-id="'+esc(o.id)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(o.text)+'</span></button>').join('')+'</div><div class="iq-next"><small>ONE COUNTDOWN · NO RESET</small><button class="iq-primary" data-iq="next">'+(IQ.index===IQ.questions.length-1?'SUBMIT ANSWERS':'NEXT QUESTION')+' ↗</button></div><p id="iqStatus" class="iq-status"></p>';
+ tick();
+}
+function tick(){const n=$('iqTimer');if(!n)return;const s=Math.max(0,Math.ceil((IQ.deadline-Date.now())/1000));n.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s<=0&&IQ.timer){clearInterval(IQ.timer);IQ.timer=null;submit(true)}}
+function clock(deadline){IQ.deadline=Number(deadline);if(IQ.timer)clearInterval(IQ.timer);IQ.timer=setInterval(tick,200);tick()}
+async function start(){
+ try{status('Allocating your server-ranked challenge…');if(IQ.attemptId){await resume();return}
+ const c=await api('/challenge','POST',{level:IQ.level});IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions||[];IQ.answers={};IQ.index=0;saveAnswers();
+ const s=await api('/start','POST',{attemptId:IQ.attemptId});quiz();clock(s.deadlineAt);
+ }catch(e){home();status(e.message,true)}
+}
+async function resume(){
+ try{const id=IQ.attemptId||saved(),r=await api('/resume'+(id?'?attemptId='+encodeURIComponent(id):''),'GET');
+ if(r.completed&&r.result){clearAnswers();saveId('');IQ.attemptId=null;result(r.result,true);return}
+ if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
+ IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions||[];restoreAnswers();IQ.index=Math.max(0,IQ.questions.findIndex(q=>!IQ.answers[q.id]));if(IQ.index<0)IQ.index=IQ.questions.length-1;
+ if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});clock(s.deadlineAt)}else clock(r.deadlineAt);quiz();
+ }catch(e){home();status(e.message,true)}
+}
+async function submit(auto){
+ if(IQ.busy||!IQ.attemptId)return;IQ.busy=true;status(auto?'Time is up. Submitting recorded answers…':'Submitting to the ranked server…');
+ try{const answers=IQ.questions.filter(q=>IQ.answers[q.id]).map(q=>({questionId:q.id,optionId:IQ.answers[q.id]}));
+ const r=await api('/submit','POST',{attemptId:IQ.attemptId,answers});if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;clearAnswers();saveId('');IQ.attemptId=null;result(r,false);
+ }catch(e){status(e.message+' Your selections are retained. Retry submission without restarting the timer.',true)}finally{IQ.busy=false}
+}
+function result(x,recovered){
+ const v=$('iqView');if(!v)return;
+ v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p><button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
+}
+async function leaderboard(scope){
+ IQ.scope=scope||'global';const b=$('iqBoard');if(!b)return;if(testMode){b.innerHTML='<p class="iq-status">Leaderboards are disabled in synthetic test mode. Test scores stay isolated from real WALLORA rankings.</p>';return}b.innerHTML='<p class="iq-status">Loading leaderboard…</p>';
+ try{const d=await api('/leaderboard?scope='+encodeURIComponent(IQ.scope),'GET'),rows=d.entries||[];
+ b.innerHTML='<div class="iq-board-head"><b>LEADERBOARD</b>'+['global','weekly','friends'].map(s=>'<button data-iq="scope" data-scope="'+s+'" class="'+(IQ.scope===s?'active':'')+'">'+s.toUpperCase()+'</button>').join('')+'</div>'+(rows.length?rows.map(x=>'<div class="iq-row"><b>#'+esc(x.rank)+'</b><span>'+esc(x.displayName||'WALLORA member')+'</span><strong>'+Number(x.points||0).toLocaleString()+' XP</strong></div>').join(''):'<p class="iq-status">No verified scores yet. Complete a ranked challenge to appear here.</p>');
+ }catch(e){b.innerHTML='<p class="iq-status bad">'+esc(e.message)+'</p>'}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-iq]');if(!b)return;const a=b.dataset.iq;
+ if(a==='open'){e.preventDefault();open()}else if(a==='close'){if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;const layer=$('layer');if(layer)layer.classList.remove('iq-layer');closeL()}
+ else if(a==='level'){IQ.level=b.dataset.level;home()}
+ else if(a==='start'){start()}
+ else if(a==='answer'){const q=IQ.questions[IQ.index];if(q){IQ.answers[q.id]=b.dataset.id;saveAnswers();quiz()}}
+ else if(a==='next'){if(IQ.index<IQ.questions.length-1){IQ.index++;quiz()}else submit(false)}
+ else if(a==='home'){home()}
+ else if(a==='leaderboard'){leaderboard('global')}
+ else if(a==='scope'){leaderboard(b.dataset.scope)}
+});
+window.WALLORA_IQ={open,card};
+/* The app's boot render runs before this deferred script is parsed. Re-render once
+   so the Home feature card appears without changing the app's auth or navigation. */
+if(typeof render==='function')render();
 })();
 </script>
 
