@@ -1122,7 +1122,7 @@ function forYou12(){const cats=new Set(S.favs.map(i=>byId(i)?.cat));let l=WALLS.
  const first=['sakura','coast','skyline'].map(byId).filter(w=>!S.favs.includes(w.id)||S.favs.length<0);
  l.sort((a,b)=>b.sv-a.sv);const pick=[];['sakura','coast','skyline'].forEach(i=>{if(pick.length<3)pick.push(byId(i))});
  const fresh=l.filter(w=>!pick.includes(w));return S.favs.length>5?l.slice(0,3):pick.concat(fresh).slice(0,3)}
-function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',(window.WALLORA_IQ&&window.WALLORA_IQ.card?window.WALLORA_IQ.card():'')+photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
+function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
 function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  const st=[['dl',S.saved.length,'Saved'],['sparkle',S.designs.length,'Created'],['heart',S.favs.length,'Favorites'],['layers',S.cols.length,'Collections']];
  const qa=[['explore','mountain','Explore','Discover stunning wallpapers','peaks','go'],['create','wand','Create','Turn your ideas into wallpapers','flow','go'],['living','play','Living','Animated & live wallpapers','lotus','go'],['comm','users','Community','Share, get inspired and connect','falls','xt']];
@@ -1161,7 +1161,7 @@ function rCreate12(){const d=S.draft;
  <div class="acts" style="margin-top:8px"><button class="btn g" data-a="dprev">${ic('image',17)}Phone preview</button><button class="btn g" data-a="dexp">${ic('dl',17)}Save to my phone</button></div>
  <p class="foot" style="margin-top:12px">Preview runs inside WALLORA. Setting a design as your phone wallpaper needs the Android build.</p>`}
 
-function rLiving(){return rLiving12()+`<div class="banner wl"><div class="wimg sc-lotus"></div><div class="shade"></div><div class="in"><span class="badge">${ic('play',26)}</span><div style="min-width:0"><h3 style="font-size:24px">Live Wallpaper Studio</h3><p>Build your own animated scene with clouds, water, stars, rain and touch effects.</p><button class="btn p" data-a="ctab" data-id="live" data-go="1">Open the studio ${ic('chev',16)}</button></div></div></div>`}
+function rLiving(){return rLiving12()+(window.WALLORA_IQ&&window.WALLORA_IQ.livingEntry?window.WALLORA_IQ.livingEntry():'')+`<div class="banner wl"><div class="wimg sc-lotus"></div><div class="shade"></div><div class="in"><span class="badge">${ic('play',26)}</span><div style="min-width:0"><h3 style="font-size:24px">Live Wallpaper Studio</h3><p>Build your own animated scene with clouds, water, stars, rain and touch effects.</p><button class="btn p" data-a="ctab" data-id="live" data-go="1">Open the studio ${ic('chev',16)}</button></div></div></div>`}
 function rLiving12(){const hero=[['time','Time Sync','sun'],['weather','Weather Sync','cloud'],['touch','Touch Reactive','hand'],['motion','Motion','wind']];
  const modes=[['evolve','time','sun','Sunrise-to-Night','A full-day journey that changes with time.','peaks'],['storm','weather','cloud','Weather Mood','Reflects weather on your screen.','storm'],['lotus','touch','hand','Interactive Glow','Responds to your touch with fluid, living effects.','lotus']];
  const list=WALLS.filter(w=>w.live&&(S.lf==='all'||w.live===S.lf));
