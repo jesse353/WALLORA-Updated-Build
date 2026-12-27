@@ -6,6 +6,7 @@ on:
     branches: [feat/wallora-discovery]
     paths:
       - "previews/iq-backend/**"
+      - "previews/discovery/index.html"
       - ".github/workflows/iq-backend-validation.yml"
   workflow_dispatch:
 
@@ -19,6 +20,10 @@ jobs:
           node-version: 22
       - name: Syntax check Worker module
         run: node --check previews/iq-backend/worker.js
+      - name: Syntax check ranked browser preview
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const html=fs.readFileSync("previews/discovery/index.html","utf8"); const script=html.match(/<script type="module">([\\s\\S]*?)<\\/script>/); if(!script) throw new Error("Ranked preview module is missing"); fs.writeFileSync("/tmp/wallora-iq-preview.mjs",script[1]);'
+          node --check /tmp/wallora-iq-preview.mjs
       - name: Run backend unit tests
         working-directory: previews/iq-backend
         run: npm test
