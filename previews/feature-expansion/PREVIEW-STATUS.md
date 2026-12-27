@@ -198,10 +198,18 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - A separate synthetic test Worker, R2 bucket and Durable Object namespaces are deployed. Open `https://wallora-iq-preview.walloraapp.workers.dev/?test=1` to use the fake 20-question-per-level fixture. Test scores are isolated and do not write to Firestore.
 - The default preview uses the real ranked API. It will refuse to start while the real 800-question bank remains unapproved; no editorial approval flags were changed.
 - Cloudflare deployment versions currently serving 100% traffic:
-  - IQ UI Worker `wallora-iq-preview`: `db5a3b26-19f1-4a22-a1f7-e92c30f349e0`.
+  - IQ UI Worker `wallora-iq-preview`: `8bd95d26-5b9a-4e5c-9177-ce70e1de59e9`.
   - Ranked API preview `wallora-iq-ranked-api-preview`: `f442f545-949a-4995-be72-7115d12d65b6`.
   - Synthetic test API `wallora-iq-ranked-test-preview`: `543857f4-14fa-4db2-b3ff-4f9009c9a9c7`.
 - The test Worker uses private bucket `wallora-iq-test-bank` and separate Durable Object namespaces. The 800 real editorial candidates remain in `wallora-iq-preview-bank`, all unapproved.
 - Remaining manual verification: add/confirm `wallora-iq-preview.walloraapp.workers.dev` in Firebase Authentication → Settings → Authorized domains; complete email/Google sign-in on the preview; verify `/api/iq/health` and challenge flow through the Cloudflare service bindings; simulate expired token, duplicate submit, refresh and network interruption; and verify real Firestore mirror writes using the actual service-account secret.
 - External browser access to the Workers.dev endpoints was unavailable during this run. Cloudflare accepted the deployments and settings were re-read, but browser execution and actual Firestore connectivity are not claimed as verified.
 - No live WALLORA website route, production Worker, main-app source or production database was changed.
+
+
+### Verified leaderboard UI pass — 2026-12-27
+
+- The ranked IQ preview now includes Global, Weekly and Friends tabs backed by `GET /api/iq/leaderboard?scope=...`.
+- Rows are rendered only from server-returned verified entries. Empty states are shown when no verified scores exist; no placeholder players or fabricated scores are added.
+- Leaderboards are hidden during a challenge/result and restored on return to the IQ home screen.
+- Latest UI Worker version: `8bd95d26-5b9a-4e5c-9177-ce70e1de59e9`, 100% of preview traffic.
