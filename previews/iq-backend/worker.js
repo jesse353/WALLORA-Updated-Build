@@ -135,10 +135,28 @@ function inspectFirebaseServiceAccount(env) {
 async function getReadiness(env) {
   const approvedPerLevel = {};
   let bank = [];
-  try { bank = await loadQuestionBank(env); } catch {}
-  for (const level of Object.keys(LEVELS)) approvedPerLevel[level] = bank.map(q => cleanQuestion(q, level)).filter(Boolean).length;
+  let bankLoadFailed = false;
+  try { bank = await loadQuestionBank(env); } catch { bankLoadFailed = true; }
+  const seenIds = new Set();
+  let duplicateIds = false;
+  for (const level of Object.keys(LEVELS)) {
+    let count = 0;
+    for (const item of bank) {
+      const question = cleanQuestion(item, level);
+      if (!question) continue;
+      if (seenIds.has(question.id)) {
+        duplicateIds = true;
+        continue;
+      }
+      seenIds.add(question.id);
+      count++;
+    }
+    approvedPerLevel[level] = count;
+  }
   const blockers = [];
   if (!hasFirebaseServiceAccount(env)) blockers.push("firebase_service_account_missing");
+  if (bankLoadFailed) blockers.push("question_bank_unavailable");
+  if (duplicateIds) blockers.push("question_bank_duplicate_ids");
   if (Object.values(approvedPerLevel).some(count => count < 200)) blockers.push("reviewed_question_bank_incomplete");
   return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel: 200 };
 }
@@ -157,7 +175,7 @@ function cleanQuestion(q, level) {
   if (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt))) return null;
   return q;
 }
-export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount };
+export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount, getReadiness };
 async function auth(request) {
   const value = request.headers.get("authorization") || "";
   if (!value.startsWith("Bearer ")) throw new Error("signed_out");
