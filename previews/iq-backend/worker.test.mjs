@@ -272,10 +272,12 @@ test("ranked API exposes server-owned resume and retry-safe submission routes", 
   const source = await readFile(new URL("./worker.js", import.meta.url), "utf8");
   assert.match(source, /url\.pathname === "\/api\/iq\/resume"/);
   assert.match(source, /clientQuestions: ordered/);
-  assert.match(source, /async resume\(uid\)/);
+  assert.match(source, /async resume\(uid, url\)/);
   assert.match(source, /deadlineAt: row\.issued \+ payload\.duration/);
   assert.match(source, /row\.status === "complete" && row\.result/);
   assert.match(source, /alreadySubmitted: true/);
+  assert.match(source, /row.status === "complete" && row.result/);
+  assert.match(source, /completed: true, result: JSON.parse\(row.result\)/);
   assert.match(source, /this\.env\.IQ_TEST_MODE === "true"\) return "test_only"/);
   assert.match(source, /error\.message === "token_expired"/);
 });
