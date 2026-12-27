@@ -29,7 +29,7 @@
 </main>
 <script type="module">
 const TEST_MODE=new URLSearchParams(location.search).get('test')==='1';
-const API_ORIGIN=TEST_MODE?'https://wallora-iq-ranked-test-preview.walloraapp.workers.dev':'https://wallora-iq-ranked-api-preview.walloraapp.workers.dev';
+const API_ORIGIN=TEST_MODE?'/__test-api':'';
 if(TEST_MODE){$('testBanner').classList.remove('hidden');document.querySelector('.preview').textContent='Synthetic test mode';document.querySelector('.status-card .status-line b').textContent='20 synthetic items / level';}
 const firebaseConfig={apiKey:'AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU',authDomain:'wallorawall.com',projectId:'wallora-9c038',storageBucket:'wallora-9c038.firebasestorage.app',messagingSenderId:'900030106226',appId:'1:900030106226:web:363bb580bd5fbea0bd50eb',measurementId:'G-JEHWG4EXNE'};
 const $=id=>document.getElementById(id);
@@ -57,6 +57,19 @@ async function api(path,{method='GET',body=null}={}){
  if(!response.ok)throw Object.assign(new Error(errorText(data.error,data)),{code:data.error,status:response.status,data});
  return data;
 }
+async function checkEngine(){
+ try{
+  const response=await fetch(API_ORIGIN+'/api/iq/health',{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'engine_health_failed');
+  if(TEST_MODE){
+   message('gameMsg',data.ready?'Synthetic test engine connected · '+data.requiredPerLevel+' fake questions per level.':'Synthetic test engine not ready: '+(data.blockers||[]).join(', '),!data.ready);
+  }else{
+   const approved=Object.values(data.approvedPerLevel||{}).reduce((a,b)=>a+Number(b||0),0);
+   message('gameMsg',data.ready?'Ranked backend connected · editorial bank ready.':'Ranked backend connected · '+approved+' approved questions; editorial approval and setup gates remain.',false);
+  }
+ }catch(e){message('gameMsg','Could not reach the ranked backend through this Cloudflare preview: '+(e.message||e),true)}
+}
 async function loadFirebase(){if(auth)return;appSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');authSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');const app=appSdk.initializeApp(firebaseConfig);auth=authSdk.getAuth(app);try{await authSdk.setPersistence(auth,authSdk.browserLocalPersistence)}catch{}}
 function signedIn(user){state.user=user||null;show('authPanel',!user);show('memberPanel',!!user);show('levelPanel',!!user);show('signOut',!!user);if(!user){show('quizPanel',false);show('resultPanel',false);return} $('memberName').textContent=user.displayName||user.email||'WALLORA member';message('authMsg','Signed in securely. Loading your ranked profile.');refreshMember().catch(e=>message('gameMsg',e.message,true));resumeChallenge().catch(e=>message('gameMsg',e.message,true))}
 async function refreshMember(){const [p]=await Promise.all([api('/api/iq/profile')]);$('rankName').textContent=p.rank||'Observer';$('xpValue').textContent=Number(p.lifetimeXp||0).toLocaleString();$('attemptCount').textContent=Number(p.attempts||0);$('accuracyValue').textContent=p.accuracy==null?'—':p.accuracy+'%';$('bestValue').textContent=Number(p.best||0)+'/20';message('authMsg','Signed in · ranked profile connected.')}
@@ -76,5 +89,5 @@ $('startChallenge').addEventListener('click',beginChallenge);
 $('nextQuestion').addEventListener('click',()=>{if(state.submitting)return;if(state.pendingAnswers){submitRound(false);return}goNext()});
 $('leaveChallenge').addEventListener('click',exitChallenge);
 $('backHome').addEventListener('click',()=>{show('resultPanel',false);show('homeHero',true);show('memberPanel',true);show('levelPanel',true);$('startChallenge').textContent='Begin challenge ↗';message('gameMsg','Choose a level when you are ready for another challenge.')});
-(async()=>{try{await loadFirebase();authSdk.onAuthStateChanged(auth,signedIn)}catch(e){message('authMsg','Firebase could not initialise: '+(e.message||e),true)}})();
+(async()=>{checkEngine();try{await loadFirebase();authSdk.onAuthStateChanged(auth,signedIn)}catch(e){message('authMsg','Firebase could not initialise: '+(e.message||e),true)}})();
 </script></body></html>
