@@ -12294,8 +12294,8 @@
       "correctIndex": 0,
       "explanation": "The Library of Congress explains that an ambrotype is an underexposed collodion glass negative; dark material placed behind it makes the image appear positive.",
       "source": {
-        "title": "Photography — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+        "title": "Photographic Processes: Ambrotypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_ambrotype.html"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12548,8 +12548,8 @@
       "correctIndex": 0,
       "explanation": "The Library of Congress describes the daguerreotype's highly reflective surface; its appearance depends on reflected light and viewing conditions.",
       "source": {
-        "title": "Photography — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/about-the-met/collection-areas/photographs"
+        "title": "Popular Photographic Print Processes: Daguerreotypes — Library of Congress",
+        "url": "https://wwws.loc.gov/rr/print/coll/589_daguerre.html"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13180,8 +13180,8 @@
       "correctIndex": 1,
       "explanation": "The National Gallery's technical study explains that the lake pigment substrate influences colour, transparency, working properties and permanence.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "The Technology of Red Lake Pigment Manufacture — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/research/publications/technical-bulletin/the-technology-of-red-lake-pigment-manufacture-study-of-the-dyestuff-substrate"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13266,8 +13266,8 @@
       "correctIndex": 0,
       "explanation": "Lake manufacture fixes a soluble dye onto an insoluble substrate, converting it into an insoluble pigment suitable for use in paint.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "How to make a lake pigment paint — Royal Society of Chemistry",
+        "url": "https://edu.rsc.org/resources/how-to-make-a-lake-pigment-paint/1951.article"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -16208,8 +16208,8 @@
       "correctIndex": 2,
       "explanation": "The National Gallery describes a polyptych as a multi-panel altarpiece and uses the term generally for formats larger than a triptych.",
       "source": {
-        "title": "Art and Conservation — National Gallery of Art",
-        "url": "https://www.nga.gov/learn"
+        "title": "Polyptychs — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/polyptychs"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
