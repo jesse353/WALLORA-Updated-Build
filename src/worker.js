@@ -373,7 +373,12 @@ export default {
     // WALLORA IQ ranked API — routed through a preview-only service binding.
     if (url.pathname === "/api/iq" || url.pathname.startsWith("/api/iq/")) {
       if (!env.WALLORA_IQ_API) return json(503, { error: "iq_service_unavailable" });
-      return env.WALLORA_IQ_API.fetch(request);
+      // This route is same-origin only. Preserve the isolated API preview origin gate across this trusted service hop.
+      const requestOrigin = request.headers.get("origin");
+      if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
+      const upstreamHeaders = new Headers(request.headers);
+      upstreamHeaders.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
+      return env.WALLORA_IQ_API.fetch(new Request(request, { headers: upstreamHeaders }));
     }
 
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
