@@ -1,0 +1,25 @@
+name = "wallora-iq-ranked-test-preview"
+main = "worker.js"
+compatibility_date = "2026-12-25"
+
+[[durable_objects.bindings]]
+name = "IQ_CORE"
+class_name = "IQCore"
+
+[[durable_objects.bindings]]
+name = "IQ_ALLOCATOR"
+class_name = "IQAllocator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["IQCore", "IQAllocator"]
+
+[[r2_buckets]]
+binding = "IQ_BANK"
+bucket_name = "wallora-iq-test-bank"
+
+[vars]
+IQ_BANK_OBJECT_KEY = "synthetic-bank.json"
+ALLOWED_ORIGINS = "https://wallora-iq-preview.walloraapp.workers.dev"
+IQ_BANK_VERSION = "synthetic-test-only"
+IQ_TEST_MODE = "true"
