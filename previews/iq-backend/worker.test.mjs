@@ -175,7 +175,7 @@ test("rejects an unsupported question-bank envelope", async () => {
 class MemoryAllocatorSql {
   constructor() { this.seen = new Map(); this.reservations = new Map(); }
   exec(statement, ...args) {
-    const sql = statement.replace(/\\s+/g, " ").trim();
+    const sql = statement.replace(/\s+/g, " ").trim();
     let rows = [];
     if (sql.startsWith("CREATE TABLE")) return { toArray: () => [] };
     if (sql === "DELETE FROM reservations WHERE expires<?") {
