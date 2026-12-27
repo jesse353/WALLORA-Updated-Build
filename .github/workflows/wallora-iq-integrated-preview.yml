@@ -43,7 +43,7 @@ jobs:
         run: npx --yes wrangler@4.177.0 deploy --config wrangler.iq-preview.jsonc
       - name: Verify preview shell and same-origin IQ route
         env:
-          BASE_URL: https://wallora-iq-integrated-preview.walloraapp.workers.dev
+          BASE_URL: https://wallora-iq-preview.walloraapp.workers.dev
         run: |
           set -euo pipefail
           for path in / /api/_cloudflare-health; do
