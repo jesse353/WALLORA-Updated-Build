@@ -79,3 +79,14 @@ All three remain unapproved. CSV review flags and reviewer fields remain pending
 | i33 | Identify the Belgian avant-garde group Les Vingt (Les XX), rather than repeating the Divisionism/Pointillism distinction. | The Met, https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism |
 
 All three remain unapproved and pending independent editorial review.
+
+
+## Further duplicate-concept repairs — photography, Cubism and fresco
+
+| ID | Revised objective | Source |
+|---|---|---|
+| a39 | Test the physical structure of a gelatin-silver print: silver particles suspended in gelatin above a baryta-coated support, rather than repeat its historical period. | National Gallery of Art, https://www.nga.gov/research/publications/alfred-stieglitz-key-set/stieglitzs-practices-and-processes |
+| e60 | Test collage and papiers collés as Synthetic Cubist material practices, rather than repeat the Analytic/Synthetic phase contrast. | The Met, https://www.metmuseum.org/essays/geometric-abstraction |
+| e90 | Identify intonaco as the final smooth plaster layer painted while wet, replacing a near-identical a secco durability question. | National Gallery, https://www.nationalgallery.org.uk/paintings/glossary/fresco |
+
+All three remain unapproved and pending independent editorial review.
