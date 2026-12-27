@@ -52,9 +52,10 @@ async function verifyFirebaseToken(token) {
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
   const now = Math.floor(Date.now() / 1000);
+  if (Number.isFinite(claims.exp) && claims.exp <= now) throw new Error("token_expired");
   if (!valid || claims.aud !== PROJECT_ID || claims.iss !== TOKEN_ISSUER ||
       typeof claims.sub !== "string" || claims.sub.length < 1 || claims.sub.length > 128 ||
-      !Number.isFinite(claims.exp) || claims.exp <= now ||
+      !Number.isFinite(claims.exp) ||
       !Number.isFinite(claims.iat) || claims.iat > now + 60 ||
       !Number.isFinite(claims.auth_time) || claims.auth_time > now + 60 ||
       claims.auth_time > claims.iat + 60) throw new Error("invalid_token");
@@ -234,8 +235,9 @@ export default {
       headers.set("cache-control", "no-store");
       return new Response(result.body, { status: result.status, headers });
     } catch (error) {
-      const code = error.message === "signed_out" ? 401 : error.message === "identity_provider_unavailable" ? 503 : 403;
-      return json({ error: code === 401 ? "signed_out" : code === 503 ? "identity_unavailable" : "invalid_token" }, code, corsHeaders);
+      const code = error.message === "signed_out" || error.message === "token_expired" ? 401 : error.message === "identity_provider_unavailable" ? 503 : 403;
+      const errorCode = error.message === "token_expired" ? "token_expired" : code === 401 ? "signed_out" : code === 503 ? "identity_unavailable" : "invalid_token";
+      return json({ error: errorCode }, code, corsHeaders);
     }
   },
 };
@@ -375,7 +377,7 @@ export class IQCore {
     if (row.status === "ready") {
       return json({ active: true, status: "ready", attemptId: row.id, level: row.level, readyUntil: row.expires, durationSeconds: payload.duration / 1000, questions });
     }
-    return json({ active: true, status: "open", attemptId: row.id, level: row.level, startedAt: row.issued, expiresAt: row.expires, remainingMs: Math.max(0, row.expires - now), durationSeconds: payload.duration / 1000, questions });
+    return json({ active: true, status: "open", attemptId: row.id, level: row.level, startedAt: row.issued, deadlineAt: row.issued + payload.duration, expiresAt: row.expires, remainingMs: Math.max(0, row.issued + payload.duration - now), durationSeconds: payload.duration / 1000, questions });
   }
   async startAttempt(uid, request) {
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
@@ -384,7 +386,7 @@ export class IQCore {
     if (!row) return json({ error: "attempt_not_found" }, 404);
     if (row.status === "open") {
       const payload = JSON.parse(row.payload);
-      return json({ attemptId: row.id, startedAt: row.issued, expiresAt: row.expires, durationSeconds: payload.duration / 1000, resumed: true });
+      return json({ attemptId: row.id, startedAt: row.issued, deadlineAt: row.issued + payload.duration, expiresAt: row.expires, durationSeconds: payload.duration / 1000, resumed: true });
     }
     if (row.status !== "ready") return json({ error: "attempt_not_startable" }, 409);
     const now = Date.now();
@@ -400,7 +402,7 @@ export class IQCore {
     }));
     if (!committed.ok) return json({ error: "question_reservation_expired" }, 409);
     this.sql.exec("UPDATE attempts SET status=? , issued=?, expires=? WHERE id=? AND status=?", "open", now, expires, row.id, "ready");
-    return json({ startedAt: now, expiresAt: expires, durationSeconds: payload.duration / 1000 });
+    return json({ startedAt: now, deadlineAt: now + payload.duration, expiresAt: expires, durationSeconds: payload.duration / 1000 });
   }
 
   async submit(uid, request) {
