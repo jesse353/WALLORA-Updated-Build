@@ -559,19 +559,19 @@
     {
       "id": "a39",
       "level": "advanced",
-      "topic": "PHOTOGRAPHIC PRINTS",
-      "prompt": "Since which period have gelatin-silver prints been the common black-and-white photographic print process?",
+      "topic": "GELATIN SILVER PRINT STRUCTURE",
+      "prompt": "In a gelatin-silver print, what layer suspends the image-forming silver particles above the baryta-coated paper support?",
       "options": [
-        "Only after 1975",
-        "Only during the 1850s",
-        "From the 1890s onward",
-        "From the 1830s only"
+        "A gelatin emulsion layer",
+        "A collodion varnish layer",
+        "An albumen coating",
+        "A cellulose nitrate film base"
       ],
-      "correctIndex": 2,
-      "explanation": "The Library of Congress describes gelatin-silver prints as the common black-and-white process from the 1890s to the present.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery of Art explains that the image consists of metallic silver particles suspended in a gelatin layer, which is applied over a baryta-coated paper support.",
       "source": {
-        "title": "Photographic Processes: Gelatin Silver Prints — Library of Congress",
-        "url": "https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html"
+        "title": "Stieglitz’s Practices and Processes — National Gallery of Art",
+        "url": "https://www.nga.gov/research/publications/alfred-stieglitz-key-set/stieglitzs-practices-and-processes"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -2346,16 +2346,16 @@
     {
       "id": "e60",
       "level": "expert",
-      "topic": "CUBIST SPACE",
-      "prompt": "Which description best fits the Analytic Cubist phase as characterized in the Met's account of geometric abstraction?",
+      "topic": "SYNTHETIC CUBISM",
+      "prompt": "Which practice, associated with Cubism from 1912, introduced pasted paper and other applied materials into the composition?",
       "options": [
-        "Flat synthesized shapes and constructional collage elements",
-        "Naturalistic modelling within a single vanishing-point system",
-        "Soft-focus atmospheric depth",
-        "Overlapping frontal planes held together by a linear grid"
+        "Papiers collés and collage",
+        "Sfumato",
+        "Frottage",
+        "Alla prima"
       ],
-      "correctIndex": 3,
-      "explanation": "The Met describes Analytic Cubism through overlapping frontal surfaces organized by a linear grid; Synthetic Cubism later introduced synthesized shapes and constructional elements.",
+      "correctIndex": 0,
+      "explanation": "The Met identifies collage and papiers collés from 1912 as practices that introduced different materials and applied elements into Cubist compositions.",
       "source": {
         "title": "Geometric Abstraction — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/geometric-abstraction"
@@ -4992,19 +4992,19 @@
     {
       "id": "e90",
       "level": "expert",
-      "topic": "FRESCO CONSERVATION",
-      "prompt": "Why are additions painted a secco generally less durable than true buon fresco?",
+      "topic": "FRESCO PREPARATION",
+      "prompt": "In traditional buon fresco, what is the name of the final smooth plaster layer onto which the artist applies pigment while it is wet?",
       "options": [
-        "They contain no mineral pigments",
-        "They sit on dry plaster and may flake away",
-        "They are made only with oil binders",
-        "They are always applied over varnish"
+        "Arriccio",
+        "Sinopia",
+        "Intonaco",
+        "Giornata"
       ],
-      "correctIndex": 1,
-      "explanation": "The Met notes that embellishments on dry plaster are less durable and tend to flake over time.",
+      "correctIndex": 2,
+      "explanation": "The National Gallery identifies intonaco as the final smooth plaster layer; in buon fresco, pigment is applied to it while wet.",
       "source": {
-        "title": "Italian Painting of the Later Middle Ages — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages"
+        "title": "Fresco — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/fresco"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
