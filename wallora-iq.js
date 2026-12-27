@@ -81,4 +81,7 @@ document.addEventListener('click',e=>{
  else if(a==='scope'){leaderboard(b.dataset.scope)}
 });
 window.WALLORA_IQ={open,card};
+/* The app's boot render runs before this deferred script is parsed. Re-render once
+   so the Home feature card appears without changing the app's auth or navigation. */
+if(typeof render==='function')render();
 })();
