@@ -275,7 +275,7 @@ export class IQCore {
     if (request.method === "POST" && url.pathname === "/api/iq/challenge") return this.challenge(uid, request);
     if (request.method === "POST" && url.pathname === "/api/iq/start") return this.startAttempt(uid, request);
     if (request.method === "POST" && url.pathname === "/api/iq/submit") return this.submit(uid, request);
-    if (request.method === "GET" && url.pathname === "/api/iq/resume") return this.resume(uid);
+    if (request.method === "GET" && url.pathname === "/api/iq/resume") return this.resume(uid, url);
     if (request.method === "GET" && url.pathname === "/api/iq/profile") return this.profile(uid);
     if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
     return json({ error: "not_found" }, 404);
@@ -359,10 +359,18 @@ export class IQCore {
     this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
     return json({ attemptId: id, level, readyUntil: issued + 120000, durationSeconds: LEVELS[level].seconds, questions: ordered });
   }
-  async resume(uid) {
+  async resume(uid, url) {
     const now = Date.now();
-    const row = this.sql.exec("SELECT * FROM attempts WHERE uid=? AND status IN ('ready','open') ORDER BY issued DESC LIMIT 1", uid).toArray()[0];
+    const requestedId = url.searchParams.get("attemptId");
+    const row = requestedId
+      ? this.sql.exec("SELECT * FROM attempts WHERE id=? AND uid=?", requestedId, uid).toArray()[0]
+      : this.sql.exec("SELECT * FROM attempts WHERE uid=? AND status IN ('ready','open') ORDER BY issued DESC LIMIT 1", uid).toArray()[0];
     if (!row) return json({ active: false });
+    if (row.status === "complete" && row.result) {
+      try { return json({ active: false, completed: true, result: JSON.parse(row.result) }); }
+      catch { return json({ error: "result_unavailable" }, 503); }
+    }
+    if (row.status === "expired") return json({ active: false, expired: true });
     if (now > row.expires) {
       if (row.status === "ready") {
         try { await this.env.IQ_ALLOCATOR.getByName(row.level).fetch(new Request("https://iq-allocator/release", {
