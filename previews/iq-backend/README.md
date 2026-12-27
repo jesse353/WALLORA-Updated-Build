@@ -78,6 +78,7 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 - The consolidated candidate bank contains 800 candidates (200 per level); all are still `approved: false` and `reviewedAt: null`. No candidates count toward ranked readiness.
 - No dedicated Production IQ Worker exists. The preview Worker is not connected to the current browser IQ prototype, live WALLORA Worker, or public domain routes.
 - The preview health endpoint could not be independently fetched through the available external retrieval path during this check. Runtime readiness, Firebase credential parsing, Firestore persistence, and end-to-end challenge behavior remain unverified.
+- The Worker readiness check now also rejects duplicate approved question IDs across difficulty levels and distinguishes a missing/unavailable R2 bank from an empty bank; unit tests cover both cases. These changes are committed on the isolated development branch and still require a preview deployment before the live health endpoint reflects them.
 
 The preview is **not production-ready**. Do not connect it to production or upload the candidate bank as approved content until independent editorial sign-off, backend configuration, and staging tests are complete.
 
