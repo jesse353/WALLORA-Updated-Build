@@ -377,7 +377,7 @@ export default {
       const requestOrigin = request.headers.get("origin");
       if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
       const target = new URL(request.url);
-      target.pathname = target.pathname.replace(/^\/api\/__test/, "");
+      target.pathname = target.pathname.replace(/^\/api\/__test/, "/api");
       const headers = new Headers(request.headers);
       headers.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
       return env.WALLORA_IQ_TEST_API.fetch(new Request(target.toString(), {
