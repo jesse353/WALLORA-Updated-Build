@@ -11275,19 +11275,19 @@
     {
       "id": "a181",
       "level": "advanced",
-      "topic": "CUBISM",
-      "prompt": "Which artists are most closely associated with the development of Cubism?",
+      "topic": "CUBISM — TERMINOLOGY",
+      "prompt": "Which French art critic coined the term “Cubism” after seeing Georges Braque's landscapes at L’Estaque?",
       "options": [
-        "Pablo Picasso and Georges Braque",
-        "Claude Monet and Pierre-Auguste Renoir",
-        "Salvador Dalí and René Magritte",
-        "Wassily Kandinsky and Franz Marc"
+        "Louis Vauxcelles",
+        "Guillaume Apollinaire",
+        "André Breton",
+        "Roger Fry"
       ],
       "correctIndex": 0,
-      "explanation": "Picasso and Braque were central to the development of Cubism.",
+      "explanation": "The Met identifies Louis Vauxcelles as the critic who coined the term after seeing Braque's geometric landscapes in 1908.",
       "source": {
         "title": "Cubism — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/cubism"
+        "url": "https://www.metmuseum.org/ja/essays/cubism"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
