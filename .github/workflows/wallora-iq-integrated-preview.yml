@@ -60,3 +60,7 @@ jobs:
           cat /tmp/iq-test-auth.json
           test "$test_code" = "401"
           grep -q "signed_out" /tmp/iq-test-auth.json
+          invalid_code=$(curl -sS -o /tmp/iq-test-invalid.json -w "%{http_code}" -H "Authorization: Bearer invalid.token.value" "$BASE_URL/api/__test/iq/leaderboard?scope=global")
+          echo "Invalid-token synthetic IQ route -> $invalid_code"
+          test "$invalid_code" = "403"
+          grep -q "invalid_token" /tmp/iq-test-invalid.json
