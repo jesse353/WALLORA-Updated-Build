@@ -12,6 +12,16 @@ on:
       - "src/**"
       - "wrangler.iq-preview.jsonc"
       - ".github/workflows/wallora-iq-integrated-preview.yml"
+  pull_request:
+    branches:
+      - cloudflare/mainline-migration
+    paths:
+      - "index.html"
+      - "wallora-iq.js"
+      - "wallora-iq.css"
+      - "src/**"
+      - "wrangler.iq-preview.jsonc"
+      - ".github/workflows/wallora-iq-integrated-preview.yml"
   workflow_dispatch:
 
 permissions:
