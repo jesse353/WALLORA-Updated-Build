@@ -74,8 +74,11 @@ async function loadQuestionBank(env) {
   if (!env.IQ_BANK || typeof env.IQ_BANK.get !== "function") throw new Error("question_bank_binding_missing");
   const object = await env.IQ_BANK.get(env.IQ_BANK_OBJECT_KEY || "approved-bank.json");
   if (!object) throw new Error("question_bank_not_uploaded");
-  const bank = await object.json();
-  if (!Array.isArray(bank)) throw new Error("question_bank_invalid");
+  const payload = await object.json();
+  // The editorial source of truth is a versioned object with an items array.
+  // Also accept a bare array for backward-compatible preview fixtures.
+  const bank = Array.isArray(payload) ? payload : payload && Array.isArray(payload.items) ? payload.items : null;
+  if (!bank) throw new Error("question_bank_invalid");
   return bank;
 }
 function parseFirebaseServiceAccount(raw) {
