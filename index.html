@@ -3398,7 +3398,8 @@ document.addEventListener('click',e=>{
  else if(a==='leaderboard'){leaderboard('global')}
  else if(a==='scope'){leaderboard(b.dataset.scope)}
 });
-function livingEntry(){return '<section class="iq-living-entry"><div class="iq-entry-art" aria-hidden="true"></div><div class="iq-entry-copy"><small>WALLORA / INTELLIGENCE</small><h2>WALLORA <em>IQ</em></h2><p>Clarity is a competitive edge. Twenty questions. One continuous clock. A rank that is earned.</p><button type="button" data-iq="open">ENTER THE IQ EXPERIENCE <span>↗</span></button></div><div class="iq-entry-mark">IQ</div></section>'}\nwindow.WALLORA_IQ={open,livingEntry};
+function livingEntry(){return '<section class="iq-living-entry"><div class="iq-entry-art" aria-hidden="true"></div><div class="iq-entry-copy"><small>WALLORA / INTELLIGENCE</small><h2>WALLORA <em>IQ</em></h2><p>Clarity is a competitive edge. Twenty questions. One continuous clock. A rank that is earned.</p><button type="button" data-iq="open">ENTER THE IQ EXPERIENCE <span>↗</span></button></div><div class="iq-entry-mark">IQ</div></section>'}
+window.WALLORA_IQ={open,livingEntry};
 /* The app's boot render runs before this deferred script is parsed. Re-render once
    so the Home feature card appears without changing the app's auth or navigation. */
 if(typeof render==='function')render();
