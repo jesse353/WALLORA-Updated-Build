@@ -21,27 +21,61 @@ jobs:
       - name: Run backend unit tests
         working-directory: previews/iq-backend
         run: npm test
-      - name: Validate editorial candidate batches
+      - name: Validate consolidated editorial bank and review queue
         run: |
           node --input-type=module -e '
           import fs from "node:fs";
-          const files=fs.readdirSync("./previews/iq-backend/question-bank").filter(x=>x.endsWith(".json"));
-          const ids=new Set(); const counts={advanced:0,expert:0,master:0,insane:0}; let total=0;
-          for(const file of files){
-            const batch=JSON.parse(fs.readFileSync("./previews/iq-backend/question-bank/"+file,"utf8"));
-            for(const q of batch.items){
-              if(q.approved!==false || !q.source?.url?.startsWith("https://") ||
-                 typeof q.prompt!=="string" || !q.prompt.trim() ||
-                 q.options?.length!==4 ||
-                 q.options.some(x=>typeof x!=="string" || !x.trim()) ||
-                 new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4 ||
-                 !Number.isInteger(q.correctIndex) || q.correctIndex<0 || q.correctIndex>3) {
-                throw new Error("Invalid editorial candidate: "+q.id);
-              }
-              if(ids.has(q.id)) throw new Error("Duplicate question ID: "+q.id);
-              ids.add(q.id); counts[q.level]++; total++;
+          const dir="./previews/iq-backend/question-bank/";
+          const bank=JSON.parse(fs.readFileSync(dir+"review-bank-consolidated.json","utf8"));
+          const text=fs.readFileSync(dir+"editorial-review-queue.csv","utf8");
+          const parseCSV=(input)=>{
+            const rows=[]; let row=[], field="", quoted=false;
+            for(let i=0;i<input.length;i++){
+              const ch=input[i];
+              if(quoted){
+                if(ch==="\"" && input[i+1]==="\""){field+="\"";i++;}
+                else if(ch==="\"") quoted=false;
+                else field+=ch;
+              } else if(ch==="\"") quoted=true;
+              else if(ch===","){row.push(field);field="";}
+              else if(ch==="\\n"){row.push(field);rows.push(row);row=[];field="";}
+              else if(ch!=="\\r") field+=ch;
             }
+            if(field.length || row.length){row.push(field);rows.push(row);}
+            return rows;
+          };
+          if(!Array.isArray(bank.items)) throw new Error("Consolidated bank has no items array");
+          const counts={advanced:0,expert:0,master:0,insane:0}; const ids=new Set();
+          for(const q of bank.items){
+            if(q.approved!==false || q.reviewedAt!==null || !q.source?.title ||
+               !q.source?.url?.startsWith("https://") || !q.license ||
+               typeof q.prompt!=="string" || !q.prompt.trim() ||
+               typeof q.explanation!=="string" || !q.explanation.trim() ||
+               q.options?.length!==4 ||
+               q.options.some(x=>typeof x!=="string" || !x.trim()) ||
+               new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4 ||
+               !Number.isInteger(q.correctIndex) || q.correctIndex<0 || q.correctIndex>3) {
+              throw new Error("Invalid pending editorial candidate: "+q.id);
+            }
+            if(ids.has(q.id)) throw new Error("Duplicate question ID: "+q.id);
+            ids.add(q.id);
+            if(!(q.level in counts)) throw new Error("Unknown difficulty level: "+q.level);
+            counts[q.level]++;
           }
-          if(total!==24 || Object.values(counts).some(n=>n!==6)) throw new Error("Unexpected editorial batch totals: "+JSON.stringify(counts));
-          console.log(total+" unique source-linked candidates validated; none marked approved.");
+          const rows=parseCSV(text), headers=rows.shift();
+          const col=Object.fromEntries(headers.map((x,i)=>[x,i]));
+          if(rows.length!==bank.items.length) throw new Error("CSV/bank row count mismatch: "+rows.length+" vs "+bank.items.length);
+          const csvById=new Map(rows.map(r=>[r[col.id],r]));
+          if(csvById.size!==rows.length) throw new Error("Duplicate CSV question ID");
+          for(const q of bank.items){
+            const r=csvById.get(q.id);
+            if(!r) throw new Error("Missing CSV row: "+q.id);
+            const expected=[q.prompt,...q.options,q.options[q.correctIndex],q.explanation,q.source.title,q.source.url];
+            const actual=[r[col.prompt],r[col.option_1],r[col.option_2],r[col.option_3],r[col.option_4],r[col.candidate_answer],r[col.explanation],r[col.source_title],r[col.source_url]];
+            if(expected.some((value,i)=>value!==actual[i])) throw new Error("Bank/CSV mismatch: "+q.id);
+            if(r[col.decision]!=="pending" || r[col.reviewer_name] || r[col.reviewer_reference] || r[col.reviewed_at_utc]) throw new Error("Candidate has unexpected editorial decision metadata: "+q.id);
+          }
+          if(bank.items.length!==800 || Object.values(counts).some(n=>n!==200))
+            throw new Error("Unexpected consolidated bank totals: "+JSON.stringify(counts));
+          console.log("800 unique pending candidates validated (200 per level); bank and CSV are synchronized; no candidate is approved.");
           '
