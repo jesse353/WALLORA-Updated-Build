@@ -99,3 +99,18 @@ All three remain unapproved and pending independent editorial review.
 | m38 | Distinguish the usual tones of developing-out versus printing-out gelatin silver papers, replacing a repeated question about the process's historical dominance. | Library of Congress, https://wwws.loc.gov/rr/print/coll/589_gelatinsil.html |
 
 A high lexical-similarity pair a214/a215 was reviewed and retained: a214 tests black-figure pottery, while a215 tests the contrasting red-figure technique. Similar wording masks opposite answers and distinct processes. Both remain pending independent editorial review.
+
+
+## Cross-bank duplicate scan repairs — temple architecture, fresco, printmaking and painting
+
+| ID | Revised objective | Source |
+|---|---|---|
+| e90 | Identify sinopia as the red-earth underdrawing on arriccio, replacing the duplicate intonaco definition. | The Met, https://www.metmuseum.org/essays/italian-painting-of-the-later-middle-ages |
+| m225 | Test the mandapa's assembly-hall function, replacing a second garbhagriha definition. | UNESCO, https://whc.unesco.org/document/192643j |
+| i226 | Distinguish the vimana tower over the sanctum from the gopuram gateway tower. | CEC-UGC, https://www.cec-ugc.nic.in/webpath/curriculum/Module/FART/Paper22/11/downloads/script.pdf |
+| a207 | Test planographic classification as printing from a flat surface, distinct from lithography's grease-water chemistry. | V&A, https://www.vam.ac.uk/articles/what-is-print |
+| m120 | Identify the melting pocket watches in Dalí's The Persistence of Memory, replacing a repeated artist-identification item. | MoMA, https://www.moma.org/audio/67 |
+| a60 | Test the Cubist strategy of multiple simultaneous viewpoints, distinct from identifying the premises Cubists rejected. | Smarthistory, https://smarthistory.org/cubism-and-multiple-perspectives/ |
+| i92 | Define the vanishing point in linear perspective, replacing a repeated identification of Masaccio's Trinity. | Smarthistory, https://smarthistory.org/masaccio-holy-trinity/ |
+
+All seven remain unapproved. These are preliminary AI-assisted repairs, not independent editorial sign-off.
