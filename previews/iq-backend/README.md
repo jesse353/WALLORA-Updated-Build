@@ -21,7 +21,7 @@ The runtime requires **at least 200 approved, unique question concepts per level
 - When every approved question for a level has been allocated, that level's global pool can cycle again.
 - If fewer than 20 unseen questions remain, the API returns a clear 409 and does not repeat questions just to fill a round.
 - A user's abandoned active attempt blocks a second attempt until it expires; this prevents rapidly burning through the shared pool.
-- All current 24 candidates are marked `approved: false`. They do not count toward the gate. Each needs independent factual, ambiguity, distractor, difficulty, duplication and rights review before an editor sets `approved: true` and `reviewedAt`.
+- The current editorial candidate bank contains 800 source-linked candidates (200 per level). All 800 are marked `approved: false` with `reviewedAt: null`; none count toward the release gate. Each needs independent factual, ambiguity, distractor, difficulty, duplication and rights review before an editor sets `approved: true` and `reviewedAt`.
 
 ## Required secrets and configuration
 
@@ -70,12 +70,13 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 6. Add operational alerts for pending Firestore mirrors, abuse/rate limits and allocator exhaustion.
 
 
-## Environment status — 2026-12-25
+## Environment status — 2026-12-27
 
-- Cloudflare API confirms the secret binding name `FIREBASE_SERVICE_ACCOUNT_JSON` is present on the isolated Preview Worker. Secret values are write-only and were not retrieved or exposed.
-- No dedicated Production IQ Worker exists yet. Production has not been created, configured, routed, or deployed.
-- The private R2 object `approved-bank.json` remains an empty placeholder; no questions are approved for ranked production use.
-- The two editorial review batches contain 24 source-linked candidates, all explicitly marked `approved: false` with `reviewedAt: null`. They do not count toward the 800-question release gate.
-- The Worker is still preview-only and is not connected to the current browser IQ prototype or live WALLORA routes.
+- Cloudflare confirms the isolated Preview Worker `wallora-iq-ranked-api-preview` is deployed at 100% on its preview workers.dev hostname, with `IQ_CORE`, `IQ_ALLOCATOR`, and private R2 binding `IQ_BANK`. It remains separate from the live WALLORA Worker and public routes.
+- Cloudflare confirms the secret binding name `FIREBASE_SERVICE_ACCOUNT_JSON` is present. Secret values are write-only and were not retrieved. Binding presence does not prove the JSON parses correctly or that Firestore writes succeed.
+- The private R2 bucket `wallora-iq-preview-bank` currently contains only `approved-bank.json`, with an object size of 2 bytes (an empty JSON array). The preview Worker therefore has no approved questions to serve.
+- The consolidated candidate bank contains 800 candidates (200 per level); all are still `approved: false` and `reviewedAt: null`. No candidates count toward ranked readiness.
+- No dedicated Production IQ Worker exists. The preview Worker is not connected to the current browser IQ prototype, live WALLORA Worker, or public domain routes.
+- The preview health endpoint could not be independently fetched through the available external retrieval path during this check. Runtime readiness, Firebase credential parsing, Firestore persistence, and end-to-end challenge behavior remain unverified.
 
-The deployed preview health endpoint is https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/health. Direct external retrieval of this endpoint was unavailable during this check, so runtime readiness has not been independently confirmed. Cloudflare API secret-binding presence is confirmed; it does not by itself prove the JSON contents are valid or that Firestore writes succeed.
+The preview is **not production-ready**. Do not connect it to production or upload the candidate bank as approved content until independent editorial sign-off, backend configuration, and staging tests are complete.
