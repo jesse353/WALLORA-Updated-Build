@@ -123,6 +123,7 @@ async function checkFirestore(){
 }
 async function refreshLeaderboard(scope='global'){
  document.querySelectorAll('.board-tab').forEach(b=>b.classList.toggle('active',b.dataset.scope===scope));
+ if(TEST_MODE){$('boardList').textContent='Leaderboards are disabled in synthetic mode because test results are not written to Firestore.';return}
  const data=await api('/api/iq/leaderboard?scope='+encodeURIComponent(scope));
  const list=$('boardList');list.replaceChildren();
  if(!Array.isArray(data.entries)||!data.entries.length){const empty=document.createElement('div');empty.className='small muted';empty.textContent=scope==='friends'?'No verified mutual-follow scores yet. Follow other WALLORA members and complete ranked challenges to build your friends board.':'No verified scores yet. Complete a ranked challenge to appear here.';list.append(empty);return}
