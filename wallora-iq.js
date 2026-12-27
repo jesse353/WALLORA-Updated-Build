@@ -48,7 +48,7 @@ async function start(){
 }
 async function resume(){
  try{const id=IQ.attemptId||saved(),r=await api('/resume'+(id?'?attemptId='+encodeURIComponent(id):''),'GET');
- if(r.completed&&r.result){result(r.result,true);return}
+ if(r.completed&&r.result){clearAnswers();saveId('');IQ.attemptId=null;result(r.result,true);return}
  if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
  IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions||[];restoreAnswers();IQ.index=Math.max(0,IQ.questions.findIndex(q=>!IQ.answers[q.id]));if(IQ.index<0)IQ.index=IQ.questions.length-1;
  if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});clock(s.deadlineAt)}else clock(r.deadlineAt);quiz();
