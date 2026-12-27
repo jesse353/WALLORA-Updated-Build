@@ -43,6 +43,8 @@ async function verifyFirebaseToken(token) {
   if (parts.length !== 3) throw new Error("invalid_token");
   const header = decodePart(parts[0]), claims = decodePart(parts[1]);
   if (header.alg !== "RS256" || !header.kid) throw new Error("invalid_token");
+  const now = Math.floor(Date.now() / 1000);
+  if (Number.isFinite(claims.exp) && claims.exp <= now) throw new Error("token_expired");
   const keys = await fetch(JWKS_URL, { cf: { cacheTtl: 3600, cacheEverything: true } }).then(r => {
     if (!r.ok) throw new Error("identity_provider_unavailable");
     return r.json();
@@ -51,8 +53,6 @@ async function verifyFirebaseToken(token) {
   if (!jwk) throw new Error("invalid_token");
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
-  const now = Math.floor(Date.now() / 1000);
-  if (Number.isFinite(claims.exp) && claims.exp <= now) throw new Error("token_expired");
   if (!valid || claims.aud !== PROJECT_ID || claims.iss !== TOKEN_ISSUER ||
       typeof claims.sub !== "string" || claims.sub.length < 1 || claims.sub.length > 128 ||
       !Number.isFinite(claims.exp) ||
