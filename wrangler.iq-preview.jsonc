@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "wallora-iq-preview",
+  "name": "wallora-iq-integrated-preview",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
