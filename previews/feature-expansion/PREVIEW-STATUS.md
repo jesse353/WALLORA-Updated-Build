@@ -198,7 +198,7 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - A separate synthetic test Worker, R2 bucket and Durable Object namespaces are deployed. Open `https://wallora-iq-preview.walloraapp.workers.dev/?test=1` to use the fake 20-question-per-level fixture. Test scores are isolated and do not write to Firestore.
 - The default preview uses the real ranked API. It will refuse to start while the real 800-question bank remains unapproved; no editorial approval flags were changed.
 - Cloudflare deployment versions currently serving 100% traffic:
-  - IQ UI Worker `wallora-iq-preview`: `ee5e7667-dcc3-4425-bee7-bff6ef79f946`.
+  - IQ UI Worker `wallora-iq-preview`: `afe47a3c-36d2-4c1a-b5e0-39a24f97a677`.
   - Ranked API preview `wallora-iq-ranked-api-preview`: `973e85d4-7f97-42f6-913b-5e27b52cdd9d`.
   - Synthetic test API `wallora-iq-ranked-test-preview`: `0d6ec89b-64f1-4d62-8958-bde62f0660c1`.
 - The test Worker uses private bucket `wallora-iq-test-bank` and separate Durable Object namespaces. The 800 real editorial candidates remain in `wallora-iq-preview-bank`, all unapproved.
@@ -229,3 +229,6 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - It checks expired-token rejection, active challenge resume with the same deadline, a simulated network interruption followed by retry, duplicate-submit idempotency, and single profile-attempt accounting.
 - All tests use the separate synthetic Worker and fake question bank; no real question approvals or Firestore writes are involved.
 - Latest deployed UI Worker version: `ee5e7667-dcc3-4425-bee7-bff6ef79f946`, 100% preview traffic.
+
+
+- The preview Worker explicitly sets the allowed preview `Origin` header on its service-binding requests. This covers browsers that omit Origin on same-origin GETs while keeping the API's exact-origin allowlist intact.
