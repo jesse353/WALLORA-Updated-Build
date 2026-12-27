@@ -58,6 +58,7 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 - `POST /api/iq/start` — `{ "attemptId": "..." }`
 - `POST /api/iq/submit` — `{ "attemptId": "...", "answers": [{ "questionId": "...", "optionId": "opaque-option-id" }] }`
 - `GET /api/iq/resume` — recovers an active challenge and its original server deadline; pass `?attemptId=...` to recover a completed result after a lost submit response.
+- `GET /api/iq/diagnostics/firestore` — authenticated, read-only check of service-account token creation and access to the current user's IQ profile document; it does not write data.
 - `GET /api/iq/profile`
 - `GET /api/iq/leaderboard?scope=global|weekly|friends`
 
@@ -116,3 +117,8 @@ The GitHub Actions validation workflow checks the canonical `review-bank-consoli
 - Open the preview with `?test=1` to use synthetic data. The default preview still points at the real ranked API, which correctly refuses to issue a challenge while the editorial bank remains unapproved.
 - Cloudflare settings were re-read after deployment. The existing real API preview's Firebase secret binding, R2 binding, Durable Object namespaces, bank key/version and CORS origin were preserved. The legacy preview allocator binding was retained on the UI Worker, but the old `/api/allocate` route is no longer exposed by its fetch handler.
 - Not yet verified from a real browser session: Firebase Authorized Domains for `wallora-iq-preview.walloraapp.workers.dev`, successful Firebase sign-in from that origin, browser-to-Worker service-binding invocation, actual Firestore writes, and the full simulated network interruption/two-account flow. Do not call the complete integration end-to-end tested until those checks pass.
+
+
+## Firestore connectivity diagnostic
+
+The authenticated preview UI calls `GET /api/iq/diagnostics/firestore` after sign-in. This endpoint uses the configured service account to obtain a Google access token and perform a read-only lookup of `iqProfiles/{uid}`. A 404 for the document is treated as a successful connection (the profile is created on the first completed ranked round); authentication or permission failures are reported without exposing credential details. This verifies read access only, not Firestore write permissions.
