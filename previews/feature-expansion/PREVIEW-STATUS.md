@@ -198,7 +198,7 @@ The isolated feature-suite page has been upgraded so every visible control in th
 - A separate synthetic test Worker, R2 bucket and Durable Object namespaces are deployed. Open `https://wallora-iq-preview.walloraapp.workers.dev/?test=1` to use the fake 20-question-per-level fixture. Test scores are isolated and do not write to Firestore.
 - The default preview uses the real ranked API. It will refuse to start while the real 800-question bank remains unapproved; no editorial approval flags were changed.
 - Cloudflare deployment versions currently serving 100% traffic:
-  - IQ UI Worker `wallora-iq-preview`: `67618239-8706-4d1e-b820-4e8eb72e0e86`.
+  - IQ UI Worker `wallora-iq-preview`: `e99e5388-ae16-4b05-bce9-fd54be9fa1c0`.
   - Ranked API preview `wallora-iq-ranked-api-preview`: `4b4ce3fe-92b7-4f06-ac04-eb0077f4663a`.
   - Synthetic test API `wallora-iq-ranked-test-preview`: `20d8c2ea-56ca-4bf3-9302-feb1e0811d52`.
 - The test Worker uses private bucket `wallora-iq-test-bank` and separate Durable Object namespaces. The 800 real editorial candidates remain in `wallora-iq-preview-bank`, all unapproved.
@@ -232,3 +232,6 @@ The isolated feature-suite page has been upgraded so every visible control in th
 
 
 - The preview Worker explicitly sets the allowed preview `Origin` header on its service-binding requests. This covers browsers that omit Origin on same-origin GETs while keeping the API's exact-origin allowlist intact.
+
+
+- Firebase sign-in errors now identify the exact authorized-domain setting needed for the isolated preview host.
