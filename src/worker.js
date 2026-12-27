@@ -370,6 +370,12 @@ export default {
       });
     }
 
+    // WALLORA IQ ranked API — routed through a preview-only service binding.
+    if (url.pathname === "/api/iq" || url.pathname.startsWith("/api/iq/")) {
+      if (!env.WALLORA_IQ_API) return json(503, { error: "iq_service_unavailable" });
+      return env.WALLORA_IQ_API.fetch(request);
+    }
+
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
       return json(404, { error: "This WALLORA API route is not available on this release." });
     }
