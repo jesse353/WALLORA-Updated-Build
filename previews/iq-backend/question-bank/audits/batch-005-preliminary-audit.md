@@ -46,3 +46,14 @@ The following repeated prompts were rewritten to assess separate learning object
 | m239 | Identify the larger-than-triptych multi-panel altarpiece format as a polyptych. | National Gallery, https://www.nationalgallery.org.uk/paintings/glossary/polyptychs |
 
 The corresponding bank and CSV review-queue entries were updated together. No approval flags or reviewer fields were changed.
+
+
+## Duplicate-concept repairs — Hokusai and daguerreotype questions
+
+| ID | Revised objective | Source |
+|---|---|---|
+| a125 | Historical period of general daguerreotype use (approximately 1839–1860). | Library of Congress, https://wwws.loc.gov/rr/print/coll/589_daguerre.html |
+| e123 | Identify the printmaking medium of Hokusai's The Great Wave: polychrome woodblock printing. | The Met, https://www.metmuseum.org/essays/hokusai-great-wave |
+| i193 | Explain why a daguerreotype's appearance can change with reflected light and viewing position. | Library of Congress, https://wwws.loc.gov/rr/print/coll/589_daguerre.html |
+
+These replace repeated artist/series/process-identification prompts with separate historical, technical and material-analysis objectives. All remain unapproved and pending human review.
