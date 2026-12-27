@@ -69,6 +69,11 @@ test("server security and isolation invariants remain in place", async () => {
   assert.match(source, /env\.IQ_BANK\.get\(/);
   assert.match(source, /id: randomId\(\)/);
   assert.match(source, /global_seen/);
+  assert.match(source, /CREATE TABLE IF NOT EXISTS reservations/);
+  assert.match(source, /\/commit/);
+  assert.match(source, /\/release/);
+  assert.match(source, /reservationId: id/);
+  assert.match(source, /question_reservation_expired/);
   assert.match(source, /option_not_in_attempt/);
   assert.match(source, /attempt_in_progress/);
   assert.match(source, /correct > 0/);
