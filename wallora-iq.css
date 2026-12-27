@@ -34,3 +34,44 @@
 .iq-board-head{align-items:center;gap:6px;flex-wrap:wrap;margin-top:20px}.iq-board-head button{padding:7px;border:0;background:transparent;color:#9f8d7a;font-size:9px;letter-spacing:.08em}.iq-board-head button.active{color:#f2a24d}
 .iq-row{gap:10px;align-items:center;font-size:11px;color:#d7c7b7}.iq-row b{color:#f2a24d}.iq-row span{flex:1}
 @media(min-width:700px){.iq-panel{max-width:620px;margin:auto;padding:28px}.iq-home-card{max-width:620px}}
+
+
+/* WALLORA IQ — original full-screen editorial experience, launched from LIVING. */
+.iq-living-entry{position:relative;isolation:isolate;display:flex;align-items:center;min-height:238px;overflow:hidden;margin:22px 0 26px;padding:25px 22px;border:1px solid rgba(220,145,83,.3);border-radius:22px;background:#0b0907;color:#f6eadc}
+.iq-entry-art{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 88% 10%,rgba(172,83,35,.34),transparent 43%),linear-gradient(115deg,#17100b,#090807 68%)}
+.iq-entry-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.97),rgba(8,7,6,.76) 55%,rgba(8,7,6,.18))}
+.iq-entry-copy{position:relative;z-index:1;max-width:440px}
+.iq-entry-copy>small{font-size:9px;letter-spacing:.2em;color:#d99b64}
+.iq-entry-copy h2{font:36px/1 Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+.iq-entry-copy h2 em{font-weight:400;color:#e6a56b}
+.iq-entry-copy p{max-width:370px;font-size:12px;line-height:1.65;color:#c2b3a3;margin:0 0 18px}
+.iq-entry-copy button{display:inline-flex;align-items:center;gap:20px;padding:12px 15px;border:1px solid #c98045;border-radius:3px;background:linear-gradient(110deg,#d58b4e,#e6aa70);color:#170e08;font-size:9px;font-weight:800;letter-spacing:.13em}
+.iq-entry-copy button span{font-size:16px}
+.iq-entry-mark{position:absolute;right:6%;top:50%;transform:translateY(-50%);font:italic clamp(100px,20vw,190px)/1 Georgia,serif;color:rgba(219,137,76,.12);pointer-events:none}
+.iq-layer{position:fixed!important;inset:0!important;z-index:10000!important;display:block!important;overflow-y:auto!important;background:#080807!important}
+.iq-layer .back{display:none!important}
+.iq-layer .sheet{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:#080807!important;box-shadow:none!important}
+.iq-panel.iq-original-page{width:min(1040px,100%);min-height:100dvh;margin:0 auto;padding:0 clamp(18px,5vw,56px) calc(36px + env(safe-area-inset-bottom));color:#f3eee5;background:radial-gradient(ellipse at 88% -8%,rgba(153,77,31,.16),transparent 36%),linear-gradient(180deg,#0a0908,#080807 62%,#0b0a09);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.iq-page-head{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(238,226,209,.1)}
+.iq-brand{font-size:13px;font-weight:800;letter-spacing:.29em}.iq-brand span{color:#c97938}
+.iq-head-actions{display:flex;align-items:center;gap:14px}.iq-head-actions small{font-size:8px;letter-spacing:.15em;color:#b99b7b}
+.iq-page-head .iq-close{width:34px;height:34px;flex:none;border-radius:50%;background:#17100b;color:#f6eadc;font-size:22px}
+.iq-original-hero{display:grid;grid-template-columns:1fr .72fr;gap:28px;align-items:end;padding:44px 0 24px}
+.iq-kicker{font-size:9px;letter-spacing:.22em;color:#e8a665;font-weight:700}
+.iq-original-hero h1{font-size:clamp(43px,7vw,72px);line-height:.92;letter-spacing:-.07em;font-weight:650;margin:15px 0}
+.iq-original-hero h1 em{display:block;margin-top:7px;color:#e8a665;font:italic 400 .96em Georgia,serif;letter-spacing:-.06em}
+.iq-original-hero>div>p{max-width:490px;color:#b7afa3;font-size:12px;line-height:1.8;margin:0}
+.iq-engine-card{padding:16px;border:1px solid rgba(238,226,209,.1);background:linear-gradient(145deg,rgba(22,20,16,.94),rgba(13,12,10,.94))}
+.iq-engine-card>small{display:block;font-size:8px;letter-spacing:.18em;color:#918b81}
+.iq-engine-card>strong{display:block;margin:9px 0 3px;font:italic 21px Georgia,serif;font-weight:400}
+.iq-engine-card>span{font-size:9px;color:#b7afa3}
+.iq-engine-card>div{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(238,226,209,.1)}
+.iq-engine-card>div b{font:italic 26px Georgia,serif;color:#e8a665}
+.iq-engine-card>div small{font-size:8px;letter-spacing:.1em;color:#b7afa3;line-height:1.4}
+.iq-page-footer{margin-top:34px;padding-top:14px;border-top:1px solid rgba(238,226,209,.1);font-size:8px;letter-spacing:.14em;color:#776e63}
+.iq-original-page .iq-profile{border-radius:0;background:rgba(22,20,16,.65)}
+.iq-original-page .iq-level{border-radius:2px;min-height:76px;padding:16px 14px;background:#11100e}
+.iq-original-page .iq-level.active{border-color:#d18a50;background:linear-gradient(180deg,rgba(193,107,48,.16),rgba(193,107,48,.03))}
+.iq-original-page .iq-primary,.iq-original-page .iq-secondary{border-radius:2px}
+.iq-original-page .iq-option{border-radius:2px}
+@media(max-width:700px){.iq-original-hero{grid-template-columns:1fr;gap:18px;padding:34px 0 20px}.iq-engine-card{max-width:none}.iq-entry-mark{right:-5%;font-size:125px}.iq-living-entry{min-height:220px;padding:21px 18px}.iq-entry-copy h2{font-size:32px}.iq-head-actions small{display:none}}
