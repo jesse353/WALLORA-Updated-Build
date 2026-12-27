@@ -539,7 +539,7 @@ export class IQCore {
       const displayName = publicFields.displayName?.stringValue || "WALLORA member";
       const username = publicFields.username?.stringValue || "";
       const avatarUrl = /^https:\/\//.test(publicFields.avatarUrl?.stringValue || "") ? publicFields.avatarUrl.stringValue : "";
-      const a = await write("iqAttempts/"+attemptId,{uid,level,status:"verified",score:result.score,total:result.total,accuracy:result.accuracy,xpAwarded:result.xpAwarded,elapsedMs:result.elapsedMs,completedAt:new Date().toISOString()});
+      const a = await write("iqAttempts/"+attemptId,{uid,level,status:"verified",score:result.score,total:result.total,accuracy:result.accuracy,xpAwarded:result.xpAwarded,elapsedMs:result.elapsedMs,completedAt:result.completedAt || new Date().toISOString()});
       const snapshotTime = profile.updatedAt || result.completedAt || new Date().toISOString();
       const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,displayName,username,avatarUrl,updatedAt:snapshotTime});
       const w = await write("iqWeekly/"+week+"/entries/"+uid,{weeklyXp,weekStartUtc:week,displayName,username,avatarUrl,updatedAt:snapshotTime});
