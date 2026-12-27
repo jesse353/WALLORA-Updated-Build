@@ -302,16 +302,19 @@ export class IQCore {
         method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ level, reservationId: id }),
       }));
       if (!allocated.ok) {
+        try { await allocator.fetch(new Request("https://iq-allocator/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: id }) })); } catch {}
         this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
         return new Response(allocated.body, { status: allocated.status, headers: allocated.headers });
       }
       allocation = await allocated.json();
     } catch {
+      try { await this.env.IQ_ALLOCATOR.getByName(level).fetch(new Request("https://iq-allocator/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: id }) })); } catch {}
       this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
       return json({ error: "question_allocator_unavailable" }, 503);
     }
     let bank;
     try { bank = await loadQuestionBank(this.env); } catch {
+      try { await this.env.IQ_ALLOCATOR.getByName(level).fetch(new Request("https://iq-allocator/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: id }) })); } catch {}
       this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
       return json({ error: "question_bank_unavailable" }, 503);
     }
