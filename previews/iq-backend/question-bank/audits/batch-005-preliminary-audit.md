@@ -114,3 +114,16 @@ A high lexical-similarity pair a214/a215 was reviewed and retained: a214 tests b
 | i92 | Define the vanishing point in linear perspective, replacing a repeated identification of Masaccio's Trinity. | Smarthistory, https://smarthistory.org/masaccio-holy-trinity/ |
 
 All seven remain unapproved. These are preliminary AI-assisted repairs, not independent editorial sign-off.
+
+
+## Additional near-duplicate repairs — Magritte, Roman architecture, furniture, painting and Mesopotamia
+
+| ID | Revised objective | Source |
+|---|---|---|
+| a186 | Test the French caption in The Treachery of Images, replacing another artist-identification item for Magritte. | LACMA, https://collections.lacma.org/object/31931 |
+| m218 | Identify the apse as the typical semicircular space at one end of a Roman basilica, rather than repeat the basilica's general function. | The Met, https://resources.metmuseum.org/resources/metpublications/pdf/Roman_Art_A_Resource_for_Educators.pdf |
+| a199 | Test the Barcelona Chair's listed materials, rather than repeat Mies van der Rohe identification. | MoMA, https://www.moma.org/collection/works/4369 |
+| a204 | Test glazing as a transparent layer that modifies underlying colour or tone, replacing a repeated impasto definition. | National Gallery of Art, https://www.nga.gov/research/publications/technical-glossary |
+| e212 | Test the shrine that surmounted a Mesopotamian ziggurat, rather than repeat the ziggurat's general definition. | The Met, https://artistproject.metmuseum.org/toah/ht/02/wam.html |
+
+All five remain unapproved and pending independent editorial review.
