@@ -1,0 +1,58 @@
+name: WALLORA IQ integrated preview
+
+on:
+  push:
+    branches:
+      - feat/wallora-iq-integration
+    paths:
+      - "index.html"
+      - "wallora-iq.js"
+      - "wallora-iq.css"
+      - "src/**"
+      - "wrangler.iq-preview.jsonc"
+      - ".github/workflows/wallora-iq-integrated-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate integrated IQ and Worker JavaScript
+        run: |
+          node --check wallora-iq.js
+          for file in src/*.js wallora-push.js wallora-events.js wallora-daily.js wallora-wallets.js firebase-messaging-sw.js; do node --check "$file"; done
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
+          scripts.forEach((match, i) => fs.writeFileSync('/tmp/wallora-inline-' + i + '.js', match[1]));
+          NODE
+          for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
+      - name: Deploy isolated integrated preview
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.iq-preview.jsonc
+      - name: Verify preview shell and same-origin IQ route
+        env:
+          BASE_URL: https://wallora-iq-integrated-preview.walloraapp.workers.dev
+        run: |
+          set -euo pipefail
+          for path in / /wallora-iq.js /wallora-iq.css /api/_cloudflare-health; do
+            code=$(curl -sS -o /tmp/body -w '%{http_code}' "$BASE_URL$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+          code=$(curl -sS -o /tmp/iq-auth.json -w '%{http_code}' "$BASE_URL/api/iq/leaderboard?scope=global")
+          echo "Unauthenticated IQ route -> $code"
+          test "$code" = "401"
+          grep -q "signed_out" /tmp/iq-auth.json
