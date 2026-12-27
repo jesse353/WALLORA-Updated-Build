@@ -68,3 +68,14 @@ These replace repeated artist/series/process-identification prompts with separat
 | e59 | Identify Félix Fénéon as the critic who coined “Neo-Impressionism” in 1886, replacing a repeated optical-mixture concept. | The Met, https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism |
 
 All three remain unapproved. CSV review flags and reviewer fields remain pending/blank; no human approval is implied.
+
+
+## Additional duplicate-concept repairs — Hokusai, photometry and Neo-Impressionism
+
+| ID | Revised objective | Source |
+|---|---|---|
+| a123 | Test the expansion of Hokusai's Thirty-Six Views series to forty-six prints, rather than repeating artist identification. | The Met, https://www.metmuseum.org/art/collection/search/36490?locale=en&pg=1 |
+| e54 | Test the approximate photopic maximum luminous efficacy (683 lm/W), rather than repeating the photopic/scotopic function pair. | CIE, https://cie.co.at/publications/basis-physical-photometry-3rd-edition |
+| i33 | Identify the Belgian avant-garde group Les Vingt (Les XX), rather than repeating the Divisionism/Pointillism distinction. | The Met, https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism |
+
+All three remain unapproved and pending independent editorial review.
