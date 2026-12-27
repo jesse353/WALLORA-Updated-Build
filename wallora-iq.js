@@ -3,6 +3,7 @@
 'use strict';
 const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global'};
 const levels=['advanced','expert','master','insane'];
+const testMode=location.hostname==='wallora-iq-integrated-preview.walloraapp.workers.dev'&&new URLSearchParams(location.search).get('test')==='1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const user=()=>((typeof FB!=='undefined'&&FB.user)||(typeof FB!=='undefined'&&FB.auth&&FB.auth.currentUser)||null);
@@ -16,7 +17,7 @@ function status(t,bad){const n=$('iqStatus');if(n){n.textContent=t||'';n.classLi
 function err(code){return ({reviewed_bank_not_ready:'Ranked play is paused while the question bank awaits editorial approval. No unapproved questions will be served.',ranked_persistence_unavailable:'Ranked play is paused until server-side profile persistence is verified.',attempt_in_progress:'You already have a challenge in progress. Resume it instead of starting another.',question_bank_unavailable:'The approved question bank is temporarily unavailable.',not_enough_unseen_questions:'There are not enough unseen approved questions for this round.',attempt_expired:'The server countdown has expired.',attempt_already_submitted:'This challenge has already been submitted.'})[code]||code||'The ranked service is temporarily unavailable.'}
 async function api(path,method,body){
  const u=user();if(!u)throw Error('Sign in to WALLORA first. IQ uses your existing WALLORA account.');
- const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch('/api/iq'+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
+ const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/__test-api':'')+'/api/iq'+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
  let r;try{r=await send(false)}catch(e){throw Error('Could not reach the ranked service. Your saved answers have been kept; retry when connected.')}
  if(r.status===401||r.status===403)r=await send(true);
  let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(err(d.error));return d;
@@ -25,7 +26,7 @@ function card(){return '<button class="iq-home-card" type="button" data-iq="open
 function open(){
  if(!user()){toast('Sign in to WALLORA first to access IQ.');if(typeof showGate==='function')showGate('welcome');return}
  IQ.attemptId=saved();IQ.questions=[];IQ.answers={};IQ.index=0;IQ.busy=false;
- sheet('<div class="iq-panel"><div class="iq-head"><div><small>WALLORA / INTELLIGENCE</small><h2>WALLORA IQ</h2><p>Think sharp. Move fast. Earn your rank.</p></div><button class="iq-close" data-iq="close">×</button></div><div id="iqView"></div></div>');
+ sheet('<div class="iq-panel"><div class="iq-head"><div><small>WALLORA / INTELLIGENCE</small><h2>WALLORA IQ</h2><p>Think sharp. Move fast. Earn your rank.</p>'+(testMode?'<span class="iq-test-badge">SYNTHETIC TEST MODE · ISOLATED DATA</span>':'')+'</div><button class="iq-close" data-iq="close">×</button></div><div id="iqView"></div></div>');
  $('layer').classList.add('iq-layer');home();
 }
 function home(){
@@ -64,7 +65,7 @@ function result(x,recovered){
  v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p><button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
 }
 async function leaderboard(scope){
- IQ.scope=scope||'global';const b=$('iqBoard');if(!b)return;b.innerHTML='<p class="iq-status">Loading leaderboard…</p>';
+ IQ.scope=scope||'global';const b=$('iqBoard');if(!b)return;if(testMode){b.innerHTML='<p class="iq-status">Leaderboards are disabled in synthetic test mode. Test scores stay isolated from real WALLORA rankings.</p>';return}b.innerHTML='<p class="iq-status">Loading leaderboard…</p>';
  try{const d=await api('/leaderboard?scope='+encodeURIComponent(IQ.scope),'GET'),rows=d.entries||[];
  b.innerHTML='<div class="iq-board-head"><b>LEADERBOARD</b>'+['global','weekly','friends'].map(s=>'<button data-iq="scope" data-scope="'+s+'" class="'+(IQ.scope===s?'active':'')+'">'+s.toUpperCase()+'</button>').join('')+'</div>'+(rows.length?rows.map(x=>'<div class="iq-row"><b>#'+esc(x.rank)+'</b><span>'+esc(x.displayName||'WALLORA member')+'</span><strong>'+Number(x.points||0).toLocaleString()+' XP</strong></div>').join(''):'<p class="iq-status">No verified scores yet. Complete a ranked challenge to appear here.</p>');
  }catch(e){b.innerHTML='<p class="iq-status bad">'+esc(e.message)+'</p>'}
