@@ -80,3 +80,8 @@ All routes except `GET /health` require `Authorization: Bearer <Firebase ID toke
 - The preview health endpoint could not be independently fetched through the available external retrieval path during this check. Runtime readiness, Firebase credential parsing, Firestore persistence, and end-to-end challenge behavior remain unverified.
 
 The preview is **not production-ready**. Do not connect it to production or upload the candidate bank as approved content until independent editorial sign-off, backend configuration, and staging tests are complete.
+
+
+## CI validation
+
+The GitHub Actions validation workflow checks the canonical `review-bank-consolidated.json` file and its matching `editorial-review-queue.csv`. It verifies 800 unique pending candidates (200 per level), source and answer-option structure, and row-for-row synchronization. Source batch JSON files and the consolidated bank are not combined into one count, because the consolidated bank intentionally repeats the same question IDs represented in the source batches. Passing CI validates data structure and synchronization only; it does not grant editorial approval or production readiness.
