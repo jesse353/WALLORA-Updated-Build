@@ -291,6 +291,10 @@ test("ranked browser preview delegates all questions and scoring to the server",
   assert.match(source, /\/api\/iq\/start/);
   assert.match(source, /\/api\/iq\/submit/);
   assert.match(source, /\/api\/iq\/resume/);
+  assert.match(source, /\/api\/iq\/leaderboard\?scope=/);
+  assert.match(source, /data-scope="global"/);
+  assert.match(source, /data-scope="weekly"/);
+  assert.match(source, /data-scope="friends"/);
   assert.doesNotMatch(source, /const bank\s*=\s*\[/);
   assert.doesNotMatch(source, /const questionBank\s*=/);
   assert.doesNotMatch(source, /correctIndex/);
