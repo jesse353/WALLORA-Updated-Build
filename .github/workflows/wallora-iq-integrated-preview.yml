@@ -37,11 +37,10 @@ jobs:
           NODE
           for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
       - name: Deploy isolated integrated preview
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --config wrangler.iq-preview.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy --config wrangler.iq-preview.jsonc
       - name: Verify preview shell and same-origin IQ route
         env:
           BASE_URL: https://wallora-iq-integrated-preview.walloraapp.workers.dev
