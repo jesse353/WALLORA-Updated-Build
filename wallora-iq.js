@@ -74,7 +74,7 @@ async function leaderboard(scope){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-iq]');if(!b)return;const a=b.dataset.iq;
- if(a==='open'){e.preventDefault();open()}else if(a==='close'){if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;closeL()}
+ if(a==='open'){e.preventDefault();open()}else if(a==='close'){if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;const layer=$('layer');if(layer)layer.classList.remove('iq-layer');closeL()}
  else if(a==='level'){IQ.level=b.dataset.level;home()}
  else if(a==='start'){start()}
  else if(a==='answer'){const q=IQ.questions[IQ.index];if(q){IQ.answers[q.id]=b.dataset.id;saveAnswers();quiz()}}
