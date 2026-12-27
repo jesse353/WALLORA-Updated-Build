@@ -228,6 +228,21 @@ export default {
         return json({ service: "wallora-iq-ranked-api", status: "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
       }
       const identity = await auth(request);
+      if (request.method === "GET" && url.pathname === "/api/iq/diagnostics/firestore") {
+        if (env.IQ_TEST_MODE === "true") return json({ connected: false, testMode: true, error: "firestore_disabled_in_test_mode" }, 409, corsHeaders);
+        const account = parseFirebaseServiceAccount(env.FIREBASE_SERVICE_ACCOUNT_JSON);
+        if (!account?.client_email || !account?.private_key) return json({ connected: false, error: "firebase_service_account_unavailable" }, 503, corsHeaders);
+        try {
+          const token = await serviceToken(account);
+          const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
+          const response = await fetch(root + "iqProfiles/" + identity.uid, { headers: { authorization: "Bearer " + token } });
+          if (response.status === 404) return json({ connected: true, documentExists: false, readOnly: true }, 200, corsHeaders);
+          if (!response.ok) return json({ connected: false, error: "firestore_read_failed", status: response.status }, 503, corsHeaders);
+          return json({ connected: true, documentExists: true, readOnly: true }, 200, corsHeaders);
+        } catch {
+          return json({ connected: false, error: "firestore_auth_failed", readOnly: true }, 503, corsHeaders);
+        }
+      }
       const result = await env.IQ_CORE.getByName(identity.uid).fetch(new Request("https://iq-core" + url.pathname + url.search, {
         method: request.method, headers: { "content-type": "application/json", "x-iq-uid": identity.uid },
         body: request.method === "GET" || request.method === "HEAD" ? undefined : await request.text(),
