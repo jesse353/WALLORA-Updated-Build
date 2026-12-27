@@ -530,7 +530,6 @@ export class IQCore {
         }
         if (!existing.ok) return false;
         const existingDocument = await existing.json();
-        const existingUpdatedAt = existingDocument.fields?.updatedAt?.stringValue;
         if (!shouldApplyFirestoreSnapshot(existingDocument.fields || {}, data)) return true;
         const updated = await fetch(documentUrl, { method: "PATCH", headers, body });
         return updated.ok;
