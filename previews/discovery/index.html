@@ -82,12 +82,12 @@ async function submitRound(auto=false){if(state.submitting||!state.attemptId)ret
 function goNext(){if(state.index<state.questions.length-1){state.index++;renderQuestion();message('quizMsg','Keep moving. The same countdown continues.')}else submitRound(false)}
 function exitChallenge(){message('gameMsg','Your server countdown continues while you are away. Resume without losing time.');$('startChallenge').textContent='Resume challenge ↗';show('quizPanel',false);show('homeHero',true);show('memberPanel',true);show('levelPanel',true)}
 $('emailSignIn').addEventListener('click',async()=>{message('authMsg','Signing in…');try{await loadFirebase();await authSdk.signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){message('authMsg',e.message||'Sign-in failed.',true)}});
-$('googleSignIn').addEventListener('click',async()=>{message('authMsg','Opening Google sign-in…');try{await loadFirebase();const provider=new authSdk.GoogleAuthProvider();await authSdk.signInWithPopup(auth,provider)}catch(e){message('authMsg',e.message||'Google sign-in failed. Check Firebase authorised domains.',true)}});
+$('googleSignIn').addEventListener('click',async()=>{message('authMsg','Opening Google sign-in…');try{await loadFirebase();const provider=new authSdk.GoogleAuthProvider();await authSdk.signInWithRedirect(auth,provider)}catch(e){message('authMsg',e.message||'Google sign-in failed. Check Firebase authorised domains.',true)}});
 $('signOut').addEventListener('click',async()=>{if(auth)await authSdk.signOut(auth)});
 document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{state.level=b.dataset.level;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('active',x===b))}));
 $('startChallenge').addEventListener('click',beginChallenge);
 $('nextQuestion').addEventListener('click',()=>{if(state.submitting)return;if(state.pendingAnswers){submitRound(false);return}goNext()});
 $('leaveChallenge').addEventListener('click',exitChallenge);
 $('backHome').addEventListener('click',()=>{show('resultPanel',false);show('homeHero',true);show('memberPanel',true);show('levelPanel',true);$('startChallenge').textContent='Begin challenge ↗';message('gameMsg','Choose a level when you are ready for another challenge.')});
-(async()=>{checkEngine();try{await loadFirebase();authSdk.onAuthStateChanged(auth,signedIn)}catch(e){message('authMsg','Firebase could not initialise: '+(e.message||e),true)}})();
+(async()=>{checkEngine();try{await loadFirebase();try{await authSdk.getRedirectResult(auth)}catch(e){message('authMsg',e.message||'Google sign-in did not complete.',true)}authSdk.onAuthStateChanged(auth,signedIn)}catch(e){message('authMsg','Firebase could not initialise: '+(e.message||e),true)}})();
 </script></body></html>
