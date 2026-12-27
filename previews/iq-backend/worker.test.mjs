@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LEVELS, rankFor, cleanQuestion, getReadiness } from "./worker.js";
+import { LEVELS, rankFor, cleanQuestion, getReadiness, IQAllocator } from "./worker.js";
 
 const candidate = {
   id: "a_test_001",
@@ -169,4 +169,69 @@ test("rejects an unsupported question-bank envelope", async () => {
   };
   const readiness = await getReadiness(env);
   assert.ok(readiness.blockers.includes("question_bank_unavailable"));
+});
+
+
+class MemoryAllocatorSql {
+  constructor() { this.seen = new Map(); this.reservations = new Map(); }
+  exec(statement, ...args) {
+    const sql = statement.replace(/\\s+/g, " ").trim();
+    let rows = [];
+    if (sql.startsWith("CREATE TABLE")) return { toArray: () => [] };
+    if (sql === "DELETE FROM reservations WHERE expires<?") {
+      for (const [id, value] of this.reservations) if (value.expires < args[0]) this.reservations.delete(id);
+    } else if (sql === "SELECT * FROM reservations WHERE reservationId=?") {
+      const value = this.reservations.get(args[0]); if (value) rows.push({ ...value, reservationId: args[0] });
+    } else if (sql === "SELECT qid FROM global_seen WHERE level=?") {
+      for (const value of this.seen.values()) if (value.level === args[0]) rows.push({ qid: value.qid });
+    } else if (sql === "SELECT ids FROM reservations WHERE level=?") {
+      for (const value of this.reservations.values()) if (value.level === args[0]) rows.push({ ids: value.ids });
+    } else if (sql === "DELETE FROM global_seen WHERE level=?") {
+      for (const [key, value] of this.seen) if (value.level === args[0]) this.seen.delete(key);
+    } else if (sql.startsWith("INSERT INTO reservations(")) {
+      this.reservations.set(args[0], { level: args[1], ids: args[2], expires: args[3] });
+    } else if (sql.startsWith("INSERT OR IGNORE INTO global_seen(")) {
+      const key = args[0] + ":" + args[1]; if (!this.seen.has(key)) this.seen.set(key, { level: args[0], qid: args[1], allocatedAt: args[2] });
+    } else if (sql === "DELETE FROM reservations WHERE reservationId=?") {
+      this.reservations.delete(args[0]);
+    } else {
+      throw new Error("Unexpected allocator SQL: " + sql);
+    }
+    return { toArray: () => rows };
+  }
+}
+
+test("global IQ allocator reserves concurrently, commits started rounds, and releases abandoned rounds", async () => {
+  const bank = Array.from({ length: 200 }, (_, i) => ({
+    ...candidate,
+    id: "allocator_" + String(i).padStart(3, "0"),
+  }));
+  const sql = new MemoryAllocatorSql();
+  const allocator = new IQAllocator({ storage: { sql } }, {
+    IQ_BANK: { get: async () => ({ json: async () => ({ schemaVersion: 1, items: bank }) }) },
+    IQ_BANK_VERSION: "test-bank-v1",
+  });
+  const call = (path, body) => allocator.fetch(new Request("https://iq-allocator" + path, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+  }));
+  const firstId = "a".repeat(32), abandonedId = "b".repeat(32), thirdId = "c".repeat(32);
+  const firstResponse = await call("/allocate", { level: "advanced", reservationId: firstId });
+  const abandonedResponse = await call("/allocate", { level: "advanced", reservationId: abandonedId });
+  assert.equal(firstResponse.status, 200);
+  assert.equal(abandonedResponse.status, 200);
+  const first = await firstResponse.json(), abandoned = await abandonedResponse.json();
+  assert.equal(first.ids.length, 20);
+  assert.equal(abandoned.ids.length, 20);
+  assert.equal(new Set([...first.ids, ...abandoned.ids]).size, 40);
+  const committed = await call("/commit", { reservationId: firstId });
+  assert.equal(committed.status, 200);
+  const released = await call("/release", { reservationId: abandonedId });
+  assert.equal(released.status, 200);
+  assert.equal(sql.seen.size, 20);
+  assert.equal(sql.reservations.size, 0);
+  const thirdResponse = await call("/allocate", { level: "advanced", reservationId: thirdId });
+  assert.equal(thirdResponse.status, 200);
+  const third = await thirdResponse.json();
+  assert.equal(third.ids.length, 20);
+  assert.equal(third.ids.some(id => first.ids.includes(id)), false);
 });
