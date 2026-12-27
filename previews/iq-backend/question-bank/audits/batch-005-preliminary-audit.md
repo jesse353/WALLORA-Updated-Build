@@ -127,3 +127,12 @@ All seven remain unapproved. These are preliminary AI-assisted repairs, not inde
 | e212 | Test the shrine that surmounted a Mesopotamian ziggurat, rather than repeat the ziggurat's general definition. | The Met, https://artistproject.metmuseum.org/toah/ht/02/wam.html |
 
 All five remain unapproved and pending independent editorial review.
+
+
+## Final high-similarity repair — Cubism
+
+| ID | Revised objective | Source |
+|---|---|---|
+| a181 | Identify Louis Vauxcelles as the critic who coined the term Cubism, replacing a repeated Picasso/Braque origin question. | The Met, https://www.metmuseum.org/ja/essays/cubism |
+
+The remaining high lexical-similarity pair a214/a215 is intentionally retained: one tests black-figure pottery and the other red-figure pottery, with opposite keyed answers. This is a lexical false positive, not a duplicate learning objective. All items remain pending independent human review.
