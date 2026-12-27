@@ -14,7 +14,7 @@
 </head>
 <body><main class="wrap">
 <header><div class="wordmark">WALLORA<i>.</i></div><div class="header-right"><span class="preview"><span class="dot"></span>Isolated ranked preview</span><a class="preview" href="?test=1" style="text-decoration:none">Synthetic test mode ↗</a><button id="signOut" class="secondary hidden">Sign out</button></div></header>
-<div id="testBanner" class="panel hidden"><div class="panel-label">Synthetic test mode</div><strong style="display:block;color:var(--glow);margin-top:5px">FAKE TEST DATA ONLY · Separate Worker, R2 bucket and Durable Object storage.</strong><p class="small muted">This test bank contains 20 synthetic questions per level. Results stay in the isolated test database and are never written to WALLORA Firestore.</p><a class="preview" href="/">Return to real ranked preview ↗</a></div><section class="hero" id="homeHero"><div><div class="eyebrow">WALLORA IQ / SEE DEEPER. THINK SHARPER.</div><h1>Clarity is a<br><em>competitive edge.</em></h1><p class="hero-copy">Twenty questions. One continuous clock. A ranked result calculated and verified by the WALLORA server. Your answers stay yours; the answer key never reaches your browser.</p></div><aside class="status-card"><div class="panel-label">Ranked engine</div><strong>Server-controlled play</strong><small>Challenge · Timer · Scoring · XP</small><div class="status-line"><span>Editorial bank</span><b>800 candidates · pending review</b></div><div class="status-line"><span>Live site</span><b>Unchanged</b></div></aside></section>
+<div id="testBanner" class="panel hidden"><div class="panel-label">Synthetic test mode</div><strong style="display:block;color:var(--glow);margin-top:5px">FAKE TEST DATA ONLY · Separate Worker, R2 bucket and Durable Object storage.</strong><p class="small muted">This test bank contains 20 synthetic questions per level. Results stay in the isolated test database and are never written to WALLORA Firestore.</p><div class="auth-actions"><button id="runSyntheticChecks" class="primary">Run flow diagnostics ↗</button><a class="preview" href="/">Return to real ranked preview ↗</a></div><div id="testResults" class="msg" role="status"></div></div><section class="hero" id="homeHero"><div><div class="eyebrow">WALLORA IQ / SEE DEEPER. THINK SHARPER.</div><h1>Clarity is a<br><em>competitive edge.</em></h1><p class="hero-copy">Twenty questions. One continuous clock. A ranked result calculated and verified by the WALLORA server. Your answers stay yours; the answer key never reaches your browser.</p></div><aside class="status-card"><div class="panel-label">Ranked engine</div><strong>Server-controlled play</strong><small>Challenge · Timer · Scoring · XP</small><div class="status-line"><span>Editorial bank</span><b>800 candidates · pending review</b></div><div class="status-line"><span>Live site</span><b>Unchanged</b></div></aside></section>
 <section class="panel" id="authPanel"><div class="panel-head"><span class="panel-label">Your WALLORA account</span><span class="small muted">Firebase authentication</span></div><p class="small muted">Sign in to access ranked challenges. Every request is authenticated with a Firebase ID token.</p><div class="auth-grid"><input id="email" class="field" type="email" autocomplete="email" placeholder="Email address"><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Password"></div><div class="auth-actions"><button id="emailSignIn" class="primary">Sign in with email</button><button id="googleSignIn" class="secondary">Continue with Google</button></div><div id="authMsg" class="msg" role="status"></div></section>
 <section id="memberPanel" class="panel hidden"><div class="account"><div><div class="panel-label">Your current standing</div><div class="rank" id="rankName">Observer</div><div class="small muted" id="memberName">WALLORA member</div></div><div style="text-align:right"><div class="panel-label">Lifetime XP</div><div class="rank" id="xpValue">0</div></div></div><div class="profile-stats"><div class="stat"><b id="attemptCount">0</b><small>Challenges</small></div><div class="stat"><b id="accuracyValue">—</b><small>Accuracy</small></div><div class="stat"><b id="bestValue">0/20</b><small>Best score</small></div></div><div id="firebaseStatus" class="small muted" style="margin-top:12px">Checking Firebase connection…</div></section>
 <section id="leaderboardPanel" class="panel hidden"><div class="panel-head"><span class="panel-label">Verified rankings</span><span class="small muted">No sample players or invented scores</span></div><div class="board-tabs"><button class="board-tab active" data-scope="global">Global</button><button class="board-tab" data-scope="weekly">Weekly</button><button class="board-tab" data-scope="friends">Friends</button></div><div id="boardList" class="board-list"><div class="small muted">Loading verified rankings…</div></div></section>
@@ -74,6 +74,45 @@ async function checkEngine(){
 async function loadFirebase(){if(auth)return;appSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');authSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');const app=appSdk.initializeApp(firebaseConfig);auth=authSdk.getAuth(app);try{await authSdk.setPersistence(auth,authSdk.browserLocalPersistence)}catch{}}
 function signedIn(user){state.user=user||null;show('authPanel',!user);show('memberPanel',!!user);show('leaderboardPanel',!!user);show('levelPanel',!!user);show('signOut',!!user);if(!user){show('quizPanel',false);show('resultPanel',false);return} $('memberName').textContent=user.displayName||user.email||'WALLORA member';message('authMsg','Signed in securely. Loading your ranked profile.');refreshMember().catch(e=>message('gameMsg',e.message,true));refreshLeaderboard().catch(e=>message('boardList',e.message,true));checkFirestore();resumeChallenge().catch(e=>message('gameMsg',e.message,true))}
 async function refreshMember(){const [p]=await Promise.all([api('/api/iq/profile')]);$('rankName').textContent=p.rank||'Observer';$('xpValue').textContent=Number(p.lifetimeXp||0).toLocaleString();$('attemptCount').textContent=Number(p.attempts||0);$('accuracyValue').textContent=p.accuracy==null?'—':p.accuracy+'%';$('bestValue').textContent=Number(p.best||0)+'/20';message('authMsg','Signed in · ranked profile connected.')}
+async function runSyntheticChecks(){
+ if(!TEST_MODE||!state.user)return;
+ const button=$('runSyntheticChecks'),output=$('testResults');button.disabled=true;output.textContent='Running isolated backend checks…';
+ const lines=[];const report=(name,ok,detail='')=>{lines.push((ok?'✓ ':'✕ ')+name+(detail?' — '+detail:''));output.textContent=lines.join('\n')};
+ try{
+  const enc=value=>btoa(JSON.stringify(value)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+  const expiredToken=enc({alg:'RS256',typ:'JWT',kid:'synthetic-expired-test'})+'.'+enc({aud:'wallora-9c038',iss:'https://securetoken.google.com/wallora-9c038',sub:state.user.uid,exp:1,iat:0,auth_time:0})+'.invalid-signature';
+  const expiredResponse=await fetch(API_ORIGIN+'/api/iq/profile',{headers:{Authorization:'Bearer '+expiredToken},cache:'no-store'});
+  const expiredData=await expiredResponse.json().catch(()=>({}));
+  const expiredOK=expiredResponse.status===401&&expiredData.error==='token_expired';
+  report('Expired-token rejection',expiredOK,expiredData.error||String(expiredResponse.status));
+  if(!expiredOK)throw new Error('Expired-token rejection did not return 401 token_expired.');
+  const before=await api('/api/iq/profile');
+  const challenge=await api('/api/iq/challenge',{method:'POST',body:{level:'advanced'}});
+  const started=await api('/api/iq/start',{method:'POST',body:{attemptId:challenge.attemptId}});
+  const resumed=await api('/api/iq/resume?attemptId='+encodeURIComponent(challenge.attemptId));
+  const resumeOK=resumed.active&&resumed.attemptId===challenge.attemptId&&resumed.deadlineAt===started.deadlineAt;
+  report('Refresh / resume recovery',resumeOK,resumeOK?'same attempt and original deadline':'attempt or deadline changed');
+  if(!resumeOK)throw new Error('Refresh recovery did not preserve the original server deadline.');
+  const body={attemptId:challenge.attemptId,answers:[]};
+  const originalFetch=window.fetch;let simulated=false,networkCaught=false;
+  window.fetch=async(...args)=>{if(!simulated&&String(args[0]).includes('/api/iq/submit')){simulated=true;throw new TypeError('Synthetic offline interruption')}return originalFetch(...args)};
+  try{await api('/api/iq/submit',{method:'POST',body})}catch(e){networkCaught=e.message.includes('Network connection failed')}
+  finally{window.fetch=originalFetch}
+  report('Network interruption handling',networkCaught&&simulated,networkCaught?'failed request retained for retry':'failure simulation did not behave as expected');
+  if(!networkCaught)throw new Error('Network interruption was not surfaced safely.');
+  const first=await api('/api/iq/submit',{method:'POST',body});
+  const second=await api('/api/iq/submit',{method:'POST',body});
+  const duplicateOK=second.alreadySubmitted===true&&second.score===first.score&&second.xpAwarded===first.xpAwarded;
+  report('Double-submit idempotency',duplicateOK,duplicateOK?'stored result returned; no second award':'duplicate result mismatch');
+  if(!duplicateOK)throw new Error('Duplicate submission did not return the original result.');
+  const after=await api('/api/iq/profile');
+  const profileOK=after.attempts===before.attempts+1&&after.lifetimeXp===before.lifetimeXp;
+  report('Single profile update',profileOK,profileOK?'one attempt; zero XP for empty synthetic answers':'profile counters changed unexpectedly');
+  if(!profileOK)throw new Error('Duplicate submission changed profile aggregates more than once.');
+  report('All synthetic checks',true,'4 backend behaviors verified; no Firestore writes performed');
+ }catch(e){report('Diagnostic run',false,e.message||'Unknown failure')}
+ finally{button.disabled=false}
+}
 async function checkFirestore(){
  if(TEST_MODE){$('firebaseStatus').textContent='Synthetic test mode · Firestore writes are disabled.';return}
  $('firebaseStatus').textContent='Checking authenticated Firestore read access…';
@@ -110,6 +149,7 @@ $('signOut').addEventListener('click',async()=>{if(auth)await authSdk.signOut(au
 document.querySelectorAll('.level').forEach(b=>b.addEventListener('click',()=>{state.level=b.dataset.level;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('active',x===b))}));
 document.querySelectorAll('.board-tab').forEach(b=>b.addEventListener('click',()=>refreshLeaderboard(b.dataset.scope).catch(e=>message('boardList',e.message,true))));
 $('startChallenge').addEventListener('click',beginChallenge);
+if(TEST_MODE)$('runSyntheticChecks').addEventListener('click',runSyntheticChecks);
 $('nextQuestion').addEventListener('click',()=>{if(state.submitting)return;if(state.pendingAnswers){submitRound(false);return}goNext()});
 $('leaveChallenge').addEventListener('click',exitChallenge);
 $('backHome').addEventListener('click',()=>{show('resultPanel',false);show('homeHero',true);show('memberPanel',true);show('leaderboardPanel',true);show('levelPanel',true);$('startChallenge').textContent='Begin challenge ↗';message('gameMsg','Choose a level when you are ready for another challenge.')});
