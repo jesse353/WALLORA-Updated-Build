@@ -1,12 +1,12 @@
 {
   "version": "synthetic-test-only",
-  "notice": "FAKE TEST DATA ONLY. NEVER COPY INTO THE PRODUCTION QUESTION BANK.",
+  "notice": "FAKE TEST DATA ONLY. NOT EDITORIAL. NEVER COPY INTO THE PRODUCTION QUESTION BANK.",
   "items": [
     {
       "id": "test_advanced_01",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 01] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 01] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 01",
         "Synthetic advanced option 2 for test item 01",
@@ -14,7 +14,7 @@
         "Synthetic advanced option 4 for test item 01"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -28,7 +28,7 @@
       "id": "test_advanced_02",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 02] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 02] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 02",
         "Synthetic advanced option 2 for test item 02",
@@ -36,7 +36,7 @@
         "Synthetic advanced option 4 for test item 02"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -50,7 +50,7 @@
       "id": "test_advanced_03",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 03] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 03] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 03",
         "Synthetic advanced option 2 for test item 03",
@@ -58,7 +58,7 @@
         "Synthetic advanced option 4 for test item 03"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -72,7 +72,7 @@
       "id": "test_advanced_04",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 04] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 04] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 04",
         "Synthetic advanced option 2 for test item 04",
@@ -80,7 +80,7 @@
         "Synthetic advanced option 4 for test item 04"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -94,7 +94,7 @@
       "id": "test_advanced_05",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 05] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 05] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 05",
         "Synthetic advanced option 2 for test item 05",
@@ -102,7 +102,7 @@
         "Synthetic advanced option 4 for test item 05"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -116,7 +116,7 @@
       "id": "test_advanced_06",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 06] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 06] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 06",
         "Synthetic advanced option 2 for test item 06",
@@ -124,7 +124,7 @@
         "Synthetic advanced option 4 for test item 06"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -138,7 +138,7 @@
       "id": "test_advanced_07",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 07] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 07] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 07",
         "Synthetic advanced option 2 for test item 07",
@@ -146,7 +146,7 @@
         "Synthetic advanced option 4 for test item 07"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -160,7 +160,7 @@
       "id": "test_advanced_08",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 08] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 08] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 08",
         "Synthetic advanced option 2 for test item 08",
@@ -168,7 +168,7 @@
         "Synthetic advanced option 4 for test item 08"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -182,7 +182,7 @@
       "id": "test_advanced_09",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 09] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 09] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 09",
         "Synthetic advanced option 2 for test item 09",
@@ -190,7 +190,7 @@
         "Synthetic advanced option 4 for test item 09"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -204,7 +204,7 @@
       "id": "test_advanced_10",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 10] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 10] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 10",
         "Synthetic advanced option 2 for test item 10",
@@ -212,7 +212,7 @@
         "Synthetic advanced option 4 for test item 10"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -226,7 +226,7 @@
       "id": "test_advanced_11",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 11] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 11] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 11",
         "Synthetic advanced option 2 for test item 11",
@@ -234,7 +234,7 @@
         "Synthetic advanced option 4 for test item 11"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -248,7 +248,7 @@
       "id": "test_advanced_12",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 12] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 12] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 12",
         "Synthetic advanced option 2 for test item 12",
@@ -256,7 +256,7 @@
         "Synthetic advanced option 4 for test item 12"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -270,7 +270,7 @@
       "id": "test_advanced_13",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 13] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 13] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 13",
         "Synthetic advanced option 2 for test item 13",
@@ -278,7 +278,7 @@
         "Synthetic advanced option 4 for test item 13"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -292,7 +292,7 @@
       "id": "test_advanced_14",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 14] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 14] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 14",
         "Synthetic advanced option 2 for test item 14",
@@ -300,7 +300,7 @@
         "Synthetic advanced option 4 for test item 14"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -314,7 +314,7 @@
       "id": "test_advanced_15",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 15] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 15] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 15",
         "Synthetic advanced option 2 for test item 15",
@@ -322,7 +322,7 @@
         "Synthetic advanced option 4 for test item 15"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -336,7 +336,7 @@
       "id": "test_advanced_16",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 16] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 16] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 16",
         "Synthetic advanced option 2 for test item 16",
@@ -344,7 +344,7 @@
         "Synthetic advanced option 4 for test item 16"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -358,7 +358,7 @@
       "id": "test_advanced_17",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 17] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 17] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 17",
         "Synthetic advanced option 2 for test item 17",
@@ -366,7 +366,7 @@
         "Synthetic advanced option 4 for test item 17"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -380,7 +380,7 @@
       "id": "test_advanced_18",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 18] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 18] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 18",
         "Synthetic advanced option 2 for test item 18",
@@ -388,7 +388,7 @@
         "Synthetic advanced option 4 for test item 18"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -402,7 +402,7 @@
       "id": "test_advanced_19",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 19] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 19] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 19",
         "Synthetic advanced option 2 for test item 19",
@@ -410,7 +410,7 @@
         "Synthetic advanced option 4 for test item 19"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -424,7 +424,7 @@
       "id": "test_advanced_20",
       "level": "advanced",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE ADVANCED 20] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE ADVANCED 20] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic advanced option 1 for test item 20",
         "Synthetic advanced option 2 for test item 20",
@@ -432,7 +432,7 @@
         "Synthetic advanced option 4 for test item 20"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -446,7 +446,7 @@
       "id": "test_expert_01",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 01] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 01] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 01",
         "Synthetic expert option 2 for test item 01",
@@ -454,7 +454,7 @@
         "Synthetic expert option 4 for test item 01"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -468,7 +468,7 @@
       "id": "test_expert_02",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 02] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 02] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 02",
         "Synthetic expert option 2 for test item 02",
@@ -476,7 +476,7 @@
         "Synthetic expert option 4 for test item 02"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -490,7 +490,7 @@
       "id": "test_expert_03",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 03] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 03] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 03",
         "Synthetic expert option 2 for test item 03",
@@ -498,7 +498,7 @@
         "Synthetic expert option 4 for test item 03"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -512,7 +512,7 @@
       "id": "test_expert_04",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 04] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 04] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 04",
         "Synthetic expert option 2 for test item 04",
@@ -520,7 +520,7 @@
         "Synthetic expert option 4 for test item 04"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -534,7 +534,7 @@
       "id": "test_expert_05",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 05] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 05] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 05",
         "Synthetic expert option 2 for test item 05",
@@ -542,7 +542,7 @@
         "Synthetic expert option 4 for test item 05"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -556,7 +556,7 @@
       "id": "test_expert_06",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 06] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 06] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 06",
         "Synthetic expert option 2 for test item 06",
@@ -564,7 +564,7 @@
         "Synthetic expert option 4 for test item 06"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -578,7 +578,7 @@
       "id": "test_expert_07",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 07] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 07] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 07",
         "Synthetic expert option 2 for test item 07",
@@ -586,7 +586,7 @@
         "Synthetic expert option 4 for test item 07"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -600,7 +600,7 @@
       "id": "test_expert_08",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 08] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 08] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 08",
         "Synthetic expert option 2 for test item 08",
@@ -608,7 +608,7 @@
         "Synthetic expert option 4 for test item 08"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -622,7 +622,7 @@
       "id": "test_expert_09",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 09] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 09] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 09",
         "Synthetic expert option 2 for test item 09",
@@ -630,7 +630,7 @@
         "Synthetic expert option 4 for test item 09"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -644,7 +644,7 @@
       "id": "test_expert_10",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 10] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 10] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 10",
         "Synthetic expert option 2 for test item 10",
@@ -652,7 +652,7 @@
         "Synthetic expert option 4 for test item 10"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -666,7 +666,7 @@
       "id": "test_expert_11",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 11] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 11] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 11",
         "Synthetic expert option 2 for test item 11",
@@ -674,7 +674,7 @@
         "Synthetic expert option 4 for test item 11"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -688,7 +688,7 @@
       "id": "test_expert_12",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 12] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 12] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 12",
         "Synthetic expert option 2 for test item 12",
@@ -696,7 +696,7 @@
         "Synthetic expert option 4 for test item 12"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -710,7 +710,7 @@
       "id": "test_expert_13",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 13] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 13] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 13",
         "Synthetic expert option 2 for test item 13",
@@ -718,7 +718,7 @@
         "Synthetic expert option 4 for test item 13"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -732,7 +732,7 @@
       "id": "test_expert_14",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 14] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 14] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 14",
         "Synthetic expert option 2 for test item 14",
@@ -740,7 +740,7 @@
         "Synthetic expert option 4 for test item 14"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -754,7 +754,7 @@
       "id": "test_expert_15",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 15] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 15] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 15",
         "Synthetic expert option 2 for test item 15",
@@ -762,7 +762,7 @@
         "Synthetic expert option 4 for test item 15"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -776,7 +776,7 @@
       "id": "test_expert_16",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 16] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 16] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 16",
         "Synthetic expert option 2 for test item 16",
@@ -784,7 +784,7 @@
         "Synthetic expert option 4 for test item 16"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -798,7 +798,7 @@
       "id": "test_expert_17",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 17] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 17] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 17",
         "Synthetic expert option 2 for test item 17",
@@ -806,7 +806,7 @@
         "Synthetic expert option 4 for test item 17"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -820,7 +820,7 @@
       "id": "test_expert_18",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 18] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 18] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 18",
         "Synthetic expert option 2 for test item 18",
@@ -828,7 +828,7 @@
         "Synthetic expert option 4 for test item 18"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -842,7 +842,7 @@
       "id": "test_expert_19",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 19] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 19] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 19",
         "Synthetic expert option 2 for test item 19",
@@ -850,7 +850,7 @@
         "Synthetic expert option 4 for test item 19"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -864,7 +864,7 @@
       "id": "test_expert_20",
       "level": "expert",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE EXPERT 20] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE EXPERT 20] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic expert option 1 for test item 20",
         "Synthetic expert option 2 for test item 20",
@@ -872,7 +872,7 @@
         "Synthetic expert option 4 for test item 20"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -886,7 +886,7 @@
       "id": "test_master_01",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 01] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 01] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 01",
         "Synthetic master option 2 for test item 01",
@@ -894,7 +894,7 @@
         "Synthetic master option 4 for test item 01"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -908,7 +908,7 @@
       "id": "test_master_02",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 02] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 02] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 02",
         "Synthetic master option 2 for test item 02",
@@ -916,7 +916,7 @@
         "Synthetic master option 4 for test item 02"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -930,7 +930,7 @@
       "id": "test_master_03",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 03] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 03] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 03",
         "Synthetic master option 2 for test item 03",
@@ -938,7 +938,7 @@
         "Synthetic master option 4 for test item 03"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -952,7 +952,7 @@
       "id": "test_master_04",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 04] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 04] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 04",
         "Synthetic master option 2 for test item 04",
@@ -960,7 +960,7 @@
         "Synthetic master option 4 for test item 04"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -974,7 +974,7 @@
       "id": "test_master_05",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 05] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 05] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 05",
         "Synthetic master option 2 for test item 05",
@@ -982,7 +982,7 @@
         "Synthetic master option 4 for test item 05"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -996,7 +996,7 @@
       "id": "test_master_06",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 06] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 06] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 06",
         "Synthetic master option 2 for test item 06",
@@ -1004,7 +1004,7 @@
         "Synthetic master option 4 for test item 06"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1018,7 +1018,7 @@
       "id": "test_master_07",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 07] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 07] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 07",
         "Synthetic master option 2 for test item 07",
@@ -1026,7 +1026,7 @@
         "Synthetic master option 4 for test item 07"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1040,7 +1040,7 @@
       "id": "test_master_08",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 08] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 08] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 08",
         "Synthetic master option 2 for test item 08",
@@ -1048,7 +1048,7 @@
         "Synthetic master option 4 for test item 08"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1062,7 +1062,7 @@
       "id": "test_master_09",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 09] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 09] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 09",
         "Synthetic master option 2 for test item 09",
@@ -1070,7 +1070,7 @@
         "Synthetic master option 4 for test item 09"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1084,7 +1084,7 @@
       "id": "test_master_10",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 10] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 10] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 10",
         "Synthetic master option 2 for test item 10",
@@ -1092,7 +1092,7 @@
         "Synthetic master option 4 for test item 10"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1106,7 +1106,7 @@
       "id": "test_master_11",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 11] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 11] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 11",
         "Synthetic master option 2 for test item 11",
@@ -1114,7 +1114,7 @@
         "Synthetic master option 4 for test item 11"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1128,7 +1128,7 @@
       "id": "test_master_12",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 12] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 12] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 12",
         "Synthetic master option 2 for test item 12",
@@ -1136,7 +1136,7 @@
         "Synthetic master option 4 for test item 12"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1150,7 +1150,7 @@
       "id": "test_master_13",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 13] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 13] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 13",
         "Synthetic master option 2 for test item 13",
@@ -1158,7 +1158,7 @@
         "Synthetic master option 4 for test item 13"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1172,7 +1172,7 @@
       "id": "test_master_14",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 14] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 14] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 14",
         "Synthetic master option 2 for test item 14",
@@ -1180,7 +1180,7 @@
         "Synthetic master option 4 for test item 14"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1194,7 +1194,7 @@
       "id": "test_master_15",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 15] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 15] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 15",
         "Synthetic master option 2 for test item 15",
@@ -1202,7 +1202,7 @@
         "Synthetic master option 4 for test item 15"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1216,7 +1216,7 @@
       "id": "test_master_16",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 16] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 16] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 16",
         "Synthetic master option 2 for test item 16",
@@ -1224,7 +1224,7 @@
         "Synthetic master option 4 for test item 16"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1238,7 +1238,7 @@
       "id": "test_master_17",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 17] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 17] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 17",
         "Synthetic master option 2 for test item 17",
@@ -1246,7 +1246,7 @@
         "Synthetic master option 4 for test item 17"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1260,7 +1260,7 @@
       "id": "test_master_18",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 18] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 18] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 18",
         "Synthetic master option 2 for test item 18",
@@ -1268,7 +1268,7 @@
         "Synthetic master option 4 for test item 18"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1282,7 +1282,7 @@
       "id": "test_master_19",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 19] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 19] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 19",
         "Synthetic master option 2 for test item 19",
@@ -1290,7 +1290,7 @@
         "Synthetic master option 4 for test item 19"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1304,7 +1304,7 @@
       "id": "test_master_20",
       "level": "master",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE MASTER 20] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE MASTER 20] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic master option 1 for test item 20",
         "Synthetic master option 2 for test item 20",
@@ -1312,7 +1312,7 @@
         "Synthetic master option 4 for test item 20"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1326,7 +1326,7 @@
       "id": "test_insane_01",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 01] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 01] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 01",
         "Synthetic insane option 2 for test item 01",
@@ -1334,7 +1334,7 @@
         "Synthetic insane option 4 for test item 01"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1348,7 +1348,7 @@
       "id": "test_insane_02",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 02] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 02] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 02",
         "Synthetic insane option 2 for test item 02",
@@ -1356,7 +1356,7 @@
         "Synthetic insane option 4 for test item 02"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1370,7 +1370,7 @@
       "id": "test_insane_03",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 03] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 03] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 03",
         "Synthetic insane option 2 for test item 03",
@@ -1378,7 +1378,7 @@
         "Synthetic insane option 4 for test item 03"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1392,7 +1392,7 @@
       "id": "test_insane_04",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 04] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 04] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 04",
         "Synthetic insane option 2 for test item 04",
@@ -1400,7 +1400,7 @@
         "Synthetic insane option 4 for test item 04"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1414,7 +1414,7 @@
       "id": "test_insane_05",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 05] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 05] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 05",
         "Synthetic insane option 2 for test item 05",
@@ -1422,7 +1422,7 @@
         "Synthetic insane option 4 for test item 05"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1436,7 +1436,7 @@
       "id": "test_insane_06",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 06] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 06] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 06",
         "Synthetic insane option 2 for test item 06",
@@ -1444,7 +1444,7 @@
         "Synthetic insane option 4 for test item 06"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1458,7 +1458,7 @@
       "id": "test_insane_07",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 07] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 07] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 07",
         "Synthetic insane option 2 for test item 07",
@@ -1466,7 +1466,7 @@
         "Synthetic insane option 4 for test item 07"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1480,7 +1480,7 @@
       "id": "test_insane_08",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 08] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 08] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 08",
         "Synthetic insane option 2 for test item 08",
@@ -1488,7 +1488,7 @@
         "Synthetic insane option 4 for test item 08"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1502,7 +1502,7 @@
       "id": "test_insane_09",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 09] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 09] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 09",
         "Synthetic insane option 2 for test item 09",
@@ -1510,7 +1510,7 @@
         "Synthetic insane option 4 for test item 09"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1524,7 +1524,7 @@
       "id": "test_insane_10",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 10] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 10] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 10",
         "Synthetic insane option 2 for test item 10",
@@ -1532,7 +1532,7 @@
         "Synthetic insane option 4 for test item 10"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1546,7 +1546,7 @@
       "id": "test_insane_11",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 11] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 11] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 11",
         "Synthetic insane option 2 for test item 11",
@@ -1554,7 +1554,7 @@
         "Synthetic insane option 4 for test item 11"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1568,7 +1568,7 @@
       "id": "test_insane_12",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 12] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 12] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 12",
         "Synthetic insane option 2 for test item 12",
@@ -1576,7 +1576,7 @@
         "Synthetic insane option 4 for test item 12"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1590,7 +1590,7 @@
       "id": "test_insane_13",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 13] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 13] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 13",
         "Synthetic insane option 2 for test item 13",
@@ -1598,7 +1598,7 @@
         "Synthetic insane option 4 for test item 13"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1612,7 +1612,7 @@
       "id": "test_insane_14",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 14] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 14] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 14",
         "Synthetic insane option 2 for test item 14",
@@ -1620,7 +1620,7 @@
         "Synthetic insane option 4 for test item 14"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1634,7 +1634,7 @@
       "id": "test_insane_15",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 15] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 15] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 15",
         "Synthetic insane option 2 for test item 15",
@@ -1642,7 +1642,7 @@
         "Synthetic insane option 4 for test item 15"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1656,7 +1656,7 @@
       "id": "test_insane_16",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 16] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 16] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 16",
         "Synthetic insane option 2 for test item 16",
@@ -1664,7 +1664,7 @@
         "Synthetic insane option 4 for test item 16"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1678,7 +1678,7 @@
       "id": "test_insane_17",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 17] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 17] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 17",
         "Synthetic insane option 2 for test item 17",
@@ -1686,7 +1686,7 @@
         "Synthetic insane option 4 for test item 17"
       ],
       "correctIndex": 0,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1700,7 +1700,7 @@
       "id": "test_insane_18",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 18] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 18] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 18",
         "Synthetic insane option 2 for test item 18",
@@ -1708,7 +1708,7 @@
         "Synthetic insane option 4 for test item 18"
       ],
       "correctIndex": 1,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1722,7 +1722,7 @@
       "id": "test_insane_19",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 19] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 19] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 19",
         "Synthetic insane option 2 for test item 19",
@@ -1730,7 +1730,7 @@
         "Synthetic insane option 4 for test item 19"
       ],
       "correctIndex": 2,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
@@ -1744,7 +1744,7 @@
       "id": "test_insane_20",
       "level": "insane",
       "topic": "SYNTHETIC TEST DATA",
-      "prompt": "[TEST FIXTURE INSANE 20] This is a synthetic-only question used to exercise the ranked challenge flow. Which option is marked as the fixture answer?",
+      "prompt": "[TEST FIXTURE INSANE 20] This synthetic-only item checks whether the ranked server can issue, time and score a question. Select the fixture answer.",
       "options": [
         "Synthetic insane option 1 for test item 20",
         "Synthetic insane option 2 for test item 20",
@@ -1752,7 +1752,7 @@
         "Synthetic insane option 4 for test item 20"
       ],
       "correctIndex": 3,
-      "explanation": "Synthetic fixture only. This explanation exists to exercise the server-side result and retry path; it is not a WALLORA IQ editorial question.",
+      "explanation": "Synthetic fixture only. This explanation exercises the server-side result path and is not a WALLORA IQ editorial question.",
       "source": {
         "title": "WALLORA IQ synthetic test fixture",
         "url": "https://example.invalid/wallora-iq-test-fixture"
