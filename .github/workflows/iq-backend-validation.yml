@@ -1,4 +1,5 @@
 name: WALLORA IQ backend validation
+# Validate the isolated preview backend and its pending editorial bank; never deploy production.
 
 on:
   push:
