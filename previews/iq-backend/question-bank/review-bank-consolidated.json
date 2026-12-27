@@ -13164,22 +13164,24 @@
       "id": "m203",
       "level": "master",
       "topic": "ART MATERIALS",
-      "prompt": "A dye is fixed by precipitating it onto a mineral or other inert base to create a usable pigment. What is the result called?",
+      "prompt": "According to National Gallery research on traditional red lake pigments, what can the substrate influence besides the pigment's colour?",
       "options": [
-        "Fresco",
-        "Encaustic",
-        "Lake pigment",
-        "Tempera"
+        "Only the date when the painting was made",
+        "Transparency, working properties and permanence",
+        "The number of panels in an altarpiece",
+        "The drying time of every oil binder equally"
       ],
-      "correctIndex": 2,
-      "explanation": "Lake pigments are created by fixing dyes onto an inert substrate.",
+      "correctIndex": 1,
+      "explanation": "The National Gallery's technical study explains that the lake pigment substrate influences colour, transparency, working properties and permanence.",
       "source": {
         "title": "Art Conservation and Materials — Getty Conservation Institute",
         "url": "https://www.getty.edu/conservation/"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "The Technology of Red Lake Pigment Manufacture — National Gallery, London",
+      "sourceUrl": "https://www.nationalgallery.org.uk/research/publications/technical-bulletin/the-technology-of-red-lake-pigment-manufacture-study-of-the-dyestuff-substrate"
     },
     {
       "id": "m204",
@@ -13248,22 +13250,24 @@
       "id": "i203",
       "level": "insane",
       "topic": "ART MATERIALS",
-      "prompt": "A dye-based colourant is soluble before manufacture but is converted into an insoluble pigment by precipitation onto an inert base. What class of pigment is this?",
+      "prompt": "Why is a soluble organic dye precipitated onto an inert substrate when making a lake pigment?",
       "options": [
-        "Earth pigment",
-        "Mineral pigment",
-        "Lake pigment",
-        "Carbon black"
+        "To convert the dye into an insoluble colourant that can function as a pigment",
+        "To make the dye evaporate before it reaches the support",
+        "To convert the dye into a metallic foil",
+        "To increase its solubility in water"
       ],
-      "correctIndex": 2,
-      "explanation": "Lake pigments are produced by precipitating dyes onto an inert substrate.",
+      "correctIndex": 0,
+      "explanation": "Lake manufacture fixes a soluble dye onto an insoluble substrate, converting it into an insoluble pigment suitable for use in paint.",
       "source": {
         "title": "Art Conservation and Materials — Getty Conservation Institute",
         "url": "https://www.getty.edu/conservation/"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "How to make a lake pigment paint — Royal Society of Chemistry",
+      "sourceUrl": "https://edu.rsc.org/resources/how-to-make-a-lake-pigment-paint/1951.article"
     },
     {
       "id": "i204",
@@ -16188,22 +16192,24 @@
       "id": "m239",
       "level": "master",
       "topic": "ART HISTORY METHODS",
-      "prompt": "A hinged artwork has a central panel flanked by two side panels. What is its format?",
+      "prompt": "An altarpiece has more than three connected panels, often arranged around a central panel with side panels. What is this format generally called?",
       "options": [
         "Diptych",
-        "Polyptych of five panels",
         "Triptych",
+        "Polyptych",
         "Tondo"
       ],
       "correctIndex": 2,
-      "explanation": "A triptych consists of three panels, often arranged with a central panel and two wings.",
+      "explanation": "The National Gallery describes a polyptych as a multi-panel altarpiece and uses the term generally for formats larger than a triptych.",
       "source": {
         "title": "Art and Conservation — National Gallery of Art",
         "url": "https://www.nga.gov/learn"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
-      "approved": false
+      "approved": false,
+      "sourceTitle": "Polyptychs — National Gallery, London",
+      "sourceUrl": "https://www.nationalgallery.org.uk/paintings/glossary/polyptychs"
     },
     {
       "id": "m240",
