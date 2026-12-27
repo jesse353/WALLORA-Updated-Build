@@ -113,7 +113,8 @@ async function runSyntheticChecks(){
   const profileOK=after.attempts===before.attempts+1&&after.lifetimeXp===before.lifetimeXp;
   report('Single profile update',profileOK,profileOK?'one attempt; zero XP for empty synthetic answers':'profile counters changed unexpectedly');
   if(!profileOK)throw new Error('Duplicate submission changed profile aggregates more than once.');
-  report('All synthetic checks',true,'4 backend behaviors verified; no Firestore writes performed');
+  clearAnswers();clearAttemptId();state.attemptId=null;state.questions=[];state.answers={};state.pendingAnswers=null;
+  report('All synthetic checks',true,'expired token, refresh, retry and duplicate-submit checks passed; no Firestore writes performed');
  }catch(e){report('Diagnostic run',false,e.message||'Unknown failure')}
  finally{button.disabled=false}
 }
