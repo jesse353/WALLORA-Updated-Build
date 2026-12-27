@@ -1116,7 +1116,7 @@ function forYou12(){const cats=new Set(S.favs.map(i=>byId(i)?.cat));let l=WALLS.
  const first=['sakura','coast','skyline'].map(byId).filter(w=>!S.favs.includes(w.id)||S.favs.length<0);
  l.sort((a,b)=>b.sv-a.sv);const pick=[];['sakura','coast','skyline'].forEach(i=>{if(pick.length<3)pick.push(byId(i))});
  const fresh=l.filter(w=>!pick.includes(w));return S.favs.length>5?l.slice(0,3):pick.concat(fresh).slice(0,3)}
-function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',window.WALLORA_IQ.card()+photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
+function rHome(){return rHome12().replace('<div class="sech"><h2 class="sec">Quick Actions',(window.WALLORA_IQ&&window.WALLORA_IQ.card?window.WALLORA_IQ.card():'')+photoCTA()+'<div class="sech"><h2 class="sec">Quick Actions')}
 function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  const st=[['dl',S.saved.length,'Saved'],['sparkle',S.designs.length,'Created'],['heart',S.favs.length,'Favorites'],['layers',S.cols.length,'Collections']];
  const qa=[['explore','mountain','Explore','Discover stunning wallpapers','peaks','go'],['create','wand','Create','Turn your ideas into wallpapers','flow','go'],['living','play','Living','Animated & live wallpapers','lotus','go'],['comm','users','Community','Share, get inspired and connect','falls','xt']];
