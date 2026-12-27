@@ -122,3 +122,14 @@ The GitHub Actions validation workflow checks the canonical `review-bank-consoli
 ## Firestore connectivity diagnostic
 
 The authenticated preview UI calls `GET /api/iq/diagnostics/firestore` after sign-in. This endpoint uses the configured service account to obtain a Google access token and perform a read-only lookup of `iqProfiles/{uid}`. A 404 for the document is treated as a successful connection (the profile is created on the first completed ranked round); authentication or permission failures are reported without exposing credential details. This verifies read access only, not Firestore write permissions.
+
+
+## Synthetic end-to-end checks
+
+Open `https://wallora-iq-preview.walloraapp.workers.dev/?test=1`, sign in with a Firebase account, then choose **Run flow diagnostics**. The preview-only harness uses the isolated synthetic Worker and checks:
+1. Expired-token rejection (401 `token_expired`).
+2. Challenge start followed by resume, confirming the same attempt ID and original server deadline.
+3. A deliberately interrupted submit request, followed by a retry.
+4. Duplicate submit returning the stored result, plus a profile check confirming only one attempt was counted and no XP was awarded for an empty synthetic answer set.
+
+This harness is not a substitute for a real expired, cryptographically valid Firebase token or physical browser network testing. It does exercise the deployed API route and synthetic Durable Object state. No Firestore writes occur in test mode.
