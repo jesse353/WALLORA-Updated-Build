@@ -373,6 +373,7 @@ export default {
     // Synthetic IQ route is preview-only and backed by isolated Worker/DO storage.
     if (url.pathname.startsWith("/api/__test/iq/")) {
       if (!env.WALLORA_IQ_TEST_API) return json(503, { error: "iq_test_service_unavailable" });
+      if (!String(request.headers.get("authorization") || "").startsWith("Bearer ")) return json(401, { error: "signed_out" });
       const requestOrigin = request.headers.get("origin");
       if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
       const target = new URL(request.url);
