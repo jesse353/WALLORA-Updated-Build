@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/wallora-iq-integration
+      - feat/wallora-iq-living-original
     paths:
       - "index.html"
       - "wallora-iq.js"
