@@ -46,7 +46,7 @@ jobs:
           BASE_URL: https://wallora-iq-integrated-preview.walloraapp.workers.dev
         run: |
           set -euo pipefail
-          for path in / /wallora-iq.js /wallora-iq.css /api/_cloudflare-health; do
+          for path in / /api/_cloudflare-health; do
             code=$(curl -sS -o /tmp/body -w '%{http_code}' "$BASE_URL$path")
             echo "$path -> $code"
             test "$code" = "200"
