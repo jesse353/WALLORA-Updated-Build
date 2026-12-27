@@ -18,3 +18,25 @@
 3. Do not populate reviewer identity, review timestamp, pass/fail fields, or approved decisions based on this preliminary audit.
 
 **Batch 003 result:** 2 preliminarily supported; 1 requires revision; 0 human-approved; 0 exported to the approved bank.
+
+
+## Additional adjacent candidates checked: a40 and e37–e40
+
+This follow-on check was completed after the original a37–a39 pass. It remains AI-assisted preliminary verification, not independent human approval.
+
+| ID | Preliminary finding | Evidence |
+|---|---|---|
+| a40 | Supported | The Met explains that tone blocks in chiaroscuro woodcuts print mid-tones and shading alongside a line block. |
+| e37 | Supported | The Met's calotype overview confirms a paper negative could yield multiple positive prints, unlike the unique daguerreotype. |
+| e38 | Supported; source attribution corrected in both bank and queue | The National Gallery of Art documents palladium as a cheaper alternative to platinum during World War I. |
+| e39 | Supported | The Met lists double exposure, combination printing, montage and solarization among Surrealist photographic procedures. |
+| e40 | Supported | The Met describes Eakins's camera as a teaching device comparable to anatomical drawing, used to train close observation. |
+
+References:
+- https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut
+- https://www.metmuseum.org/exhibitions/listings/2007/impressed-by-light
+- https://www.nga.gov/research/publications/alfred-stieglitz-key-set/stieglitzs-practices-and-processes
+- https://www.metmuseum.org/essays/photography-and-surrealism
+- https://www.metmuseum.org/essays/thomas-eakins-1844-1916-photography-1880s-1890s
+
+All five remain unapproved and pending human editorial review.
