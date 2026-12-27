@@ -272,6 +272,7 @@ export class IQCore {
     if (request.method === "POST" && url.pathname === "/api/iq/challenge") return this.challenge(uid, request);
     if (request.method === "POST" && url.pathname === "/api/iq/start") return this.startAttempt(uid, request);
     if (request.method === "POST" && url.pathname === "/api/iq/submit") return this.submit(uid, request);
+    if (request.method === "GET" && url.pathname === "/api/iq/resume") return this.resume(uid);
     if (request.method === "GET" && url.pathname === "/api/iq/profile") return this.profile(uid);
     if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
     return json({ error: "not_found" }, 404);
@@ -351,15 +352,40 @@ export class IQCore {
     const ordered = shuffle(clientQuestions);
     for (const q of selected) this.sql.exec("INSERT OR IGNORE INTO seen(uid,level,qid) VALUES(?,?,?)", uid, level, q.id);
     this.sql.exec("INSERT INTO attempts(id,uid,level,issued,expires,status,payload) VALUES(?,?,?,?,?,'ready',?)",
-      id, uid, level, issued, issued + 120000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
+      id, uid, level, issued, issued + 120000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), clientQuestions: ordered, duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
     this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
     return json({ attemptId: id, level, readyUntil: issued + 120000, durationSeconds: LEVELS[level].seconds, questions: ordered });
+  }
+  async resume(uid) {
+    const now = Date.now();
+    const row = this.sql.exec("SELECT * FROM attempts WHERE uid=? AND status IN ('ready','open') ORDER BY issued DESC LIMIT 1", uid).toArray()[0];
+    if (!row) return json({ active: false });
+    if (now > row.expires) {
+      if (row.status === "ready") {
+        try { await this.env.IQ_ALLOCATOR.getByName(row.level).fetch(new Request("https://iq-allocator/release", {
+          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: row.id }),
+        })); } catch {}
+      }
+      this.sql.exec("UPDATE attempts SET status='expired' WHERE id=? AND status IN ('ready','open')", row.id);
+      return json({ active: false, expired: true });
+    }
+    const payload = JSON.parse(row.payload);
+    const questions = Array.isArray(payload.clientQuestions) ? payload.clientQuestions : [];
+    if (questions.length !== ROUND_SIZE) return json({ error: "resume_unavailable" }, 503);
+    if (row.status === "ready") {
+      return json({ active: true, status: "ready", attemptId: row.id, level: row.level, readyUntil: row.expires, durationSeconds: payload.duration / 1000, questions });
+    }
+    return json({ active: true, status: "open", attemptId: row.id, level: row.level, startedAt: row.issued, expiresAt: row.expires, remainingMs: Math.max(0, row.expires - now), durationSeconds: payload.duration / 1000, questions });
   }
   async startAttempt(uid, request) {
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     if (typeof body.attemptId !== "string") return json({ error: "invalid_attempt" }, 400);
     const row = this.sql.exec("SELECT * FROM attempts WHERE id=? AND uid=?", body.attemptId, uid).toArray()[0];
     if (!row) return json({ error: "attempt_not_found" }, 404);
+    if (row.status === "open") {
+      const payload = JSON.parse(row.payload);
+      return json({ attemptId: row.id, startedAt: row.issued, expiresAt: row.expires, durationSeconds: payload.duration / 1000, resumed: true });
+    }
     if (row.status !== "ready") return json({ error: "attempt_not_startable" }, 409);
     const now = Date.now();
     if (now > row.expires) {
@@ -382,6 +408,11 @@ export class IQCore {
     if (typeof body.attemptId !== "string" || !Array.isArray(body.answers) || body.answers.length > ROUND_SIZE) return json({ error: "invalid_submission" }, 400);
     const row = this.sql.exec("SELECT * FROM attempts WHERE id=? AND uid=?", body.attemptId, uid).toArray()[0];
     if (!row) return json({ error: "attempt_not_found" }, 404);
+    if (row.status === "complete" && row.result) {
+      let stored;
+      try { stored = JSON.parse(row.result); } catch { return json({ error: "result_unavailable" }, 503); }
+      return json({ ...stored, alreadySubmitted: true }, 200);
+    }
     if (row.status !== "open") return json({ error: "attempt_already_submitted" }, 409);
     const now = Date.now();
     if (now > row.expires) return json({ error: "attempt_expired" }, 410);
@@ -408,7 +439,7 @@ export class IQCore {
     const result = { score: correct, total, accuracy, xpAwarded: xp, lifetimeXp: next.xp, rank: rankFor(next.xp), elapsedMs, level: row.level, verified: true, completedAt: new Date(now).toISOString() };
     const syncProfile = { ...next, updatedAt: result.completedAt };
     // The Durable Object serializes submissions; status transition prevents replay.
-    this.sql.exec("UPDATE attempts SET status='complete', result=? WHERE id=? AND status='open'", JSON.stringify(result), row.id);
+    this.sql.exec("UPDATE attempts SET status='complete', result=? WHERE id=? AND status='open'", JSON.stringify({ ...result, explanations: [], persistence: "firebase_sync_pending" }), row.id);
     this.sql.exec("INSERT INTO profiles(uid,xp,attempts,correct,total,best) VALUES(?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET xp=excluded.xp,attempts=excluded.attempts,correct=excluded.correct,total=excluded.total,best=excluded.best",
       uid, next.xp, next.attempts, next.correct, next.total, next.best);
     this.sql.exec("INSERT INTO weekly(week,uid,xp) VALUES(?,?,?) ON CONFLICT(week,uid) DO UPDATE SET xp=xp+excluded.xp", weekKey, uid, xp);
@@ -417,7 +448,9 @@ export class IQCore {
     const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, syncProfile, weekKey, weekly + xp);
     if (mirror) this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
     else await this.ctx.storage.setAlarm(Date.now() + 30000);
-    return json({ ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" }, 200);
+    const responsePayload = { ...result, explanations: explanation, persistence: mirror ? "firebase_synced" : "firebase_sync_pending" };
+    this.sql.exec("UPDATE attempts SET result=? WHERE id=? AND status='complete'", JSON.stringify(responsePayload), row.id);
+    return json(responsePayload, 200);
   }
   async alarm() {
     const pending = this.sql.exec("SELECT * FROM pending_sync LIMIT 20").toArray();
