@@ -240,9 +240,10 @@ test("global IQ allocator reserves concurrently, commits started rounds, and rel
 test("delayed Firestore retries cannot overwrite newer IQ profile or weekly snapshots", () => {
   const older = "2026-12-27T18:00:00.000Z";
   const newer = "2026-12-27T18:01:00.000Z";
-  assert.equal(shouldApplyFirestoreSnapshot(newer, older), false);
-  assert.equal(shouldApplyFirestoreSnapshot(older, newer), true);
-  assert.equal(shouldApplyFirestoreSnapshot(newer, newer), true);
-  assert.equal(shouldApplyFirestoreSnapshot(null, older), true);
-  assert.equal(shouldApplyFirestoreSnapshot("invalid", older), true);
+  const existing = { updatedAt: { stringValue: newer }, lifetimeXp: { integerValue: "100" }, attempts: { integerValue: "4" } };
+  assert.equal(shouldApplyFirestoreSnapshot(existing, { updatedAt: older, lifetimeXp: 90, attempts: 3 }), false);
+  assert.equal(shouldApplyFirestoreSnapshot(existing, { updatedAt: newer, lifetimeXp: 110, attempts: 5 }), true);
+  assert.equal(shouldApplyFirestoreSnapshot(existing, { updatedAt: "2026-12-27T18:02:00.000Z", lifetimeXp: 90, attempts: 5 }), false);
+  assert.equal(shouldApplyFirestoreSnapshot({}, { updatedAt: older, lifetimeXp: 10, attempts: 1 }), true);
+  assert.equal(shouldApplyFirestoreSnapshot({ updatedAt: { stringValue: "invalid" } }, { updatedAt: older }), true);
 });
