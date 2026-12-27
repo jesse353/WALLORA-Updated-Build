@@ -43,40 +43,52 @@ jobs:
               else if(ch!=="\r") field+=ch;
             }
             if(field.length || row.length){row.push(field);rows.push(row);}
+            if(quoted) throw new Error("CSV contains an unterminated quoted field");
             return rows;
           };
           if(!Array.isArray(bank.items)) throw new Error("Consolidated bank has no items array");
           const counts={advanced:0,expert:0,master:0,insane:0}; const ids=new Set();
+          const rows=parseCSV(text), headers=rows.shift();
+          const col=Object.fromEntries(headers.map((x,i)=>[x,i]));
+          const required=["id","level","prompt","option_1","option_2","option_3","option_4","candidate_answer","explanation","source_title","source_url","fact_accuracy","answer_unambiguous","single_best_answer","distractors_valid","difficulty_calibrated","distinct_concept","source_verified","rights_checked","reviewer_name","reviewer_reference","reviewed_at_utc","decision","review_notes"];
+          for(const key of required) if(!(key in col)) throw new Error("Missing CSV column: "+key);
+          if(rows.length!==bank.items.length) throw new Error("CSV/bank row count mismatch: "+rows.length+" vs "+bank.items.length);
+          const csvById=new Map(rows.map(r=>[r[col.id],r]));
+          if(csvById.size!==rows.length) throw new Error("Duplicate CSV question ID");
+          const checks=["fact_accuracy","answer_unambiguous","single_best_answer","distractors_valid","difficulty_calibrated","distinct_concept","source_verified","rights_checked"];
+          const allowedDecisions=new Set(["pending","approved","rejected"]);
           for(const q of bank.items){
-            if(q.approved!==false || q.reviewedAt!==null || !q.source?.title ||
-               !q.source?.url?.startsWith("https://") || !q.license ||
-               typeof q.prompt!=="string" || !q.prompt.trim() ||
-               typeof q.explanation!=="string" || !q.explanation.trim() ||
-               q.options?.length!==4 ||
-               q.options.some(x=>typeof x!=="string" || !x.trim()) ||
-               new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4 ||
-               !Number.isInteger(q.correctIndex) || q.correctIndex<0 || q.correctIndex>3) {
-              throw new Error("Invalid pending editorial candidate: "+q.id);
-            }
             if(ids.has(q.id)) throw new Error("Duplicate question ID: "+q.id);
             ids.add(q.id);
             if(!(q.level in counts)) throw new Error("Unknown difficulty level: "+q.level);
             counts[q.level]++;
-          }
-          const rows=parseCSV(text), headers=rows.shift();
-          const col=Object.fromEntries(headers.map((x,i)=>[x,i]));
-          if(rows.length!==bank.items.length) throw new Error("CSV/bank row count mismatch: "+rows.length+" vs "+bank.items.length);
-          const csvById=new Map(rows.map(r=>[r[col.id],r]));
-          if(csvById.size!==rows.length) throw new Error("Duplicate CSV question ID");
-          for(const q of bank.items){
             const r=csvById.get(q.id);
             if(!r) throw new Error("Missing CSV row: "+q.id);
-            const expected=[q.prompt,...q.options,q.options[q.correctIndex],q.explanation,q.source.title,q.source.url];
-            const actual=[r[col.prompt],r[col.option_1],r[col.option_2],r[col.option_3],r[col.option_4],r[col.candidate_answer],r[col.explanation],r[col.source_title],r[col.source_url]];
+            const expected=[q.level,q.prompt,...q.options,q.options[q.correctIndex],q.explanation,q.source.title,q.source.url];
+            const actual=[r[col.level],r[col.prompt],r[col.option_1],r[col.option_2],r[col.option_3],r[col.option_4],r[col.candidate_answer],r[col.explanation],r[col.source_title],r[col.source_url]];
             if(expected.some((value,i)=>value!==actual[i])) throw new Error("Bank/CSV mismatch: "+q.id);
-            if(r[col.decision]!=="pending" || r[col.reviewer_name] || r[col.reviewer_reference] || r[col.reviewed_at_utc]) throw new Error("Candidate has unexpected editorial decision metadata: "+q.id);
+            if(!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=="string"||!x.trim())||
+               new Set(q.options.map(x=>x.trim().toLowerCase())).size!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||
+               !q.source?.title||!q.source?.url?.startsWith("https://")||!q.license||!q.prompt?.trim()||!q.explanation?.trim())
+              throw new Error("Invalid question structure: "+q.id);
+            const decision=r[col.decision];
+            if(!allowedDecisions.has(decision)) throw new Error("Invalid editorial decision for "+q.id+": "+decision);
+            const values=checks.map(key=>r[col[key]]);
+            if(values.some(v=>v!==""&&v!=="pass"&&v!=="fail")) throw new Error("Checklist values must be blank, pass or fail: "+q.id);
+            const reviewer=r[col.reviewer_name], reference=r[col.reviewer_reference], reviewed=r[col.reviewed_at_utc], notes=r[col.review_notes];
+            if(decision==="approved"){
+              if(values.some(v=>v!=="pass")||!reviewer.trim()||!reference.trim()||!Number.isFinite(Date.parse(reviewed))||
+                 q.approved!==true||q.reviewedAt!==reviewed)
+                throw new Error("Approval requires all eight checks to pass, named reviewer, reference, timestamp and matching bank approval: "+q.id);
+            } else {
+              if(q.approved!==false||q.reviewedAt!==null) throw new Error("Non-approved candidate has approval metadata: "+q.id);
+              if(decision==="rejected"&&(!reviewer.trim()||!reference.trim()||!Number.isFinite(Date.parse(reviewed))||
+                 !values.includes("fail")||!notes.trim()))
+                throw new Error("Rejection requires reviewer, reference, timestamp, at least one failed check and notes: "+q.id);
+            }
           }
           if(bank.items.length!==800 || Object.values(counts).some(n=>n!==200))
             throw new Error("Unexpected consolidated bank totals: "+JSON.stringify(counts));
-          console.log("800 unique pending candidates validated (200 per level); bank and CSV are synchronized; no candidate is approved.");
+          const approved=bank.items.filter(q=>q.approved===true).length;
+          console.log("Validated 800 unique candidates (200 per level); "+approved+" independently approved; approval requires all eight checklist checks and matching reviewer evidence.");
           '
