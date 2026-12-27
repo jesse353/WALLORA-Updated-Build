@@ -370,6 +370,22 @@ export default {
       });
     }
 
+    // Synthetic IQ route is preview-only and backed by isolated Worker/DO storage.
+    if (url.pathname.startsWith("/__test-api/api/iq/")) {
+      if (!env.WALLORA_IQ_TEST_API) return json(503, { error: "iq_test_service_unavailable" });
+      const requestOrigin = request.headers.get("origin");
+      if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
+      const target = new URL(request.url);
+      target.pathname = target.pathname.replace(/^\\/__test-api/, "");
+      const headers = new Headers(request.headers);
+      headers.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
+      return env.WALLORA_IQ_TEST_API.fetch(new Request(target.toString(), {
+        method: request.method,
+        headers,
+        body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body
+      }));
+    }
+
     // WALLORA IQ ranked API — routed through a preview-only service binding.
     if (url.pathname === "/api/iq" || url.pathname.startsWith("/api/iq/")) {
       if (!env.WALLORA_IQ_API) return json(503, { error: "iq_service_unavailable" });
