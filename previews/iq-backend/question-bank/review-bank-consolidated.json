@@ -244,19 +244,19 @@
     {
       "id": "i33",
       "level": "insane",
-      "topic": "ART HISTORIOGRAPHY",
-      "prompt": "Which distinction most accurately separates Divisionism from Pointillism in the Met’s account of Neo-Impressionist technique?",
+      "topic": "NEO-IMPRESSIONISM IN BELGIUM",
+      "prompt": "Which Belgian avant-garde group embraced Seurat's Neo-Impressionist ideals after his work was exhibited in Brussels in 1887?",
       "options": [
-        "Divisionism separates colour through individual strokes; Pointillism applies precise dots",
-        "Divisionism uses only monochrome; Pointillism uses complementary colours",
-        "Divisionism is a sculpture method; Pointillism is a printmaking method",
-        "Divisionism mixes pigments physically; Pointillism mixes them chemically"
+        "Les Vingt (Les XX)",
+        "The Blue Rider",
+        "Die Brücke",
+        "The Nabis"
       ],
       "correctIndex": 0,
-      "explanation": "The Met identifies Divisionism with separating colour through individual strokes and Pointillism with applying precise dots of paint.",
+      "explanation": "The Met identifies Les Vingt (Les XX) as the Belgian avant-garde group that embraced Seurat's ideals after the 1887 Brussels exhibition.",
       "source": {
-        "title": "Neo-Impressionism: The Circle of Paul Signac — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/press-releases/neoimpressionism-the-circle-of-paul-signac-2001-exhibitions"
+        "title": "Georges Seurat (1859–1891) and Neo-Impressionism — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
       },
       "license": "Text rewritten as original educational question; no source image used.",
       "reviewedAt": null,
@@ -1968,19 +1968,19 @@
     {
       "id": "e54",
       "level": "expert",
-      "topic": "PHOTOMETRIC OBSERVERS",
-      "prompt": "Which pair of CIE functions is used for the standard photopic and scotopic observers, respectively?",
+      "topic": "PHOTOMETRIC EFFICACY",
+      "prompt": "Approximately what is the maximum luminous efficacy of radiation for photopic vision in the CIE system?",
       "options": [
-        "V′(λ) and V(λ)",
-        "V(λ) and V′(λ)",
-        "K(λ) and S(λ)",
-        "X(λ) and Y(λ)"
+        "683 lm/W",
+        "1,700 lm/W",
+        "555 lm/W",
+        "507 lm/W"
       ],
-      "correctIndex": 1,
-      "explanation": "CIE defines V(λ) for photopic vision and V′(λ) for scotopic vision.",
+      "correctIndex": 0,
+      "explanation": "The CIE system gives a maximum luminous efficacy of approximately 683 lm/W for photopic vision; the corresponding scotopic maximum is approximately 1,700 lm/W.",
       "source": {
-        "title": "Photometry — The CIE System of Physical Photometry",
-        "url": "https://www.cie.co.at/publications/photometry-cie-system-physical-photometry"
+        "title": "The Basis of Physical Photometry, 3rd Edition — CIE",
+        "url": "https://cie.co.at/publications/basis-physical-photometry-3rd-edition"
       },
       "license": "Original educational wording; no source image used. Source consulted for factual grounding.",
       "reviewedAt": null,
@@ -7617,19 +7617,19 @@
     {
       "id": "a123",
       "level": "advanced",
-      "topic": "HOKUSAI",
-      "prompt": "Which artist created Under the Wave off Kanagawa, commonly known as The Great Wave?",
+      "topic": "JAPANESE PRINT SERIES",
+      "prompt": "The original Thirty-Six Views of Mount Fuji series was later expanded by its publisher. How many designs did the complete series eventually contain?",
       "options": [
-        "Utagawa Hiroshige",
-        "Suzuki Harunobu",
-        "Katsushika Hokusai",
-        "Kitagawa Utamaro"
+        "Thirty-six",
+        "Forty-six",
+        "Fifty-two",
+        "Sixty"
       ],
-      "correctIndex": 2,
-      "explanation": "The Great Wave is Hokusai's celebrated print from the series Thirty-six Views of Mount Fuji.",
+      "correctIndex": 1,
+      "explanation": "The Met records that the publisher expanded Hokusai's original conception from thirty-six designs to a total of forty-six prints.",
       "source": {
-        "title": "The Great Wave: Anatomy of an Icon — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/hokusai-great-wave"
+        "title": "South Wind, Clear Sky (Red Fuji) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/36490?locale=en&pg=1"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
