@@ -22,11 +22,11 @@ async function api(path,method,body){
  if(r.status===401||r.status===403)r=await send(true);
  let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(err(d.error));return d;
 }
-function card(){return '<button class="iq-home-card" type="button" data-iq="open"><span class="iq-card-top"><span>WALLORA ORIGINAL</span><b>↗</b></span><strong>WALLORA <em>IQ</em></strong><span>Challenge your knowledge. Build your rank. Earn XP.</span><small>ENTER THE CHALLENGE · 20 QUESTIONS · 4 LEVELS</small></button>'}
+function livingEntry(){return '<section class="iq-living-entry"><div class="iq-entry-art" aria-hidden="true"></div><div class="iq-entry-copy"><small>WALLORA / INTELLIGENCE</small><h2>WALLORA <em>IQ</em></h2><p>Clarity is a competitive edge. Twenty questions. One continuous clock. A rank that is earned.</p><button type="button" data-iq="open">ENTER THE IQ EXPERIENCE <span>↗</span></button></div><div class="iq-entry-mark">IQ</div></section>'}
 function open(){
  if(!user()){toast('Sign in to WALLORA first to access IQ.');if(typeof showGate==='function')showGate('welcome');return}
  IQ.attemptId=saved();IQ.questions=[];IQ.answers={};IQ.index=0;IQ.busy=false;
- sheet('<div class="iq-panel"><div class="iq-head"><div><small>WALLORA / INTELLIGENCE</small><h2>WALLORA IQ</h2><p>Think sharp. Move fast. Earn your rank.</p>'+(testMode?'<span class="iq-test-badge">SYNTHETIC TEST MODE · ISOLATED DATA</span>':'')+'</div><button class="iq-close" data-iq="close">×</button></div><div id="iqView"></div></div>');
+ sheet('<div class="iq-panel iq-original-page"><div class="iq-page-head"><div class="iq-brand">WALLORA<span>.</span></div><div class="iq-head-actions"><small>MEMBER EXPERIENCE</small><button class="iq-close" data-iq="close" aria-label="Close WALLORA IQ">×</button></div></div><section class="iq-original-hero"><div><small class="iq-kicker">WALLORA IQ / SEE DEEPER. THINK SHARPER.</small><h1>Clarity is a<br><em>competitive edge.</em></h1><p>Twenty questions. One continuous clock. A ranked result calculated and verified by the WALLORA server.</p></div><aside class="iq-engine-card"><small>RANKED ENGINE</small><strong>Server-controlled play</strong><span>Challenge · Timer · Scoring · XP</span><div><b>800</b><small>QUESTION CANDIDATES · EDITORIAL REVIEW PENDING</small></div></aside></section>'+(testMode?'<div class="iq-test-badge">SYNTHETIC TEST MODE · ISOLATED DATA</div>':'')+'<div id="iqView"></div><footer class="iq-page-footer">WALLORA IQ — SEE DEEPER. THINK SHARPER.</footer></div>');
  $('layer').classList.add('iq-layer');home();
 }
 function home(){
@@ -83,8 +83,7 @@ document.addEventListener('click',e=>{
  else if(a==='leaderboard'){leaderboard('global')}
  else if(a==='scope'){leaderboard(b.dataset.scope)}
 });
-window.WALLORA_IQ={open,card};
-/* The app's boot render runs before this deferred script is parsed. Re-render once
-   so the Home feature card appears without changing the app's auth or navigation. */
+window.WALLORA_IQ={open,livingEntry};
+/* Re-render once so the LIVING IQ entry is mounted without changing auth or navigation. */
 if(typeof render==='function')render();
 })();
