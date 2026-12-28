@@ -480,7 +480,7 @@ function providerModel(ctx, role) {
 }
 function safeProviderError(provider, error) {
   const message = String(error?.message || error).toLowerCase();
-  const status = message.match(/provider_agentrouter_http_(\\d{3})/i);
+  const status = message.match(/provider_agentrouter_http_(\d{3})/i);
   const reason = status ? "http_response"
     : /fetch failed|network/.test(message) ? "network_error"
     : /timeout|abort/.test(message) ? "timeout"
