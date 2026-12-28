@@ -61,7 +61,7 @@ async function resume(){
  try{const id=IQ.attemptId||saved(),r=await api('/resume'+(id?'?attemptId='+encodeURIComponent(id):''),'GET');
  if(r.completed&&r.result){clearAnswers();saveId('');IQ.attemptId=null;result(r.result,true);return}
  if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
- IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions||[];restoreAnswers();IQ.index=Math.max(0,IQ.questions.findIndex(q=>!IQ.answers[q.id]));if(IQ.index<0)IQ.index=IQ.questions.length-1;
+ IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions||[];restoreAnswers();const firstUnanswered=IQ.questions.findIndex(q=>!IQ.answers[q.id]);IQ.index=firstUnanswered>=0?firstUnanswered:Math.max(0,IQ.questions.length-1);
  if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});clock(s.deadlineAt)}else clock(r.deadlineAt);quiz();
  }catch(e){home();status(e.message,true)}
 }
@@ -87,7 +87,7 @@ document.addEventListener('click',e=>{
  else if(a==='level'){IQ.level=b.dataset.level;home()}
  else if(a==='start'){start()}
  else if(a==='answer'){const q=IQ.questions[IQ.index];if(q){IQ.answers[q.id]=b.dataset.id;saveAnswers();quiz()}}
- else if(a==='next'){if(IQ.index<IQ.questions.length-1){IQ.index++;quiz()}else submit(false)}
+ else if(a==='next'){const current=IQ.questions[IQ.index];if(!current||!IQ.answers[current.id]){status('Choose an answer before continuing.',true);const first=$('iqView')?.querySelector('.iq-option');if(first)first.focus();return}if(IQ.index<IQ.questions.length-1){IQ.index++;quiz()}else submit(false)}
  else if(a==='home'){home()}
  else if(a==='leaderboard'){leaderboard('global')}
  else if(a==='scope'){leaderboard(b.dataset.scope)}
