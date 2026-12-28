@@ -82,7 +82,7 @@ describe("the live failure: Gemma 4 hidden reasoning", () => {
     const ai = { run: async () => ({ choices: [{ message: { content: "", reasoning_content: "hmm" }, finish_reason: "length" }] }) };
     const result = await wave(ai);
     expect(result.diagnostics.fatal).toBe("question_model_malformed");
-    expect(result.diagnostics.malformedResponses).toBe(8);
+    expect(result.diagnostics.malformedResponses).toBe(4);
   });
 });
 
@@ -103,9 +103,9 @@ describe("assembling a full round", () => {
     } });
     const saved = [];
     const result = await wave(ai, { onAccepted: async items => saved.push(...items) });
-    expect(saved).toHaveLength(5);
+    expect(saved).toHaveLength(10);
     expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
-    expect(generations).toBe(4);
+    expect(generations).toBe(2);
   });
 
   it("surfaces storage failures instead of swallowing them", async () => {
