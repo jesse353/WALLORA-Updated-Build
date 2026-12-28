@@ -607,7 +607,7 @@ export class IQCore {
     const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, syncProfile, weekKey, weekly + xp);
     if (mirror === true || mirror === "test_only" || mirror === "preview_only") this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
     else await this.ctx.storage.setAlarm(Date.now() + 30000);
-    const responsePayload = { ...result, explanations: explanation, persistence: mirror === true ? "firebase_synced" : mirror === "test_only" ? "test_fixture_only" : mirror === "preview_only" ? "preview_local_only" : "firebase_sync_pending" };
+    const responsePayload = { ...result, newYearGiftEligible: newYearGiftEligible && mirror === true, explanations: explanation, persistence: mirror === true ? "firebase_synced" : mirror === "test_only" ? "test_fixture_only" : mirror === "preview_only" ? "preview_local_only" : "firebase_sync_pending" };
     this.sql.exec("UPDATE attempts SET result=? WHERE id=? AND status='complete'", JSON.stringify(responsePayload), row.id);
     return json(responsePayload, 200);
   }
