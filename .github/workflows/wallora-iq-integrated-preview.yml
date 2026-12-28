@@ -73,7 +73,7 @@ jobs:
           grep -q '/wallora-iq.js?v=6' /tmp/iq-shell.html
           test "$(grep -o 'wallora-iq.js?v=[0-9]*' /tmp/iq-shell.html | wc -l)" -eq 1
           curl -fsS "$BASE_URL/wallora-iq.js?v=6" -o /tmp/iq-ui.js
-          grep -q 'SOURCE-GROUNDED QUESTION LIBRARY' /tmp/iq-ui.js
+          grep -q 'function livingEntry()' /tmp/iq-ui.js
           grep -q 'Preparing 20 fresh questions' /tmp/iq-ui.js
           echo "Integrated IQ UI asset -> loaded and current"
           readiness_code=$(curl -sS -o /tmp/iq-readiness.json -w '%{http_code}' "$BASE_URL/api/iq/health")
