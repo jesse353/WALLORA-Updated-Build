@@ -112,12 +112,12 @@ describe("quality gates", () => {
   });
 
   it("rejects an item when the blind answer disagrees with the key", async () => {
-    await rejected({ review: decisions => reply({ decisions: decisions.map(item => ({ ...item, correctOptions: [2] })) }) }, "blind_answer_disagrees");
+    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, correctOptions: [2] })) }) }, "blind_answer_disagrees");
   });
 
   // Seen live: "865,000 miles" and "1.4 million kilometers" offered as separate options.
   it("rejects an item with more than one true option", async () => {
-    await rejected({ review: decisions => reply({ decisions: decisions.map(item => ({ ...item, correctOptions: [0, 1] })) }) }, "blind_answer_multiple");
+    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, correctOptions: [0, 1] })) }) }, "blind_answer_multiple");
   });
 
   it("rejects prompts that refer to the source text", async () => {
@@ -127,7 +127,7 @@ describe("quality gates", () => {
   it("never shows the key to the blind check", async () => {
     const ai = makeAi();
     await wave(ai);
-    for (const call of ai.calls.filter(item => item.stage === "review")) {
+    for (const call of ai.calls.filter(item => item.stage === "blind")) {
       expect(call.input.messages[1].content).not.toContain("correctIndex");
       expect(call.input.messages[1].content).not.toContain("explanation");
     }
