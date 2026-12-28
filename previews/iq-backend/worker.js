@@ -227,7 +227,7 @@ async function getReadiness(env) {
   const dynamicGeneration = env.IQ_DYNAMIC_GENERATION === "true";
   const requiredPerLevel = dynamicGeneration ? 0 : env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
   if (!dynamicGeneration && Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
-  if (dynamicGeneration && env.IQ_TEST_MODE !== "true" && !env.AGENTROUTER_API_KEY) blockers.push("agentrouter_api_key_missing");
+  if (dynamicGeneration && env.IQ_TEST_MODE !== "true" && !env.OPENROUTER_API_KEY) blockers.push("openrouter_api_key_missing");
   return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, dynamicGeneration, testMode: env.IQ_TEST_MODE === "true" };
 }
 function cleanQuestion(q, level) {
