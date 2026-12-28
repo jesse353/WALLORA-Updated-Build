@@ -462,14 +462,14 @@ async function callProviderWithThrottle(ctx, provider, system, payload, options,
 }
 
 async function callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs) {
-  if (!ctx.externalRouting) {
-    return runModelWithTimeout(ctx.ai, model, {
-      messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }],
-      response_format: { type: "json_object" }, ...options,
-    }, timeoutMs, stage);
-  }
+  const aiInput = {
+    messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }],
+    response_format: { type: "json_object" }, ...options,
+  };
+  if (!ctx.externalRouting) return runModelWithTimeout(ctx.ai, model, aiInput, timeoutMs, stage);
+
   if (stage === "generation") {
-    const first = ctx.generatorProvider || "gemini";
+    const first = ctx.generatorProvider && ctx.generatorProvider !== "workers_ai" ? ctx.generatorProvider : "gemini";
     const second = otherProvider(first);
     try {
       const result = await callProviderWithThrottle(ctx, first, system, payload, options, timeoutMs);
@@ -484,18 +484,54 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
         return result;
       } catch (secondError) {
         ctx.diagnostics.providerErrors.push(safeProviderError(second, secondError));
-        throw secondError;
+        ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
+        // Cloudflare Workers AI is the tertiary generator when both external
+        // providers are unavailable. Its validator model remains separate.
+        try {
+          const result = await runModelWithTimeout(ctx.ai, GENERATOR_MODEL, aiInput, timeoutMs, stage);
+          ctx.generatorProvider = "workers_ai";
+          return result;
+        } catch (aiError) {
+          ctx.diagnostics.providerErrors.push(safeProviderError("workers_ai", aiError));
+          throw aiError;
+        }
       }
     }
   }
-  // Never let a provider validate its own generated questions.
-  const reviewer = otherProvider(ctx.generatorProvider || "gemini");
-  return callProviderWithThrottle(ctx, reviewer, system, payload, options, timeoutMs);
+
+  // Never let a provider validate its own generated questions. If the
+  // independent external reviewer is unavailable, use the separate
+  // Cloudflare validator model rather than falling back to the generator.
+  const generator = ctx.generatorProvider || "gemini";
+  const reviewers = generator === "gemini" ? ["groq"]
+    : generator === "groq" ? ["gemini"] : ["gemini", "groq"];
+  let lastExternalError;
+  for (const reviewer of reviewers) {
+    try {
+      const result = await callProviderWithThrottle(ctx, reviewer, system, payload, options, timeoutMs);
+      ctx.validatorProvider = reviewer;
+      return result;
+    } catch (error) {
+      lastExternalError = error;
+      ctx.diagnostics.providerErrors.push(safeProviderError(reviewer, error));
+      ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
+    }
+  }
+  try {
+    const result = await runModelWithTimeout(ctx.ai, VALIDATOR_MODEL, aiInput, timeoutMs, stage);
+    ctx.validatorProvider = "workers_ai";
+    return result;
+  } catch (aiError) {
+    ctx.diagnostics.providerErrors.push(safeProviderError("workers_ai", aiError));
+    throw aiError || lastExternalError;
+  }
 }
 
 function providerModel(ctx, role) {
   if (!ctx.externalRouting) return role === "generator" ? GENERATOR_MODEL : VALIDATOR_MODEL;
-  const provider = role === "generator" ? (ctx.generatorProvider || "gemini") : otherProvider(ctx.generatorProvider || "gemini");
+  if (role === "generator" && ctx.generatorProvider === "workers_ai") return GENERATOR_MODEL;
+  if (role === "validator" && ctx.validatorProvider === "workers_ai") return VALIDATOR_MODEL;
+  const provider = role === "generator" ? (ctx.generatorProvider || "gemini") : (ctx.validatorProvider || otherProvider(ctx.generatorProvider || "gemini"));
   return EXTERNAL_MODELS[provider];
 }
 function safeProviderError(provider, error) {
@@ -526,7 +562,7 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
     } catch (error) {
       const kind = classifyModelError(error);
       if (ctx.externalRouting && stage !== "generation") {
-        const reviewer = otherProvider(ctx.generatorProvider || "gemini");
+        const reviewer = ctx.validatorProvider || otherProvider(ctx.generatorProvider || "gemini");
         ctx.diagnostics.providerErrors.push(safeProviderError(reviewer, error));
       }
       ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
