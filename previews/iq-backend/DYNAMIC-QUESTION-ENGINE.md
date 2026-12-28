@@ -42,10 +42,19 @@ Required encrypted secrets on the **preview backend Worker only**:
 
 The `/health` response reports only whether each secret is configured; it never returns secret values. Add both secrets in Cloudflare Worker settings. Do not put keys in GitHub source, Wrangler vars, client code or chat messages.
 
+## Production deployment preparation
+
+- The production backend has a separate Wrangler config at `wrangler.production.jsonc`, a private R2 bucket named `wallora-iq-production-bank`, and SQLite Durable Object classes provisioned by migration `v1`.
+- The production backend has `workers_dev:false`; the live WALLORA Worker calls it only through the `WALLORA_IQ_API` service binding. It does not share preview question-bank objects or Durable Object namespaces.
+- The existing `wallora` Worker config retains its production media bucket `wallora-storage`; the IQ question bank is a separate binding on the backend only.
+- The guarded manual release is `.github/workflows/wallora-iq-production-release.yml`. It only runs when dispatched from `cloudflare/mainline-migration`, deploys the backend first, installs encrypted provider/Firebase secrets, deploys the main Worker, and checks IQ readiness plus existing site/media health.
+- Before release, configure the GitHub Actions environment `wallora-production` with `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GEMINI_API_KEY`, `GROQ_API_KEY`, and `FIREBASE_SERVICE_ACCOUNT_JSON`. Secret values must never be committed or pasted into chat.
+- The workflow's health gate confirms credentials are present and correctly shaped; a separate signed-in end-to-end test is still required to verify a complete 20-question challenge and existing WALLORA behavior before treating IQ as production-ready.
+- Creating the isolated R2 bucket is the only production resource provisioned during preparation. The production Worker and Durable Object namespaces have not been deployed or activated.
+
 ## Release boundary
 
-This branch and its Workers remain preview-only. Production WALLORA routes, production Firestore IQ collections and production R2 objects are untouched. Do not merge or promote without explicit user approval.
-
+PR #83 remains draft and unmerged. The live WALLORA Worker, custom domain, media bucket contents and user-facing routes have not been changed by this preparation. The production question-bank bucket exists but is empty. Production release remains a separate manual action after the GitHub environment secrets are configured and all gates pass.
 
 ## Production provider verification
 
