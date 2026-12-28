@@ -735,8 +735,8 @@ export class IQAllocator {
         available = approved.filter(q => !reserved.has(q.id));
         freshForUser = available.filter(q => !userSeenAt.has(q.id));
       } catch (error) {
-        const reason = String(error?.message || "generation_failed").slice(0, 100);
-        return json({ error: "question_generation_unavailable", reason, message: "Fresh questions could not pass the source and quality checks. No repeated questions were issued." }, 503);
+        console.error("[WALLORA IQ] dynamic question generation failed", String(error?.message || "generation_failed").slice(0, 160));
+        return json({ error: "question_generation_unavailable", message: "Fresh questions could not pass the source and quality checks. No repeated questions were issued." }, 503);
       }
     }
     const globalSeenAt = new Map(this.sql.exec("SELECT qid,allocatedAt FROM global_seen WHERE level=?", level).toArray().map(row => [row.qid,row.allocatedAt]));
