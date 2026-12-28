@@ -49,6 +49,12 @@ jobs:
           npm install --legacy-peer-deps --no-audit --no-fund
           npm test
 
+      - name: Dry-run both production Worker configurations
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-iq-backend-dry-run --config previews/iq-backend/wrangler.production.jsonc
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-main-dry-run --config wrangler.jsonc
+
       - name: Create or update the isolated production IQ backend
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
