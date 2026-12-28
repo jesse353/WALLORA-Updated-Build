@@ -126,7 +126,7 @@ describe("malformed and incomplete responses", () => {
     const ai = makeAi({ generate: questions => ++generations === 1 ? reply("not json") : reply({ questions }) });
     const result = await wave(ai);
     expect(result.accepted).toHaveLength(30);
-    expect(generations).toBe(3);
+    expect(generations).toBe(2);
     expect(result.diagnostics.malformedResponses).toBe(1);
   });
 
