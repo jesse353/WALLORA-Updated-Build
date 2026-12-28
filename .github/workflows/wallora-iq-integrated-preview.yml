@@ -70,8 +70,9 @@ jobs:
             test "$code" = "200"
           done
           curl -fsS "$BASE_URL/" -o /tmp/iq-shell.html
-          grep -q '/wallora-iq.js?v=3' /tmp/iq-shell.html
-          curl -fsS "$BASE_URL/wallora-iq.js?v=3" -o /tmp/iq-ui.js
+          grep -q '/wallora-iq.js?v=4' /tmp/iq-shell.html
+          test "$(grep -o 'wallora-iq.js?v=[0-9]*' /tmp/iq-shell.html | wc -l)" -eq 1
+          curl -fsS "$BASE_URL/wallora-iq.js?v=4" -o /tmp/iq-ui.js
           grep -q 'SOURCE-GROUNDED QUESTION LIBRARY' /tmp/iq-ui.js
           grep -q 'Preparing 20 fresh questions' /tmp/iq-ui.js
           echo "Integrated IQ UI asset -> loaded and current"
