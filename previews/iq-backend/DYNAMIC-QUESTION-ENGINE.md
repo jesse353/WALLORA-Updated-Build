@@ -33,7 +33,7 @@ Enable only on an isolated preview Worker. The current isolated preview configur
 - No AI Gateway Web Search provider or search-provider credentials are required
 - Existing private R2 `IQ_BANK` binding and `IQ_CORE` / `IQ_ALLOCATOR` Durable Object bindings
 
-With both external secrets configured, the preview generator uses:
+With both external secrets configured, the preview generator creates two staggered batches of ten candidates to reduce provider request bursts. It uses:
 - Gemini `gemini-3-flash-preview` for candidate generation, with Groq `openai/gpt-oss-120b` as generation fallback.
 - The provider that did not generate the batch performs both independent review and blind-answer validation.
 - If Gemini is unavailable, Groq generates and Gemini validates. If either provider cannot perform its assigned role, the batch fails closed rather than allowing self-validation.
