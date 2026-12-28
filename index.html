@@ -1204,7 +1204,8 @@ const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Cr
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
 function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
-function after(){v13After();pokeAfter();pulseAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
+function publishWalloraProfile(){try{const p=S&&S.prof?S.prof:{};window.WALLORA_PROFILE={name:String(p.name||''),displayName:String(p.name||''),avatarUrl:String(p.avatarUrl||''),photoUrl:String(p.avatarUrl||'')};}catch(e){}}
+function after(){publishWalloraProfile();v13After();pokeAfter();pulseAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
 function sync(){render();if(V)vPanelRender()}
 let tt;function toast(m){const b=$('#toastbox');b.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>{b.innerHTML=''},2800)}
@@ -2030,7 +2031,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function prepareProfileMediaFile(file,kind){
  try{
   const bitmap=await createImageBitmap(file);
