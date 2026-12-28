@@ -55,6 +55,8 @@ jobs:
           scripts.forEach((match, i) => fs.writeFileSync('/tmp/wallora-inline-' + i + '.js', match[1]));
           NODE
           for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-iq-backend-dry-run --config previews/iq-backend/wrangler.production.jsonc
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-main-dry-run --config wrangler.jsonc
       - name: Deploy isolated dynamic IQ backend and run bounded provider smoke test
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
         if: github.event_name != 'pull_request'
