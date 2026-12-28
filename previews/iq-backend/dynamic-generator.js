@@ -54,7 +54,7 @@ const CURATED_SOURCES = [
 
 const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const VALIDATOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const BATCH_SIZE = 10;
+const BATCH_SIZE = 30;
 const MAX_SOURCE_BYTES = 900_000;
 const MAX_SOURCE_TEXT = 4_200;
 const MAX_PROSE = 30_000;
@@ -557,8 +557,8 @@ function compactReviewSources(sourcePack, candidates) {
     for (const quote of quotes) {
       const index = source.excerpt.indexOf(quote);
       if (index < 0) continue;
-      const start = Math.max(0, index - 180);
-      const end = Math.min(source.excerpt.length, index + quote.length + 180);
+      const start = Math.max(0, index - 120);
+      const end = Math.min(source.excerpt.length, index + quote.length + 120);
       if (windows.some(window => start <= window.end && end >= window.start)) {
         const window = windows.find(item => start <= item.end && end >= item.start);
         window.start = Math.min(window.start, start);
@@ -608,7 +608,7 @@ async function runBatch(ctx, sourcePack) {
     },
     "questions",
     // Gemma 4 reasons by default; hidden reasoning consumed the time and token budget.
-    { temperature: 0.55, max_tokens: 4096, chat_template_kwargs: { enable_thinking: false } },
+    { temperature: 0.55, max_tokens: 8192, chat_template_kwargs: { enable_thinking: false } },
     ctx.generationTimeoutMs);
 
   const candidates = [];
@@ -641,7 +641,7 @@ async function runBatch(ctx, sourcePack) {
         ...(externalReview ? {} : { correctIndex: q.correctIndex }),
       })),
     },
-    "decisions", { temperature: 0, max_tokens: 1024 }, ctx.validationTimeoutMs);
+    "decisions", { temperature: 0, max_tokens: externalReview ? 2048 : 1024 }, ctx.validationTimeoutMs);
   const reviewById = new Map(reviews.map(item => [Number(item?.candidateId), item]));
   const reviewed = [];
   candidates.forEach((question, index) => {
@@ -715,11 +715,11 @@ export async function runGenerationWave(env, {
   fetchImpl = fetch,
   sourceCatalog = CURATED_SOURCES,
   sourceCache = new Map(),
-  batches = 2,
+  batches = 1,
   onAccepted,
   modelTimeoutMs,
   retryDelayMs = 3000,
-  providerThrottleIntervals = { gemini: 5000, groq: 10000 },
+  providerThrottleIntervals = { gemini: 0, groq: 0 },
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
   const ai = env?.AI;
@@ -737,7 +737,7 @@ export async function runGenerationWave(env, {
     startedAt: Date.now(), quotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
-  const { pages, retrieved, failures } = await searchSources(sourceCatalog, fetchImpl, sourceCache, batches * 2);
+  const { pages, retrieved, failures } = await searchSources(sourceCatalog, fetchImpl, sourceCache, batches * 4);
   diagnostics.sourcesRetrieved = retrieved;
   diagnostics.sourcesAccepted = pages.length;
   diagnostics.sourceFailures = failures;
@@ -747,7 +747,7 @@ export async function runGenerationWave(env, {
     return { accepted: [], diagnostics };
   }
   const packs = Array.from({ length: batches }, (_, batch) => {
-    const chosen = [...new Set([pages[(batch * 2) % pages.length], pages[(batch * 2 + 1) % pages.length]])];
+    const chosen = [...new Set([pages[(batch * 4) % pages.length], pages[(batch * 4 + 1) % pages.length], pages[(batch * 4 + 2) % pages.length], pages[(batch * 4 + 3) % pages.length]])];
     return chosen.map((page, index) => ({
       sourceId: "S" + (index + 1), topic: page.topic, title: page.title, url: page.finalUrl, excerpt: excerptWindow(page.text),
     }));
