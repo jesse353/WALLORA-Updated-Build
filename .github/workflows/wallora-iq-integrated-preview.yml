@@ -76,10 +76,12 @@ jobs:
           set -euo pipefail
           SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
           echo "::add-mask::$SMOKE_TOKEN"
-          curl --fail --silent --show-error --retry 3 --retry-delay 3 \
+          status=$(curl --silent --show-error --write-out '%{http_code}' \
             --header "x-iq-smoke: $SMOKE_TOKEN" \
             "$BACKEND_URL/diagnostics/smoke/providers" \
-            -o /tmp/iq-provider-smoke.json
+            -o /tmp/iq-provider-smoke.json)
+          echo "Provider smoke HTTP status: $status"
+          cat /tmp/iq-provider-smoke.json
           node <<'NODE'
           const fs = require('fs');
           const result = JSON.parse(fs.readFileSync('/tmp/iq-provider-smoke.json', 'utf8'));
