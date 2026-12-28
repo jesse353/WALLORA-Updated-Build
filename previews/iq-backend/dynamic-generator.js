@@ -285,7 +285,7 @@ export async function generateVerifiedQuestions(env, {
   avoidConcepts = [],
   fetchImpl = fetch,
   sourceCatalog = CURATED_SOURCES,
-  modelTimeoutMs = 32000,
+  modelTimeoutMs = 45000,
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) {
     throw new Error("invalid_level");
@@ -300,12 +300,13 @@ export async function generateVerifiedQuestions(env, {
   const topics = TOPICS.filter(item => availableTopics.has(item.topic));
   const sources = await searchSources(topics, fetchImpl, sourceCatalog);
   if (sources.length < 5) throw new Error("question_sources_insufficient");
-  const sourcePack = sources.map((source, index) => ({
+  const sourcePack = sources.slice(0, 6).map((source, index) => ({
     sourceId: "S" + (index + 1),
     topic: source.topic,
     title: source.title,
     url: source.finalUrl,
-    excerpt: source.text,
+    // Keep the evidence pack compact enough for reliable inference on mobile-triggered requests.
+    excerpt: source.text.slice(0, 2400),
   }));
   const avoid = [...new Set([
     ...avoidConcepts.map(normalize).filter(Boolean),
@@ -313,8 +314,8 @@ export async function generateVerifiedQuestions(env, {
   ])].slice(-700);
   const accepted = [];
   const now = new Date().toISOString();
-  const BATCH_SIZE = 12;
-  const MAX_BATCHES = 6;
+  const BATCH_SIZE = 6;
+  const MAX_BATCHES = 8;
 
   // Keep each model response deliberately small. A single 40-question JSON
   // response is prone to truncation; bounded batches let us validate and
@@ -350,7 +351,7 @@ export async function generateVerifiedQuestions(env, {
         ],
         response_format: { type: "json_object" },
         temperature: 0.55,
-        max_tokens: 4096,
+        max_tokens: 3072,
       }, modelTimeoutMs, "generation");
       const generated = parseJsonResult(generatedRaw);
       candidates = Array.isArray(generated.questions) ? generated.questions.slice(0, BATCH_SIZE) : [];
