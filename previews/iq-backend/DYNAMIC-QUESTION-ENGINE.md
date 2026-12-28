@@ -82,3 +82,6 @@ Live Insane generation diagnostic requested to verify the full Gemini/Groq gener
 
 
 The live INSANE diagnostic now exercises Gemini generation with Groq Llama 3.3 independent review, using the Groq Chat Completions token parameter supported by that model.
+
+
+The Groq reviewer is pinned to the model confirmed by the provider catalogue smoke test and uses max_completion_tokens for GPT-OSS compatibility.
