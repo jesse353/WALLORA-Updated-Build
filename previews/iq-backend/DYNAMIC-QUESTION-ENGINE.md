@@ -8,22 +8,21 @@ WALLORA IQ uses an expanding source-grounded question reserve, not a fixed 800-q
 
 1. The per-level `IQAllocator` Durable Object serializes preparation when a player's unseen supply falls below 20.
 2. The Worker retrieves article content from its curated institutional source catalogue. Only trusted HTTPS sources and validated redirects are accepted; executable markup and navigation are removed before use.
-3. OpenRouter is the sole production AI gateway. The backend uses the encrypted `OPENROUTER_API_KEY` secret and the OpenAI-compatible Chat Completions endpoint documented by OpenRouter.
-4. `google/gemma-4-26b-a4b-it:free` generates candidate questions from the supplied evidence excerpts. `z-ai/glm-5.3:free` independently reviews every candidate and blind-solves the correct options without seeing the generator's answer key. Both are explicitly free model variants.
+3. **Gemini generates** candidate questions from supplied evidence excerpts. The preview uses the Gemini API model `gemini-3.5-flash-lite`.
+4. **Groq independently reviews and blind-solves** candidates using `openai/gpt-oss-20b`. The review sees the keyed answer for editorial checks; the separate blind-solve request does not receive the answer key or explanation.
 5. The pipeline checks exact evidence-quote matches, question structure, four distinct options, one defensible answer, difficulty fit, and duplicate concepts/prompts. Only passing questions are appended to the private per-level R2 bank.
 6. Generated items remain `approved:false`; automated verification is not represented as human editorial approval.
-7. If OpenRouter credentials, credits, either model, trusted evidence or storage are unavailable, generation fails closed. The challenge timer does not start until a complete set of 20 questions is ready.
+7. If either provider credential, free quota, model, trusted evidence or storage is unavailable, generation fails closed. The challenge timer does not start until a complete set of 20 questions is ready.
 
-## Provider and credit safeguards
+## Provider and cost safeguards
 
-- Gemini and Groq are not part of the active generation or validation route. Any old secrets left in Cloudflare are ignored.
-- There is no Workers AI, Gemini or Groq fallback in the preview's player-facing generation path.
-- Generator and validator are separate models behind the same OpenRouter gateway; both model IDs must end in `:free`.
-- The code rejects any configured model without the `:free` suffix. The readiness probe also checks the live model catalogue and verifies that both input and output prices are zero before reporting ready.
-- No paid model fallback, paid router, web-search add-on, or automatic top-up is enabled.
-- A failed or ambiguous OpenRouter request is not automatically retried, to avoid duplicate prepaid usage.
-- HTTP 402 / insufficient-credit responses stop generation. No automatic top-up or alternate paid provider is configured.
-- Billable provider smoke-generation endpoints have been removed. Routine preview deployment does not call a paid model.
+- Gemini is used only for generation. Groq is used only for independent review and blind solving.
+- Cloudflare Workers AI, OpenRouter and AgentRouter are not in the player-facing provider route. There is no provider fallback.
+- The backend calls Gemini's `generateContent` endpoint and Groq's OpenAI-compatible `/chat/completions` endpoint from the Worker. API keys are read only from encrypted Worker secrets and are never sent to the browser or written to logs.
+- Gemini model: `gemini-3.5-flash-lite`. Groq model: `openai/gpt-oss-20b`.
+- Keep the Google AI Studio project on its free tier and do not link Cloud Billing. Keep the Groq account on its Free plan and do not upgrade to Developer. The API key itself does not enforce account billing tier.
+- HTTP 429, quota exhaustion and free-tier access errors stop the current preparation. Provider-limit errors are not retried. No paid fallback, automatic top-up or automatic upgrade is configured.
+- Automated unit tests use a mocked Workers AI adapter only in explicit `IQ_TEST_MODE`; the preview runtime does not require or bind Workers AI.
 
 ## Storage and rotation
 
@@ -36,11 +35,12 @@ WALLORA IQ uses an expanding source-grounded question reserve, not a fixed 800-q
 
 The isolated backend Worker is `wallora-iq-ranked-api-preview`, configured by `previews/iq-backend/wrangler.preview.jsonc`. The integrated preview Worker `wallora-iq-integrated-preview` calls it through the `WALLORA_IQ_API` service binding.
 
-Required encrypted secret on the backend Worker:
+Required encrypted secrets on the **preview backend Worker only**:
 
-- `OPENROUTER_API_KEY`
+- `GEMINI_API_KEY`
+- `GROQ_API_KEY`
 
-OpenRouter's published integration guide documents the OpenAI-compatible base URL as `https://openrouter.ai/api/v1`; the backend sends non-streaming Chat Completions requests to `/chat/completions`. The pinned free model variants are `google/gemma-4-26b-a4b-it:free` (generation) and `z-ai/glm-5.3:free` (independent validation). The readiness probe verifies their catalogue presence and zero input/output pricing before enabling generation.
+The `/health` response reports only whether each secret is configured; it never returns secret values. Add both secrets in Cloudflare Worker settings. Do not put keys in GitHub source, Wrangler vars, client code or chat messages.
 
 ## Release boundary
 
