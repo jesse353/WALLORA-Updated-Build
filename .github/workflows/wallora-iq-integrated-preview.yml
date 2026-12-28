@@ -88,12 +88,12 @@ jobs:
           # A fresh deploy can take a short while to reach every edge.
           for attempt in 1 2 3 4 5 6 7 8; do
             curl -fsS "$BASE_URL/" -o /tmp/iq-shell.html
-            grep -q '/wallora-iq.js?v=8' /tmp/iq-shell.html && break
+            grep -q '/wallora-iq.js?v=9' /tmp/iq-shell.html && break
             sleep 15
           done
-          grep -q '/wallora-iq.js?v=8' /tmp/iq-shell.html
+          grep -q '/wallora-iq.js?v=9' /tmp/iq-shell.html
           test "$(grep -o 'wallora-iq.js?v=[0-9]*' /tmp/iq-shell.html | wc -l)" -eq 1
-          curl -fsS "$BASE_URL/wallora-iq.js?v=8" -o /tmp/iq-ui.js
+          curl -fsS "$BASE_URL/wallora-iq.js?v=9" -o /tmp/iq-ui.js
           grep -q 'function livingEntry()' /tmp/iq-ui.js
           grep -q 'Preparing 20 fresh questions' /tmp/iq-ui.js
           echo "Integrated IQ UI asset -> loaded and current"
