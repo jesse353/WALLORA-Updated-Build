@@ -472,9 +472,16 @@ function providerModel(ctx, role) {
   return EXTERNAL_MODELS[provider];
 }
 function safeProviderError(provider, error) {
-  const message = String(error?.message || error);
+  const message = String(error?.message || error).toLowerCase();
   const status = message.match(/provider_(?:gemini|groq)_http_(\d{3})/i);
-  return { provider, status: status ? Number(status[1]) : null, category: classifyModelError(error) };
+  const reason = status ? "http_response"
+    : /fetch failed|network/.test(message) ? "network_error"
+    : /timeout|abort/.test(message) ? "timeout"
+    : /model_response_empty/.test(message) ? "empty_response"
+    : /invalid url/.test(message) ? "invalid_url"
+    : error?.name === "TypeError" ? "type_error"
+    : "provider_error";
+  return { provider, status: status ? Number(status[1]) : null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
 }
 
 // One model call plus at most one retry for recoverable failures.
