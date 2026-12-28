@@ -263,12 +263,17 @@ function smokeAuthorized(request, env) {
   return expected.length >= 32 && request.headers.get("x-iq-smoke") === expected;
 }
 function cors(request, env) {
+  const url = new URL(request.url);
+  // Authenticated machine-only smoke routes are authorized by the private
+  // diagnostic token, not browser CORS. Keep this exception GET-only.
+  const smoke = env.IQ_PREVIEW_DIAGNOSTICS === "true" &&
+    url.pathname.startsWith("/diagnostics/smoke/") && request.method === "GET" &&
+    smokeAuthorized(request, env);
+  if (smoke) return {};
   const origin = request.headers.get("origin") || "";
   if (!origin) {
-    const url = new URL(request.url);
     const publicPreviewDiagnostic = env.IQ_PREVIEW_DIAGNOSTICS === "true" && url.pathname === "/diagnostics/sources";
-    const smoke = env.IQ_PREVIEW_DIAGNOSTICS === "true" && url.pathname.startsWith("/diagnostics/smoke/") && smokeAuthorized(request, env);
-    return request.method === "GET" && (url.pathname === "/health" || publicPreviewDiagnostic || smoke) ? {} : null;
+    return request.method === "GET" && (url.pathname === "/health" || publicPreviewDiagnostic) ? {} : null;
   }
   const allowed = (env.ALLOWED_ORIGINS || "https://wallora-iq-preview.walloraapp.workers.dev")
     .split(",").map(s => s.trim());
