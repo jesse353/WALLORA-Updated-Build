@@ -1,4 +1,4 @@
-import { runGenerationWave, probeCuratedSources, probeGeneratorModel } from "./dynamic-generator.js";
+import { runGenerationWave, probeCuratedSources, probeGeneratorModel, probeExternalProviders } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -298,6 +298,11 @@ export default {
           sourceProbeCache.set(offset, cached);
         }
         return json({ previewOnly: true, ok: cached.probe.reachable >= 4, ...cached.probe, checkedAt: new Date().toISOString() }, 200, corsHeaders);
+      }
+
+      if (url.pathname === "/diagnostics/smoke/providers" && request.method === "GET") {
+        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return json({ error: "not_found" }, 404, corsHeaders);
+        return json(await probeExternalProviders(env), 200, corsHeaders);
       }
 
       if (url.pathname === "/diagnostics/smoke/model") {
