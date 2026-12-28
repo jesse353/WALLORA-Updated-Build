@@ -442,6 +442,7 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
               },
               required: ["questions"],
             },
+            thinkingConfig: { thinkingLevel: "LOW" },
             temperature: options?.temperature ?? 0.2,
             maxOutputTokens: options?.max_tokens ?? 8192,
           },
