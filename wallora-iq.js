@@ -1,7 +1,7 @@
 /* WALLORA IQ integrated feature. Reuses WALLORA's existing Firebase session. */
 (function(){
 'use strict';
-const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{}}};
+const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{},dynamicGeneration:false}};
 const levels=['advanced','expert','master','insane'];
 const testMode=location.hostname==='wallora-iq-integrated-preview.walloraapp.workers.dev'&&new URLSearchParams(location.search).get('test')==='1';
 const $=id=>document.getElementById(id);
@@ -14,7 +14,7 @@ const saveAnswers=()=>{try{if(akey())sessionStorage.setItem(akey(),JSON.stringif
 const restoreAnswers=()=>{try{IQ.answers=JSON.parse(sessionStorage.getItem(akey())||'{}')||{}}catch(e){IQ.answers={}}};
 const clearAnswers=()=>{try{if(akey())sessionStorage.removeItem(akey())}catch(e){}};
 function status(t,bad){const n=$('iqStatus');if(n){n.textContent=t||'';n.classList.toggle('bad',!!bad)}}
-function err(code){return ({reviewed_bank_not_ready:'Ranked play is paused while the question bank awaits editorial approval. No unapproved questions will be served.',ranked_persistence_unavailable:'Ranked play is paused until server-side profile persistence is verified.',attempt_in_progress:'You already have a challenge in progress. Resume it instead of starting another.',question_bank_unavailable:'The approved question bank is temporarily unavailable.',not_enough_unseen_questions:'There are not enough unseen approved questions for this round.',attempt_expired:'The server countdown has expired.',attempt_already_submitted:'This challenge has already been submitted.'})[code]||code||'The ranked service is temporarily unavailable.'}
+function err(code){return ({reviewed_bank_not_ready:'Ranked play is paused until the question bank passes its editorial readiness checks.',question_generation_unavailable:'Fresh questions could not pass source and quality checks. No repeated questions were issued.',question_pool_low:'There are not enough fresh questions available yet. Please try again shortly.',question_sources_insufficient:'Trusted source material is temporarily unavailable. No unverified questions were issued.',ranked_persistence_unavailable:'Ranked play is paused until server-side profile persistence is verified.',attempt_in_progress:'You already have a challenge in progress. Resume it instead of starting another.',question_bank_unavailable:'The approved question bank is temporarily unavailable.',not_enough_unseen_questions:'There are not enough unseen approved questions for this round.',attempt_expired:'The server countdown has expired.',attempt_already_submitted:'This challenge has already been submitted.'})[code]||code||'The ranked service is temporarily unavailable.'}
 async function api(path,method,body){
  const u=user();if(!u)throw Error('Sign in to WALLORA first. IQ uses your existing WALLORA account.');
  const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/api/__test/iq':'/api/iq')+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
@@ -24,7 +24,7 @@ async function api(path,method,body){
 }
 async function refreshReadiness(){
  const u=user();
- if(!u){IQ.readiness={ready:false,loading:false,approvedPerLevel:{}};renderLaunchState();return}
+ if(!u){IQ.readiness={ready:false,loading:false,approvedPerLevel:{},dynamicGeneration:false};renderLaunchState();return}
  IQ.readiness={...IQ.readiness,loading:true};
  try{
   const token=await u.getIdToken();
@@ -32,8 +32,8 @@ async function refreshReadiness(){
   const response=await fetch(path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw Error(data.error||'readiness_unavailable');
-  IQ.readiness={ready:data.ready===true,loading:false,approvedPerLevel:data.approvedPerLevel||{},blockers:data.blockers||[],requiredPerLevel:Number(data.requiredPerLevel||200)};
- }catch(e){IQ.readiness={ready:false,loading:false,approvedPerLevel:{},blockers:['readiness_unavailable'],error:e.message||'readiness_unavailable'};}
+  IQ.readiness={ready:data.ready===true,loading:false,approvedPerLevel:data.approvedPerLevel||{},blockers:data.blockers||[],requiredPerLevel:Number(data.requiredPerLevel||200),dynamicGeneration:data.dynamicGeneration===true};
+ }catch(e){IQ.readiness={ready:false,loading:false,approvedPerLevel:{},dynamicGeneration:false,blockers:['readiness_unavailable'],error:e.message||'readiness_unavailable'};}
  renderLaunchState();
 }
 function renderLaunchState(){
@@ -47,7 +47,7 @@ function renderLaunchState(){
  }
  if(note){
   if(testMode)note.textContent='Synthetic test rounds use isolated sample questions and never affect real rankings.';
-  else if(IQ.readiness.ready)note.textContent='Ranked play is ready. Questions, timing and scoring are verified by the WALLORA server.';
+  else if(IQ.readiness.ready)note.textContent=IQ.readiness.dynamicGeneration?'The expanding question engine is ready. Fresh questions are source-grounded, independently checked and never recycled for the same player.':'Ranked play is ready. Questions, timing and scoring are verified by the WALLORA server.';
   else if(IQ.readiness.blockers?.includes('reviewed_question_bank_incomplete')){
    const counts=IQ.readiness.approvedPerLevel||{};
    note.textContent='Ranked play is paused: '+['advanced','expert','master','insane'].map(k=>k[0].toUpperCase()+k.slice(1)+' '+Number(counts[k]||0)+'/'+IQ.readiness.requiredPerLevel).join(' · ')+'. The question bank must pass editorial review before ranked play opens.';
@@ -58,7 +58,7 @@ function livingEntry(){return '<section class="iq-living-entry"><div class="iq-e
 function open(){
  if(!user()){toast('Sign in to WALLORA first to access IQ.');if(typeof showGate==='function')showGate('welcome');return}
  IQ.attemptId=saved();IQ.questions=[];IQ.answers={};IQ.index=0;IQ.busy=false;
- sheet('<div class="iq-panel iq-original-page"><div class="iq-page-head"><div class="iq-brand">WALLORA<span>.</span></div><div class="iq-head-actions"><small>MEMBER EXPERIENCE</small><button class="iq-close" data-iq="close" aria-label="Close WALLORA IQ">×</button></div></div><section class="iq-original-hero"><div><small class="iq-kicker">WALLORA IQ / SEE DEEPER. THINK SHARPER.</small><h1>Clarity is a<br><em>competitive edge.</em></h1><p>Twenty questions. One continuous clock. A ranked result calculated and verified by the WALLORA server.</p></div><aside class="iq-engine-card"><small>RANKED ENGINE</small><strong>Server-controlled play</strong><span>Challenge · Timer · Scoring · XP</span><div><b>800</b><small>QUESTION CANDIDATES · EDITORIAL REVIEW PENDING</small></div></aside></section>'+(testMode?'<div class="iq-test-badge">SYNTHETIC TEST MODE · ISOLATED DATA</div>':'')+'<div id="iqView"></div><footer class="iq-page-footer">WALLORA IQ — SEE DEEPER. THINK SHARPER.</footer></div>');
+ sheet('<div class="iq-panel iq-original-page"><div class="iq-page-head"><div class="iq-brand">WALLORA<span>.</span></div><div class="iq-head-actions"><small>MEMBER EXPERIENCE</small><button class="iq-close" data-iq="close" aria-label="Close WALLORA IQ">×</button></div></div><section class="iq-original-hero"><div><small class="iq-kicker">WALLORA IQ / SEE DEEPER. THINK SHARPER.</small><h1>Clarity is a<br><em>competitive edge.</em></h1><p>Twenty questions. One continuous clock. A ranked result calculated and verified by the WALLORA server.</p></div><aside class="iq-engine-card"><small>RANKED ENGINE</small><strong>Server-controlled play</strong><span>Challenge · Timer · Scoring · XP</span><div><b>EXPANDING</b><small>SOURCE-GROUNDED QUESTION LIBRARY</small></div></aside></section>'+(testMode?'<div class="iq-test-badge">SYNTHETIC TEST MODE · ISOLATED DATA</div>':'')+'<div id="iqView"></div><footer class="iq-page-footer">WALLORA IQ — SEE DEEPER. THINK SHARPER.</footer></div>');
  $('layer').classList.add('iq-layer');home();
 }
 function home(){
