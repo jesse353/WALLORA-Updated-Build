@@ -532,7 +532,9 @@ export class IQCore {
     }
     if (row.status !== "ready") return json({ error: "attempt_not_startable" }, 409);
     const now = Date.now();
-    const giftWindow = this.env.IQ_PREVIEW_MODE !== "true" && this.env.IQ_TEST_MODE !== "true" && now >= Date.parse("2026-12-28T11:47:00Z") && now < Date.parse("2027-01-01T00:00:00Z");
+    const offsetMinutes = Number.isInteger(body.timezoneOffsetMinutes) && Math.abs(body.timezoneOffsetMinutes) <= 840 ? body.timezoneOffsetMinutes : 0;
+    const giftCutoff = Date.UTC(2027, 0, 1) + offsetMinutes * 60000;
+    const giftWindow = this.env.IQ_PREVIEW_MODE !== "true" && this.env.IQ_TEST_MODE !== "true" && now >= Date.parse("2026-12-28T11:47:00Z") && now < giftCutoff;
     if (row.level === "insane" && giftWindow) {
       const used = this.sql.exec("SELECT attemptId FROM gift_attempts WHERE uid=?", uid).toArray()[0];
       if (used) return json({ error: "gift_attempt_used", message: "Your one New Year gift attempt has already been used." }, 409);
