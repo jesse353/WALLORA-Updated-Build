@@ -260,7 +260,7 @@ document.addEventListener('click',e=>{
  else if(a==='gift-wallet'){openGiftWalletModal()}
  else if(a==='gift-wallet-submit'){submitGiftWalletFromModal()}
  else if(a==='gift-wallet-close'){const modal=document.getElementById('iqGiftWalletModal');if(modal)modal.remove()}
- else if(a==='gift-challenge'){open();IQ.level='insane';home();}
+ else if(a==='gift-challenge'){const gift=document.getElementById('iqNewYearGiftOverlay');if(gift)gift.remove();open();IQ.level='insane';home();}
 });
 function openNewYearGift(){
  const prior=document.getElementById('iqNewYearGiftOverlay');if(prior)prior.remove();
