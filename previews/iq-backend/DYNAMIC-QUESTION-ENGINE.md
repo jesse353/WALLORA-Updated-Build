@@ -38,7 +38,7 @@ The generator uses:
 - `@cf/meta/llama-3.3-70b-instruct-fp8-fast` for independent candidate review.
 - Curated HTTPS source catalogue in `dynamic-generator.js`; page redirects are revalidated against the trusted-source policy.
 
-Workers AI uses the account's included daily free allocation where eligible; the allowance is finite and model eligibility/consumption must be confirmed in the Cloudflare account. There is no paid search-provider dependency or automatic paid fallback. If the free AI allocation is exhausted, generation fails closed. Unit tests use deterministic mocks and do not call inference.
+Workers Free includes 10,000 Workers AI Neurons per day; the allowance resets at 00:00 UTC and requests fail after the free limit is exceeded. The chosen models must remain eligible on the Free plan. There is no paid search-provider dependency or automatic paid fallback. If the free AI allocation is exhausted, generation fails closed. Unit tests use deterministic mocks and do not call inference.
 
 ## Quality and limitations
 
