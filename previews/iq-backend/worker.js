@@ -393,6 +393,7 @@ export class IQCore {
     if (request.method === "GET" && url.pathname === "/api/iq/resume") return this.resume(uid, url);
     if (request.method === "GET" && url.pathname === "/api/iq/profile") return this.profile(uid);
     if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
+    if (request.method === "GET" && url.pathname === "/api/iq/gift-leaderboard") return this.giftLeaderboard(uid);
     return json({ error: "not_found" }, 404);
   }
   rateLimit(uid, max = 5) {
@@ -700,6 +701,32 @@ export class IQCore {
       return json({ error: "leaderboard_unavailable", message: "Verified WALLORA IQ rankings could not be loaded right now." }, 503);
     }
   }
+  async giftLeaderboard(uid) {
+    if (this.env.IQ_PREVIEW_MODE === "true") return json({ entries: [], ownEntry: null, previewOnly: true });
+    try {
+      const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+      if (!account?.client_email || !account?.private_key) return json({ error: "gift_leaderboard_unavailable" }, 503);
+      const token = await serviceToken(account);
+      const docs = await this.firestoreList("iqNewYearGiftEntries", token);
+      const entries = docs.map(doc => {
+        const f = doc.fields || {};
+        return {
+          uid: String(doc.name || "").split("/").pop(),
+          displayName: f.displayName?.stringValue || "WALLORA member",
+          username: f.username?.stringValue || "",
+          score: Number(f.score?.integerValue || 0),
+          elapsedMs: Number(f.elapsedMs?.integerValue || 0),
+          completedAt: f.completedAt?.stringValue || ""
+        };
+      }).filter(row => row.uid && row.score >= 18 && row.elapsedMs > 0 && row.elapsedMs <= 200000)
+        .sort((a,b) => b.score-a.score || a.elapsedMs-b.elapsedMs || a.completedAt.localeCompare(b.completedAt));
+      const ownEntry = entries.find(row => row.uid === uid) || null;
+      return json({ entries: entries.slice(0,3).map((row,index) => ({ rank:index+1, displayName:row.displayName, username:row.username, score:row.score, elapsedMs:row.elapsedMs })), ownEntry: ownEntry ? { score:ownEntry.score, elapsedMs:ownEntry.elapsedMs, rank:entries.findIndex(row=>row.uid===uid)+1 } : null, verifiedOnly:true });
+    } catch {
+      return json({ error: "gift_leaderboard_unavailable", message: "Verified New Year standings are temporarily unavailable." }, 503);
+    }
+  }
+
   async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
     if (this.env.IQ_PREVIEW_MODE === "true") return "preview_only";
     if (this.env.IQ_TEST_MODE === "true") return "test_only";
@@ -739,7 +766,10 @@ export class IQCore {
       const snapshotTime = profile.updatedAt || result.completedAt || new Date().toISOString();
       const p = await write("iqProfiles/"+uid,{lifetimeXp:profile.xp,rank:rankFor(profile.xp),attempts:profile.attempts,correct:profile.correct,total:profile.total,best:profile.best,displayName,username,avatarUrl,updatedAt:snapshotTime});
       const w = await write("iqWeekly/"+week+"/entries/"+uid,{weeklyXp,weekStartUtc:week,displayName,username,avatarUrl,updatedAt:snapshotTime});
-      return a && p && w;
+      const gift = result.newYearGiftEligible === true
+        ? await write("iqNewYearGiftEntries/"+uid,{uid,displayName,username,score:result.score,elapsedMs:result.elapsedMs,completedAt:result.completedAt || snapshotTime})
+        : true;
+      return a && p && w && gift;
     } catch { return false; }
   }
 }
