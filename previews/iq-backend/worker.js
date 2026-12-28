@@ -332,8 +332,9 @@ export default {
           ms: Number(call.ms) || 0,
         }));
         const ok = result.accepted?.length === 20 &&
-          modelCalls.length === 3 &&
-          modelCalls.every(call => call.ok);
+          modelCalls.some(call => call.stage === "generation" && call.ok) &&
+          modelCalls.some(call => call.stage === "review" && call.ok) &&
+          modelCalls.some(call => call.stage === "blind_answer" && call.ok);
         return json({
           previewOnly: true,
           persisted: false,
