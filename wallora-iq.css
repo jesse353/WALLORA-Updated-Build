@@ -465,3 +465,31 @@
 @media(prefers-reduced-motion:reduce){
   .iq-home-countdown .iq-home-tree .tree-light{animation:none !important;opacity:1;transform:none;filter:drop-shadow(0 0 5px #ffd58f) drop-shadow(0 0 12px rgba(255,174,76,1)) drop-shadow(0 0 18px rgba(242,145,55,.85)) !important}
 }
+
+
+/* Compact secondary navigation after a completed IQ challenge. */
+.iq-reference-page .iq-back-to-iq{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:0;
+  max-width:max-content;
+  margin:14px auto 0;
+  padding:10px 17px;
+  border:1px solid rgba(224,161,105,.34);
+  border-radius:999px;
+  background:rgba(19,16,13,.72);
+  color:#c9b49b;
+  font-size:8px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.15em;
+  box-shadow:none;
+}
+.iq-reference-page .iq-back-to-iq:hover{
+  color:#f4e4d1;
+  border-color:rgba(224,161,105,.62);
+  background:rgba(48,31,19,.72);
+}
+.iq-reference-page .iq-back-to-iq:active{transform:scale(.98)}
