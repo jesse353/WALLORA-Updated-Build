@@ -12960,18 +12960,18 @@
       "id": "a201",
       "level": "advanced",
       "topic": "ART MATERIALS",
-      "prompt": "What is a binder in paint?",
+      "prompt": "A paint sample contains dry pigment particles dispersed in linseed oil. What role does the oil perform in the paint?",
       "options": [
-        "A substance that holds pigment particles together",
-        "A frame around the canvas",
-        "A tool for cutting paper",
-        "A protective glass cover"
+        "It acts as the binder that holds pigment particles together",
+        "It provides the support's woven structure",
+        "It serves as the protective glazing applied after the paint dries",
+        "It removes the pigment's colour before application"
       ],
       "correctIndex": 0,
-      "explanation": "A binder holds pigment particles together and helps the paint adhere to a surface.",
+      "explanation": "A binder or medium holds coloured pigment particles together to form paint; drying oils are common binders in oil painting.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Binder — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/binder"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -12981,18 +12981,18 @@
       "id": "a202",
       "level": "advanced",
       "topic": "ART MATERIALS",
-      "prompt": "Which pigment is traditionally associated with the vivid blue made from lapis lazuli?",
+      "prompt": "Why was high-quality natural ultramarine especially expensive in Renaissance Europe?",
       "options": [
-        "Malachite green",
-        "Ultramarine",
-        "Vermilion",
-        "Ochre"
+        "It required lapis lazuli imported from distant Badakhshan and laborious purification",
+        "It was made from common local chalk but required a gold leaf coating",
+        "It could only be produced by grinding Egyptian glass",
+        "It was extracted from a plant that flowered once every century"
       ],
-      "correctIndex": 1,
-      "explanation": "Natural ultramarine was made from lapis lazuli and was historically highly valued.",
+      "correctIndex": 0,
+      "explanation": "Lapis lazuli came from distant Badakhshan, and extracting and purifying the blue lazurite was lengthy and labour-intensive, producing different grades.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Methods and materials of Northern European painting in the National Gallery, 1400–1550",
+        "url": "https://www.nationalgallery.org.uk/media/15643/methods_and_materials1997.pdf#page=31"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13002,18 +13002,18 @@
       "id": "a203",
       "level": "advanced",
       "topic": "ART MATERIALS",
-      "prompt": "What is gesso commonly used for in painting?",
+      "prompt": "In traditional Italian panel painting, what is gesso grosso typically used for?",
       "options": [
-        "To dissolve oil paint",
-        "To varnish a finished painting",
-        "To prepare and prime a support",
-        "To attach a frame"
+        "A final transparent varnish over the finished image",
+        "A coarse lower preparatory layer made from gypsum bound in size",
+        "A red lake pigment mixed into the final glaze",
+        "A metal armature attached to the back of the panel"
       ],
-      "correctIndex": 2,
-      "explanation": "Gesso is a ground layer used to prepare a support for painting.",
+      "correctIndex": 1,
+      "explanation": "Traditional gesso consists of gypsum bound in animal-skin size; a coarse lower layer, gesso grosso, is commonly followed by a finer layer.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Gesso — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/gesso"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13023,18 +13023,18 @@
       "id": "a204",
       "level": "advanced",
       "topic": "PAINTING TECHNIQUES",
-      "prompt": "What is the purpose of glazing in painting?",
+      "prompt": "A painter drags a thin, lighter, semi-opaque layer over a darker passage so that parts of the colour below remain visible. Which technique is being used?",
       "options": [
-        "To apply a transparent layer that modifies the colour or tone beneath it",
-        "To build a thick opaque layer with raised brushwork",
-        "To scratch through a wet upper layer to reveal the ground",
-        "To transfer a drawing by pressing charcoal through perforations"
+        "Glazing",
+        "Scumbling",
+        "Impasto",
+        "Sgraffito"
       ],
-      "correctIndex": 0,
-      "explanation": "The National Gallery of Art defines glazing as applying transparent layers of paint that influence the colours or tonalities of the layers below.",
+      "correctIndex": 1,
+      "explanation": "A scumble is a thin, opaque or semi-opaque layer that partially covers and modifies the colour below; it is distinct from a transparent glaze.",
       "source": {
-        "title": "Technical Glossary — National Gallery of Art",
-        "url": "https://www.nga.gov/research/publications/technical-glossary"
+        "title": "Scumble — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/scumble"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13044,18 +13044,18 @@
       "id": "e201",
       "level": "expert",
       "topic": "ART MATERIALS",
-      "prompt": "What is the purpose of a ground layer beneath paint?",
+      "prompt": "A conservator compares two panel paintings with different coloured grounds. Why can the ground colour matter even where later paint layers are present?",
       "options": [
-        "To provide a prepared surface and influence adhesion and appearance",
-        "To make the frame waterproof",
-        "To replace the pigment",
-        "To create a transparent image"
+        "It can influence the chromatic and tonal values of the paint layers above it",
+        "It determines the exact date of the wooden support",
+        "It chemically converts every pigment into a transparent glaze",
+        "It prevents all later layers from changing with age"
       ],
       "correctIndex": 0,
-      "explanation": "The ground prepares the support and affects the adhesion and optical character of later layers.",
+      "explanation": "The National Gallery notes that the ground's colour and tone can affect the chromatic and tonal values of subsequent paint layers.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Ground — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/ground"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13065,18 +13065,18 @@
       "id": "e202",
       "level": "expert",
       "topic": "ART MATERIALS",
-      "prompt": "Which pigment is historically made from the mineral cinnabar?",
+      "prompt": "A red painting sample contains mercury sulfide (HgS). Under current terminology, what can this chemical result establish on its own?",
       "options": [
-        "Azurite",
-        "Vermilion",
-        "Malachite",
-        "Lead white"
+        "It proves the pigment was mined rather than manufactured",
+        "It proves the pigment was synthetic vermilion rather than natural cinnabar",
+        "It identifies mercury sulfide, but does not by itself establish whether the material originated as natural cinnabar or synthetic vermilion",
+        "It proves the pigment was mixed with lead white"
       ],
-      "correctIndex": 1,
-      "explanation": "Cinnabar is the mineral source of vermilion, a mercury sulfide pigment.",
+      "correctIndex": 2,
+      "explanation": "The Met explains that cinnabar is the naturally occurring mineral and vermilion the pigment; both are chemically HgS, and historical usage did not always distinguish their origins.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "The Story of Cinnabar and Vermilion (HgS) at The Met",
+        "url": "https://www.metmuseum.org/perspectives/cinnabar-vermilion"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13086,18 +13086,18 @@
       "id": "e203",
       "level": "expert",
       "topic": "ART MATERIALS",
-      "prompt": "What is a lake pigment?",
+      "prompt": "Which sequence best describes the basic manufacture of a traditional lake pigment from a soluble plant dye?",
       "options": [
-        "A pigment made only from volcanic ash",
-        "A pigment extracted from marble",
-        "A dye precipitated onto an inert substrate",
-        "A pigment created by mixing two oils"
+        "Dissolve a metal plate in the dye, then grind the residue",
+        "Precipitate the dye with an inert mordant or substrate to form an insoluble colourant",
+        "Mix the dye with wax and press it into a printing block",
+        "Evaporate the dye until it becomes a metallic pigment"
       ],
-      "correctIndex": 2,
-      "explanation": "Lake pigments are made by precipitating a soluble dye onto an inert substrate.",
+      "correctIndex": 1,
+      "explanation": "Lake pigments are made by precipitating a soluble dye with an inert mordant, often a metal compound, to form an insoluble pigment.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "How to make a lake pigment paint — Royal Society of Chemistry",
+        "url": "https://edu.rsc.org/resources/how-to-make-a-lake-pigment-paint/1951.article"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13107,18 +13107,18 @@
       "id": "e204",
       "level": "expert",
       "topic": "ART MATERIALS",
-      "prompt": "Which process describes applying a transparent paint layer over a dried underlayer?",
+      "prompt": "Which statement most accurately distinguishes a glaze from a scumble when both are applied in thin layers?",
       "options": [
-        "Impasto",
-        "Frottage",
-        "Drypoint",
-        "Glazing"
+        "A glaze is transparent and modifies the colour beneath; a scumble is opaque or semi-opaque and partially covers it",
+        "A glaze is always dry and powdery; a scumble is always a thick oil impasto",
+        "A glaze is applied only to bare wood; a scumble only to metal",
+        "A glaze removes the lower paint; a scumble dissolves the ground"
       ],
-      "correctIndex": 3,
-      "explanation": "Glazing uses transparent or translucent layers over dried paint to modify colour and depth.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery distinguishes transparent glazes from lighter, thinly applied scumbles that partially cover the underlying colour.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Glaze — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/glaze"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13128,18 +13128,18 @@
       "id": "m201",
       "level": "master",
       "topic": "ART MATERIALS",
-      "prompt": "A conservator identifies a red pigment as mercury sulfide. Which historical pigment name corresponds to it?",
+      "prompt": "An early Italian panel painting is described as egg tempera. Which material most commonly served as the binder in this medium?",
       "options": [
-        "Vermilion",
-        "Ultramarine",
-        "Verdigris",
-        "Lead-tin yellow"
+        "Egg yolk",
+        "Linseed oil only",
+        "Beeswax",
+        "Gum arabic mixed with bitumen"
       ],
       "correctIndex": 0,
-      "explanation": "Vermilion is mercury sulfide and was historically produced from cinnabar.",
+      "explanation": "Egg tempera is made by mixing pigment with egg yolk as the medium; the National Gallery notes its historical importance in early Italian painting.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Tempera — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/tempera"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13149,18 +13149,18 @@
       "id": "m202",
       "level": "master",
       "topic": "ART MATERIALS",
-      "prompt": "A translucent colour layer is applied over a fully dried opaque passage to deepen its hue. Which technique is used?",
+      "prompt": "Two paints use the same pigment but different binders and pigment-to-medium ratios. Why might their handling and final appearance differ?",
       "options": [
-        "Scumbling",
-        "Glazing",
-        "Impasto",
-        "Sgraffito"
+        "The medium and its proportion can influence application and optical effects",
+        "The pigment's chemical identity automatically changes into a new mineral",
+        "The canvas weave becomes denser when oil is added",
+        "The colour is determined only by the pigment name, regardless of medium"
       ],
-      "correctIndex": 1,
-      "explanation": "A glaze is a transparent or translucent layer applied over a dry underlayer.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery notes that the type and ratio of medium to pigment, and the optical properties of both, influence how paint can be applied and the effects achieved.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Media — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/media"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13170,15 +13170,15 @@
       "id": "m203",
       "level": "master",
       "topic": "ART MATERIALS",
-      "prompt": "According to National Gallery research on traditional red lake pigments, what can the substrate influence besides the pigment's colour?",
+      "prompt": "A technical study of a traditional red lake pigment compares different inert substrates. Which properties can the substrate influence, according to the National Gallery research cited in the audit?",
       "options": [
-        "Only the date when the painting was made",
         "Transparency, working properties and permanence",
-        "The number of panels in an altarpiece",
-        "The drying time of every oil binder equally"
+        "Only the date when the painting was completed",
+        "The size of the wooden panel and its grain direction",
+        "The number of separate paint layers in every work"
       ],
-      "correctIndex": 1,
-      "explanation": "The National Gallery's technical study explains that the lake pigment substrate influences colour, transparency, working properties and permanence.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery technical bulletin reports that the substrate can affect a lake pigment's transparency, working properties and permanence.",
       "source": {
         "title": "The Technology of Red Lake Pigment Manufacture — National Gallery, London",
         "url": "https://www.nationalgallery.org.uk/research/publications/technical-bulletin/the-technology-of-red-lake-pigment-manufacture-study-of-the-dyestuff-substrate"
@@ -13193,18 +13193,18 @@
       "id": "m204",
       "level": "master",
       "topic": "ART MATERIALS",
-      "prompt": "Which material is a traditional source of natural ultramarine pigment?",
+      "prompt": "During traditional lapis lazuli processing, what distinguishes the highest-grade ultramarine fraction from later extractions described in the National Gallery technical study?",
       "options": [
-        "Malachite",
-        "Cinnabar",
-        "Hematite",
-        "Lapis lazuli"
+        "It contains the largest, deepest-blue particles and the fewest impurities",
+        "It contains only colourless calcite and no lazurite",
+        "It is obtained by adding mercury sulfide to the final wash",
+        "It is the fraction with the smallest particles and greatest mineral contamination"
       ],
-      "correctIndex": 3,
-      "explanation": "Natural ultramarine is derived from lapis lazuli.",
+      "correctIndex": 0,
+      "explanation": "The National Gallery describes the first extraction as yielding larger, deeper-blue particles with fewer impurities; later grades contain more impurities and smaller blue particles.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Methods and materials of Northern European painting in the National Gallery, 1400–1550",
+        "url": "https://www.nationalgallery.org.uk/media/15643/methods_and_materials1997.pdf#page=31"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13214,18 +13214,18 @@
       "id": "i201",
       "level": "insane",
       "topic": "ART MATERIALS",
-      "prompt": "A cross-section shows a transparent blue layer over an opaque underpainting, changing the perceived colour without hiding the lower layer. Which technique is indicated?",
+      "prompt": "A conservation report compares a traditional wood-panel painting with a canvas painting. Which statement best reflects the National Gallery's description of their usual ground preparations?",
       "options": [
-        "Glazing",
-        "Impasto",
-        "Fresco secco",
-        "Drypoint"
+        "Panel grounds are usually gesso, while canvas grounds are more often underlying paint layers",
+        "Both supports must always use identical gypsum-and-glue grounds",
+        "Canvas paintings never have a preparatory layer",
+        "Panel paintings are normally prepared with a transparent oil glaze instead of a ground"
       ],
       "correctIndex": 0,
-      "explanation": "Glazing uses transparent layers to modify the appearance of underlying paint.",
+      "explanation": "The National Gallery notes that panel grounds are usually gesso, while canvas grounds are more commonly underlying paint layers.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Ground — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/ground"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13235,18 +13235,18 @@
       "id": "i202",
       "level": "insane",
       "topic": "ART MATERIALS",
-      "prompt": "A red pigment's chemical analysis identifies HgS. Which pigment is most likely present?",
+      "prompt": "A historic vermilion passage has darkened. Which conclusion is most scientifically cautious given current conservation research?",
       "options": [
-        "Red ochre",
-        "Vermilion",
-        "Madder lake",
-        "Carmine"
+        "HgS pigment cannot change under any conditions",
+        "Light and chloride ions, among other factors, can contribute to alteration, so darkening alone does not prove a single cause",
+        "Darkening proves the painter substituted ultramarine",
+        "Any darkened red passage must be a lake pigment"
       ],
       "correctIndex": 1,
-      "explanation": "Mercury sulfide (HgS) is the chemical composition of vermilion.",
+      "explanation": "The National Gallery of Art describes vermilion's light sensitivity and research implicating visible light, chloride ions and other factors in alteration; a single cause should not be inferred from appearance alone.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Pigment Alteration and Color Change — National Gallery of Art",
+        "url": "https://www.nga.gov/research/publications/facture-vol-7-change/pigment-alteration-and-color-change"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
@@ -13256,15 +13256,15 @@
       "id": "i203",
       "level": "insane",
       "topic": "ART MATERIALS",
-      "prompt": "Why is a soluble organic dye precipitated onto an inert substrate when making a lake pigment?",
+      "prompt": "A conservator describes a historical lake pigment as fugitive. What does that term mean in this context?",
       "options": [
-        "To convert the dye into an insoluble colourant that can function as a pigment",
-        "To make the dye evaporate before it reaches the support",
-        "To convert the dye into a metallic foil",
-        "To increase its solubility in water"
+        "It was imported from another country",
+        "It loses colour when exposed to light",
+        "It can only be used in fresco",
+        "It dissolves every binder immediately"
       ],
-      "correctIndex": 0,
-      "explanation": "Lake manufacture fixes a soluble dye onto an insoluble substrate, converting it into an insoluble pigment suitable for use in paint.",
+      "correctIndex": 1,
+      "explanation": "The Royal Society of Chemistry notes that many lake pigments are fugitive, meaning they lose colour in light.",
       "source": {
         "title": "How to make a lake pigment paint — Royal Society of Chemistry",
         "url": "https://edu.rsc.org/resources/how-to-make-a-lake-pigment-paint/1951.article"
@@ -13279,18 +13279,18 @@
       "id": "i204",
       "level": "insane",
       "topic": "ART MATERIALS",
-      "prompt": "A painting's surface shows thick ridges of paint that cast small shadows under raking light. Which handling of paint best explains this?",
+      "prompt": "Under raking light, a painting's thick raised paint catches highlights and reveals visible brush or palette-knife marks. What is the most precise term for this surface treatment?",
       "options": [
         "Glazing",
-        "Sfumato",
-        "Cloisonné",
-        "Impasto"
+        "Scumbling",
+        "Impasto",
+        "Imprimatura"
       ],
-      "correctIndex": 3,
-      "explanation": "Impasto leaves thick, raised paint that produces visible surface texture.",
+      "correctIndex": 2,
+      "explanation": "Impasto describes heavily built-up paint that creates a textured surface; the National Gallery notes that the raised surface makes light reflect noticeably.",
       "source": {
-        "title": "Art Conservation and Materials — Getty Conservation Institute",
-        "url": "https://www.getty.edu/conservation/"
+        "title": "Impasto — National Gallery, London",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/impasto"
       },
       "license": "Original educational wording based on cited conservation and museum resources; no source image used.",
       "reviewedAt": null,
