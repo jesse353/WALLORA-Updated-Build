@@ -135,6 +135,29 @@ describe("WALLORA IQ dynamic question engine", () => {
     expect(result.sources.every(source => source.url.startsWith("https://archive.example.edu/"))).toBe(true);
   });
 
+  it("fails quickly when a generation model stalls instead of leaving challenge preparation pending", async () => {
+    const sourceCatalog = Array.from({ length: 5 }, (_, index) => ({
+      topic: "Art",
+      title: "University archive source " + index,
+      url: "https://archive.example.edu/item/" + index,
+    }));
+    await expect(generateVerifiedQuestions(
+      { AI: { run: () => new Promise(() => {}) } },
+      {
+        level: "advanced",
+        sourceCatalog,
+        modelTimeoutMs: 10,
+        fetchImpl: async url => ({
+          ok: true,
+          status: 200,
+          url,
+          headers: { get: name => name === "content-type" ? "text/html" : null },
+          text: async () => "<main>" + "Verified archive evidence. ".repeat(40) + "</main>",
+        }),
+      },
+    )).rejects.toThrow("question_model_timeout_generation");
+  });
+
   it("rejects an unavailable AI binding instead of serving unverified items", async () => {
     await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
   });
