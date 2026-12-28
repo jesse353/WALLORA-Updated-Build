@@ -437,6 +437,24 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
   return { response: text, choices: [{ finish_reason: finishReason === "MAX_TOKENS" ? "length" : finishReason }] };
 }
 
+async function callProviderWithThrottle(ctx, provider, system, payload, options, timeoutMs) {
+  if (provider !== "groq") return callExternalProvider(ctx, provider, system, payload, options, timeoutMs);
+  const throttle = ctx.providerThrottle;
+  const previous = throttle.groqQueue;
+  let release;
+  const turn = new Promise(resolve => { release = resolve; });
+  throttle.groqQueue = previous.then(() => turn);
+  await previous;
+  try {
+    const waitMs = Math.max(0, throttle.intervalMs - (Date.now() - throttle.groqLastCallAt));
+    if (waitMs) await new Promise(resolve => setTimeout(resolve, waitMs));
+    throttle.groqLastCallAt = Date.now();
+    return await callExternalProvider(ctx, provider, system, payload, options, timeoutMs);
+  } finally {
+    release();
+  }
+}
+
 async function callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs) {
   if (!ctx.externalRouting) {
     return runModelWithTimeout(ctx.ai, model, {
@@ -448,14 +466,14 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
     const first = ctx.generatorProvider || "gemini";
     const second = otherProvider(first);
     try {
-      const result = await callExternalProvider(ctx, first, system, payload, options, timeoutMs);
+      const result = await callProviderWithThrottle(ctx, first, system, payload, options, timeoutMs);
       ctx.generatorProvider = first;
       return result;
     } catch (firstError) {
       ctx.diagnostics.providerErrors.push(safeProviderError(first, firstError));
       ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
       try {
-        const result = await callExternalProvider(ctx, second, system, payload, options, timeoutMs);
+        const result = await callProviderWithThrottle(ctx, second, system, payload, options, timeoutMs);
         ctx.generatorProvider = second;
         return result;
       } catch (secondError) {
@@ -466,7 +484,7 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
   }
   // Never let a provider validate its own generated questions.
   const reviewer = otherProvider(ctx.generatorProvider || "gemini");
-  return callExternalProvider(ctx, reviewer, system, payload, options, timeoutMs);
+  return callProviderWithThrottle(ctx, reviewer, system, payload, options, timeoutMs);
 }
 
 function providerModel(ctx, role) {
@@ -654,7 +672,8 @@ export async function runGenerationWave(env, {
   batches = 4,
   onAccepted,
   modelTimeoutMs,
-  retryDelayMs = 1500,
+  retryDelayMs = 3000,
+  providerThrottleIntervalMs = 3000,
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
   const ai = env?.AI;
@@ -668,6 +687,7 @@ export async function runGenerationWave(env, {
   const ctx = {
     ai, env, fetchImpl, externalRouting, generatorProvider: externalRouting ? "gemini" : null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
+    providerThrottle: { groqQueue: Promise.resolve(), groqLastCallAt: 0, intervalMs: providerThrottleIntervalMs },
     startedAt: Date.now(), quotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
