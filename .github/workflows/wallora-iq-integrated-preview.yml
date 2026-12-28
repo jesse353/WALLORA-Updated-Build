@@ -130,6 +130,16 @@ jobs:
           for offset in 0 14 28 42 56; do
             curl -sS --max-time 100 "https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/sources?offset=$offset" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("OFFSET", d.offset, "reachable", d.reachable, "of", d.checked, "catalogue", d.catalogueSize); for (const s of d.sources||[]) console.log("OK  ", s.textLength, s.url); for (const f of d.failed||[]) console.log("FAIL", f.reason, f.url)'
           done
+      - name: Gemini and Groq provider connectivity check
+        if: contains(github.event.head_commit.message, '[live-providers]')
+        env:
+          BASE_URL: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
+        run: |
+          set -euo pipefail
+          code=$(curl -sS --max-time 35 -o /tmp/iq-providers.json -w '%{http_code}' -H "x-iq-smoke: $IQ_SMOKE_TOKEN" "$BASE_URL/diagnostics/smoke/providers")
+          echo "Provider diagnostic -> $code"
+          test "$code" = "200"
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-providers.json","utf8")); for (const p of d.providers||[]) console.log(p.provider, JSON.stringify({configured:p.configured,ok:p.ok,model:p.model,status:p.status,error:p.error,ms:p.ms})); if(d.previewOnly!==true || !d.ok || d.providers?.length!==2 || d.providers.some(p=>!p.configured || !p.ok)) process.exit(1);'
       - name: Live generation check
         if: contains(github.event.head_commit.message, '[live-generate]')
         env:
