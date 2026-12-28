@@ -123,6 +123,7 @@ jobs:
           test "$invalid_code" = "403"
           grep -q "invalid_token" /tmp/iq-test-invalid.json
       # Live checks are opt-in by commit message to protect the free daily AI allowance.
+      # Master smoke run requested for the isolated preview validation.
       - name: Live source check
         if: contains(github.event.head_commit.message, '[live-sources]')
         run: |
