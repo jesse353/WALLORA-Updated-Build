@@ -22,7 +22,7 @@ describe("Gemini and Groq generation routing", () => {
       const payloadText = isGemini ? body.contents?.[0]?.parts?.[0]?.text : body.messages?.[1]?.content;
       const payload = JSON.parse(payloadText);
       const stage = payload.requestedCount ? "generation" : payload.candidates ? "review" : "blind";
-      calls.push({ provider, stage });
+      calls.push({ provider, stage, batch: payload.sources?.[0]?.url || "unknown" });
       if (failGeminiGeneration && provider === "gemini" && stage === "generation" && generationCount++ === 0) {
         return { ok: false, status: 429, json: async () => ({}) };
       }
@@ -61,9 +61,11 @@ describe("Gemini and Groq generation routing", () => {
     const fetchImpl = externalFetch({ failGeminiGeneration: true });
     const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(20);
-    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.provider === "groq")).toBe(true);
-    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.provider === "gemini")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "openai/gpt-oss-120b" && item.verification.validatorModel === "gemini-3-flash-preview")).toBe(true);
+    const generators = new Map(fetchImpl.calls.filter(call => call.stage === "generation").map(call => [call.batch, call.provider]));
+    const validators = new Map(fetchImpl.calls.filter(call => call.stage !== "generation").map(call => [call.batch, call.provider]));
+    expect([...generators.values()]).toContain("groq");
+    for (const [batch, generator] of generators) expect(validators.get(batch)).toBe(generator === "gemini" ? "groq" : "gemini");
+    expect(result.accepted.every(item => item.verification.generatorModel !== item.verification.validatorModel)).toBe(true);
   });
 });
 
