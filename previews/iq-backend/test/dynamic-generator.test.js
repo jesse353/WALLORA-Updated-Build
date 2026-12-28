@@ -141,7 +141,7 @@ describe("quality gates", () => {
   const rejected = async (extra, reason) => {
     const result = await wave(makeAi(extra));
     expect(result.accepted).toHaveLength(0);
-    expect(result.diagnostics.rejections[reason]).toBe(20);
+    expect(result.diagnostics.rejections[reason]).toBe(30);
   };
 
   it.each([
