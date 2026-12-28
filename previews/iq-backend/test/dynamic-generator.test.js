@@ -14,7 +14,8 @@ describe("Gemini and Groq generation routing", () => {
     const calls = [];
     let generationCount = 0;
     const source = articleFetch;
-    const fetchImpl = async (url, init = {}) => {
+    const fetchImpl = async function(url, init = {}) {
+      if (this !== undefined) throw new TypeError("fetch was called with a receiver");
       if (url.startsWith("https://archive.example.edu/")) return source(url);
       const isGemini = url.includes("generativelanguage.googleapis.com");
       const provider = isGemini ? "gemini" : "groq";
