@@ -189,7 +189,9 @@ async function submitGiftWalletFromModal(){
  catch(e){if(error)error.textContent=e.message||'We couldn’t save your wallet. Please try again.';if(button){button.disabled=false;button.textContent='SUBMIT WALLET ADDRESS ↗'}}
 }
 
-function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};return String(p.displayName||p.name||user()?.displayName||'WALLORA Seeker').slice(0,48)}
+function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};const local=typeof S!=='undefined'&&S.prof?S.prof:{};return String(p.displayName||p.name||local.name||user()?.displayName||'WALLORA Seeker').slice(0,48)}
+function profileAvatarUrl(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};const local=typeof S!=='undefined'&&S.prof?S.prof:{};const u=user()||{};return String(p.avatarUrl||p.photoURL||p.photoUrl||local.avatarUrl||u.photoURL||'').trim()}
+function loadShareAvatar(url){return new Promise(resolve=>{if(!url){resolve(null);return}const im=new Image();im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=url})}
 async function shareImageCard(kind,data){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
  const bg=g.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#21140c');bg.addColorStop(.48,'#0c0907');bg.addColorStop(1,'#030303');g.fillStyle=bg;g.fillRect(0,0,1080,1350);
@@ -198,18 +200,27 @@ async function shareImageCard(kind,data){
  g.fillStyle='#f2a24d';g.font='700 32px Arial';g.fillText('W A L L O R A',94,145);
  g.fillStyle='#f6eadc';g.font='600 76px Georgia';g.fillText('IQ',94,245);
  g.fillStyle='#b9a691';g.font='24px Arial';g.fillText(kind==='score'?'VERIFIED CHALLENGE RESULT':'LEADERBOARD STANDING',96,305);
- g.strokeStyle='rgba(242,162,77,.3)';g.beginPath();g.moveTo(96,350);g.lineTo(984,350);g.stroke();
+ // Player identity: use the signed-in WALLORA profile photo and display name.
+ const name=profileName(),avatar=await loadShareAvatar(profileAvatarUrl());
+ const ax=154,ay=432,ar=58;
+ g.save();g.beginPath();g.arc(ax,ay,ar+5,0,Math.PI*2);g.fillStyle='rgba(242,162,77,.16)';g.fill();
+ g.beginPath();g.arc(ax,ay,ar,0,Math.PI*2);g.clip();
+ if(avatar){const side=Math.min(avatar.naturalWidth||avatar.width,avatar.naturalHeight||avatar.height),sx=((avatar.naturalWidth||avatar.width)-side)/2,sy=((avatar.naturalHeight||avatar.height)-side)/2;g.drawImage(avatar,sx,sy,side,side,ax-ar,ay-ar,ar*2,ar*2)}
+ else{g.fillStyle='#342116';g.fillRect(ax-ar,ay-ar,ar*2,ar*2);g.fillStyle='#f2a24d';g.font='bold 48px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText((name.trim()[0]||'W').toUpperCase(),ax,ay)}
+ g.restore();g.beginPath();g.arc(ax,ay,ar+2,0,Math.PI*2);g.strokeStyle='rgba(242,162,77,.9)';g.lineWidth=4;g.stroke();
+ g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#f6eadc';g.font='bold 42px Arial';g.fillText(name,242,425,700);
+ g.fillStyle='#b9a691';g.font='21px Arial';g.fillText('WALLORA PLAYER',244,466);
+ g.strokeStyle='rgba(242,162,77,.3)';g.beginPath();g.moveTo(96,535);g.lineTo(984,535);g.stroke();
  if(kind==='score'){
-  g.fillStyle='#f2a24d';g.font='bold 190px Georgia';g.fillText(String(data.score),92,610);
-  g.fillStyle='#9d8a76';g.font='54px Georgia';g.fillText('/ '+data.total,350,605);
-  g.fillStyle='#f6eadc';g.font='bold 34px Arial';g.fillText(String(data.level).toUpperCase()+' LEVEL',98,700);
-  [['ACCURACY',data.accuracy+'%'],['XP EARNED','+'+data.xp],['TIME USED',Math.round(data.elapsed/1000)+'s']].forEach((s,i)=>{const x=96+i*300;g.fillStyle='#9d8a76';g.font='22px Arial';g.fillText(s[0],x,850);g.fillStyle='#f2a24d';g.font='bold 48px Arial';g.fillText(s[1],x,920)});
+  g.fillStyle='#f2a24d';g.font='bold 190px Georgia';g.fillText(String(data.score),92,735);
+  g.fillStyle='#9d8a76';g.font='54px Georgia';g.fillText('/ '+data.total,350,730);
+  g.fillStyle='#f6eadc';g.font='bold 34px Arial';g.fillText(String(data.level).toUpperCase()+' LEVEL',98,825);
+  [['ACCURACY',data.accuracy+'%'],['XP EARNED','+'+data.xp],['TIME USED',Math.round(data.elapsed/1000)+'s']].forEach((s,i)=>{const x=96+i*300;g.fillStyle='#9d8a76';g.font='22px Arial';g.fillText(s[0],x,965);g.fillStyle='#f2a24d';g.font='bold 48px Arial';g.fillText(s[1],x,1035)});
  }else{
-  g.fillStyle='#9d8a76';g.font='26px Arial';g.fillText(data.scope.toUpperCase()+' RANK',98,490);
-  g.fillStyle='#f2a24d';g.font='bold 180px Georgia';g.fillText('#'+data.rank,92,720);
-  g.fillStyle='#f6eadc';g.font='bold 44px Arial';g.fillText(String(data.name||'WALLORA Seeker').slice(0,28),98,830);
-  g.fillStyle='#9d8a76';g.font='24px Arial';g.fillText('VERIFIED WALLORA IQ POINTS',98,930);
-  g.fillStyle='#f2a24d';g.font='bold 60px Arial';g.fillText(Number(data.points||0).toLocaleString()+' XP',98,1010);
+  g.fillStyle='#9d8a76';g.font='26px Arial';g.fillText(data.scope.toUpperCase()+' RANK',98,655);
+  g.fillStyle='#f2a24d';g.font='bold 180px Georgia';g.fillText('#'+data.rank,92,850);
+  g.fillStyle='#9d8a76';g.font='24px Arial';g.fillText('VERIFIED WALLORA IQ POINTS',98,970);
+  g.fillStyle='#f2a24d';g.font='bold 60px Arial';g.fillText(Number(data.points||0).toLocaleString()+' XP',98,1050);
  }
  g.fillStyle='#b9a691';g.font='26px Arial';g.fillText('SEE DEEPER. THINK SHARPER.',96,1170);
  g.fillStyle='#f2a24d';g.font='22px Arial';g.fillText('wallorawall.com',96,1220);
