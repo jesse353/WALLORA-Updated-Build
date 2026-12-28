@@ -65,7 +65,7 @@ jobs:
           SMOKE_TOKEN=$(openssl rand -hex 32)
           echo "::add-mask::$SMOKE_TOKEN"
           echo "IQ_SMOKE_TOKEN=$SMOKE_TOKEN" >> "$GITHUB_ENV"
-          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
+          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN" --var "IQ_PREVIEW_DIAGNOSTICS:true"
       - name: Deploy isolated integrated preview
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
         if: github.event_name != 'pull_request'
@@ -138,7 +138,7 @@ jobs:
           set -euo pipefail
           code=$(curl -sS --max-time 35 -o /tmp/iq-providers.json -w '%{http_code}' -H "x-iq-smoke: $IQ_SMOKE_TOKEN" "$BASE_URL/diagnostics/smoke/providers")
           echo "Provider diagnostic -> $code"
-          test "$code" = "200"
+          if [ "$code" != "200" ]; then cat /tmp/iq-providers.json; exit 1; fi
           node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-providers.json","utf8")); for (const p of d.providers||[]) console.log(p.provider, JSON.stringify({configured:p.configured,ok:p.ok,model:p.model,status:p.status,error:p.error,ms:p.ms})); if(d.previewOnly!==true || !d.ok || d.providers?.length!==2 || d.providers.some(p=>!p.configured || !p.ok)) process.exit(1);'
       - name: Live generation check
         if: contains(github.event.head_commit.message, '[live-generate]')
