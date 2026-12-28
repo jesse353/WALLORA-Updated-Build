@@ -1,0 +1,32 @@
+name: WALLORA IQ Rotation Tests
+
+on:
+  pull_request:
+    paths:
+      - "previews/iq-backend/**"
+      - ".github/workflows/wallora-iq-rotation-tests.yml"
+  push:
+    branches:
+      - "feat/iq-question-rotation-backend"
+    paths:
+      - "previews/iq-backend/**"
+      - ".github/workflows/wallora-iq-rotation-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rotation-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: previews/iq-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: previews/iq-backend/package-lock.json
+      - run: npm install --no-audit --no-fund
+      - run: npm test
