@@ -1,4 +1,4 @@
-import { generateVerifiedQuestions } from "./dynamic-generator.js";
+import { generateVerifiedQuestions, probeCuratedSources } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -24,6 +24,8 @@ const RANKS = [
   ["Luminary", 3200], ["Grandmaster", 5000],
 ];
 const ROUND_SIZE = 20;
+let sourceProbeCache = null;
+let sourceProbeExpiresAt = 0;
 const PROJECT_ID = "wallora-9c038";
 const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const TOKEN_ISSUER = "https://securetoken.google.com/" + PROJECT_ID;
@@ -251,7 +253,8 @@ function cors(request, env) {
   const origin = request.headers.get("origin") || "";
   if (!origin) {
     const url = new URL(request.url);
-    return request.method === "GET" && url.pathname === "/health" ? {} : null;
+    const publicPreviewDiagnostic = env.IQ_PREVIEW_DIAGNOSTICS === "true" && url.pathname === "/diagnostics/sources";
+    return request.method === "GET" && (url.pathname === "/health" || publicPreviewDiagnostic) ? {} : null;
   }
   const allowed = (env.ALLOWED_ORIGINS || "https://wallora-iq-preview.walloraapp.workers.dev")
     .split(",").map(s => s.trim());
@@ -272,6 +275,22 @@ export default {
         const readiness = await getReadiness(env);
         return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
+      if (url.pathname === "/diagnostics/sources" && request.method === "GET") {
+        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true") return json({ error: "not_found" }, 404, corsHeaders);
+        if (!sourceProbeCache || Date.now() >= sourceProbeExpiresAt) {
+          sourceProbeCache = await probeCuratedSources();
+          sourceProbeExpiresAt = Date.now() + 5 * 60 * 1000;
+        }
+        return json({
+          previewOnly: true,
+          ok: sourceProbeCache.reachable >= 4,
+          checked: sourceProbeCache.checked,
+          reachable: sourceProbeCache.reachable,
+          sources: sourceProbeCache.sources,
+          checkedAt: new Date().toISOString(),
+        }, 200, corsHeaders);
+      }
+
       // Authenticated diagnostic: reports credential shape only, never credential values.
       if (url.pathname === "/diagnostics/firebase" && request.method === "GET") {
         await auth(request);
