@@ -14,8 +14,8 @@ describe("Cloudflare Workers AI-only generation routing", () => {
     const result = await runGenerationWave({ AI: ai }, options());
     expect(result.accepted).toHaveLength(20);
     expect(ai.calls.filter(call => call.stage === "generation").every(call => call.model === "@cf/google/gemma-4-26b-a4b-it")).toBe(true);
-    expect(ai.calls.filter(call => call.stage !== "generation").every(call => call.model === "@cf/meta/llama-3.3-70b-instruct-fp8-fast")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "@cf/google/gemma-4-26b-a4b-it" && item.verification.validatorModel === "@cf/meta/llama-3.3-70b-instruct-fp8-fast")).toBe(true);
+    expect(ai.calls.filter(call => call.stage !== "generation").every(call => call.model === "@cf/zai-org/glm-4.7-flash")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "@cf/google/gemma-4-26b-a4b-it" && item.verification.validatorModel === "@cf/zai-org/glm-4.7-flash")).toBe(true);
   });
 
   it("never calls an external provider, even if an obsolete key remains configured", async () => {
@@ -112,12 +112,12 @@ describe("quality gates", () => {
   });
 
   it("rejects an item when the blind answer disagrees with the key", async () => {
-    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, correctOptions: [2] })) }) }, "blind_answer_disagrees");
+    await rejected({ review: decisions => reply({ decisions: decisions.map(item => ({ ...item, correctOptions: [2] })) }) }, "blind_answer_disagrees");
   });
 
   // Seen live: "865,000 miles" and "1.4 million kilometers" offered as separate options.
   it("rejects an item with more than one true option", async () => {
-    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, correctOptions: [0, 1] })) }) }, "blind_answer_multiple");
+    await rejected({ review: decisions => reply({ decisions: decisions.map(item => ({ ...item, correctOptions: [0, 1] })) }) }, "blind_answer_multiple");
   });
 
   it("rejects prompts that refer to the source text", async () => {
@@ -127,7 +127,7 @@ describe("quality gates", () => {
   it("never shows the key to the blind check", async () => {
     const ai = makeAi();
     await wave(ai);
-    for (const call of ai.calls.filter(item => item.stage === "blind")) {
+    for (const call of ai.calls.filter(item => item.stage === "review")) {
       expect(call.input.messages[1].content).not.toContain("correctIndex");
       expect(call.input.messages[1].content).not.toContain("explanation");
     }
