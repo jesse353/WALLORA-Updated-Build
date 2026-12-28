@@ -512,8 +512,7 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       ctx.diagnostics.modelCalls.push({ stage, model: activeModel, ms: Date.now() - startedAt, ok: false, error: kind, detail: safeDetail, itemCount: 0, responseChars: 0, truncated: false });
       ctx.diagnostics.providerErrors.push({ stage, detail: safeDetail });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
-      if (kind === "quota_exhausted" ||
-          (kind === "rate_limited" && (ctx.testMode || usedGeminiFallback || stage !== "generation"))) {
+      if (kind === "quota_exhausted" || kind === "rate_limited") {
         ctx.quotaExhausted = true;
         if (stage === "generation") ctx.generatorQuotaExhausted = true;
         else ctx.validatorQuotaExhausted = true;
