@@ -81,6 +81,7 @@ describe("WALLORA IQ question rotation — isolated Workers runtime", () => {
       }
       rounds.push(current);
       await startAndComplete(uid, challenge.attemptId);
+      await new Promise((resolve) => setTimeout(resolve, 10));
     }
 
     const recycled = await createChallenge(uid, "advanced");
