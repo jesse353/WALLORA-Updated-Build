@@ -449,10 +449,16 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
       ctx.generatorProvider = first;
       return result;
     } catch (firstError) {
+      ctx.diagnostics.providerErrors.push(safeProviderError(first, firstError));
       ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
-      const result = await callExternalProvider(ctx, second, system, payload, options, timeoutMs);
-      ctx.generatorProvider = second;
-      return result;
+      try {
+        const result = await callExternalProvider(ctx, second, system, payload, options, timeoutMs);
+        ctx.generatorProvider = second;
+        return result;
+      } catch (secondError) {
+        ctx.diagnostics.providerErrors.push(safeProviderError(second, secondError));
+        throw secondError;
+      }
     }
   }
   // Never let a provider validate its own generated questions.
@@ -464,6 +470,11 @@ function providerModel(ctx, role) {
   if (!ctx.externalRouting) return role === "generator" ? GENERATOR_MODEL : VALIDATOR_MODEL;
   const provider = role === "generator" ? (ctx.generatorProvider || "gemini") : otherProvider(ctx.generatorProvider || "gemini");
   return EXTERNAL_MODELS[provider];
+}
+function safeProviderError(provider, error) {
+  const message = String(error?.message || error);
+  const status = message.match(/provider_(?:gemini|groq)_http_(\d{3})/i);
+  return { provider, status: status ? Number(status[1]) : null, category: classifyModelError(error) };
 }
 
 // One model call plus at most one retry for recoverable failures.
@@ -641,7 +652,7 @@ export async function runGenerationWave(env, {
   if ((!ai || typeof ai.run !== "function") && !externalRouting) throw new Error("question_generator_unavailable");
   const diagnostics = {
     level, sourcesRetrieved: 0, sourcesAccepted: 0, sourceFailures: {}, candidatesGenerated: 0,
-    accepted: 0, acceptedPerBatch: [], rejections: {}, duplicates: 0, malformedResponses: 0,
+    accepted: 0, acceptedPerBatch: [], rejections: {}, providerErrors: [], duplicates: 0, malformedResponses: 0,
     truncatedResponses: 0, errors: {}, modelCalls: [], failedBatches: 0, fatal: null, ms: 0,
   };
   const ctx = {
