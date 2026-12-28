@@ -181,7 +181,8 @@ function levelBrief(level) {
 
 async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES) {
   const wanted = new Set(topics.map(item => item.topic));
-  const candidates = randomOrder(sourceCatalog.filter(item => wanted.has(item.topic)))
+  const eligibleSources = sourceCatalog === CURATED_SOURCES ? sourceCatalog.filter(item => wanted.has(item.topic)) : sourceCatalog;
+  const candidates = randomOrder(eligibleSources)
     .filter(source => isTrustedSource(source.url))
     .slice(0, 18);
   const pages = await Promise.all(candidates.map(async source => {
