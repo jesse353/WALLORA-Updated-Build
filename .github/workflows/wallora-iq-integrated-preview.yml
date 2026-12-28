@@ -109,5 +109,11 @@ jobs:
       - name: Live model check
         if: contains(github.event.head_commit.message, '[live-model]')
         run: |
-          sleep 10
-          curl -sS --max-time 200 -H "x-iq-smoke: $IQ_SMOKE_TOKEN" https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/smoke/model
+          # A new version can take a short while to reach the edge serving this runner.
+          for attempt in 1 2 3 4 5 6; do
+            sleep 20
+            curl -sS --max-time 200 -o /tmp/iq-model.json -H "x-iq-smoke: $IQ_SMOKE_TOKEN" https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/smoke/model || true
+            grep -q '"runs"' /tmp/iq-model.json && break
+            echo "attempt $attempt: $(head -c 300 /tmp/iq-model.json)"
+          done
+          cat /tmp/iq-model.json
