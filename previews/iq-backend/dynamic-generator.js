@@ -261,11 +261,18 @@ export async function generateVerifiedQuestions(env, {
   const candidates = Array.isArray(generated.questions) ? generated.questions : [];
   if (candidates.length < 20) throw new Error("question_generation_incomplete");
 
-  const reviewPayload = candidates.slice(0, 32).map((question, index) => ({
-    candidateId: index,
-    question,
-    source: sourcePack.find(source => source.sourceId === question.sourceId) || null,
-  }));
+  const reviewPayload = candidates.slice(0, 32).map((question, index) => {
+    const source = sourcePack.find(item => item.sourceId === question.sourceId) || null;
+    if (!source) return { candidateId: index, question, source: null };
+    const evidenceAt = source.excerpt.toLocaleLowerCase().indexOf(String(question.evidenceQuote || "").toLocaleLowerCase());
+    const excerptStart = evidenceAt < 0 ? 0 : Math.max(0, evidenceAt - 700);
+    const excerptEnd = evidenceAt < 0 ? Math.min(source.excerpt.length, 1600) : Math.min(source.excerpt.length, evidenceAt + String(question.evidenceQuote).length + 900);
+    return {
+      candidateId: index,
+      question,
+      source: { sourceId: source.sourceId, title: source.title, url: source.url, excerpt: source.excerpt.slice(excerptStart, excerptEnd) },
+    };
+  });
   const reviewedRaw = await ai.run(VALIDATOR_MODEL, {
     messages: [
       { role: "system", content: "You are an independent assessment editor. Verify each item strictly against its supplied source excerpt. Reject any factual claim not directly supported, ambiguous answer, multiple defensible options, weak or implausible distractors, duplicate concept, misleading wording, or level mismatch. Never repair a question. Return JSON only: { decisions: [{ candidateId, pass, reason }] }." },
