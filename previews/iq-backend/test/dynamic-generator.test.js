@@ -43,6 +43,13 @@ describe("WALLORA IQ dynamic question engine", () => {
 
   it("generates 20 source-grounded questions only after a separate validator approves them", async () => {
     const { ai } = makeAi();
+    const originalRun = ai.run;
+    let requestedCount = 0;
+    ai.run = async (model, input) => {
+      const payload = JSON.parse(input.messages[1].content);
+      if (Number.isInteger(payload.requestedCount)) requestedCount = payload.requestedCount;
+      return originalRun(model, input);
+    };
     const evidence = "The archive records that the bronze instrument was made for measuring the position of stars during navigation.";
     const questions = await generateVerifiedQuestions(
       { AI: ai },
@@ -60,6 +67,7 @@ describe("WALLORA IQ dynamic question engine", () => {
       },
     );
     expect(questions).toHaveLength(20);
+    expect(requestedCount).toBe(32);
     expect(questions.every(question => question.approved === false)).toBe(true);
     expect(questions.every(question => question.verification.status === "passed")).toBe(true);
     expect(questions.every(question => question.source.url.startsWith("https://archive.example.edu/"))).toBe(true);
