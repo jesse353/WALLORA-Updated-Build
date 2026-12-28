@@ -71,6 +71,29 @@ function shuffle(values) {
   return a;
 }
 function rankFor(xp) { let result = RANKS[0][0]; for (const [name, min] of RANKS) if (xp >= min) result = name; return result; }
+function balancedPick(values, count) {
+  const byTopic = new Map();
+  for (const question of values) {
+    const topic = String(question.topic || "general").trim().toLocaleLowerCase() || "general";
+    if (!byTopic.has(topic)) byTopic.set(topic, []);
+    byTopic.get(topic).push(question);
+  }
+  const topics = shuffle([...byTopic.keys()]);
+  const selected = [];
+  while (selected.length < count) {
+    let added = false;
+    for (const topic of topics) {
+      const bucket = byTopic.get(topic);
+      if (bucket.length) {
+        selected.push(bucket.shift());
+        added = true;
+        if (selected.length === count) break;
+      }
+    }
+    if (!added) break;
+  }
+  return selected;
+}
 function shouldApplyFirestoreSnapshot(existingFields, incomingData) {
   const monotonicFields = ["lifetimeXp", "weeklyXp", "attempts", "correct", "total", "best"];
   for (const field of monotonicFields) {
@@ -672,7 +695,7 @@ export class IQAllocator {
     recycledForUser.sort((a,b) => userSeenAt.get(a.id) - userSeenAt.get(b.id));
     const eligible = [...shuffle(globallyFresh), ...globallyUsed, ...recycledForUser];
     if (eligible.length < ROUND_SIZE) return json({ error: "question_pool_low", available: eligible.length, required: ROUND_SIZE, message: "The remaining questions are reserved; no duplicate set will be issued." }, 409);
-    const selected = eligible.slice(0, ROUND_SIZE), expiry = now + 120000;
+    const selected = balancedPick(eligible, ROUND_SIZE), expiry = now + 120000;
     this.sql.exec("INSERT INTO reservations(reservationId,level,ids,expires) VALUES(?,?,?,?)", reservationId, level, JSON.stringify(selected.map(q => q.id)), expiry);
     return json({ ids: selected.map(q => q.id), level, bankVersion: this.env.IQ_BANK_VERSION || "unversioned", reservationExpiresAt: expiry });
   }
