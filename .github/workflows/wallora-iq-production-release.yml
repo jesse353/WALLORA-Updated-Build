@@ -1,0 +1,131 @@
+name: WALLORA IQ production backend provisioning
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Provision the isolated production IQ backend only"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wallora-iq-production-backend
+  cancel-in-progress: false
+
+jobs:
+  provision-backend:
+    if: github.ref == 'refs/heads/feat/wallora-iq-dynamic-integrated-preview' && inputs.confirm_production == 'yes'
+    runs-on: ubuntu-latest
+    environment: wallora-production
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify production credentials are configured
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID GEMINI_API_KEY GROQ_API_KEY FIREBASE_SERVICE_ACCOUNT_JSON; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required secret in the wallora-production GitHub environment: $name"
+              exit 1
+            fi
+          done
+          node --input-type=module -e 'const s=process.env.FIREBASE_SERVICE_ACCOUNT_JSON;let x;try{x=JSON.parse(s)}catch{process.exit(1)};if(!x.client_email||!x.private_key?.includes("-----BEGIN PRIVATE KEY-----")||!x.private_key?.includes("-----END PRIVATE KEY-----"))process.exit(1);console.log("Firebase service-account JSON structure verified; credential values withheld.")'
+
+      - name: Validate source and backend tests
+        run: |
+          set -euo pipefail
+          node --check src/worker.js
+          node --check previews/iq-backend/worker.js
+          node --check previews/iq-backend/dynamic-generator.js
+          node --check wallora-iq.js
+          cd previews/iq-backend
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm test
+
+      - name: Dry-run production IQ configs and main Worker binding
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-iq-smoke-dry-run --config previews/iq-backend/wrangler.production-smoke.jsonc
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-iq-prod-dry-run --config previews/iq-backend/wrangler.production.jsonc
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-main-dry-run --config wrangler.jsonc
+
+      - name: Deploy isolated IQ backend temporarily for provider smoke
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.production-smoke.jsonc
+
+      - name: Install encrypted provider and Firebase credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_API_KEY" | npx --yes wrangler@4.177.0 secret put GEMINI_API_KEY --config previews/iq-backend/wrangler.production-smoke.jsonc
+          printf '%s' "$GROQ_API_KEY" | npx --yes wrangler@4.177.0 secret put GROQ_API_KEY --config previews/iq-backend/wrangler.production-smoke.jsonc
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" | npx --yes wrangler@4.177.0 secret put FIREBASE_SERVICE_ACCOUNT_JSON --config previews/iq-backend/wrangler.production-smoke.jsonc
+
+      - name: Verify production readiness and 20-question quality gate before live-site deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BACKEND_URL=https://wallora-iq-ranked-api.walloraapp.workers.dev
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            status=$(curl --silent --show-error --output /tmp/iq-health.json --write-out '%{http_code}' "$BACKEND_URL/health" || true)
+            if [[ "$status" == "200" ]] && node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-health.json","utf8"));process.exit(d.ready===true&&d.status==="production"&&d.dynamicGeneration===true&&d.firebaseCredentialCheck?.ready===true&&d.aiProviders?.geminiConfigured===true&&d.aiProviders?.groqConfigured===true?0:1)'; then
+              break
+            fi
+            if [[ "$attempt" == "10" ]]; then cat /tmp/iq-health.json || true; echo "::error::Production IQ readiness failed; the live WALLORA Worker was not changed."; exit 1; fi
+            sleep 5
+          done
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-health.json","utf8"));console.log(JSON.stringify({service:d.service,status:d.status,ready:d.ready,dynamicGeneration:d.dynamicGeneration,firebaseReady:d.firebaseCredentialCheck.ready,geminiConfigured:d.aiProviders.geminiConfigured,groqConfigured:d.aiProviders.groqConfigured}));'
+
+          DIAGNOSTIC_TOKEN=$(openssl rand -hex 32)
+          echo "::add-mask::$DIAGNOSTIC_TOKEN"
+          cleanup() {
+            printf 'y\n' | npx --yes wrangler@4.177.0 secret delete IQ_SMOKE_TOKEN --config previews/iq-backend/wrangler.production-smoke.jsonc >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          printf '%s' "$DIAGNOSTIC_TOKEN" | npx --yes wrangler@4.177.0 secret put IQ_SMOKE_TOKEN --config previews/iq-backend/wrangler.production-smoke.jsonc
+
+          smoke_status=$(curl --silent --show-error --output /tmp/iq-provider-smoke.json --write-out '%{http_code}' --header "x-iq-smoke: $DIAGNOSTIC_TOKEN" "$BACKEND_URL/diagnostics/smoke/providers")
+          echo "Gemini/Groq source-grounded 20-question smoke status: $smoke_status"
+          test "$smoke_status" = "200"
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-provider-smoke.json","utf8"));console.log(JSON.stringify({ok:d.ok,accepted:d.accepted,verifiedCount:d.verifiedCount,persisted:d.persisted,providers:d.providers,elapsedMs:d.elapsedMs}));if(d.ok!==true||d.accepted!==20||d.verifiedCount!==20||d.persisted!==false)process.exit(1)'
+          echo "Provider quality gate passed; smoke questions were not persisted."
+
+      - name: Disable the temporary public smoke hostname
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.production.jsonc
+
+      - name: Confirm the production backend is ready for the WALLORA release
+        run: |
+          echo "Dedicated IQ backend provisioned with production R2 and SQLite Durable Objects."
+          echo "The temporary workers.dev smoke hostname has been disabled."
+          echo "The main WALLORA Worker was intentionally not deployed by this workflow."
+          echo "Merging the reviewed PR will run the existing Cloudflare production release pipeline for the main Worker."
