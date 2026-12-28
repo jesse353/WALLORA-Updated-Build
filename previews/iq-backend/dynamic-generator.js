@@ -17,6 +17,15 @@ const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const VALIDATOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MAX_SOURCE_BYTES = 900_000;
 const MAX_SOURCE_TEXT = 7_000;
+const TRUSTED_DOMAINS = [
+  "britannica.com", "metmuseum.org", "moma.org", "tate.org.uk",
+  "nationalgallery.org.uk", "vam.ac.uk", "getty.edu", "si.edu",
+  "smithsonian.org", "loc.gov", "archives.gov", "nasa.gov", "noaa.gov",
+  "nih.gov", "nps.gov", "rsc.org", "nature.com", "science.org",
+  "jstor.org", "unesco.org", "kew.org", "bl.uk", "ox.ac.uk",
+  "cam.ac.uk", "harvard.edu", "mit.edu", "stanford.edu",
+  "cornell.edu", "ucl.ac.uk", "worldhistory.org",
+];
 
 function randomOrder(values) {
   const copy = values.slice();
@@ -27,6 +36,19 @@ function randomOrder(values) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function isTrustedSource(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443")) return false;
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(":")) return false;
+    if (host.endsWith(".gov") || host.endsWith(".edu") || host.endsWith(".ac.uk")) return true;
+    return TRUSTED_DOMAINS.some(domain => host === domain || host.endsWith("." + domain));
+  } catch {
+    return false;
+  }
 }
 
 function decodeHtml(value) {
@@ -121,7 +143,7 @@ async function searchSources(ai, topics, fetchImpl) {
   for (const result of searches.flat()) {
     try {
       const url = new URL(result.url);
-      if (url.protocol !== "https:" || seen.has(url.href) || !result.title) continue;
+      if (!isTrustedSource(url.href) || seen.has(url.href) || !result.title) continue;
       if (/\.(pdf|jpg|jpeg|png|gif|webp)(?:$|\?)/i.test(url.pathname)) continue;
       seen.add(url.href);
       candidates.push({ ...result, url: url.href });
@@ -137,9 +159,11 @@ async function searchSources(ai, topics, fetchImpl) {
       if (declaredLength > MAX_SOURCE_BYTES) return null;
       const html = await response.text();
       if (html.length > MAX_SOURCE_BYTES) return null;
+      const finalUrl = response.url || source.url;
+      if (!isTrustedSource(finalUrl)) return null;
       const text = extractReadableText(html);
       if (text.length < 500) return null;
-      return { ...source, finalUrl: response.url || source.url, text };
+      return { ...source, finalUrl, text };
     } catch {
       return null;
     }
