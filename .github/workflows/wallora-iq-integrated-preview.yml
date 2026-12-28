@@ -48,6 +48,11 @@ jobs:
           scripts.forEach((match, i) => fs.writeFileSync('/tmp/wallora-inline-' + i + '.js', match[1]));
           NODE
           for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
+      - name: Deploy isolated dynamic IQ backend
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc
       - name: Deploy isolated integrated preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -67,6 +72,10 @@ jobs:
           echo "Ranked readiness route -> $readiness_code"
           test "$readiness_code" = "200"
           node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-readiness.json","utf8")); console.log("Dynamic readiness:", JSON.stringify({ready:d.ready,dynamicGeneration:d.dynamicGeneration,requiredPerLevel:d.requiredPerLevel,firebaseCredentialReady:d.firebaseCredentialCheck?.ready,blockers:d.blockers})); if(d.ready!==true || d.dynamicGeneration!==true || d.requiredPerLevel!==0 || d.firebaseCredentialCheck?.ready!==true) process.exit(1);'
+          source_code=$(curl -sS -o /tmp/iq-sources.json -w '%{http_code}' https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/sources)
+          echo "Live curated-source retrieval -> $source_code"
+          test "$source_code" = "200"
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-sources.json","utf8")); console.log("Source probe:", JSON.stringify({checked:d.checked,reachable:d.reachable,sources:d.sources?.map(s=>s.title)})); if(d.previewOnly!==true || d.ok!==true || Number(d.reachable)<4) process.exit(1);'
           test_readiness_code=$(curl -sS -o /tmp/iq-test-readiness.json -w '%{http_code}' -H "Authorization: Bearer readiness-probe" "$BASE_URL/api/__test/iq/health")
           echo "Synthetic readiness route -> $test_readiness_code"
           test "$test_readiness_code" = "200"
