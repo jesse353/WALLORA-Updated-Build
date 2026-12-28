@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractReadableText, generateVerifiedQuestions } from "../dynamic-generator.js";
+import { extractReadableText, generateVerifiedQuestions, probeCuratedSources } from "../dynamic-generator.js";
 
 function makeAi() {
   const evidence = "The archive records that the bronze instrument was made for measuring the position of stars during navigation.";
@@ -115,6 +115,24 @@ describe("WALLORA IQ dynamic question engine", () => {
       },
     )).rejects.toThrow("question_sources_insufficient");
     expect(fetchCalls).toBe(5);
+  });
+
+  it("probes only trusted curated HTTPS pages and reports reachable evidence", async () => {
+    const sourceCatalog = Array.from({ length: 5 }, (_, index) => ({
+      topic: "Art",
+      title: "University archive source " + index,
+      url: "https://archive.example.edu/item/" + index,
+    }));
+    const result = await probeCuratedSources(async url => ({
+      ok: true,
+      status: 200,
+      url,
+      headers: { get: name => name === "content-type" ? "text/html" : null },
+      text: async () => "<main>" + "Readable institutional evidence. ".repeat(30) + "</main>",
+    }), sourceCatalog);
+    expect(result.checked).toBe(5);
+    expect(result.reachable).toBe(5);
+    expect(result.sources.every(source => source.url.startsWith("https://archive.example.edu/"))).toBe(true);
   });
 
   it("rejects an unavailable AI binding instead of serving unverified items", async () => {
