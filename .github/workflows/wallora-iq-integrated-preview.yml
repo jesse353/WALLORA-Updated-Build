@@ -11,6 +11,7 @@ on:
       - "wallora-iq.js"
       - "wallora-iq.css"
       - "src/**"
+      - "previews/iq-backend/**"
       - "wrangler.iq-preview.jsonc"
       - ".github/workflows/wallora-iq-integrated-preview.yml"
   pull_request:
