@@ -17,8 +17,8 @@ function status(t,bad){for(const id of ['iqLaunchStatus','iqStatus']){const n=$(
 function err(code){return ({reviewed_bank_not_ready:'Ranked play is paused until the question bank passes its editorial readiness checks.',question_generation_unavailable:'Fresh questions could not pass source and quality checks. No repeated questions were issued.',question_quality_threshold_not_met:'The question quality check rejected too many candidates. The engine is retrying with a wider candidate pool.',question_generation_incomplete:'The question generator returned too few candidates. Please retry.',question_sources_insufficient:'Not enough trusted source pages could be retrieved. Please retry shortly.',question_pool_low:'There are not enough fresh questions available yet. Please try again shortly.',question_sources_insufficient:'Trusted source material is temporarily unavailable. No unverified questions were issued.',ranked_persistence_unavailable:'Ranked play is paused until server-side profile persistence is verified.',attempt_in_progress:'You already have a challenge in progress. Resume it instead of starting another.',question_bank_unavailable:'The approved question bank is temporarily unavailable.',not_enough_unseen_questions:'There are not enough unseen approved questions for this round.',attempt_expired:'The server countdown has expired.',attempt_already_submitted:'This challenge has already been submitted.'})[code]||code||'The ranked service is temporarily unavailable.'}
 async function api(path,method,body){
  const u=user();if(!u)throw Error('Sign in to WALLORA first. IQ uses your existing WALLORA account.');
- const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/api/__test/iq':'/api/iq')+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
- let r;try{r=await send(false)}catch(e){throw Error('Could not reach the ranked service. Your saved answers have been kept; retry when connected.')}
+ const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/api/__test/iq':'/api/iq')+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(75000)})};
+ let r;try{r=await send(false)}catch(e){if(e&&e.name==='TimeoutError')throw Error('Question preparation is taking longer than expected. No countdown has started. Please wait briefly, then try again; the server will safely release an unfinished reservation.');throw Error('Could not reach the ranked service. Your saved answers have been kept; retry when connected.')}
  if(r.status===401||r.status===403)r=await send(true);
  let d={};try{d=await r.json()}catch(e){}if(!r.ok){const failure=Error(d.message||err(d.error));failure.code=d.error||'';failure.status=r.status;throw failure}return d;
 }
@@ -97,7 +97,7 @@ async function start(){
  if(!IQ.attemptId&&!IQ.readiness.ready){status('The ranked service has not confirmed readiness yet. Please wait for the readiness check.',true);return}
  IQ.busy=true;
  if(button){button.disabled=true;button.textContent=IQ.attemptId?'RESUMING CHALLENGE…':'PREPARING YOUR CHALLENGE…'}
- status('Preparing 20 fresh questions and reserving your challenge…');
+ status('Preparing 20 fresh questions and reserving your challenge… This can take a little while while the source and answer checks finish.');
  try{
   if(IQ.attemptId){await resume();return}
   const c=await api('/challenge','POST',{level:IQ.level});
