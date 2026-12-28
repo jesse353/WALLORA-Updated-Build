@@ -359,6 +359,9 @@ export class IQCore {
       id TEXT PRIMARY KEY, uid TEXT NOT NULL, level TEXT NOT NULL, issued INTEGER NOT NULL,
       expires INTEGER NOT NULL, status TEXT NOT NULL, payload TEXT NOT NULL, result TEXT
     )`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS gift_attempts (
+      uid TEXT PRIMARY KEY, attemptId TEXT NOT NULL, startedAt INTEGER NOT NULL
+    )`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS attempts_uid ON attempts(uid, issued)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS seen (uid TEXT NOT NULL, level TEXT NOT NULL, qid TEXT NOT NULL, seenAt INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(uid,level,qid))`);
     const seenColumns = this.sql.exec("PRAGMA table_info(seen)").toArray();
@@ -528,6 +531,11 @@ export class IQCore {
     }
     if (row.status !== "ready") return json({ error: "attempt_not_startable" }, 409);
     const now = Date.now();
+    const giftWindow = now >= Date.parse("2026-12-28T11:47:00Z") && now < Date.parse("2027-01-01T00:00:00Z");
+    if (row.level === "insane" && giftWindow) {
+      const used = this.sql.exec("SELECT attemptId FROM gift_attempts WHERE uid=?", uid).toArray()[0];
+      if (used) return json({ error: "gift_attempt_used", message: "Your one New Year gift attempt has already been used." }, 409);
+    }
     if (now > row.expires) {
       try { await this.env.IQ_ALLOCATOR.getByName(row.level).fetch(new Request("https://iq-allocator/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: row.id }) })); } catch {}
       this.sql.exec("UPDATE attempts SET status='expired' WHERE id=? AND status='ready'", row.id);
@@ -547,6 +555,7 @@ export class IQCore {
       return json({ error: "question_reservation_expired" }, 409);
     }
     this.sql.exec("UPDATE attempts SET status=? , issued=?, expires=? WHERE id=? AND status=?", "open", now, expires, row.id, "ready");
+    if (row.level === "insane" && giftWindow) this.sql.exec("INSERT INTO gift_attempts(uid,attemptId,startedAt) VALUES(?,?,?)", uid, row.id, now);
     return json({ startedAt: now, deadlineAt: now + payload.duration, expiresAt: expires, durationSeconds: payload.duration / 1000 });
   }
 
@@ -583,7 +592,9 @@ export class IQCore {
     const week = new Date(now); week.setUTCHours(0,0,0,0); week.setUTCDate(week.getUTCDate() - ((week.getUTCDay() + 6) % 7));
     const weekKey = week.toISOString().slice(0,10);
     const weekly = this.sql.exec("SELECT xp FROM weekly WHERE week=? AND uid=?", weekKey, uid).toArray()[0]?.xp || 0;
-    const result = { score: correct, total, accuracy, xpAwarded: xp, lifetimeXp: next.xp, rank: rankFor(next.xp), elapsedMs, level: row.level, verified: true, completedAt: new Date(now).toISOString() };
+    const giftAttempt = this.sql.exec("SELECT attemptId FROM gift_attempts WHERE uid=?", uid).toArray()[0];
+    const newYearGiftEligible = row.level === "insane" && correct >= 18 && total === 20 && elapsedMs <= 200000 && giftAttempt?.attemptId === row.id;
+    const result = { score: correct, total, accuracy, xpAwarded: xp, lifetimeXp: next.xp, rank: rankFor(next.xp), elapsedMs, level: row.level, verified: true, newYearGiftEligible, completedAt: new Date(now).toISOString() };
     const syncProfile = { ...next, updatedAt: result.completedAt };
     // The Durable Object serializes submissions; status transition prevents replay.
     this.sql.exec("UPDATE attempts SET status='complete', result=? WHERE id=? AND status='open'", JSON.stringify({ ...result, explanations: [], persistence: "firebase_sync_pending" }), row.id);
