@@ -33,7 +33,7 @@ Enable only on an isolated preview Worker. The current isolated preview configur
 - No AI Gateway Web Search provider or search-provider credentials are required
 - Existing private R2 `IQ_BANK` binding and `IQ_CORE` / `IQ_ALLOCATOR` Durable Object bindings
 
-With both external secrets configured, the preview generator creates two staggered batches of ten candidates to reduce provider request bursts. It uses:
+With both external secrets configured, the preview generator creates one buffered wave of thirty candidates from four source articles, then independently validates the wave in one call. This reduces provider request bursts and leaves room for quality rejections while still targeting twenty usable questions. It uses:
 - Gemini `gemini-3-flash-preview` for candidate generation, with Groq `openai/gpt-oss-120b` as generation fallback.
 - The provider that did not generate the batch performs both independent review and blind-answer validation.
 - If Gemini is unavailable, Groq generates and Gemini validates. If either provider cannot perform its assigned role, the batch fails closed rather than allowing self-validation.
@@ -53,7 +53,7 @@ The preview secrets are `GEMINI_API_KEY` and `GROQ_API_KEY`; they must remain en
 ## Preparation pipeline
 
 - Gemma 4 runs with `chat_template_kwargs.enable_thinking=false`. With thinking on, hidden reasoning used most of the time and token budget.
-- One step runs two staggered batches of ten candidates, each grounded in two article excerpts. The independent reviewer receives compact source windows around the exact evidence quotes, reducing free-tier token use. Verified items are saved to R2 per batch.
+- One step generates thirty candidate questions from four article excerpts. The independent reviewer receives compact source windows around the exact evidence quotes and returns both editorial decisions and blind-solved correct options without seeing the generator's answer key. Verified items are saved to R2, with the reserve supplying twenty-question challenges.
 - `POST /api/iq/challenge` returns `202 {status:"preparing", ready, required}` until the player has 20 unseen verified questions. Nothing is reserved while preparing. `POST /api/iq/cancel` releases an unstarted challenge.
 - Checks: shape and exact quote match, editorial review, then a blind answer pass that must find exactly one correct option.
 - Diagnostics are logged as `wallora_iq_generation` (counts, rejection codes, timings; no question text).
