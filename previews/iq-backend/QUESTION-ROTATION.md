@@ -20,3 +20,7 @@ The existing `seen(uid, level, qid)` table is upgraded in place by adding `seenA
 ## Safety
 
 Do not deploy this source to production or merge it without explicit approval. The preview bank remains editorial-review-pending; ranked play must remain closed until the required independent editorial approval is complete.
+
+## Automated integration tests
+
+From this directory, run `npm install` and `npm test`. The Cloudflare Workers Vitest integration executes the real Durable Object classes against isolated local SQLite and R2 bindings. Coverage includes four full non-overlapping rounds followed by oldest-round recycling, distinct fresh combinations across players, same-user concurrency locking, cross-user reservation isolation, topic balance, exact resume/deadline recovery, hidden answer keys, server-side scoring, duplicate-submit protection, and persisted per-user timestamps. The GitHub Actions workflow runs this suite for changes to this preview backend. These tests use synthetic fixtures only and do not approve or open ranked play.
