@@ -76,7 +76,7 @@ describe("Gemini and Groq production routing", () => {
     expect(requests[1].body.messages[0].content).toContain("blind solver");
     expect(requests[1].body.messages[1].content).not.toContain("correctIndex");
     expect(requests[1].body.messages[1].content).toContain("explanation");
-    expect(requests[1].body.messages[1].content).toContain("do not use or consult its explanation while solving");
+    expect(requests[1].body.messages[0].content).toContain("do not use or consult its explanation while solving");
     expect(requests[1].body.max_completion_tokens).toBe(1536);
     expect(result.accepted.every(item =>
       item.verification.generatorModel === "gemini-3.8-flash" &&
