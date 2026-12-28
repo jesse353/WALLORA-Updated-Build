@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - "feat/iq-question-rotation-backend"
+      - "feat/wallora-iq-dynamic-question-engine"
     paths:
       - "previews/iq-backend/**"
       - ".github/workflows/wallora-iq-rotation-tests.yml"
