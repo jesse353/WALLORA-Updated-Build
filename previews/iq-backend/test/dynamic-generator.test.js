@@ -23,15 +23,6 @@ function makeAi() {
   return {
     questions,
     ai: {
-      websearch: async () => ({
-        json: async () => ({
-          results: Array.from({ length: 5 }, (_, index) => ({
-            title: "University archive source " + index,
-            url: "https://archive.example.edu/item/" + index,
-            description: "A scholarly catalogue entry.",
-          })),
-        }),
-      }),
       run: async () => {
         runCount++;
         if (runCount === 1) return { response: JSON.stringify({ questions }) };
@@ -58,6 +49,7 @@ describe("WALLORA IQ dynamic question engine", () => {
       {
         level: "advanced",
         count: 20,
+        sourceCatalog: Array.from({ length: 5 }, (_, index) => ({ topic: "Art", title: "University archive source " + index, url: "https://archive.example.edu/item/" + index })),
         fetchImpl: async url => ({
           ok: true,
           status: 200,
@@ -86,6 +78,7 @@ describe("WALLORA IQ dynamic question engine", () => {
       { AI: ai },
       {
         level: "expert",
+        sourceCatalog: Array.from({ length: 5 }, (_, index) => ({ topic: "Art", title: "University archive source " + index, url: "https://archive.example.edu/item/" + index })),
         fetchImpl: async url => ({
           ok: true,
           status: 200,
@@ -97,7 +90,7 @@ describe("WALLORA IQ dynamic question engine", () => {
     )).rejects.toThrow("question_quality_threshold_not_met");
   });
 
-  it("rejects an unavailable AI/search binding instead of serving unverified items", async () => {
+  it("rejects an unavailable AI binding instead of serving unverified items", async () => {
     await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
   });
 });
