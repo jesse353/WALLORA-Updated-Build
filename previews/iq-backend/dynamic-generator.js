@@ -161,7 +161,7 @@ function validateShape(question, sources) {
   const source = sources.find(item => item.sourceId === question.sourceId);
   if (!source) return false;
   const evidence = normalize(question.evidenceQuote);
-  const sourceText = normalize(source.text);
+  const sourceText = normalize(source.excerpt || source.text);
   if (!evidence || !sourceText.includes(evidence)) return false;
   return true;
 }
@@ -265,7 +265,7 @@ export async function generateVerifiedQuestions(env, {
   for (let index = 0; index < candidates.length; index++) {
     const question = candidates[index];
     const decision = decisions.get(index);
-    if (!decision?.pass || !validateShape(question, sourcePack) || isDuplicate(question, existingQuestions, accepted)) continue;
+    if (decision?.pass !== true || !validateShape(question, sourcePack) || isDuplicate(question, existingQuestions, accepted)) continue;
     const source = sourcePack.find(item => item.sourceId === question.sourceId);
     accepted.push({
       id: "g-" + crypto.randomUUID().replace(/-/g, ""),
