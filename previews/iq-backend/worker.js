@@ -25,6 +25,7 @@ const RANKS = [
 ];
 const ROUND_SIZE = 20;
 const sourceProbeCache = new Map();
+const providerProbeCache = new Map();
 const PREPARATION_ERRORS = {
   question_quota_exhausted: "Free question generation is temporarily unavailable. Cloudflare's daily allowance resets at 00:00 UTC; external provider limits may recover sooner. No timer started.",
   question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
@@ -305,7 +306,22 @@ export default {
     try {
       if (url.pathname === "/health" && request.method === "GET") {
         const readiness = await getReadiness(env);
-        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+        let externalProviderCheck = null;
+        if (readiness.dynamicGeneration && !readiness.testMode) {
+          let cached = providerProbeCache.get("agentrouter");
+          if (!cached || Date.now() >= cached.expiresAt) {
+            cached = { result: await probeExternalProviders(env), expiresAt: Date.now() + 5 * 60 * 1000 };
+            providerProbeCache.set("agentrouter", cached);
+          }
+          externalProviderCheck = cached.result;
+        }
+        const blockers = [...readiness.blockers];
+        if (externalProviderCheck && !externalProviderCheck.ok) {
+          const providerError = externalProviderCheck.providers?.[0]?.error || "gateway_unavailable";
+          blockers.push(providerError === "authentication_rejected" ? "agentrouter_authentication_rejected" : "agentrouter_unavailable");
+        }
+        const ready = readiness.ready && blockers.length === 0;
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers, externalProviderCheck, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       if (url.pathname === "/diagnostics/sources" && request.method === "GET") {
         if (env.IQ_PREVIEW_DIAGNOSTICS !== "true") return json({ error: "not_found" }, 404, corsHeaders);
