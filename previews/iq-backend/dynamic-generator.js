@@ -355,6 +355,7 @@ function shapeProblem(question, sources) {
   if (typeof question.explanation !== "string" || question.explanation.trim().length < 35 || question.explanation.length > 650) return "explanation_length";
   if (typeof question.conceptKey !== "string" || normalize(question.conceptKey).length < 5 || question.conceptKey.length > 160) return "concept_key";
   if (typeof question.evidenceQuote !== "string" || question.evidenceQuote.trim().length < 35 || question.evidenceQuote.trim().length > 300) return "quote_length";
+  if (/\b(?:the|this) (?:provided |supplied |given |cited )?(?:text|excerpt|passage|article|source)\b/i.test(question.prompt)) return "refers_to_source";
   const source = sources.find(item => item.sourceId === question.sourceId);
   if (!source) return "unknown_source";
   const evidence = normalize(question.evidenceQuote);
@@ -439,6 +440,8 @@ async function runBatch(ctx, sourcePack) {
         "Do not use outside knowledge, guess facts or invent citations.",
         "Each question must make sense on its own: never mention the excerpt, passage, text or source.",
         "Use a different fact for every question and avoid every listed concept.",
+        "Exactly one option may be true. Never offer the same value in two units or the same idea in two wordings.",
+        "Ask about substance such as causes, mechanisms, comparisons and significance, not incidental details.",
         "Make distractors plausible but clearly wrong according to the source. Vary the correct position.",
         "evidenceQuote is one sentence or clause copied character for character from that excerpt, 35 to 250 characters.",
         "correctIndex is a number from 0 to 3. conceptKey is a short name for the underlying fact.",
@@ -488,16 +491,18 @@ async function runBatch(ctx, sourcePack) {
 
   // Check 2: the validator answers each question without seeing the key.
   const answers = await callForArray(ctx, "blind_answer", VALIDATOR_MODEL,
-    'Answer each multiple-choice question using only its source excerpt. answerIndex is the 0-based index of the single correct option, or -1 if the excerpt does not settle it or more than one option fits. Return JSON only: {"answers":[{"candidateId":0,"answerIndex":0}]}.',
+    'Using only the source excerpt, test every option of every question on its own as a possible answer. correctOptions lists the 0-based indexes of ALL options that are true answers, including ones that restate the same value in other units or words. Use an empty list if the excerpt settles none. Return JSON only: {"answers":[{"candidateId":0,"correctOptions":[0]}]}.',
     {
       sources: sourcePack,
       questions: reviewed.map((q, candidateId) => ({ candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options })),
     },
     "answers", { temperature: 0, max_tokens: 512 }, ctx.validationTimeoutMs);
-  const answerById = new Map(answers.map(item => [Number(item?.candidateId), Number(item?.answerIndex)]));
+  const answerById = new Map(answers.map(item => [Number(item?.candidateId), Array.isArray(item?.correctOptions) ? item.correctOptions.map(Number) : []]));
   const verified = [];
   reviewed.forEach((question, index) => {
-    if (answerById.get(index) !== question.correctIndex) return reject(ctx, "blind_answer_disagrees");
+    const picked = answerById.get(index) || [];
+    if (picked.length > 1) return reject(ctx, "blind_answer_multiple");
+    if (picked[0] !== question.correctIndex) return reject(ctx, "blind_answer_disagrees");
     // A parallel batch may have accepted the same fact while this one was running.
     if (isDuplicate(question, [...ctx.existing, ...ctx.accepted])) { ctx.diagnostics.duplicates++; return reject(ctx, "duplicate"); }
     const source = sourcePack.find(item => item.sourceId === question.sourceId);

@@ -61,7 +61,7 @@ export function makeAi({ generate, review, solve } = {}) {
         const decisions = payload.candidates.map(item => ({ candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false }));
         return review ? review(decisions, payload) : reply({ decisions });
       }
-      const answers = payload.questions.map(item => ({ candidateId: item.candidateId, answerIndex: keys.get(item.prompt) ?? 0 }));
+      const answers = payload.questions.map(item => ({ candidateId: item.candidateId, correctOptions: [keys.get(item.prompt) ?? 0] }));
       return solve ? solve(answers, payload) : reply({ answers });
     },
   };

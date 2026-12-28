@@ -91,7 +91,16 @@ describe("quality gates", () => {
   });
 
   it("rejects an item when the blind answer disagrees with the key", async () => {
-    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, answerIndex: 2 })) }) }, "blind_answer_disagrees");
+    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, correctOptions: [2] })) }) }, "blind_answer_disagrees");
+  });
+
+  // Seen live: "865,000 miles" and "1.4 million kilometers" offered as separate options.
+  it("rejects an item with more than one true option", async () => {
+    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, correctOptions: [0, 1] })) }) }, "blind_answer_multiple");
+  });
+
+  it("rejects prompts that refer to the source text", async () => {
+    await rejected({ generate: questions => reply({ questions: questions.map(item => ({ ...item, prompt: "According to the provided text, " + item.prompt })) }) }, "refers_to_source");
   });
 
   it("never shows the key to the blind check", async () => {

@@ -49,6 +49,14 @@ Workers Free includes 10,000 Workers AI Neurons per day; the allowance resets at
 - No static count or maximum bank size is imposed. Storage, model/search quotas, and cost remain practical service limits and must be monitored.
 - This branch and its Worker configuration are preview-only. Do not bind it to the production WALLORA Worker, merge it, or change the production R2 bank without explicit user approval.
 
+## Preparation pipeline
+
+- Gemma 4 runs with `chat_template_kwargs.enable_thinking=false`. With thinking on, hidden reasoning used most of the time and token budget.
+- One step runs four batches of five candidates in parallel, each on two article excerpts. Verified items are saved to R2 per batch.
+- `POST /api/iq/challenge` returns `202 {status:"preparing", ready, required}` until the player has 20 unseen verified questions. Nothing is reserved while preparing. `POST /api/iq/cancel` releases an unstarted challenge.
+- Checks: shape and exact quote match, editorial review, then a blind answer pass that must find exactly one correct option.
+- Diagnostics are logged as `wallora_iq_generation` (counts, rejection codes, timings; no question text).
+
 ## Verification
 
-The current GitHub Actions run passed **13/13 tests across 2 files**, covering extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, redirect allowlisting/private-host rejection, per-level R2 key isolation, fail-closed behavior, per-user rotation, concurrency, resume/deadline recovery, answer secrecy, and duplicate-submit protection. The dedicated Cloudflare preview Worker deployed successfully with AI, private R2, and both Durable Object bindings. Small real inference smoke tests succeeded for both configured models (about 4.05 Neurons combined). The authenticated end-to-end challenge flow, live curated-source retrieval from inside the Worker, and R2 append behavior still need a final runtime check; mocked tests and a successful deployment do not prove those runtime paths.
+Run `npm test`. Live checks are opt-in by commit message so they do not spend the free allowance on every push: `[live-model]`, `[live-sources]`, and `[live-generate] [advanced]` (or another level). Mocked tests do not prove live generation.
