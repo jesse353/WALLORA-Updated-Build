@@ -57,7 +57,8 @@ const TEST_VALIDATOR_MODEL = "@cf/zai-org/glm-4.7-flash";
 const GEMINI_MODEL = "gemini-3.8-flash";
 const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const GROQ_MODEL = "openai/gpt-oss-20b";
-const BATCH_SIZE = 8;
+const BATCH_SIZE = 20;
+const PRODUCTION_BATCH_SIZE = 8;
 const MAX_SOURCE_BYTES = 900_000;
 const MAX_SOURCE_TEXT = 4_200;
 const MAX_PROSE = 30_000;
@@ -588,6 +589,7 @@ async function runBatch(ctx, sourcePack) {
     });
   }
   const { level } = ctx;
+  const batchQuestionCount = ctx.testMode ? BATCH_SIZE : PRODUCTION_BATCH_SIZE;
   const knownFromSources = [...ctx.existing, ...ctx.accepted]
     .filter(item => sourcePack.some(source => source.url === item.source?.url))
     .map(item => item.conceptKey).filter(Boolean).slice(-60);
@@ -596,7 +598,7 @@ async function runBatch(ctx, sourcePack) {
     {
       level,
       difficulty: levelBrief(level),
-      requestedCount: BATCH_SIZE,
+      requestedCount: batchQuestionCount,
       avoidConcepts: knownFromSources,
       sources: sourcePack,
       instructions: [
@@ -620,7 +622,7 @@ async function runBatch(ctx, sourcePack) {
     ctx.generationTimeoutMs);
 
   const candidates = [];
-  for (const item of raw.slice(0, BATCH_SIZE)) {
+  for (const item of raw.slice(0, batchQuestionCount)) {
     ctx.diagnostics.candidatesGenerated++;
     const question = item && typeof item === "object" ? { ...item } : item;
     if (question && /^[0-3]$/.test(question.correctIndex)) question.correctIndex = Number(question.correctIndex);
