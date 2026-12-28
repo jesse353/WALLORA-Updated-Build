@@ -67,7 +67,7 @@ describe("WALLORA IQ dynamic question engine", () => {
       },
     );
     expect(questions).toHaveLength(20);
-    expect(requestedCount).toBe(32);
+    expect(requestedCount).toBe(40);
     expect(questions.every(question => question.approved === false)).toBe(true);
     expect(questions.every(question => question.verification.status === "passed")).toBe(true);
     expect(questions.every(question => question.source.url.startsWith("https://archive.example.edu/"))).toBe(true);
