@@ -310,6 +310,40 @@ export default {
         const ready = readiness.ready;
         return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers: readiness.blockers, aiProviders: { geminiConfigured: !!env.GEMINI_API_KEY, groqConfigured: !!env.GROQ_API_KEY, routing: "gemini-generation-groq-verification" }, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
+      // One-shot preview provider smoke test. CI derives a per-run token;
+      // the call is bounded to one 20-question wave and never persists questions.
+      if (url.pathname === "/diagnostics/smoke/providers" && request.method === "GET") {
+        if (!smokeAuthorized(request, env)) return smokeNotFound(request, env, corsHeaders);
+        const result = await runGenerationWave(env, {
+          level: "advanced",
+          batches: 1,
+          modelTimeoutMs: 25000,
+        });
+        const diagnostics = result.diagnostics || {};
+        const modelCalls = (diagnostics.modelCalls || []).map(call => ({
+          stage: call.stage,
+          ok: call.ok === true,
+          error: call.error || null,
+          ms: Number(call.ms) || 0,
+        }));
+        const ok = result.accepted?.length === 20 &&
+          modelCalls.length === 3 &&
+          modelCalls.every(call => call.ok);
+        return json({
+          previewOnly: true,
+          persisted: false,
+          providers: { generation: "Gemini", reviewAndBlindSolve: "Groq" },
+          ok,
+          accepted: result.accepted?.length || 0,
+          sourcesRetrieved: diagnostics.sourcesRetrieved || 0,
+          sourcesAccepted: diagnostics.sourcesAccepted || 0,
+          candidatesGenerated: diagnostics.candidatesGenerated || 0,
+          modelCalls,
+          fatal: diagnostics.fatal || null,
+          elapsedMs: diagnostics.ms || 0,
+        }, ok ? 200 : 503, corsHeaders);
+      }
+
       if (url.pathname === "/diagnostics/sources" && request.method === "GET") {
         if (env.IQ_PREVIEW_DIAGNOSTICS !== "true") return json({ error: "not_found" }, 404, corsHeaders);
         const offset = Math.max(0, Math.min(200, Number.parseInt(url.searchParams.get("offset") || "0", 10) || 0));
