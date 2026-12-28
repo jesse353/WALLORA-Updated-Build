@@ -433,3 +433,11 @@
 .iq-gift-modal-foot{display:block;margin-top:12px;color:#887865;font-size:9px;line-height:1.5}
 .iq-gift-modal-success{padding:14px 12px;border:1px solid rgba(129,173,132,.28);border-radius:12px;background:rgba(82,125,83,.1);color:#c6dfc3;font-size:10px;line-height:1.5;font-weight:800;letter-spacing:.07em}
 .iq-gift-wallet-open{width:100%;margin:10px 0;padding:14px;border:1px solid rgba(242,162,77,.48);border-radius:12px;background:rgba(242,162,77,.12);color:#ffd39a;font-size:10px;font-weight:800;letter-spacing:.12em}
+
+
+/* New Year gift opens only from the glowing Home header control */
+.iq-newyear-overlay{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-y:auto}
+.iq-newyear-dialog{position:relative;width:min(100%,520px);max-height:calc(100dvh - 36px);overflow-y:auto;border:1px solid rgba(229,163,89,.36);border-radius:22px;background:#090807;box-shadow:0 24px 90px rgba(0,0,0,.75),0 0 32px rgba(222,147,67,.12)}
+.iq-newyear-dialog .iq-newyear-card{margin:0;border:0;border-radius:22px;box-shadow:none}
+.iq-newyear-close{position:sticky;top:10px;float:right;z-index:2;margin:10px 10px -44px 0;width:34px;height:34px;border:1px solid rgba(231,179,117,.3);border-radius:50%;background:rgba(10,9,8,.88);color:#f2d4ad;font-size:22px;line-height:1}
+.iq-newyear-dialog .iq-gift-copy{padding-top:34px}
