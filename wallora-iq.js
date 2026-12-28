@@ -140,7 +140,7 @@ async function start(){
   if(!c.attemptId||!Array.isArray(c.questions)||c.questions.length!==20)throw Error('The server did not return a complete 20-question challenge. No timer has started. Please retry.');
   if(c.questions.some(q=>!q||typeof q.id!=='string'||typeof q.prompt!=='string'||!Array.isArray(q.options)||q.options.length!==4))throw Error('The server returned an incomplete question set. No timer has started. Please retry.');
   IQ.level=level;IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions;IQ.answers={};IQ.index=0;saveAnswers();
-  const s=await api('/start','POST',{attemptId:IQ.attemptId});
+  const s=await api('/start','POST',{attemptId:IQ.attemptId,timezoneOffsetMinutes:new Date().getTimezoneOffset()});
   if(!Number.isFinite(Number(s.deadlineAt)))throw Error('The server did not return a valid countdown deadline. Your challenge is saved; use Resume Challenge.');
   IQ.durationMs=Number(s.durationSeconds||({advanced:80,expert:120,master:160,insane:200}[IQ.level]))*1000;quiz();clock(s.deadlineAt);
  }catch(e){if(run!==IQ.run)return;if(e.code==='attempt_in_progress'||e.message==='Finish or let your current challenge expire before starting another.'){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
@@ -152,7 +152,7 @@ async function resume(){
  if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
  if(!Array.isArray(r.questions)||r.questions.length!==20||r.questions.some(q=>!q||typeof q.id!=='string'||typeof q.prompt!=='string'||!Array.isArray(q.options)||q.options.length!==4))throw Error('Your saved challenge could not be restored as 20 complete questions. The server has kept the attempt; please retry recovery.');
  IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions;restoreAnswers();const firstUnanswered=IQ.questions.findIndex(q=>!IQ.answers[q.id]);IQ.index=firstUnanswered>=0?firstUnanswered:Math.max(0,IQ.questions.length-1);
- if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});IQ.durationMs=Number(s.durationSeconds||({advanced:80,expert:120,master:160,insane:200}[IQ.level]))*1000;clock(s.deadlineAt)}else{IQ.durationMs=({advanced:80,expert:120,master:160,insane:200}[IQ.level])*1000;clock(r.deadlineAt)}quiz();
+ if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId,timezoneOffsetMinutes:new Date().getTimezoneOffset()});IQ.durationMs=Number(s.durationSeconds||({advanced:80,expert:120,master:160,insane:200}[IQ.level]))*1000;clock(s.deadlineAt)}else{IQ.durationMs=({advanced:80,expert:120,master:160,insane:200}[IQ.level])*1000;clock(r.deadlineAt)}quiz();
  }catch(e){status(e.message,true)}
 }
 async function submit(auto){
@@ -202,10 +202,10 @@ function newYearGiftEntry(){
 }
 let giftClock=null;
 function updateNewYearCountdown(){
- const n=$('iqNewYearCount');if(!n)return;const target=Date.UTC(2027,0,1,0,0,0,0),left=Math.max(0,target-Date.now());
+ const n=$('iqNewYearCount');if(!n)return;const target=new Date(2027,0,1,0,0,0,0).getTime(),left=Math.max(0,target-Date.now());
  if(left===0){n.innerHTML='<b>THE NEW YEAR IS HERE</b><span>THE SURPRISE AWAITS</span>';if(giftClock){clearInterval(giftClock);giftClock=null}return}
  const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
- n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027 UTC</span>';
+ n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027</span>';
 }
 async function loadGiftStandings(){
  const el=$('iqGiftStandings');if(!el)return;
