@@ -198,8 +198,8 @@ function isDuplicate(question, existing, accepted) {
     const priorKey = normalize(item.conceptKey || "");
     const priorPrompt = normalize(item.prompt || "");
     return (key && priorKey && key === priorKey) ||
-      wordSimilarity(prompt, priorPrompt) >= 0.72 ||
-      wordSimilarity(key, priorKey) >= 0.82;
+      wordSimilarity(prompt, priorPrompt) >= 0.90 ||
+      wordSimilarity(key, priorKey) >= 0.85;
   });
 }
 
