@@ -680,9 +680,11 @@ export class IQCore {
           isYou: id === uid,
         };
       }).filter(row => row.id && Number.isFinite(row.points) && row.points >= 0);
-      const entries = candidates.sort((a,b) => b.points-a.points).slice(0,50)
-        .map((row,index) => ({ rank:index+1, displayName:row.displayName, username:row.username, avatarUrl:row.avatarUrl, points:row.points, isYou:row.isYou }));
-      return json({ scope, weekStartUtc: scope === "weekly" ? weekKey : undefined, entries, verifiedOnly: true });
+      const ranked = candidates.sort((a,b) => b.points-a.points || String(a.id).localeCompare(String(b.id)));
+      const ownIndex = ranked.findIndex(row => row.id === uid);
+      const ownStanding = ownIndex >= 0 ? { rank: ownIndex + 1, displayName: ranked[ownIndex].displayName, username: ranked[ownIndex].username, points: ranked[ownIndex].points, isYou: true } : null;
+      const entries = ranked.slice(0,50).map((row,index) => ({ rank:index+1, displayName:row.displayName, username:row.username, avatarUrl:row.avatarUrl, points:row.points, isYou:row.isYou }));
+      return json({ scope, weekStartUtc: scope === "weekly" ? weekKey : undefined, entries, ownStanding, verifiedOnly: true });
     } catch {
       return json({ error: "leaderboard_unavailable", message: "Verified WALLORA IQ rankings could not be loaded right now." }, 503);
     }
