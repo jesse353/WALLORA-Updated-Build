@@ -4,6 +4,9 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
+  "vars": {
+    "WALLORA_IQ_UPSTREAM_ORIGIN": "https://wallora-iq-preview.walloraapp.workers.dev"
+  },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
