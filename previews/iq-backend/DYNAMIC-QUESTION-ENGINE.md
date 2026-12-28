@@ -51,4 +51,4 @@ Workers AI uses the account's included daily free allocation where eligible; the
 
 ## Verification
 
-The automated test suite covers extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, and fail-closed behavior. A separate preview integration test is still required to confirm real Workers AI/Web Search access, R2 append behavior, repeated challenge uniqueness, and resume/timer invariants.
+The automated test suite covers extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, and fail-closed behavior. A separate isolated preview integration test is still required to confirm real Workers AI access, curated-source availability, R2 append behavior, repeated challenge uniqueness, and resume/timer invariants.
