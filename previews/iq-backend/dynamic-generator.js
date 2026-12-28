@@ -396,11 +396,14 @@ function otherProvider(provider) { return provider === "gemini" ? "groq" : "gemi
 async function callExternalProvider(ctx, provider, system, payload, options, timeoutMs) {
   const signal = AbortSignal.timeout(timeoutMs);
   const prompt = JSON.stringify(payload);
+  // Keep fetch as a bare function call. Calling ctx.fetchImpl(...) binds the
+  // Durable Object context as the receiver, which breaks the Workers fetch binding.
+  const fetchImpl = ctx.fetchImpl;
   let response, body, text = "";
   if (provider === "gemini") {
     const key = ctx.env.GEMINI_API_KEY;
     const model = EXTERNAL_MODELS.gemini;
-    response = await ctx.fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), {
+    response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
@@ -415,7 +418,7 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
   } else {
     const key = ctx.env.GROQ_API_KEY;
     const model = EXTERNAL_MODELS.groq;
-    response = await ctx.fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
+    response = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" },
       body: JSON.stringify({
         model,
