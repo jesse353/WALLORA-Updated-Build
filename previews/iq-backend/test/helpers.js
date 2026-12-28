@@ -58,7 +58,10 @@ export function makeAi({ generate, review, solve } = {}) {
         return generate ? generate(questions, payload) : reply({ questions });
       }
       if (stage === "review") {
-        const decisions = payload.candidates.map(item => ({ candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false }));
+        const decisions = payload.candidates.map(item => ({
+          candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false,
+          ...(Object.hasOwn(item, "correctIndex") ? {} : { correctOptions: [keys.get(item.prompt) ?? 0] }),
+        }));
         return review ? review(decisions, payload) : reply({ decisions });
       }
       const answers = payload.questions.map(item => ({ candidateId: item.candidateId, correctOptions: [keys.get(item.prompt) ?? 0] }));
