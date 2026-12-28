@@ -87,14 +87,15 @@ describe("Gemini and Groq production routing", () => {
   it("falls back to the first documented free Gemini Flash-Lite model on temporary primary-model outage", async () => {
     const ai = makeAi();
     const requests = [];
+    let generated = [];
     vi.stubGlobal("fetch", vi.fn(async (url, init) => {
       const urlText = String(url);
-      requests.push({ url: urlText, body: JSON.parse(init.body) });
+      const body = JSON.parse(init.body);
+      requests.push({ url: urlText, body });
       if (urlText.includes("gemini-3.8-flash")) {
         return new Response(JSON.stringify({ error: { message: "temporary capacity" } }), { status: 503 });
       }
       if (urlText.includes("generativelanguage.googleapis.com")) {
-        const body = JSON.parse(init.body);
         const input = {
           messages: [
             { role: "system", content: body.systemInstruction.parts[0].text },
@@ -103,9 +104,15 @@ describe("Gemini and Groq production routing", () => {
           chat_template_kwargs: { enable_thinking: false },
         };
         const result = await ai.run("@cf/google/gemma-4-26b-a4b-it", input);
+        generated = JSON.parse(result.choices[0].message.content).questions;
         return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: result.choices[0].message.content }] } }] }), { status: 200 });
       }
-      return new Response(JSON.stringify(await ai.run("@cf/zai-org/glm-4.7-flash", JSON.parse(init.body))), { status: 200 });
+      const payload = JSON.parse(body.messages[1].content);
+      const decisions = payload.candidates.map(candidate => ({
+        candidateId: candidate.candidateId, supported: true, singleAnswer: true, levelFit: true,
+        duplicate: false, correctOptions: [generated[candidate.candidateId].correctIndex],
+      }));
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ decisions }) } }] }), { status: 200 });
     }));
 
     const result = await runGenerationWave(
