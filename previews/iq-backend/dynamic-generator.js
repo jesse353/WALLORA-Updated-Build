@@ -473,7 +473,12 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       return parsed.items;
     } catch (error) {
       const kind = classifyModelError(error);
-      ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: false, error: kind });
+      const safeDetail = String(error?.message || error)
+        .replace(/(key|authorization|token)[=: ]+[^ ]+/ig, "$1=[redacted]")
+        .replace(/https?:\\/\\/[^ ]+/g, "[provider-url]")
+        .slice(0, 220);
+      ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: false, error: kind, detail: safeDetail });
+      ctx.diagnostics.providerErrors.push({ stage, detail: safeDetail });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
       if (kind === "quota_exhausted" || kind === "rate_limited") {
         ctx.quotaExhausted = true;
