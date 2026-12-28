@@ -415,6 +415,29 @@ async function callRoutedModel(ctx, stage, _model, system, payload, options, tim
           contents: [{ role: "user", parts: [{ text: JSON.stringify(payload) }] }],
           generationConfig: {
             responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                questions: {
+                  type: "ARRAY",
+                  items: {
+                    type: "OBJECT",
+                    properties: {
+                      topic: { type: "STRING" },
+                      prompt: { type: "STRING" },
+                      options: { type: "ARRAY", items: { type: "STRING" } },
+                      correctIndex: { type: "INTEGER" },
+                      explanation: { type: "STRING" },
+                      conceptKey: { type: "STRING" },
+                      sourceId: { type: "STRING" },
+                      evidenceQuote: { type: "STRING" },
+                    },
+                    required: ["topic", "prompt", "options", "correctIndex", "explanation", "conceptKey", "sourceId", "evidenceQuote"],
+                  },
+                },
+              },
+              required: ["questions"],
+            },
             temperature: options?.temperature ?? 0.2,
             maxOutputTokens: options?.max_tokens ?? 8192,
           },
@@ -468,6 +491,7 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
     try {
       const result = await callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs);
       const parsed = parseArray(result, key);
+      if (!parsed.items.length) throw new Error("model_json_invalid_empty_array");
       if (parsed.truncated || result?.choices?.[0]?.finish_reason === "length") ctx.diagnostics.truncatedResponses++;
       ctx.diagnostics.modelCalls.push({
         stage, model, ms: Date.now() - startedAt, ok: true,
@@ -554,7 +578,8 @@ async function runBatch(ctx, sourcePack) {
       avoidConcepts: knownFromSources,
       sources: sourcePack,
       instructions: [
-        "Create original four-option multiple-choice questions using ONLY the supplied source excerpts.",
+        "Create up to requestedCount original four-option multiple-choice questions using ONLY the supplied source excerpts.",
+        "Return every defensible question you can support; do not return an empty questions array if at least one valid question can be written. If fewer than requestedCount are supportable, return only those valid questions so later waves can fill the round. Never invent facts or add placeholders.",
         "Every answer must be directly and unambiguously supported by the cited excerpt.",
         "Do not use outside knowledge, guess facts or invent citations.",
         "Each question must make sense on its own: never mention the excerpt, passage, text or source.",
