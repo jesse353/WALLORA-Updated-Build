@@ -1,4 +1,4 @@
-import { runGenerationWave, probeCuratedSources, probeGeneratorModel, probeExternalProviders } from "./dynamic-generator.js";
+import { runGenerationWave, probeCuratedSources, probeExternalProviders } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -226,7 +226,7 @@ async function getReadiness(env) {
   const dynamicGeneration = env.IQ_DYNAMIC_GENERATION === "true";
   const requiredPerLevel = dynamicGeneration ? 0 : env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
   if (!dynamicGeneration && Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
-  if (dynamicGeneration && (!env.AI || typeof env.AI.run !== "function")) blockers.push("question_generator_binding_missing");
+  if (dynamicGeneration && env.IQ_TEST_MODE !== "true" && !env.AGENTROUTER_API_KEY) blockers.push("agentrouter_api_key_missing");
   return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, dynamicGeneration, testMode: env.IQ_TEST_MODE === "true" };
 }
 function cleanQuestion(q, level) {
@@ -323,10 +323,6 @@ export default {
         return json(await probeExternalProviders(env), 200, corsHeaders);
       }
 
-      if (url.pathname === "/diagnostics/smoke/model") {
-        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return smokeNotFound(request, env, corsHeaders);
-        return json(await probeGeneratorModel(env), 200, corsHeaders);
-      }
 
       // Dry run through the same Durable Object code path. Nothing is stored or issued.
       if (url.pathname === "/diagnostics/smoke/generate") {
