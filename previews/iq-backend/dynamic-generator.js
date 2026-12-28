@@ -203,7 +203,7 @@ async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES)
       }
       if (!response?.ok) return null;
       const type = response.headers?.get?.("content-type") || "";
-      if (type && !/text\\/html|text\\/plain|application\\/xhtml\\+xml/i.test(type)) return null;
+      if (type && !/text\/html|text\/plain|application\/xhtml\+xml/i.test(type)) return null;
       const finalUrl = response.url || currentUrl;
       if (!isTrustedSource(finalUrl)) return null;
       const html = await readBoundedText(response, MAX_SOURCE_BYTES);
