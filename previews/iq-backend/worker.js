@@ -229,7 +229,7 @@ function cleanQuestion(q, level) {
   if (!q.source || typeof q.source.title !== "string" || !q.source.title.trim()) return null;
   try { if (new URL(q.source.url).protocol !== "https:") return null; } catch { return null; }
   if (typeof q.license !== "string" || !q.license.trim()) return null;
-  if (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt))) return null;
+  if (q.approved === true && (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt)))) return null;
   return q;
 }
 export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount, getReadiness, shouldApplyFirestoreSnapshot };
