@@ -262,7 +262,15 @@ document.addEventListener('click',e=>{
  else if(a==='gift-wallet-close'){const modal=document.getElementById('iqGiftWalletModal');if(modal)modal.remove()}
  else if(a==='gift-challenge'){open();IQ.level='insane';home();}
 });
-window.WALLORA_IQ={open,livingEntry,newYearGiftEntry};
+function openNewYearGift(){
+ const prior=document.getElementById('iqNewYearGiftOverlay');if(prior)prior.remove();
+ const overlay=document.createElement('div');overlay.id='iqNewYearGiftOverlay';overlay.className='iq-newyear-overlay';overlay.innerHTML='<div class="iq-newyear-dialog" role="dialog" aria-modal="true" aria-label="WALLORA New Year gift"><button type="button" class="iq-newyear-close" aria-label="Close New Year gift" data-newyear-close>×</button>'+newYearGiftEntry()+'</div>';
+ document.body.appendChild(overlay);
+ overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.closest('[data-newyear-close]'))overlay.remove()});
+ const closeOnEsc=e=>{if(e.key==='Escape'){overlay.remove();document.removeEventListener('keydown',closeOnEsc)}};
+ document.addEventListener('keydown',closeOnEsc);
+}
+window.WALLORA_IQ={open,livingEntry,newYearGiftEntry,openNewYearGift};
 if(giftClock)clearInterval(giftClock);giftClock=setInterval(updateNewYearCountdown,1000);updateNewYearCountdown();loadGiftStandings();setInterval(loadGiftStandings,60000);
 /* Re-render once so the LIVING IQ entry is mounted without changing auth or navigation. */
 if(typeof render==='function')render();
