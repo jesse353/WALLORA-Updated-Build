@@ -314,13 +314,35 @@ export default {
       // the call is bounded to one 20-question wave and never persists questions.
       if (url.pathname === "/diagnostics/smoke/providers" && request.method === "GET") {
         if (!smokeAuthorized(request, env)) return smokeNotFound(request, env, corsHeaders);
-        const result = await runGenerationWave(env, {
-          level: "advanced",
-          batches: 1,
-          modelTimeoutMs: 25000,
-        });
-        const diagnostics = result.diagnostics || {};
-        const modelCalls = (diagnostics.modelCalls || []).map(call => ({
+        // Mirror the real 20-question preparation loop, but keep all verified
+        // items in memory: this diagnostic never writes to the private bank.
+        const accepted = [];
+        const modelCalls = [];
+        const sourceCache = new Map();
+        let sourcesRetrieved = 0;
+        let sourcesAccepted = 0;
+        let candidatesGenerated = 0;
+        let fatal = null;
+        let elapsedMs = 0;
+        for (let wave = 0; wave < 4 && accepted.length < ROUND_SIZE; wave++) {
+          const result = await runGenerationWave(env, {
+            level: "advanced",
+            existingQuestions: accepted,
+            sourceCache,
+            batches: 1,
+            modelTimeoutMs: 25000,
+          });
+          const diagnostics = result.diagnostics || {};
+          accepted.push(...(result.accepted || []));
+          modelCalls.push(...(diagnostics.modelCalls || []));
+          sourcesRetrieved += Number(diagnostics.sourcesRetrieved) || 0;
+          sourcesAccepted += Number(diagnostics.sourcesAccepted) || 0;
+          candidatesGenerated += Number(diagnostics.candidatesGenerated) || 0;
+          elapsedMs += Number(diagnostics.ms) || 0;
+          if (diagnostics.fatal) { fatal = diagnostics.fatal; break; }
+          if (!result.accepted?.length) { fatal = "question_generation_stalled"; break; }
+        }
+        const safeCalls = modelCalls.map(call => ({
           stage: call.stage,
           ok: call.ok === true,
           error: call.error || null,
@@ -331,22 +353,22 @@ export default {
           truncated: call.truncated === true,
           ms: Number(call.ms) || 0,
         }));
-        const ok = result.accepted?.length === 20 &&
-          modelCalls.some(call => call.stage === "generation" && call.ok) &&
-          modelCalls.some(call => call.stage === "review" && call.ok) &&
-          modelCalls.some(call => call.stage === "blind_answer" && call.ok);
+        const ok = accepted.length >= ROUND_SIZE &&
+          safeCalls.some(call => call.stage === "generation" && call.ok) &&
+          safeCalls.some(call => call.stage === "review" && call.ok) &&
+          safeCalls.some(call => call.stage === "blind_answer" && call.ok);
         return json({
           previewOnly: true,
           persisted: false,
           providers: { generation: "Gemini", reviewAndBlindSolve: "Groq" },
           ok,
-          accepted: result.accepted?.length || 0,
-          sourcesRetrieved: diagnostics.sourcesRetrieved || 0,
-          sourcesAccepted: diagnostics.sourcesAccepted || 0,
-          candidatesGenerated: diagnostics.candidatesGenerated || 0,
-          modelCalls,
-          fatal: diagnostics.fatal || null,
-          elapsedMs: diagnostics.ms || 0,
+          accepted: accepted.length,
+          sourcesRetrieved,
+          sourcesAccepted,
+          candidatesGenerated,
+          modelCalls: safeCalls,
+          fatal,
+          elapsedMs,
         }, ok ? 200 : 503, corsHeaders);
       }
 
