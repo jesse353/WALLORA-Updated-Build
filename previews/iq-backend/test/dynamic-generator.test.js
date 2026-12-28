@@ -53,7 +53,7 @@ describe("OpenRouter-only generation routing", () => {
     expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "openai/gpt-5.5")).toBe(true);
     expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "z-ai/glm-5.2")).toBe(true);
     expect(result.accepted.every(item => item.verification.generatorModel === "openai/gpt-5.5" && item.verification.validatorModel === "z-ai/glm-5.2")).toBe(true);
-    expect(fetchImpl.calls.every(call => call.provider.startsWith("agentrouter_"))).toBe(true);
+    expect(fetchImpl.calls.every(call => call.provider.startsWith("openrouter_"))).toBe(true);
   });
 
   it("does not fall back or retry when OpenRouter credits are exhausted", async () => {
