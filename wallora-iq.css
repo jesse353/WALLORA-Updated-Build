@@ -340,3 +340,30 @@
 @media(max-width:560px){
   .iq-original-page #iqCancelButton{padding:9px 14px;font-size:8px}
 }
+
+/* The live reference layout uses iq-reference-page (not iq-original-page). */
+.iq-reference-page #iqCancelButton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:0;
+  max-width:max-content;
+  margin:12px auto 0;
+  padding:9px 15px;
+  border:1px solid rgba(224,161,105,.28);
+  border-radius:999px;
+  background:rgba(19,16,13,.72);
+  color:#b9a995;
+  font-size:8px;
+  font-weight:650;
+  line-height:1;
+  letter-spacing:.16em;
+  text-align:center;
+  cursor:pointer;
+}
+.iq-reference-page #iqCancelButton:hover{
+  color:#f0dfcc;
+  border-color:rgba(224,161,105,.58);
+  background:rgba(48,31,19,.72);
+}
