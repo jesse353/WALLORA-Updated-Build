@@ -314,7 +314,7 @@ export async function generateVerifiedQuestions(env, {
   const prompt = {
     level,
     difficulty: levelBrief(level),
-    requestedCount: Math.max(32, Math.min(40, count)),
+    requestedCount: Math.max(40, Math.min(48, count)),
     avoidConcepts: avoid,
     sources: sourcePack,
     instructions: [
@@ -341,7 +341,7 @@ export async function generateVerifiedQuestions(env, {
   const candidates = Array.isArray(generated.questions) ? generated.questions : [];
   if (candidates.length < 20) throw new Error("question_generation_incomplete");
 
-  const reviewPayload = candidates.slice(0, 32).map((question, index) => {
+  const reviewPayload = candidates.slice(0, 40).map((question, index) => {
     const source = sourcePack.find(item => item.sourceId === question.sourceId) || null;
     if (!source) return { candidateId: index, question, source: null };
     const evidenceAt = source.excerpt.toLocaleLowerCase().indexOf(String(question.evidenceQuote || "").toLocaleLowerCase());
@@ -365,7 +365,7 @@ export async function generateVerifiedQuestions(env, {
     ],
     response_format: { type: "json_object" },
     temperature: 0.1,
-    max_tokens: 4096,
+    max_tokens: 6144,
   }, modelTimeoutMs, "validation");
   const reviewed = parseJsonResult(reviewedRaw);
   const decisions = new Map((Array.isArray(reviewed.decisions) ? reviewed.decisions : [])
