@@ -1,7 +1,7 @@
 /* WALLORA IQ integrated feature. Reuses WALLORA's existing Firebase session. */
 (function(){
 'use strict';
-const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{},dynamicGeneration:false}};
+const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,durationMs:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{},dynamicGeneration:false}};
 const levels=['advanced','expert','master','insane'];
 const testMode=false;
 const $=id=>document.getElementById(id);
@@ -78,10 +78,18 @@ function home(){
 async function refreshProfile(){const n=$('iqProfile');try{const p=await api('/profile','GET');const rank=$('iqRank'),xp=$('iqXp'),best=$('iqBest'),accuracy=$('iqAccuracy');if(rank)rank.textContent=p.rank||'Observer';if(xp)xp.textContent=Number(p.lifetimeXp||0).toLocaleString();if(best)best.textContent=Number(p.best||0)+'/20';if(accuracy)accuracy.textContent=p.accuracy==null?'—':p.accuracy+'%';if(n)n.textContent='';}catch(e){const rank=$('iqRank');if(rank)rank.textContent='Observer';}}
 function quiz(){
  const q=IQ.questions[IQ.index],v=$('iqView');if(!q||!v)return;
- v.innerHTML='<div class="iq-quiz-top"><small>'+esc(IQ.level.toUpperCase())+' / RANKED</small><b id="iqTimer" role="timer" aria-label="Time remaining" aria-live="off">--:--</b></div><div class="iq-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+IQ.questions.length+'" aria-valuenow="'+(IQ.index+1)+'" aria-label="Challenge progress"><i style="width:'+((IQ.index+1)/IQ.questions.length*100)+'%"></i></div><div class="iq-meta">QUESTION '+String(IQ.index+1).padStart(2,'0')+' / '+String(IQ.questions.length).padStart(2,'0')+' · '+esc(q.topic||'WALLORA IQ')+'</div><h3 class="iq-question" aria-live="polite">'+esc(q.prompt)+'</h3><div class="iq-options" role="group" aria-label="Answer choices">'+q.options.map((o,i)=>'<button type="button" class="iq-option '+(IQ.answers[q.id]===o.id?'selected':'')+'" data-iq="answer" data-id="'+esc(o.id)+'" aria-pressed="'+(IQ.answers[q.id]===o.id?'true':'false')+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(o.text)+'</span></button>').join('')+'</div><div class="iq-next"><small>ONE COUNTDOWN · NO RESET</small><button type="button" class="iq-primary" data-iq="next">'+(IQ.index===IQ.questions.length-1?'SUBMIT ANSWERS':'NEXT QUESTION')+' ↗</button></div><p id="iqStatus" class="iq-status" role="status" aria-live="polite"></p>';
+ v.innerHTML='<section class="iq-game-clock-wrap"><div class="iq-game-clock" id="iqGameClock" role="timer" aria-label="Time remaining"><div class="iq-game-clock-segments"></div><div class="iq-game-clock-ticks"></div><div class="iq-game-clock-center"><small>'+esc(IQ.level.toUpperCase())+'</small><strong id="iqTimer">--:--</strong><span>REMAINING</span></div></div><div class="iq-game-clock-caption">20 QUESTIONS <i>·</i> ONE CLOCK</div></section><div class="iq-quiz-top"><small>WALLORA IQ / RANKED</small><b>QUESTION '+String(IQ.index+1).padStart(2,'0')+' / 20</b></div><div class="iq-progress" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="'+(IQ.index+1)+'" aria-label="Challenge progress"><i style="width:'+((IQ.index+1)/20*100)+'%"></i></div><div class="iq-meta">'+esc(q.topic||'WALLORA IQ')+'</div><h3 class="iq-question iq-question-enter" aria-live="polite">'+esc(q.prompt)+'</h3><div class="iq-options" role="group" aria-label="Answer choices">'+q.options.map((o,i)=>'<button type="button" class="iq-option '+(IQ.answers[q.id]===o.id?'selected':'')+'" data-iq="answer" data-id="'+esc(o.id)+'" aria-pressed="'+(IQ.answers[q.id]===o.id?'true':'false')+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+esc(o.text)+'</span></button>').join('')+'</div><div class="iq-next"><small>ONE COUNTDOWN · NO RESET</small><button type="button" class="iq-primary" data-iq="next">'+(IQ.index===IQ.questions.length-1?'SUBMIT ANSWERS':'NEXT QUESTION')+' ↗</button></div><p id="iqStatus" class="iq-status" role="status" aria-live="polite"></p>';
  tick();
 }
-function tick(){const n=$('iqTimer');if(!n)return;const s=Math.max(0,Math.ceil((IQ.deadline-Date.now())/1000));n.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');n.classList.toggle('is-urgent',s<=20&&s>0);n.classList.toggle('is-expired',s<=0);if(s<=0&&IQ.timer){clearInterval(IQ.timer);IQ.timer=null;submit(true)}}
+function tick(){
+ const n=$('iqTimer'),ring=$('iqGameClock');if(!n)return;
+ const s=Math.max(0,Math.ceil((IQ.deadline-Date.now())/1000));
+ n.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ const ratio=IQ.durationMs>0?Math.max(0,Math.min(1,(IQ.deadline-Date.now())/IQ.durationMs)):1;
+ if(ring){ring.style.setProperty('--iq-angle',(ratio*360)+'deg');ring.style.setProperty('--iq-remaining',String(ratio));ring.classList.toggle('is-urgent',s<=20&&s>0);ring.classList.toggle('is-expired',s<=0)}
+ n.classList.toggle('is-urgent',s<=20&&s>0);n.classList.toggle('is-expired',s<=0);
+ if(s<=0&&IQ.timer){clearInterval(IQ.timer);IQ.timer=null;submit(true)}
+}
 function clock(deadline){IQ.deadline=Number(deadline);if(IQ.timer)clearInterval(IQ.timer);IQ.timer=setInterval(tick,200);tick()}
 async function start(){
  const button=$('iqStartButton');
@@ -98,7 +106,7 @@ async function start(){
   IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions;IQ.answers={};IQ.index=0;saveAnswers();
   const s=await api('/start','POST',{attemptId:IQ.attemptId});
   if(!Number.isFinite(Number(s.deadlineAt)))throw Error('The server did not return a valid countdown deadline. Your challenge is saved; use Resume Challenge.');
-  quiz();clock(s.deadlineAt);
+  IQ.durationMs=Number(s.durationSeconds||({advanced:80,expert:120,master:160,insane:200}[IQ.level]))*1000;quiz();clock(s.deadlineAt);
  }catch(e){if(e.code==='attempt_in_progress'||e.message==='Finish or let your current challenge expire before starting another.'){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
  finally{IQ.busy=false;renderLaunchState()}
 }
@@ -108,7 +116,7 @@ async function resume(){
  if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
  if(!Array.isArray(r.questions)||r.questions.length!==20||r.questions.some(q=>!q||typeof q.id!=='string'||typeof q.prompt!=='string'||!Array.isArray(q.options)||q.options.length!==4))throw Error('Your saved challenge could not be restored as 20 complete questions. The server has kept the attempt; please retry recovery.');
  IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions;restoreAnswers();const firstUnanswered=IQ.questions.findIndex(q=>!IQ.answers[q.id]);IQ.index=firstUnanswered>=0?firstUnanswered:Math.max(0,IQ.questions.length-1);
- if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});clock(s.deadlineAt)}else clock(r.deadlineAt);quiz();
+ if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});IQ.durationMs=Number(s.durationSeconds||({advanced:80,expert:120,master:160,insane:200}[IQ.level]))*1000;clock(s.deadlineAt)}else{IQ.durationMs=({advanced:80,expert:120,master:160,insane:200}[IQ.level])*1000;clock(r.deadlineAt)}quiz();
  }catch(e){status(e.message,true)}
 }
 async function submit(auto){
