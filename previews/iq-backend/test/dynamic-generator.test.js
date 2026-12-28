@@ -76,7 +76,7 @@ describe("WALLORA IQ dynamic question engine", () => {
 
   it("fails closed when the source quote is not present in the retrieved evidence", async () => {
     const { ai, questions } = makeAi();
-    questions[0].evidenceQuote = "This claim is not present in the retrieved archive source.";
+    for (const question of questions.slice(0, 5)) question.evidenceQuote = "This claim is not present in the retrieved archive source.";
     ai.run = async (_model, input) => {
       const userMessage = input.messages[1].content;
       if (userMessage.includes("requestedCount")) return { response: JSON.stringify({ questions }) };
