@@ -52,7 +52,7 @@ describe("Gemini and Groq generation routing", () => {
   it("uses Gemini for generation and Groq for independent review plus blind answer validation", async () => {
     const fetchImpl = externalFetch();
     const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(20);
+    expect(result.accepted).toHaveLength(30);
     expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.provider === "gemini")).toBe(true);
     expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.provider === "groq")).toBe(true);
     expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3-flash-preview" && item.verification.validatorModel === "openai/gpt-oss-120b")).toBe(true);
@@ -61,7 +61,7 @@ describe("Gemini and Groq generation routing", () => {
   it("switches generation to Groq when Gemini is rate-limited, then validates with Gemini", async () => {
     const fetchImpl = externalFetch({ failGeminiGeneration: true });
     const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(20);
+    expect(result.accepted).toHaveLength(30);
     const generators = new Map(fetchImpl.calls.filter(call => call.stage === "generation").map(call => [call.batch, call.provider]));
     const validators = new Map(fetchImpl.calls.filter(call => call.stage !== "generation").map(call => [call.batch, call.provider]));
     expect([...generators.values()]).toContain("groq");
@@ -74,7 +74,7 @@ describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
     const result = await wave(ai);
-    expect(result.accepted).toHaveLength(20);
+    expect(result.accepted).toHaveLength(30);
     expect(ai.calls.filter(call => call.stage === "generation").every(call => call.input.chat_template_kwargs.enable_thinking === false)).toBe(true);
   });
 
@@ -82,7 +82,7 @@ describe("the live failure: Gemma 4 hidden reasoning", () => {
     const ai = { run: async () => ({ choices: [{ message: { content: "", reasoning_content: "hmm" }, finish_reason: "length" }] }) };
     const result = await wave(ai);
     expect(result.diagnostics.fatal).toBe("question_model_malformed");
-    expect(result.diagnostics.malformedResponses).toBe(4);
+    expect(result.diagnostics.malformedResponses).toBe(2);
   });
 });
 
@@ -102,8 +102,8 @@ describe("assembling a full round", () => {
       return reply({ questions });
     } });
     const saved = [];
-    const result = await wave(ai, { onAccepted: async items => saved.push(...items) });
-    expect(saved).toHaveLength(10);
+    const result = await wave(ai, { batches: 2, onAccepted: async items => saved.push(...items) });
+    expect(saved).toHaveLength(30);
     expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
     expect(generations).toBe(2);
   });
@@ -125,7 +125,7 @@ describe("malformed and incomplete responses", () => {
     let generations = 0;
     const ai = makeAi({ generate: questions => ++generations === 1 ? reply("not json") : reply({ questions }) });
     const result = await wave(ai);
-    expect(result.accepted).toHaveLength(20);
+    expect(result.accepted).toHaveLength(30);
     expect(generations).toBe(3);
     expect(result.diagnostics.malformedResponses).toBe(1);
   });
@@ -185,7 +185,7 @@ describe("quality gates", () => {
     const ai = makeAi({ generate: questions => reply({ questions: questions.map(item => ({ ...item, conceptKey: existing.conceptKey })) }) });
     const result = await wave(ai, { existingQuestions: [existing] });
     expect(result.accepted).toHaveLength(0);
-    expect(result.diagnostics.duplicates).toBe(20);
+    expect(result.diagnostics.duplicates).toBe(30);
   });
 });
 
@@ -201,7 +201,7 @@ describe("limits and outages", () => {
     const ai = { run: async () => { calls++; throw new Error("4006: daily free allocation used"); } };
     const result = await wave(ai);
     expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
-    expect(calls).toBe(2);
+    expect(calls).toBe(1);
   });
 
   it("retries a rate limited call exactly once", async () => {
@@ -209,7 +209,7 @@ describe("limits and outages", () => {
     const ai = { run: async () => { calls++; throw new Error("429 too many requests"); } };
     const result = await wave(ai);
     expect(result.diagnostics.fatal).toBe("question_model_rate_limited");
-    expect(calls).toBe(4);
+    expect(calls).toBe(2);
   });
 
   it("names a timeout as a timeout", async () => {
