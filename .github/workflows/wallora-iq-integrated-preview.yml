@@ -86,10 +86,10 @@ jobs:
             test "$code" = "200"
           done
           # A fresh deploy can take a short while to reach every edge.
-          for attempt in 1 2 3 4 5 6 7 8; do
+          for attempt in 1 2 3 4 5 6; do
             curl -fsS "$BASE_URL/" -o /tmp/iq-shell.html
             grep -q '/wallora-iq.js?v=9' /tmp/iq-shell.html && break
-            sleep 15
+            sleep 5
           done
           grep -q '/wallora-iq.js?v=9' /tmp/iq-shell.html
           test "$(grep -o 'wallora-iq.js?v=[0-9]*' /tmp/iq-shell.html | wc -l)" -eq 1
@@ -127,7 +127,6 @@ jobs:
       - name: Live source check
         if: contains(github.event.head_commit.message, '[live-sources]')
         run: |
-          sleep 60
           for offset in 0 14 28 42 56; do
             curl -sS --max-time 100 "https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/sources?offset=$offset" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("OFFSET", d.offset, "reachable", d.reachable, "of", d.checked, "catalogue", d.catalogueSize); for (const s of d.sources||[]) console.log("OK  ", s.textLength, s.url); for (const f of d.failed||[]) console.log("FAIL", f.reason, f.url)'
           done
@@ -136,7 +135,6 @@ jobs:
         env:
           HEAD_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          sleep 60
           for level in advanced expert master insane; do
             case "$HEAD_MESSAGE" in *"[$level]"*) ;; *) continue ;; esac
             echo "LIVE $level"
