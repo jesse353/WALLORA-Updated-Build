@@ -58,15 +58,17 @@ describe("Gemini and Groq production routing", () => {
       options(),
     );
     expect(result.accepted).toHaveLength(20);
-    expect(requests).toHaveLength(3);
+    expect(requests).toHaveLength(2);
     expect(requests[0].url).toContain("generativelanguage.googleapis.com");
     expect(requests[0].url).toContain("gemini-3.5-flash-lite");
     expect(requests[0].headers["x-goog-api-key"]).toBe("gemini-test-secret");
     expect(requests[1].url).toBe("https://api.groq.com/openai/v1/chat/completions");
-    expect(requests[2].url).toBe("https://api.groq.com/openai/v1/chat/completions");
     expect(requests[1].body.model).toBe("openai/gpt-oss-20b");
-    expect(requests[2].body.messages[1].content).not.toContain("correctIndex");
-    expect(requests[2].body.messages[1].content).not.toContain("explanation");
+    const groqPrompt = requests[1].body.messages.map(message => message.content).join("\n");
+    expect(groqPrompt).toContain("blind solver");
+    expect(groqPrompt).toContain("correctOptions");
+    expect(groqPrompt).not.toContain("correctIndex");
+    expect(groqPrompt).not.toContain("explanation");
     expect(result.accepted.every(item =>
       item.verification.generatorModel === "gemini-3.5-flash-lite" &&
       item.verification.validatorModel === "openai/gpt-oss-20b"
