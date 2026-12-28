@@ -5,29 +5,28 @@ import {
 } from "../dynamic-generator.js";
 import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from "./helpers.js";
 
-const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { gemini: 0, groq: 0 }, ...extra });
-const wave = (ai, extra) => runGenerationWave({ AI: ai }, options(extra));
+const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { agentrouter_generator: 0, agentrouter_validator: 0 }, ...extra });
+const wave = (ai, extra) => runGenerationWave({ AI: ai, IQ_TEST_MODE: true }, options(extra));
 
-describe("Gemini and Groq generation routing", () => {
-  function externalFetch({ failGeminiGeneration = false, failGroqReview = false } = {}) {
+describe("AgentRouter-only generation routing", () => {
+  function externalFetch({ failGeneration = false, failReview = false } = {}) {
     const keys = new Map();
     const calls = [];
-    let generationCount = 0;
     const source = articleFetch;
     const fetchImpl = async function(url, init = {}) {
       if (this !== undefined) throw new TypeError("fetch was called with a receiver");
       if (url.startsWith("https://archive.example.edu/")) return source(url);
-      const isGemini = url.includes("generativelanguage.googleapis.com");
-      const provider = isGemini ? "gemini" : "groq";
+      if (url !== "https://co.agentrouter.org/v1/chat/completions") throw new Error("unexpected_provider_endpoint");
       const body = JSON.parse(init.body || "{}");
-      const payloadText = isGemini ? body.contents?.[0]?.parts?.[0]?.text : body.messages?.[1]?.content;
-      const payload = JSON.parse(payloadText);
+      const model = body.model;
+      const provider = model === "gpt-5.5" ? "agentrouter_generator" : "agentrouter_validator";
+      const payload = JSON.parse(body.messages?.[1]?.content || "{}");
       const stage = payload.requestedCount ? "generation" : payload.candidates ? "review" : "blind";
-      calls.push({ provider, stage, batch: payload.sources?.[0]?.url || "unknown" });
-      if (failGeminiGeneration && provider === "gemini" && stage === "generation" && generationCount++ === 0) {
-        return { ok: false, status: 429, json: async () => ({}) };
+      calls.push({ provider, model, stage, batch: payload.sources?.[0]?.url || "unknown" });
+      if (failGeneration && provider === "agentrouter_generator" && stage === "generation") {
+        return { ok: false, status: 402, headers: { get: () => null }, json: async () => ({ error: "credit exhausted" }) };
       }
-      if (failGroqReview && provider === "groq" && stage === "review") {
+      if (failReview && provider === "agentrouter_validator" && stage === "review") {
         return { ok: false, status: 429, headers: { get: name => name === "retry-after" ? "13" : null }, json: async () => ({}) };
       }
       let result;
@@ -41,51 +40,43 @@ describe("Gemini and Groq generation routing", () => {
         result = { answers: payload.questions.map(item => ({ candidateId: item.candidateId, correctOptions: [keys.get(item.prompt) ?? 0] })) };
       }
       const text = JSON.stringify(result);
-      return {
-        ok: true, status: 200,
-        json: async () => isGemini
-          ? { candidates: [{ content: { parts: [{ text }] }, finishReason: "STOP" }] }
-          : { choices: [{ message: { content: text }, finish_reason: "stop" }] },
-      };
+      return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ choices: [{ message: { content: text }, finish_reason: "stop" }] }) };
     };
     fetchImpl.calls = calls;
     return fetchImpl;
   }
 
-  it("uses Gemini for generation and Groq for independent review plus blind answer validation", async () => {
+  it("uses GPT-5.5 for generation and GLM-5.2 for independent review and blind answers", async () => {
     const fetchImpl = externalFetch();
-    const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
+    const result = await runGenerationWave({ AGENTROUTER_API_KEY: "test-agentrouter" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(30);
-    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.provider === "gemini")).toBe(true);
-    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.provider === "groq")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3-flash-preview" && item.verification.validatorModel === "openai/gpt-oss-120b")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "gpt-5.5")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "glm-5.2")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "gpt-5.5" && item.verification.validatorModel === "glm-5.2")).toBe(true);
+    expect(fetchImpl.calls.every(call => call.provider.startsWith("agentrouter_"))).toBe(true);
   });
 
-  it("switches generation to Groq when Gemini is rate-limited, then validates with Gemini", async () => {
-    const fetchImpl = externalFetch({ failGeminiGeneration: true });
-    const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(30);
-    const generators = new Map(fetchImpl.calls.filter(call => call.stage === "generation").map(call => [call.batch, call.provider]));
-    const validators = new Map(fetchImpl.calls.filter(call => call.stage !== "generation").map(call => [call.batch, call.provider]));
-    expect([...generators.values()]).toContain("groq");
-    for (const [batch, generator] of generators) expect(validators.get(batch)).toBe(generator === "gemini" ? "groq" : "gemini");
-    expect(result.accepted.every(item => item.verification.generatorModel !== item.verification.validatorModel)).toBe(true);
-  });
-  it("uses the separate Workers AI validator when Groq is unavailable", async () => {
-    const fetchImpl = externalFetch({ failGroqReview: true });
-    const ai = makeAi({
-      review: decisions => reply({ decisions: decisions.map(item => ({ ...item, correctOptions: [0] })) }),
-    });
-    const result = await runGenerationWave({ AI: ai, GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(30);
-    expect(ai.calls.map(call => call.stage)).toEqual(["review"]);
-    expect(result.accepted[0].verification.generatorModel).toBe("gemini-3-flash-preview");
-    expect(result.accepted[0].verification.validatorModel).not.toBe("gemini-3-flash-preview");
-    expect(result.diagnostics.providerErrors.some(error => error.provider === "groq" && error.status === 429)).toBe(true);
+  it("does not fall back or retry when AgentRouter credits are exhausted", async () => {
+    const fetchImpl = externalFetch({ failGeneration: true });
+    const ai = makeAi();
+    const result = await runGenerationWave({ AI: ai, AGENTROUTER_API_KEY: "test-agentrouter" }, options({ fetchImpl }));
+    expect(result.accepted).toHaveLength(0);
+    expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
+    expect(fetchImpl.calls).toHaveLength(1);
+    expect(ai.calls).toHaveLength(0);
   });
 
+  it("does not fall back to Workers AI or repeat a failed independent review", async () => {
+    const fetchImpl = externalFetch({ failReview: true });
+    const ai = makeAi();
+    const result = await runGenerationWave({ AI: ai, AGENTROUTER_API_KEY: "test-agentrouter" }, options({ fetchImpl }));
+    expect(result.accepted).toHaveLength(0);
+    expect(fetchImpl.calls.filter(call => call.stage === "review")).toHaveLength(1);
+    expect(ai.calls).toHaveLength(0);
+    expect(result.diagnostics.providerErrors.some(error => error.provider === "agentrouter" && error.status === 429)).toBe(true);
+  });
 });
- 
+
 describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
@@ -104,7 +95,7 @@ describe("the live failure: Gemma 4 hidden reasoning", () => {
 
 describe("assembling a full round", () => {
   it.each(["advanced", "expert", "master", "insane"])("verifies 20 distinct %s questions", async level => {
-    const questions = await generateVerifiedQuestions({ AI: makeAi() }, options({ level }));
+    const questions = await generateVerifiedQuestions({ AI: makeAi(), IQ_TEST_MODE: true }, options({ level }));
     expect(questions).toHaveLength(20);
     expect(questions.every(item => item.level === level && item.approved === false && item.verification.status === "passed")).toBe(true);
     expect(new Set(questions.map(item => item.conceptKey)).size).toBe(20);
@@ -192,7 +183,7 @@ describe("quality gates", () => {
 
   it("rejects quotes that are not in the cited source, before paying for validation", async () => {
     const ai = makeAi({ generate: questions => reply({ questions: questions.map(item => ({ ...item, evidenceQuote: "This claim is not present anywhere in the retrieved source." })) }) });
-    await expect(generateVerifiedQuestions({ AI: ai }, options())).rejects.toThrow("question_quality_threshold_not_met");
+    await expect(generateVerifiedQuestions({ AI: ai, IQ_TEST_MODE: true }, options())).rejects.toThrow("question_quality_threshold_not_met");
     expect(ai.calls.every(call => call.stage === "generation")).toBe(true);
   });
 
@@ -208,6 +199,7 @@ describe("quality gates", () => {
 describe("limits and outages", () => {
   it("classifies Workers AI errors", () => {
     expect(classifyModelError(new Error("4006: you have used up your daily free allocation of 10,000 neurons"))).toBe("quota_exhausted");
+    expect(classifyModelError(new Error("provider_agentrouter_http_402"))).toBe("quota_exhausted");
     expect(classifyModelError(new Error("3040: Capacity temporarily exceeded, please try again."))).toBe("rate_limited");
     expect(classifyModelError(new Error("Too many subrequests."))).toBe("subrequest_limit");
   });
@@ -250,7 +242,7 @@ describe("limits and outages", () => {
   });
 
   it("rejects an unavailable AI binding", async () => {
-    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
+    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("agentrouter_api_key_missing");
   });
 });
 
