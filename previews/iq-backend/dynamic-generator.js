@@ -182,9 +182,10 @@ function levelBrief(level) {
 async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES) {
   const wanted = new Set(topics.map(item => item.topic));
   const eligibleSources = sourceCatalog === CURATED_SOURCES ? sourceCatalog.filter(item => wanted.has(item.topic)) : sourceCatalog;
+  // Try the complete curated catalogue. Randomly sampling a subset can
+  // omit most of the few reachable sources and falsely report insufficient evidence.
   const candidates = randomOrder(eligibleSources)
-    .filter(source => isTrustedSource(source.url))
-    .slice(0, 18);
+    .filter(source => isTrustedSource(source.url));
   const pages = await Promise.all(candidates.map(async source => {
     try {
       let currentUrl = source.url;
@@ -279,7 +280,9 @@ export async function generateVerifiedQuestions(env, {
     throw new Error("question_generator_unavailable");
   }
   const availableTopics = new Set(sourceCatalog.map(source => source.topic));
-  const topics = randomOrder(TOPICS.filter(item => availableTopics.has(item.topic))).slice(0, 7);
+  // Include every represented topic so source retrieval can find the reachable
+  // pages even when network availability is uneven across institutions.
+  const topics = TOPICS.filter(item => availableTopics.has(item.topic));
   const sources = await searchSources(topics, fetchImpl, sourceCatalog);
   if (sources.length < 5) throw new Error("question_sources_insufficient");
   const sourcePack = sources.map((source, index) => ({
