@@ -31,15 +31,16 @@
       }
     ]
   },
-  "migrations": [
-    {
-      "tag": "v1",
-      "new_sqlite_classes": [
-        "IQAllocator",
-        "IQCore"
-      ]
+  "exports": {
+    "IQAllocator": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    },
+    "IQCore": {
+      "type": "durable-object",
+      "storage": "sqlite"
     }
-  ],
+  },
   "observability": {
     "enabled": false
   }
