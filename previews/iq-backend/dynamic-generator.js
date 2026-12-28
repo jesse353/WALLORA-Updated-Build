@@ -502,6 +502,10 @@ async function runBatch(ctx, sourcePack) {
   // Provider choice is per batch: generation calls run concurrently, so one
   // batch falling back must not change the validator selected by another.
   const batchCtx = { ...ctx, generatorProvider: ctx.externalRouting ? "gemini" : null };
+  Object.defineProperty(batchCtx, "quotaExhausted", {
+    get: () => ctx.quotaExhausted,
+    set: value => { ctx.quotaExhausted = value; },
+  });
   const { level } = ctx;
   const knownFromSources = [...ctx.existing, ...ctx.accepted]
     .filter(item => sourcePack.some(source => source.url === item.source?.url))
