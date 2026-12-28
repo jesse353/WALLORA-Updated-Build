@@ -13,6 +13,32 @@ const TOPICS = [
   { topic: "Culture", query: "world cultures anthropology traditions material culture museums universities" },
 ];
 
+const CURATED_SOURCES = [
+  { topic: "Science", title: "NASA — Solar System Exploration", url: "https://science.nasa.gov/solar-system/" },
+  { topic: "Science", title: "NASA — Exoplanets", url: "https://science.nasa.gov/exoplanets/" },
+  { topic: "Science", title: "NASA — The Moon", url: "https://science.nasa.gov/moon/" },
+  { topic: "Science", title: "NASA — Earth", url: "https://science.nasa.gov/earth/" },
+  { topic: "Nature", title: "NOAA — Ocean Exploration", url: "https://oceanexplorer.noaa.gov/" },
+  { topic: "Nature", title: "NOAA — Coral Reef Conservation", url: "https://coralreef.noaa.gov/" },
+  { topic: "Nature", title: "Smithsonian National Museum of Natural History", url: "https://naturalhistory.si.edu/" },
+  { topic: "History", title: "Smithsonian National Museum of American History", url: "https://americanhistory.si.edu/" },
+  { topic: "History", title: "Library of Congress — Digital Collections", url: "https://www.loc.gov/collections/" },
+  { topic: "History", title: "National Archives — Founding Documents", url: "https://www.archives.gov/founding-docs" },
+  { topic: "Art", title: "The Metropolitan Museum of Art — Heilbrunn Timeline", url: "https://www.metmuseum.org/toah/" },
+  { topic: "Art", title: "Tate — Art Terms", url: "https://www.tate.org.uk/art/art-terms" },
+  { topic: "Art", title: "National Gallery — Paintings", url: "https://www.nationalgallery.org.uk/paintings" },
+  { topic: "Architecture", title: "UNESCO World Heritage List", url: "https://whc.unesco.org/en/list/" },
+  { topic: "Architecture", title: "National Park Service — Cultural Resources", url: "https://www.nps.gov/subjects/culturalresources/index.htm" },
+  { topic: "Technology", title: "Computer History Museum — Timeline", url: "https://www.computerhistory.org/timeline/" },
+  { topic: "Technology", title: "NASA — Aeronautics", url: "https://www.nasa.gov/aeronautics/" },
+  { topic: "Literature", title: "British Library — Discovering Literature", url: "https://www.bl.uk/collection-guides" },
+  { topic: "Geography", title: "USGS — Earthquake Hazards", url: "https://www.usgs.gov/programs/earthquake-hazards" },
+  { topic: "Geography", title: "National Park Service — Geology", url: "https://www.nps.gov/subjects/geology/index.htm" },
+  { topic: "Mathematics", title: "MacTutor History of Mathematics", url: "https://mathshistory.st-andrews.ac.uk/" },
+  { topic: "Culture", title: "Smithsonian — National Museum of African Art", url: "https://africa.si.edu/" },
+  { topic: "Design", title: "Cooper Hewitt — Smithsonian Design Museum", url: "https://www.cooperhewitt.org/" },
+];
+
 const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const VALIDATOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MAX_SOURCE_BYTES = 900_000;
@@ -153,45 +179,20 @@ function levelBrief(level) {
   }[level];
 }
 
-async function searchSources(ai, topics, fetchImpl) {
-  const searches = await Promise.all(topics.map(async item => {
-    const response = await ai.websearch({
-      gatewayId: "default",
-      provider: "exa",
-      query: item.query,
-      limit: 5,
-    });
-    const data = typeof response?.json === "function" ? await response.json() : response;
-    const results = Array.isArray(data?.results) ? data.results : Array.isArray(data?.data?.results) ? data.data.results : [];
-    return results.map(result => ({
-      topic: item.topic,
-      title: String(result.title || "").slice(0, 180),
-      url: String(result.url || ""),
-      description: String(result.description || result.snippet || "").slice(0, 1200),
-    }));
-  }));
-  const candidates = [];
-  const seen = new Set();
-  for (const result of searches.flat()) {
-    try {
-      const url = new URL(result.url);
-      if (!isTrustedSource(url.href) || seen.has(url.href) || !result.title) continue;
-      if (/\.(pdf|jpg|jpeg|png|gif|webp)(?:$|\?)/i.test(url.pathname)) continue;
-      seen.add(url.href);
-      candidates.push({ ...result, url: url.href });
-    } catch {}
-  }
-  const pages = await Promise.all(candidates.slice(0, 18).map(async source => {
+async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES) {
+  const wanted = new Set(topics.map(item => item.topic));
+  const candidates = randomOrder(sourceCatalog.filter(item => wanted.has(item.topic)))
+    .filter(source => isTrustedSource(source.url))
+    .slice(0, 18);
+  const pages = await Promise.all(candidates.map(async source => {
     try {
       const response = await fetchImpl(source.url, { redirect: "follow", signal: AbortSignal.timeout(6500) });
       if (!response.ok) return null;
-      const type = response.headers.get("content-type") || "";
-      if (!/text\/html|text\/plain|application\/xhtml\+xml/i.test(type)) return null;
-      const declaredLength = Number(response.headers.get("content-length") || 0);
-      if (declaredLength > MAX_SOURCE_BYTES) return null;
-      const html = await readBoundedText(response, MAX_SOURCE_BYTES);
+      const type = response.headers?.get?.("content-type") || "";
+      if (type && !/text\/html|text\/plain|application\/xhtml\+xml/i.test(type)) return null;
       const finalUrl = response.url || source.url;
       if (!isTrustedSource(finalUrl)) return null;
+      const html = await readBoundedText(response, MAX_SOURCE_BYTES);
       const text = extractReadableText(html);
       if (text.length < 500) return null;
       return { ...source, finalUrl, text };
@@ -240,16 +241,17 @@ export async function generateVerifiedQuestions(env, {
   existingQuestions = [],
   avoidConcepts = [],
   fetchImpl = fetch,
+  sourceCatalog = CURATED_SOURCES,
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) {
     throw new Error("invalid_level");
   }
   const ai = env?.AI;
-  if (!ai || typeof ai.run !== "function" || typeof ai.websearch !== "function") {
+  if (!ai || typeof ai.run !== "function") {
     throw new Error("question_generator_unavailable");
   }
   const topics = randomOrder(TOPICS).slice(0, 7);
-  const sources = await searchSources(ai, topics, fetchImpl);
+  const sources = await searchSources(topics, fetchImpl, sourceCatalog);
   if (sources.length < 5) throw new Error("question_sources_insufficient");
   const sourcePack = sources.map((source, index) => ({
     sourceId: "S" + (index + 1),
