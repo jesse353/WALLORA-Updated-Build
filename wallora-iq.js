@@ -97,7 +97,7 @@ function cancelButton(show){
  let b=$('iqCancelButton');
  if(!show){if(b)b.remove();return}
  if(b)return;const at=$('iqLaunchStatus');if(!at)return;
- b=document.createElement('button');b.type='button';b.id='iqCancelButton';b.className='iq-primary';b.dataset.iq='cancel';b.textContent='CANCEL PREPARATION';at.after(b);
+ b=document.createElement('button');b.type='button';b.id='iqCancelButton';b.className='iq-primary';b.dataset.iq='cancel';b.textContent='CANCEL';at.after(b);
 }
 // Stops waiting at once. Nothing is reserved while preparing; a late challenge is released below.
 function cancelPreparation(){
