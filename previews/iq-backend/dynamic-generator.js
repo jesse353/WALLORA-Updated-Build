@@ -385,19 +385,20 @@ export function classifyModelError(error) {
   return "model_error";
 }
 
-// AgentRouter is the sole production AI gateway. Separate models are used for
-// generation and independent review; both consume the same AgentRouter credit pool.
-const AGENTROUTER_ENDPOINT = "https://co.agentrouter.org/v1/chat/completions";
-const EXTERNAL_MODELS = {
-  agentrouter_generator: "gpt-5.5",
-  agentrouter_validator: "glm-5.2",
-};
+// OpenRouter is the sole production AI gateway. Separate models are used for
+// generation and independent review; both consume the same OpenRouter credit pool.
+const OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+const DEFAULT_MODELS = { generator: "openai/openai/gpt-5.5", validator: "z-ai/z-ai/glm-5.2" };
+function externalModels(env = {}) {
+  return { openrouter_generator: env.IQ_GENERATOR_MODEL || DEFAULT_MODELS.generator,
+    openrouter_validator: env.IQ_VALIDATOR_MODEL || DEFAULT_MODELS.validator };
+}
 
 async function callExternalProvider(ctx, provider, system, payload, options, timeoutMs) {
-  const key = ctx.env.AGENTROUTER_API_KEY;
-  if (!key) throw new Error("agentrouter_api_key_missing");
-  const model = EXTERNAL_MODELS[provider];
-  if (!model) throw new Error("agentrouter_model_not_configured");
+  const key = ctx.env.OPENROUTER_API_KEY;
+  if (!key) throw new Error("openrouter_api_key_missing");
+  const model = externalModels(ctx.env)[provider];
+  if (!model) throw new Error("openrouter_model_not_configured");
   const fetchImpl = ctx.fetchImpl;
   const isGpt = model.startsWith("gpt-");
   const maxTokens = Math.max(1024, options.max_tokens || 3072);
@@ -406,24 +407,24 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
     messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }],
     response_format: { type: "json_object" },
     stream: false,
-    ...(isGpt ? { max_completion_tokens: maxTokens } : {
-      max_tokens: maxTokens,
-      temperature: Number.isFinite(options.temperature) ? options.temperature : 0.2,
-    }),
+    max_tokens: maxTokens,
+    temperature: Number.isFinite(options.temperature) ? options.temperature : 0.2,
   };
-  const response = await fetchImpl(AGENTROUTER_ENDPOINT, {
+  const response = await fetchImpl(OPENROUTER_ENDPOINT, {
     method: "POST",
     headers: {
       authorization: "Bearer " + key,
       "content-type": "application/json",
       accept: "application/json",
+      "http-referer": "https://wallorawall.com",
+      "x-title": "WALLORA IQ",
     },
     body: JSON.stringify(requestBody),
     signal: AbortSignal.timeout(timeoutMs),
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error("provider_agentrouter_http_" + response.status);
+    const error = new Error("provider_openrouter_http_" + response.status);
     const retryAfter = Number(response.headers?.get("retry-after"));
     if (Number.isFinite(retryAfter) && retryAfter > 0) error.retryAfterMs = retryAfter * 1000;
     throw error;
@@ -464,10 +465,10 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
     response_format: { type: "json_object" }, ...options,
   };
   if (!ctx.externalRouting) {
-    if (!ctx.testMode) throw new Error("agentrouter_api_key_missing");
+    if (!ctx.testMode) throw new Error("openrouter_api_key_missing");
     return runModelWithTimeout(ctx.ai, model, aiInput, timeoutMs, stage);
   }
-  const provider = stage === "generation" ? "agentrouter_generator" : "agentrouter_validator";
+  const provider = stage === "generation" ? "openrouter_generator" : "openrouter_validator";
   const result = await callProviderWithThrottle(ctx, provider, system, payload, options, timeoutMs);
   if (stage === "generation") ctx.generatorProvider = provider;
   else ctx.validatorProvider = provider;
@@ -476,11 +477,11 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
 
 function providerModel(ctx, role) {
   if (!ctx.externalRouting) return role === "generator" ? GENERATOR_MODEL : VALIDATOR_MODEL;
-  return EXTERNAL_MODELS[role === "generator" ? "agentrouter_generator" : "agentrouter_validator"];
+  return externalModels(ctx.env)[role === "generator" ? "openrouter_generator" : "openrouter_validator"];
 }
 function safeProviderError(provider, error) {
   const message = String(error?.message || error).toLowerCase();
-  const status = message.match(/provider_agentrouter_http_(\d{3})/i);
+  const status = message.match(/provider_openrouter_http_(\d{3})/i);
   const reason = status ? "http_response"
     : /fetch failed|network/.test(message) ? "network_error"
     : /timeout|abort/.test(message) ? "timeout"
@@ -488,7 +489,7 @@ function safeProviderError(provider, error) {
     : /invalid url/.test(message) ? "invalid_url"
     : error?.name === "TypeError" ? "type_error"
     : "provider_error";
-  return { provider: "agentrouter", status: status ? Number(status[1]) : null, retryAfterMs: Number(error?.retryAfterMs) || null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
+  return { provider: "openrouter", status: status ? Number(status[1]) : null, retryAfterMs: Number(error?.retryAfterMs) || null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
 }
 
 // One model call plus at most one retry for recoverable failures.
@@ -506,13 +507,13 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
     } catch (error) {
       const kind = classifyModelError(error);
       if (ctx.externalRouting) {
-        ctx.diagnostics.providerErrors.push(safeProviderError("agentrouter", error));
+        ctx.diagnostics.providerErrors.push(safeProviderError("openrouter", error));
       }
       ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
       if (kind === "quota_exhausted") ctx.quotaExhausted = true;
       if (kind === "malformed") ctx.diagnostics.malformedResponses++;
-      // AgentRouter calls consume prepaid credit. Never repeat a billable request
+      // OpenRouter calls consume prepaid credit. Never repeat a billable request
       // automatically after an ambiguous or failed response.
       const retryable = !ctx.externalRouting && (kind === "malformed" || kind === "rate_limited" || kind === "model_error");
       if (attempt > 0 || !retryable || Date.now() - ctx.startedAt > 45000) {
@@ -556,7 +557,7 @@ function compactReviewSources(sourcePack, candidates) {
 async function runBatch(ctx, sourcePack) {
   // Provider choice is per batch: generation calls run concurrently, so one
   // batch falling back must not change the validator selected by another.
-  const batchCtx = { ...ctx, generatorProvider: ctx.externalRouting ? "agentrouter_generator" : null };
+  const batchCtx = { ...ctx, generatorProvider: ctx.externalRouting ? "openrouter_generator" : null };
   Object.defineProperty(batchCtx, "quotaExhausted", {
     get: () => ctx.quotaExhausted,
     set: value => { ctx.quotaExhausted = value; },
@@ -704,13 +705,13 @@ export async function runGenerationWave(env, {
   onAccepted,
   modelTimeoutMs,
   retryDelayMs = 3000,
-  providerThrottleIntervals = { agentrouter_generator: 0, agentrouter_validator: 0 },
+  providerThrottleIntervals = { openrouter_generator: 0, openrouter_validator: 0 },
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
   const ai = env?.AI;
-  const externalRouting = Boolean(env?.AGENTROUTER_API_KEY);
+  const externalRouting = Boolean(env?.OPENROUTER_API_KEY);
   const testMode = env?.IQ_TEST_MODE === true || env?.IQ_TEST_MODE === "true";
-  if (!externalRouting && !testMode) throw new Error("agentrouter_api_key_missing");
+  if (!externalRouting && !testMode) throw new Error("openrouter_api_key_missing");
   if (!externalRouting && (!ai || typeof ai.run !== "function")) throw new Error("question_generator_unavailable");
   const diagnostics = {
     level, sourcesRetrieved: 0, sourcesAccepted: 0, sourceFailures: {}, candidatesGenerated: 0,
@@ -718,9 +719,9 @@ export async function runGenerationWave(env, {
     truncatedResponses: 0, errors: {}, modelCalls: [], failedBatches: 0, fatal: null, ms: 0,
   };
   const ctx = {
-    ai, env, fetchImpl, externalRouting, testMode, generatorProvider: externalRouting ? "agentrouter_generator" : null,
+    ai, env, fetchImpl, externalRouting, testMode, generatorProvider: externalRouting ? "openrouter_generator" : null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
-    providerThrottle: { queues: { agentrouter_generator: Promise.resolve(), agentrouter_validator: Promise.resolve() }, lastCallAt: { agentrouter_generator: 0, agentrouter_validator: 0 }, intervals: providerThrottleIntervals },
+    providerThrottle: { queues: { openrouter_generator: Promise.resolve(), openrouter_validator: Promise.resolve() }, lastCallAt: { openrouter_generator: 0, openrouter_validator: 0 }, intervals: providerThrottleIntervals },
     startedAt: Date.now(), quotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
@@ -772,30 +773,36 @@ export async function generateVerifiedQuestions(env, { count = 20, existingQuest
   return accepted.slice(0, count);
 }
 
-// Preview-only, non-generation authentication probe. GET /models does not
-// create a completion and therefore does not consume model-generation credits.
+// Preview-only OpenRouter credential and model-availability probe.
+// GET /models does not generate a completion or consume inference credits.
 export async function probeExternalProviders(env, fetchImpl = fetch) {
-  const key = typeof env?.AGENTROUTER_API_KEY === "string" ? env.AGENTROUTER_API_KEY.trim() : "";
-  const configured = key.length > 0;
-  if (!configured) return {
-    previewOnly: true, checkedAt: new Date().toISOString(), ok: false,
-    providers: [{ provider: "AgentRouter", configured: false, ok: false, endpoint: AGENTROUTER_ENDPOINT, generatorModel: EXTERNAL_MODELS.agentrouter_generator, validatorModel: EXTERNAL_MODELS.agentrouter_validator, status: null, error: "secret_missing" }],
-  };
+  const key = typeof env?.OPENROUTER_API_KEY === "string" ? env.OPENROUTER_API_KEY.trim() : "";
+  const models = externalModels(env);
+  const base = { previewOnly: true, checkedAt: new Date().toISOString(), providers: [{
+    provider: "OpenRouter", configured: key.length > 0, ok: false,
+    endpoint: OPENROUTER_ENDPOINT, generatorModel: models.openrouter_generator,
+    validatorModel: models.openrouter_validator, status: null, error: key ? null : "secret_missing",
+  }] };
+  if (!key) return { ...base, ok: false };
   try {
-    const response = await fetchImpl("https://co.agentrouter.org/v1/models", {
-      method: "GET",
-      headers: { authorization: "Bearer " + key, accept: "application/json" },
+    const response = await fetchImpl("https://openrouter.ai/api/v1/models", {
+      method: "GET", headers: { authorization: "Bearer " + key, accept: "application/json",
+        "http-referer": "https://wallorawall.com", "x-title": "WALLORA IQ" },
       signal: AbortSignal.timeout(10000),
     });
-    const ok = response.ok;
-    return {
-      previewOnly: true, checkedAt: new Date().toISOString(), ok,
-      providers: [{ provider: "AgentRouter", configured: true, ok, endpoint: AGENTROUTER_ENDPOINT, generatorModel: EXTERNAL_MODELS.agentrouter_generator, validatorModel: EXTERNAL_MODELS.agentrouter_validator, status: response.status, error: ok ? null : response.status === 401 || response.status === 403 ? "authentication_rejected" : response.status === 429 ? "rate_limited" : "gateway_unavailable" }],
-    };
+    if (!response.ok) {
+      const error = response.status === 401 || response.status === 403 ? "authentication_rejected"
+        : response.status === 429 ? "rate_limited" : "gateway_unavailable";
+      return { ...base, ok: false, providers: [{ ...base.providers[0], status: response.status, error }] };
+    }
+    const body = await response.json().catch(() => ({}));
+    const available = new Set(Array.isArray(body?.data) ? body.data.map(item => item?.id).filter(Boolean) : []);
+    const missingModels = [models.openrouter_generator, models.openrouter_validator].filter(model => !available.has(model));
+    const ok = missingModels.length === 0;
+    return { ...base, ok, providers: [{ ...base.providers[0], ok, status: response.status,
+      error: ok ? null : "configured_model_unavailable", missingModels }] };
   } catch (error) {
-    return {
-      previewOnly: true, checkedAt: new Date().toISOString(), ok: false,
-      providers: [{ provider: "AgentRouter", configured: true, ok: false, endpoint: AGENTROUTER_ENDPOINT, generatorModel: EXTERNAL_MODELS.agentrouter_generator, validatorModel: EXTERNAL_MODELS.agentrouter_validator, status: null, error: error?.name === "TimeoutError" ? "timeout" : "network_error" }],
-    };
+    return { ...base, ok: false, providers: [{ ...base.providers[0], error:
+      error?.name === "TimeoutError" ? "timeout" : "network_error" }] };
   }
 }
