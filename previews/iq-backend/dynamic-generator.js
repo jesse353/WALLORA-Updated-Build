@@ -564,7 +564,7 @@ function compactReviewSources(sourcePack, candidates) {
     const excerpt = windows.length
       ? windows.sort((a, b) => a.start - b.start).map(window => source.excerpt.slice(window.start, window.end)).join("\n[...source gap...]\n")
       : source.excerpt.slice(0, 900);
-    return { sourceId: source.sourceId, title: source.title, excerpt };
+    return { sourceId: source.sourceId, title: source.title, url: source.url, excerpt };
   });
 }
 
