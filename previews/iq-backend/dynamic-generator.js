@@ -382,6 +382,9 @@ export function classifyModelError(error) {
   const message = String(error?.message || error);
   if (/4006|daily free allocation|used up your|neurons|http_402|insufficient_quota|credit.*(exhaust|insufficient)|gemini_http_403|free tier.*(unavailable|not available)|quota.*(exceed|exhaust)|resource_exhausted/i.test(message)) return "quota_exhausted";
   if (/subrequests/i.test(message)) return "subrequest_limit";
+  // A Gemini 503 high-demand response is temporary model capacity, not a
+  // free-tier quota/rate-limit exhaustion; it may use the second free model.
+  if (/gemini_http_503|http_503|high demand|temporarily unavailable/i.test(message)) return "model_error";
   if (/3040|\b429\b|http_429|capacity|rate.?limit|too many requests/i.test(message)) return "rate_limited";
   if (/question_model_timeout|timeout/i.test(message)) return "timeout";
   if (/model_json_invalid|model_response_empty|JSON/i.test(message)) return "malformed";
