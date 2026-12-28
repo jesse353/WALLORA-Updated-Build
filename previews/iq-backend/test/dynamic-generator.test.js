@@ -33,7 +33,7 @@ describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
     const result = await wave(ai);
-    expect(result.accepted).toHaveLength(30);
+    expect(result.accepted).toHaveLength(20);
     expect(ai.calls.filter(call => call.stage === "generation").every(call => call.input.chat_template_kwargs.enable_thinking === false)).toBe(true);
   });
 
@@ -62,7 +62,7 @@ describe("assembling a full round", () => {
     } });
     const saved = [];
     const result = await wave(ai, { batches: 2, onAccepted: async items => saved.push(...items) });
-    expect(saved).toHaveLength(30);
+    expect(saved).toHaveLength(20);
     expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
     expect(generations).toBe(2);
   });
@@ -84,7 +84,7 @@ describe("malformed and incomplete responses", () => {
     let generations = 0;
     const ai = makeAi({ generate: questions => ++generations === 1 ? reply("not json") : reply({ questions }) });
     const result = await wave(ai);
-    expect(result.accepted).toHaveLength(30);
+    expect(result.accepted).toHaveLength(20);
     expect(generations).toBe(2);
     expect(result.diagnostics.malformedResponses).toBe(1);
   });
@@ -100,7 +100,7 @@ describe("quality gates", () => {
   const rejected = async (extra, reason) => {
     const result = await wave(makeAi(extra));
     expect(result.accepted).toHaveLength(0);
-    expect(result.diagnostics.rejections[reason]).toBe(30);
+    expect(result.diagnostics.rejections[reason]).toBe(20);
   };
 
   it.each([
@@ -144,7 +144,7 @@ describe("quality gates", () => {
     const ai = makeAi({ generate: questions => reply({ questions: questions.map(item => ({ ...item, conceptKey: existing.conceptKey })) }) });
     const result = await wave(ai, { existingQuestions: [existing] });
     expect(result.accepted).toHaveLength(0);
-    expect(result.diagnostics.duplicates).toBe(30);
+    expect(result.diagnostics.duplicates).toBe(20);
   });
 });
 
