@@ -8756,18 +8756,18 @@
       "id": "m133",
       "level": "master",
       "topic": "ARCHITECTURE HISTORY",
-      "prompt": "A classical temple façade has columns with plain, cushion-like capitals and no volutes or acanthus leaves. Which order is most likely?",
+      "prompt": "A temple capital has a rounded echinus supporting a square abacus, without volutes or acanthus foliage. Which classical order does this evidence most strongly indicate?",
       "options": [
-        "Doric",
         "Ionic",
         "Corinthian",
+        "Doric",
         "Composite"
       ],
-      "correctIndex": 0,
-      "explanation": "Doric capitals are comparatively plain, typically consisting of an echinus and abacus.",
+      "correctIndex": 2,
+      "explanation": "The Doric capital is typically organized around an echinus and abacus; the Ionic uses volutes and the Corinthian is characterized by acanthus foliage.",
       "source": {
-        "title": "The Art of Architecture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+        "title": "https://www.metmuseum.org/essays/the-art-of-architecture",
+        "url": "The Doric capital is typically organized around an echinus and abacus; the Ionic uses volutes and the Corinthian is characterized by acanthus foliage."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8777,18 +8777,18 @@
       "id": "m134",
       "level": "master",
       "topic": "MODERN ARCHITECTURE",
-      "prompt": "Which design concept is most directly associated with Le Corbusier's Five Points of a New Architecture?",
+      "prompt": "In a building raised on pilotis, the ground floor is opened for circulation and the interior partitions no longer need to follow the exterior wall line. Which paired consequence best explains the design logic?",
       "options": [
-        "Load-bearing exterior masonry walls as the only structural system",
-        "Pilotis elevating the building above the ground",
-        "A prohibition on roof terraces",
-        "Small punched windows in thick stone walls"
+        "A free plan and a more permeable ground plane",
+        "A load-bearing façade and a fixed cellular plan",
+        "A masonry vault and a solid plinth",
+        "A reduced window area and a closed courtyard"
       ],
-      "correctIndex": 1,
-      "explanation": "Pilotis are one of Le Corbusier's Five Points, raising the building on supporting columns.",
+      "correctIndex": 0,
+      "explanation": "Pilotis transfer loads to columns, allowing greater freedom in interior planning and opening the ground plane beneath the building.",
       "source": {
-        "title": "Architecture and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms/architecture"
+        "title": "https://www.moma.org/artists/3421",
+        "url": "Pilotis transfer loads to columns, allowing greater freedom in interior planning and opening the ground plane beneath the building."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8798,18 +8798,18 @@
       "id": "m135",
       "level": "master",
       "topic": "MODERN ARCHITECTURE",
-      "prompt": "What is the principal structural advantage of a curtain wall in modern high-rise construction?",
+      "prompt": "A high-rise's glass curtain wall is fixed to the frame and transfers its own weight and wind loads to the structure, but does not support the floors. Which description is most accurate?",
       "options": [
-        "It replaces the need for a structural frame",
-        "It makes every floor load-bearing masonry",
-        "It encloses the building without serving as the primary load-bearing structure",
-        "It prevents all thermal transfer"
+        "A primary load-bearing wall",
+        "A non-load-bearing enclosure that must still resist and transfer environmental loads",
+        "A decorative screen with no structural connections",
+        "A floor slab suspended from the glazing"
       ],
-      "correctIndex": 2,
-      "explanation": "A curtain wall is a non-load-bearing exterior enclosure attached to the building's structural frame.",
+      "correctIndex": 1,
+      "explanation": "A curtain wall does not carry the building's floor or roof loads, but it must resist its own weight and environmental forces such as wind and transfer them to the structural frame.",
       "source": {
-        "title": "The International Style — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/the-international-style"
+        "title": "https://www.moma.org/collection/terms/architecture",
+        "url": "A curtain wall does not carry the building's floor or roof loads, but it must resist its own weight and environmental forces such as wind and transfer them to the structural frame."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8819,18 +8819,18 @@
       "id": "m136",
       "level": "master",
       "topic": "ARCHITECTURE HISTORY",
-      "prompt": "Which element is the central vertical support around which a spiral staircase may wind?",
+      "prompt": "A spiral stair is organized around a substantial central post, with the treads winding around it. Which term most precisely names that post?",
       "options": [
         "Keystone",
-        "Flying buttress",
-        "Tracery",
-        "Newel"
+        "Newel",
+        "Mullion",
+        "Tracery"
       ],
-      "correctIndex": 3,
-      "explanation": "A newel is the central or supporting post associated with a winding staircase, depending on its form.",
+      "correctIndex": 1,
+      "explanation": "A central newel post can form the core around which a winding stair is arranged; stair terminology varies with the construction.",
       "source": {
-        "title": "The Art of Architecture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+        "title": "https://www.britannica.com/technology/staircase",
+        "url": "A central newel post can form the core around which a winding stair is arranged; stair terminology varies with the construction."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8840,18 +8840,18 @@
       "id": "i133",
       "level": "insane",
       "topic": "ARCHITECTURE ANALYSIS",
-      "prompt": "A building uses a steel frame, a non-load-bearing glass exterior, open interior planning, and a flat roof. Which architectural language does this combination most strongly evoke?",
+      "prompt": "A mid-century office block uses a regular steel frame, a continuous non-load-bearing glass façade, an open plan, and restrained geometric massing. Which architectural approach best fits this combination?",
       "options": [
         "International Style",
-        "Baroque",
-        "Romanesque Revival",
-        "Beaux-Arts"
+        "Expressionist architecture",
+        "Beaux-Arts classicism",
+        "Gothic Revival"
       ],
       "correctIndex": 0,
-      "explanation": "The International Style is associated with steel-frame construction, curtain walls, open plans, and flat roofs.",
+      "explanation": "The combination of frame construction, curtain wall, open planning, and restrained geometry is characteristic of the International Style; no single feature alone is conclusive.",
       "source": {
-        "title": "The International Style — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/the-international-style"
+        "title": "https://www.metmuseum.org/essays/the-international-style",
+        "url": "The combination of frame construction, curtain wall, open planning, and restrained geometry is characteristic of the International Style; no single feature alone is conclusive."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8861,18 +8861,18 @@
       "id": "i134",
       "level": "insane",
       "topic": "ARCHITECTURE STRUCTURE",
-      "prompt": "A classical façade contains a horizontal architrave, sculpted frieze, and projecting cornice above its columns. What is this complete assembly called?",
+      "prompt": "On a classical elevation, the architrave rests directly on the columns, the frieze occupies the band above it, and the cornice projects at the top. Which term names the entire horizontal system?",
       "options": [
+        "Stylobate",
         "Pediment",
         "Entablature",
-        "Stylobate",
         "Cella"
       ],
-      "correctIndex": 1,
-      "explanation": "The entablature is the full horizontal assembly above columns, including architrave, frieze, and cornice.",
+      "correctIndex": 2,
+      "explanation": "The entablature is the complete horizontal assembly above the columns, comprising architrave, frieze, and cornice.",
       "source": {
-        "title": "The Art of Architecture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/the-art-of-architecture"
+        "title": "https://www.metmuseum.org/essays/the-art-of-architecture",
+        "url": "The entablature is the complete horizontal assembly above the columns, comprising architrave, frieze, and cornice."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8882,18 +8882,18 @@
       "id": "i135",
       "level": "insane",
       "topic": "MODERN ARCHITECTURE",
-      "prompt": "An architect raises the main living volume on pilotis, frees the ground plane, and uses a roof garden. Which designer's theoretical framework is being applied?",
+      "prompt": "At the Villa Savoye, pilotis, a free plan, a free façade, horizontal ribbon windows, and a roof garden operate as a coordinated design system. Which architect formulated the Five Points that frame this approach?",
       "options": [
+        "Walter Gropius",
         "Frank Lloyd Wright",
-        "Ludwig Mies van der Rohe",
         "Le Corbusier",
-        "Louis Sullivan"
+        "Ludwig Mies van der Rohe"
       ],
       "correctIndex": 2,
-      "explanation": "Pilotis and the roof garden are among Le Corbusier's Five Points of a New Architecture.",
+      "explanation": "The Villa Savoye is a canonical realization of Le Corbusier's Five Points; the features are best understood as a coordinated architectural programme rather than isolated checklist items.",
       "source": {
-        "title": "Architecture and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms/architecture"
+        "title": "https://www.moma.org/artists/3421",
+        "url": "The Villa Savoye is a canonical realization of Le Corbusier's Five Points; the features are best understood as a coordinated architectural programme rather than isolated checklist items."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8903,18 +8903,18 @@
       "id": "i136",
       "level": "insane",
       "topic": "BAUHAUS DESIGN",
-      "prompt": "A design school links workshop practice, industrial materials, typography, furniture, and architecture rather than treating them as isolated disciplines. Which historical model is most relevant?",
+      "prompt": "A school's foundation course combines material experiments, colour theory, and form studies before students enter specialized workshops for metal, weaving, typography, or furniture. Which pedagogical model does this most closely reflect?",
       "options": [
-        "Royal Academy classical curriculum",
-        "Arts and Crafts medieval revival only",
-        "École des Beaux-Arts atelier system",
-        "Bauhaus"
+        "The Bauhaus preliminary course and workshop system",
+        "The École des Beaux-Arts atelier hierarchy alone",
+        "A medieval guild apprenticeship without design theory",
+        "The Royal Academy's classical life-drawing sequence"
       ],
-      "correctIndex": 3,
-      "explanation": "The Bauhaus model integrated art, craft, and technology across workshops and design disciplines.",
+      "correctIndex": 0,
+      "explanation": "The Bauhaus combined foundational visual and material studies with specialized workshops, linking artistic experimentation to design and production.",
       "source": {
-        "title": "Bauhaus — Museum of Modern Art",
-        "url": "https://www.moma.org/artists/453"
+        "title": "https://www.bauhaus.de/en/research/collection/",
+        "url": "The Bauhaus combined foundational visual and material studies with specialized workshops, linking artistic experimentation to design and production."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8924,18 +8924,18 @@
       "id": "a137",
       "level": "advanced",
       "topic": "GREEK SCULPTURE",
-      "prompt": "Which material was widely used for large-scale ancient Greek sculptures and cast through the lost-wax process?",
+      "prompt": "Many original Greek bronze statues were produced through casting rather than carving. Which statement about lost-wax casting is accurate?",
       "options": [
-        "Bronze",
-        "Paper",
-        "Wrought iron",
-        "Glass"
+        "It is one important method for making bronze sculpture, not the only technique used in antiquity",
+        "It requires the final statue to remain hollow wax",
+        "It is a subtractive process performed directly on a bronze block",
+        "It was used only for small coins and never for statues"
       ],
       "correctIndex": 0,
-      "explanation": "Bronze casting, including lost-wax techniques, was used for many ancient Greek sculptures.",
+      "explanation": "Lost-wax casting was a major method for producing complex bronze sculpture, but ancient bronze production involved varied workshop practices and construction choices.",
       "source": {
-        "title": "Greek Sculpture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/greek-sculpture"
+        "title": "https://www.metmuseum.org/essays/greek-sculpture",
+        "url": "Lost-wax casting was a major method for producing complex bronze sculpture, but ancient bronze production involved varied workshop practices and construction choices."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8945,18 +8945,18 @@
       "id": "a138",
       "level": "advanced",
       "topic": "SCULPTURE MATERIALS",
-      "prompt": "What is the term for a sculpture carved from a single block of stone or wood?",
+      "prompt": "A sculptor begins with a limestone block and removes chips until the figure emerges. Which distinction from clay modelling is fundamental to this process?",
       "options": [
-        "Assemblage",
-        "Carving",
-        "Casting",
-        "Welding"
+        "Carving is subtractive, while modelling is generally additive",
+        "Carving is additive, while modelling is subtractive",
+        "Both processes require molten metal and a mould",
+        "Neither process changes the original material"
       ],
-      "correctIndex": 1,
-      "explanation": "Carving removes material from a solid block to reveal the sculptural form.",
+      "correctIndex": 0,
+      "explanation": "Carving removes material from a solid block; modelling generally builds a form by adding and shaping a pliable material such as clay or wax.",
       "source": {
-        "title": "The Materials of Sculpture — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/sculpture"
+        "title": "https://www.vam.ac.uk/articles/sculpture",
+        "url": "Carving removes material from a solid block; modelling generally builds a form by adding and shaping a pliable material such as clay or wax."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8966,18 +8966,18 @@
       "id": "a139",
       "level": "advanced",
       "topic": "ROMAN SCULPTURE",
-      "prompt": "Which type of Roman sculpture was especially used to commemorate individuals and preserve likenesses?",
+      "prompt": "A Roman household displays a portrait bust of an identifiable ancestor. Which interpretation best captures one important social role of such portraits?",
       "options": [
-        "Abstract mobiles",
-        "Landscape reliefs",
-        "Portrait busts",
-        "Ceramic tiles"
+        "They could preserve family memory and communicate lineage or status",
+        "They were used exclusively as architectural roof supports",
+        "They always represented anonymous gods",
+        "They were made only for public triumphal processions"
       ],
-      "correctIndex": 2,
-      "explanation": "Portrait busts were a prominent Roman form for commemorating individuals and displaying likenesses.",
+      "correctIndex": 0,
+      "explanation": "Roman portrait sculpture served varied public and private purposes, including commemoration, family identity, and the display of status.",
       "source": {
-        "title": "Roman Sculpture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/roman-sculpture"
+        "title": "https://www.metmuseum.org/essays/roman-sculpture",
+        "url": "Roman portrait sculpture served varied public and private purposes, including commemoration, family identity, and the display of status."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -8987,18 +8987,18 @@
       "id": "a140",
       "level": "advanced",
       "topic": "SCULPTURE MATERIALS",
-      "prompt": "Which sculptural process involves pouring a liquid material into a mould and allowing it to harden?",
+      "prompt": "A workshop produces a small metal object by filling a prepared cavity with molten material and allowing it to solidify. Which process is being used?",
       "options": [
-        "Carving",
-        "Modeling",
+        "Direct carving",
+        "Casting",
         "Repoussé",
-        "Casting"
+        "Modelling"
       ],
-      "correctIndex": 3,
-      "explanation": "Casting forms an object by pouring a material into a mould and letting it solidify.",
+      "correctIndex": 1,
+      "explanation": "Casting forms an object by pouring or introducing a material into a mould cavity and allowing it to solidify; the material and mould system vary.",
       "source": {
-        "title": "The Materials of Sculpture — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/sculpture"
+        "title": "https://www.vam.ac.uk/articles/sculpture",
+        "url": "Casting forms an object by pouring or introducing a material into a mould cavity and allowing it to solidify; the material and mould system vary."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -9008,18 +9008,18 @@
       "id": "e137",
       "level": "expert",
       "topic": "GREEK SCULPTURE",
-      "prompt": "What is contrapposto in classical sculpture?",
+      "prompt": "In the Doryphoros, the relaxed leg and lowered hip are balanced by changes through the torso and shoulders. What makes this more than a simple standing pose?",
       "options": [
-        "A stance in which weight rests mainly on one leg, creating a counterbalanced pose",
-        "A method of joining bronze sections with rivets",
-        "A relief technique in which figures project fully from a background",
-        "A system for measuring the depth of marble"
+        "The body is organized through contrapposto, coordinating weight shift and counterbalance",
+        "The figure is composed using strict bilateral symmetry",
+        "The body is flattened into a shallow relief plane",
+        "The pose depends on hierarchical scale"
       ],
       "correctIndex": 0,
-      "explanation": "Contrapposto shifts the body's weight onto one leg, producing a more natural, dynamic balance.",
+      "explanation": "Contrapposto links the weight-bearing leg, pelvis, torso, and shoulders into a coordinated system of counterbalance, producing a more dynamic bodily presence.",
       "source": {
-        "title": "Greek Sculpture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/greek-sculpture"
+        "title": "https://www.metmuseum.org/essays/greek-sculpture",
+        "url": "Contrapposto links the weight-bearing leg, pelvis, torso, and shoulders into a coordinated system of counterbalance, producing a more dynamic bodily presence."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -9028,19 +9028,19 @@
     {
       "id": "e138",
       "level": "expert",
-      "topic": "SCULPTURE MATERIALS",
-      "prompt": "In bronze sculpture, what is the purpose of the lost-wax process?",
+      "topic": "SCULPTURE TECHNOLOGY",
+      "prompt": "In a standard lost-wax sequence, what happens after the wax model has been encased in an investment mould?",
       "options": [
-        "To carve the finished figure directly from a bronze ingot",
-        "To create a wax model that is replaced by molten metal during casting",
-        "To apply a photographic image to the bronze surface",
-        "To remove the patina from an existing bronze"
+        "The wax is removed by heating, leaving a cavity for molten metal",
+        "The mould is carved away before the wax is shaped",
+        "The wax remains inside and becomes the final metal surface",
+        "The bronze is hammered into a stone block"
       ],
-      "correctIndex": 1,
-      "explanation": "In lost-wax casting, a wax model is encased in a mould; the wax is melted out and molten metal takes its place.",
+      "correctIndex": 0,
+      "explanation": "Heating removes or burns out the wax from the investment mould; molten metal is then introduced into the cavity. Exact procedures vary by casting method.",
       "source": {
-        "title": "The Materials of Sculpture — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/sculpture"
+        "title": "https://www.vam.ac.uk/articles/sculpture",
+        "url": "Heating removes or burns out the wax from the investment mould; molten metal is then introduced into the cavity. Exact procedures vary by casting method."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -9050,18 +9050,18 @@
       "id": "e139",
       "level": "expert",
       "topic": "ROMAN SCULPTURE",
-      "prompt": "Which earlier artistic tradition strongly influenced Roman idealized depictions of gods and athletes?",
+      "prompt": "A Roman sculptor adapts a Greek athlete prototype but changes the figure's portrait features and dedicatory context for a Roman patron. Which description best characterizes this practice?",
       "options": [
-        "Gothic",
-        "Baroque",
-        "Greek",
-        "Byzantine"
+        "Roman art could selectively adapt Greek models to new patrons, functions, and meanings",
+        "Roman sculpture simply copied Greek works without alteration",
+        "Greek influence was limited to Roman architecture and never affected sculpture",
+        "The adaptation proves the sculpture was made in Greece"
       ],
-      "correctIndex": 2,
-      "explanation": "Roman sculptors adopted and adapted many Greek models, especially for gods, athletes, and idealized figures.",
+      "correctIndex": 0,
+      "explanation": "Roman sculptors frequently borrowed and reworked Greek prototypes, but adaptation, patronage, and context could give Roman versions distinct meanings.",
       "source": {
-        "title": "Roman Sculpture — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/roman-sculpture"
+        "title": "https://www.metmuseum.org/essays/roman-sculpture",
+        "url": "Roman sculptors frequently borrowed and reworked Greek prototypes, but adaptation, patronage, and context could give Roman versions distinct meanings."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
@@ -9070,19 +9070,19 @@
     {
       "id": "e140",
       "level": "expert",
-      "topic": "SCULPTURE MATERIALS",
-      "prompt": "What is a relief sculpture?",
+      "topic": "SCULPTURE FORM",
+      "prompt": "A relief panel has figures that project substantially from the background, with some forms nearly detached and deep shadows between them. Which classification is most appropriate?",
       "options": [
-        "A sculpture that can only be viewed from above",
-        "A sculpture made exclusively of transparent material",
-        "A freestanding work with no fixed background",
-        "A sculpted image that projects from a supporting background"
+        "Low relief",
+        "High relief",
+        "Intaglio",
+        "Sculpture in the round"
       ],
-      "correctIndex": 3,
-      "explanation": "Relief sculpture projects from a background surface, with forms remaining attached to it.",
+      "correctIndex": 1,
+      "explanation": "High relief projects markedly from its background, sometimes approaching sculpture in the round; low relief has much shallower projection.",
       "source": {
-        "title": "Sculpture — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms/sculpture"
+        "title": "https://www.moma.org/collection/terms/sculpture",
+        "url": "High relief projects markedly from its background, sometimes approaching sculpture in the round; low relief has much shallower projection."
       },
       "license": "Text rewritten as an original educational question; no source image used.",
       "reviewedAt": null,
