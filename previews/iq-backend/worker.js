@@ -106,6 +106,13 @@ function shouldApplyFirestoreSnapshot(existingFields, incomingData) {
   const incoming = Date.parse(incomingData?.updatedAt || "");
   return !Number.isFinite(existing) || !Number.isFinite(incoming) || incoming >= existing;
 }
+function dynamicBankObjectKey(env, level) {
+  if (!Object.hasOwn(LEVELS, level)) throw new Error("invalid_level");
+  const configured = env.IQ_DYNAMIC_BANK_OBJECT_KEY || "generated-bank.json";
+  const hasJsonExtension = configured.toLowerCase().endsWith(".json");
+  const stem = hasJsonExtension ? configured.slice(0, -5) : configured;
+  return stem + "-" + level + (hasJsonExtension ? ".json" : "");
+}
 async function parseBankObject(object) {
   if (!object) return [];
   const payload = await object.json();
@@ -120,8 +127,10 @@ async function loadQuestionBank(env) {
   if (!primaryObject && env.IQ_DYNAMIC_GENERATION !== "true") throw new Error("question_bank_not_uploaded");
   const bank = await parseBankObject(primaryObject);
   if (env.IQ_DYNAMIC_GENERATION === "true" && env.IQ_TEST_MODE !== "true") {
-    const generatedObject = await env.IQ_BANK.get(env.IQ_DYNAMIC_BANK_OBJECT_KEY || "generated-bank.json");
-    bank.push(...await parseBankObject(generatedObject));
+    for (const level of Object.keys(LEVELS)) {
+      const generatedObject = await env.IQ_BANK.get(dynamicBankObjectKey(env, level));
+      bank.push(...await parseBankObject(generatedObject));
+    }
   }
   return bank;
 }
@@ -232,7 +241,7 @@ function cleanQuestion(q, level) {
   if (q.approved === true && (typeof q.reviewedAt !== "string" || !Number.isFinite(Date.parse(q.reviewedAt)))) return null;
   return q;
 }
-export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount, getReadiness, shouldApplyFirestoreSnapshot };
+export { LEVELS, rankFor, cleanQuestion, parseFirebaseServiceAccount, getReadiness, shouldApplyFirestoreSnapshot, dynamicBankObjectKey };
 async function auth(request) {
   const value = request.headers.get("authorization") || "";
   if (!value.startsWith("Bearer ")) throw new Error("signed_out");
@@ -718,7 +727,7 @@ export class IQAllocator {
           existingQuestions: approved,
           avoidConcepts,
         });
-        const generatedKey = this.env.IQ_DYNAMIC_BANK_OBJECT_KEY || "generated-bank.json";
+        const generatedKey = dynamicBankObjectKey(this.env, level);
         const currentObject = await this.env.IQ_BANK.get(generatedKey);
         const currentPayload = currentObject ? await currentObject.json() : { version: 1, items: [] };
         const currentItems = Array.isArray(currentPayload) ? currentPayload : Array.isArray(currentPayload?.items) ? currentPayload.items : [];
