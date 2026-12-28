@@ -1,4 +1,4 @@
-import { runGenerationWave, probeCuratedSources, probeExternalProviders } from "./dynamic-generator.js";
+import { runGenerationWave, probeCuratedSources } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -25,9 +25,8 @@ const RANKS = [
 ];
 const ROUND_SIZE = 20;
 const sourceProbeCache = new Map();
-const providerProbeCache = new Map();
 const PREPARATION_ERRORS = {
-  question_quota_exhausted: "Free question generation is temporarily unavailable. Cloudflare's daily allowance resets at 00:00 UTC; external provider limits may recover sooner. No timer started.",
+  question_quota_exhausted: "Free question generation is temporarily unavailable. Cloudflare's daily allowance resets at 00:00 UTC. No timer started.",
   question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
   question_model_timeout: "The question models took too long to respond. No timer started. Please retry.",
   question_model_rate_limited: "The question service is busy right now. No timer started. Please retry in a minute.",
@@ -227,7 +226,7 @@ async function getReadiness(env) {
   const dynamicGeneration = env.IQ_DYNAMIC_GENERATION === "true";
   const requiredPerLevel = dynamicGeneration ? 0 : env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
   if (!dynamicGeneration && Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
-  if (dynamicGeneration && env.IQ_TEST_MODE !== "true" && !env.OPENROUTER_API_KEY) blockers.push("openrouter_api_key_missing");
+  if (dynamicGeneration && (!env.AI || typeof env.AI.run !== "function")) blockers.push("workers_ai_binding_missing");
   return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, dynamicGeneration, testMode: env.IQ_TEST_MODE === "true" };
 }
 function cleanQuestion(q, level) {
@@ -306,22 +305,8 @@ export default {
     try {
       if (url.pathname === "/health" && request.method === "GET") {
         const readiness = await getReadiness(env);
-        let externalProviderCheck = null;
-        if (readiness.dynamicGeneration && !readiness.testMode) {
-          let cached = providerProbeCache.get("openrouter");
-          if (!cached || Date.now() >= cached.expiresAt) {
-            cached = { result: await probeExternalProviders(env), expiresAt: Date.now() + 5 * 60 * 1000 };
-            providerProbeCache.set("openrouter", cached);
-          }
-          externalProviderCheck = cached.result;
-        }
-        const blockers = [...readiness.blockers];
-        if (externalProviderCheck && !externalProviderCheck.ok) {
-          const providerError = externalProviderCheck.providers?.[0]?.error || "gateway_unavailable";
-          blockers.push(providerError === "authentication_rejected" ? "openrouter_authentication_rejected" : "openrouter_unavailable");
-        }
-        const ready = readiness.ready && blockers.length === 0;
-        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers, externalProviderCheck, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+        const ready = readiness.ready;
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers: readiness.blockers, workersAiBinding: { configured: !!env.AI && typeof env.AI.run === "function" }, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       if (url.pathname === "/diagnostics/sources" && request.method === "GET") {
         if (env.IQ_PREVIEW_DIAGNOSTICS !== "true") return json({ error: "not_found" }, 404, corsHeaders);
@@ -340,10 +325,6 @@ export default {
         return json({ service: "wallora-iq-ranked-api", status: "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
       }
       const identity = await auth(request);
-      if (url.pathname === "/api/iq/diagnostics/openrouter" && request.method === "GET") {
-        const diagnostic = await probeExternalProviders(env);
-        return json({ service: "wallora-iq-ranked-api", ...diagnostic }, diagnostic.ok ? 200 : 503, corsHeaders);
-      }
       if (request.method === "GET" && url.pathname === "/api/iq/diagnostics/firestore") {
         if (env.IQ_TEST_MODE === "true") return json({ connected: false, testMode: true, error: "firestore_disabled_in_test_mode" }, 409, corsHeaders);
         const account = parseFirebaseServiceAccount(env.FIREBASE_SERVICE_ACCOUNT_JSON);
