@@ -475,7 +475,7 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       const kind = classifyModelError(error);
       const safeDetail = String(error?.message || error)
         .replace(/(key|authorization|token)[=: ]+[^ ]+/ig, "$1=[redacted]")
-        .replace(/https?:\\/\\/[^ ]+/g, "[provider-url]")
+        .replace(/https?:\/\/[^ ]+/g, "[provider-url]")
         .slice(0, 220);
       ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: false, error: kind, detail: safeDetail });
       ctx.diagnostics.providerErrors.push({ stage, detail: safeDetail });
