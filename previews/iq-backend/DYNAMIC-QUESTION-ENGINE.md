@@ -56,3 +56,5 @@ This branch and its Workers remain preview-only. Production WALLORA routes, prod
 - The preview smoke route runs one bounded 20-question batch and does not persist its output. It must never be exposed as a public player route.
 
 - Gemini generation uses a constrained JSON response schema and retries an empty array once; empty provider output is never treated as successful verification.
+
+- If Gemini 3.5 Flash-Lite is temporarily unavailable or returns unusable structured output, generation may try Gemini 3.1 Flash-Lite once; both are explicitly listed as free-tier models. Actual quota/rate-limit exhaustion stops without fallback.
