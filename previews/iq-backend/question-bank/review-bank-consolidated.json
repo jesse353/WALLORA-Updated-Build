@@ -13300,18 +13300,18 @@
       "id": "a205",
       "level": "advanced",
       "topic": "PRINTMAKING",
-      "prompt": "Which printmaking process uses a raised surface to transfer ink to paper?",
+      "prompt": "In a relief print made from a carved block, why do the gouged-away regions normally remain the colour of the paper?",
       "options": [
-        "Relief printing",
-        "Intaglio",
-        "Lithography",
-        "Screenprinting"
+        "They are filled with acid-resistant resin",
+        "They sit below the inked surface and do not contact the paper",
+        "They absorb ink more slowly than the raised areas",
+        "They are transferred from a separate intaglio plate"
       ],
-      "correctIndex": 0,
-      "explanation": "Relief printing inks the raised parts of a block or plate.",
+      "correctIndex": 1,
+      "explanation": "In relief printing, ink is applied to the raised surface; carved-away lower areas do not transfer ink.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13321,18 +13321,18 @@
       "id": "a206",
       "level": "advanced",
       "topic": "PRINTMAKING",
-      "prompt": "Which printmaking process uses incised lines that hold ink?",
+      "prompt": "A printmaker cuts lines directly into a copper plate with a burin, producing clean incised grooves without using an acid bath. Which process is described?",
       "options": [
-        "Screenprinting",
-        "Intaglio",
-        "Relief printing",
-        "Monotype"
+        "Etching",
+        "Drypoint",
+        "Engraving",
+        "Aquatint"
       ],
-      "correctIndex": 1,
-      "explanation": "Intaglio prints from ink held in recessed lines or areas.",
+      "correctIndex": 2,
+      "explanation": "Engraving uses a burin to cut lines directly into the plate; etching uses acid to bite lines exposed through a ground.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13342,15 +13342,15 @@
       "id": "a207",
       "level": "advanced",
       "topic": "PLANOGRAPHIC PRINTMAKING",
-      "prompt": "What does the term planographic mean when classifying a printmaking process such as lithography?",
+      "prompt": "A print's image and non-image areas remain on the same flat printing surface rather than being raised or recessed. Which broad printmaking category does this describe?",
       "options": [
-        "The image is printed from a flat surface rather than raised or incised areas",
-        "The image is transferred only from raised surfaces",
-        "The image is printed from ink held in engraved recesses",
-        "The image is built by exposing light-sensitive emulsion"
+        "Relief",
+        "Intaglio",
+        "Planographic",
+        "Stencil-cut relief"
       ],
-      "correctIndex": 0,
-      "explanation": "The V&A defines planographic printing as printing from a flat surface, unlike relief and intaglio processes.",
+      "correctIndex": 2,
+      "explanation": "Planographic printing works from a flat surface, unlike relief and intaglio processes.",
       "source": {
         "title": "What is print? — Victoria and Albert Museum",
         "url": "https://www.vam.ac.uk/articles/what-is-print"
@@ -13363,18 +13363,18 @@
       "id": "a208",
       "level": "advanced",
       "topic": "PRINTMAKING",
-      "prompt": "Which process forces ink through a mesh stencil onto a surface?",
+      "prompt": "In a screenprint, what determines which parts of the mesh allow ink to pass onto the paper?",
       "options": [
-        "Drypoint",
-        "Aquatint",
-        "Woodcut",
-        "Screenprinting"
+        "A stencil blocks selected mesh areas while open areas pass ink",
+        "A burin cuts channels into a copper plate",
+        "Acid dissolves the unprotected areas of a stone",
+        "A rocker roughens the mesh to hold more ink"
       ],
-      "correctIndex": 3,
-      "explanation": "Screenprinting pushes ink through open areas of a mesh stencil.",
+      "correctIndex": 0,
+      "explanation": "Screenprinting uses a stencil to make selected mesh areas impermeable; ink passes through the open areas.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Screenprint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-screenprint"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13384,18 +13384,18 @@
       "id": "e205",
       "level": "expert",
       "topic": "PRINTMAKING",
-      "prompt": "What is the key distinction between woodcut and wood engraving?",
+      "prompt": "A printmaker chooses an end-grain block and a fine burin to cut detailed lines. Which wood-printing technique best fits this combination?",
       "options": [
-        "Woodcut is usually cut along the grain on the plank surface; wood engraving is worked into the end grain",
-        "Woodcut uses metal plates while wood engraving uses stone",
-        "Woodcut is intaglio and wood engraving is lithography",
-        "There is no material difference"
+        "Wood engraving",
+        "Woodcut",
+        "Linocut",
+        "Chiaroscuro lithography"
       ],
       "correctIndex": 0,
-      "explanation": "Woodcut typically uses plank wood and a knife; wood engraving uses end-grain blocks and fine burins.",
+      "explanation": "Wood engraving is worked into the end grain, typically with fine burins; woodcut is usually cut into the plank surface.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13405,18 +13405,18 @@
       "id": "e206",
       "level": "expert",
       "topic": "PRINTMAKING",
-      "prompt": "In etching, what protects selected areas of a metal plate from the acid bath?",
+      "prompt": "During etching, an artist draws through a waxy protective coating before placing the metal plate in acid. What is the coating's function?",
       "options": [
-        "A water-based ink",
-        "An acid-resistant ground",
-        "A paper stencil only",
-        "A layer of wet plaster"
+        "It makes the whole plate absorb more ink",
+        "It protects covered metal so acid bites only the exposed lines",
+        "It raises a burr beside each drawn line",
+        "It transfers the image directly to the paper"
       ],
       "correctIndex": 1,
-      "explanation": "An acid-resistant ground protects areas not intended to be bitten by acid.",
+      "explanation": "The acid-resistant ground protects covered areas; acid bites the metal exposed by the etching needle.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Contemporary etchings — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/contemporary-etchings"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13426,18 +13426,18 @@
       "id": "e207",
       "level": "expert",
       "topic": "PRINTMAKING",
-      "prompt": "Which printmaking technique creates tonal areas by roughening a metal plate so it holds dense ink?",
+      "prompt": "A copper plate is systematically roughened with a rocker so that it can print an even, deep black before highlights are worked back. Which technique is being prepared?",
       "options": [
-        "Drypoint",
-        "Etching",
+        "Aquatint",
         "Mezzotint",
-        "Woodcut"
+        "Drypoint",
+        "Engraving"
       ],
-      "correctIndex": 2,
-      "explanation": "Mezzotint roughens the plate to hold ink and create rich tonal fields.",
+      "correctIndex": 1,
+      "explanation": "Mezzotint begins by roughening the plate with a rocker; smoothing selected areas creates lighter tones.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13447,18 +13447,18 @@
       "id": "e208",
       "level": "expert",
       "topic": "PRINTMAKING",
-      "prompt": "What is an aquatint primarily used to produce?",
+      "prompt": "Which printmaking process is specifically designed to create broad tonal passages by using a granular acid-resistant ground on a metal plate?",
       "options": [
-        "Raised relief lines",
-        "Photographic positives",
-        "A flat stone matrix",
-        "Tonal areas resembling washes"
+        "Wood engraving",
+        "Drypoint",
+        "Aquatint",
+        "Screenprinting"
       ],
-      "correctIndex": 3,
-      "explanation": "Aquatint creates tonal effects by applying a granular acid-resistant ground.",
+      "correctIndex": 2,
+      "explanation": "Aquatint uses a granular resin ground; acid bites the exposed spaces to create printable tonal areas.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Glossary of Printmaking Terms — Ackland Art Museum",
+        "url": "https://ackland.org/education/printmaking-glossary/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13468,18 +13468,18 @@
       "id": "m205",
       "level": "master",
       "topic": "PRINTMAKING",
-      "prompt": "A print shows raised inked areas from a carved wood block. Which printmaking family is involved?",
+      "prompt": "A conservator examines a relief-print block. The surviving image areas stand above the carved-away background. Which part of the block would have transferred ink?",
       "options": [
-        "Relief",
-        "Intaglio",
-        "Planographic",
-        "Stencil"
+        "Only the recessed channels",
+        "Only the raised image surface",
+        "Both raised and recessed areas equally",
+        "Only the uncarved outer edge"
       ],
-      "correctIndex": 0,
-      "explanation": "Relief printing transfers ink from the raised surface of a block.",
+      "correctIndex": 1,
+      "explanation": "Relief printing transfers ink from the raised surface of the block; the lower carved-away areas remain unprinted.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13489,18 +13489,18 @@
       "id": "m206",
       "level": "master",
       "topic": "PRINTMAKING",
-      "prompt": "A metal plate is bitten by acid through lines left exposed in a protective ground. Which technique is described?",
+      "prompt": "Two metal prints show different line-making evidence: one has V-shaped cuts made by a burin; the other has lines bitten by acid through a protective ground. Which pairing is correct?",
       "options": [
-        "Drypoint",
-        "Etching",
-        "Lithography",
-        "Screenprinting"
+        "V-shaped cuts: engraving; acid-bitten lines: etching",
+        "V-shaped cuts: aquatint; acid-bitten lines: drypoint",
+        "V-shaped cuts: lithography; acid-bitten lines: engraving",
+        "V-shaped cuts: mezzotint; acid-bitten lines: screenprinting"
       ],
-      "correctIndex": 1,
-      "explanation": "Etching uses acid to bite exposed lines into a metal plate.",
+      "correctIndex": 0,
+      "explanation": "A burin cuts engraved lines directly into metal, while etching uses acid to bite lines exposed through a ground.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13510,18 +13510,18 @@
       "id": "m207",
       "level": "master",
       "topic": "PRINTMAKING",
-      "prompt": "A print is produced from a flat limestone surface treated so greasy drawing areas accept ink while damp areas repel it. Which process is used?",
+      "prompt": "A lithographic stone is drawn on with a greasy medium, dampened, and inked. Why does the ink adhere selectively to the drawn image?",
       "options": [
-        "Aquatint",
-        "Woodcut",
-        "Lithography",
-        "Mezzotint"
+        "The greasy image areas attract the oil-based ink while damp non-image areas repel it",
+        "The drawn areas are cut below the stone's surface",
+        "The stone is covered with a mesh stencil",
+        "The image areas are roughened with a rocker"
       ],
-      "correctIndex": 2,
-      "explanation": "Lithography is a planographic process relying on grease-water repulsion.",
+      "correctIndex": 0,
+      "explanation": "Lithography relies on the mutual repulsion of grease and water on a flat matrix; greasy image areas accept ink while damp non-image areas resist it.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13531,18 +13531,18 @@
       "id": "m208",
       "level": "master",
       "topic": "PRINTMAKING",
-      "prompt": "A printmaker draws directly into a metal plate with a sharp needle, creating a burr that holds ink. Which technique is this?",
+      "prompt": "A drypoint print initially shows a dark, soft line because the displaced metal remains beside the groove. What physical feature is retaining the extra ink?",
       "options": [
-        "Engraving",
-        "Aquatint",
-        "Etching",
-        "Drypoint"
+        "A resin grain",
+        "A raised burr",
+        "A burin-cut V groove",
+        "A screen stencil"
       ],
-      "correctIndex": 3,
-      "explanation": "Drypoint creates lines by scratching the plate and raising a burr that retains ink.",
+      "correctIndex": 1,
+      "explanation": "Drypoint leaves the burr raised beside the scratched line; it retains ink and produces a soft, velvety line.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Glossary of Printmaking Terms — Ackland Art Museum",
+        "url": "https://ackland.org/education/printmaking-glossary/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13552,18 +13552,18 @@
       "id": "i205",
       "level": "insane",
       "topic": "PRINTMAKING",
-      "prompt": "A plate produces rich dark tones after its surface has been uniformly roughened; the image is developed by selectively smoothing areas. Which process is most likely?",
+      "prompt": "A tonal print is being identified from two competing plate-preparation methods. Which observation points to mezzotint rather than aquatint?",
       "options": [
-        "Mezzotint",
-        "Etching",
-        "Lithography",
-        "Woodcut"
+        "A granular resin ground is bitten by acid to create tone",
+        "A rocker roughens the plate to a dark field, then burnishing creates highlights",
+        "A stencil blocks selected areas of a mesh",
+        "A burin cuts crisp lines directly into copper"
       ],
-      "correctIndex": 0,
-      "explanation": "Mezzotint begins with a roughened plate and creates lighter areas by burnishing.",
+      "correctIndex": 1,
+      "explanation": "Mezzotint creates its tonal field by systematically roughening the plate and then smoothing selected areas; aquatint uses a granular acid-resistant ground.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "What is print? — Victoria and Albert Museum",
+        "url": "https://www.vam.ac.uk/articles/what-is-print"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13573,18 +13573,18 @@
       "id": "i206",
       "level": "insane",
       "topic": "PRINTMAKING",
-      "prompt": "A printmaker uses a resin dusting to create a granular acid-resistant ground, then etches tonal passages. Which technique is central?",
+      "prompt": "In aquatint, why does changing the duration of acid exposure alter the darkness of a printed tonal area?",
       "options": [
-        "Drypoint",
-        "Aquatint",
-        "Engraving",
-        "Screenprinting"
+        "It changes how deeply the exposed spaces between resin particles are bitten, affecting ink-holding texture",
+        "It changes the colour of the paper fibres",
+        "It removes the mesh stencil in stages",
+        "It raises a burr along a drypoint line"
       ],
-      "correctIndex": 1,
-      "explanation": "Aquatint uses a granular resin ground to create tonal areas through acid biting.",
+      "correctIndex": 0,
+      "explanation": "Aquatint's granular resin ground leaves spaces that acid can bite; the etched texture holds ink and produces tonal variation.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Glossary of Printmaking Terms — Ackland Art Museum",
+        "url": "https://ackland.org/education/printmaking-glossary/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13594,18 +13594,18 @@
       "id": "i207",
       "level": "insane",
       "topic": "PRINTMAKING",
-      "prompt": "A print's line has a soft, velvety edge caused by a raised metal burr that retains ink. Which technique produced it?",
+      "prompt": "A drypoint edition shows especially velvety dark lines in its earliest impressions, while later impressions become less rich. Which technical change best explains this?",
       "options": [
-        "Etching",
-        "Engraving",
-        "Drypoint",
-        "Lithography"
+        "The acid-resistant ground becomes thicker with each impression",
+        "The raised burr wears down through repeated printing and holds less ink",
+        "The plate's flat stone surface loses its water balance",
+        "The stencil mesh gradually closes under the squeegee"
       ],
-      "correctIndex": 2,
-      "explanation": "Drypoint's burr holds ink and can produce a rich, velvety line.",
+      "correctIndex": 1,
+      "explanation": "The burr that retains ink in drypoint wears down quickly during printing, so later impressions can lose some of the soft, dark quality.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Glossary of Printmaking Terms — Ackland Art Museum",
+        "url": "https://ackland.org/education/printmaking-glossary/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13615,18 +13615,18 @@
       "id": "i208",
       "level": "insane",
       "topic": "PRINTMAKING",
-      "prompt": "A print is made from a flat matrix rather than raised or recessed areas, with image and non-image zones differentiated chemically. Which printmaking category is this?",
+      "prompt": "An artist creates a four-colour screenprint. Which production method best explains how the separate colour areas are registered and printed?",
       "options": [
-        "Relief",
-        "Intaglio",
-        "Stencil",
-        "Planographic"
+        "One acid bath is used for all four colours",
+        "A separate screen or stencil is prepared for each colour and printed in alignment",
+        "A single burin cuts four different depths into one plate",
+        "Each colour is printed from a different end-grain woodblock only"
       ],
-      "correctIndex": 3,
-      "explanation": "Lithography is planographic because printing and non-printing areas are on the same plane.",
+      "correctIndex": 1,
+      "explanation": "Screenprints commonly use separate screens for different colours, which are aligned and printed in sequence.",
       "source": {
-        "title": "Printmaking — Victoria and Albert Museum",
-        "url": "https://www.vam.ac.uk/articles/printmaking-techniques"
+        "title": "Screenprint — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-screenprint"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
