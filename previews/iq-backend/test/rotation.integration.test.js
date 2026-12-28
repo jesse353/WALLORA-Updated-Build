@@ -201,7 +201,7 @@ describe("WALLORA IQ question rotation — isolated Workers runtime", () => {
       IQ_DYNAMIC_GENERATION: "true",
       IQ_BANK: env.IQ_BANK,
       IQ_BANK_OBJECT_KEY: BANK_KEY,
-      AI: { run: async () => ({}), websearch: async () => ({}) },
+      AI: { run: async () => ({}) },
     });
     expect(readiness.dynamicGeneration).toBe(true);
     expect(readiness.requiredPerLevel).toBe(0);
