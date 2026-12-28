@@ -55,57 +55,52 @@ jobs:
           scripts.forEach((match, i) => fs.writeFileSync('/tmp/wallora-inline-' + i + '.js', match[1]));
           NODE
           for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
-      - name: Deploy isolated dynamic IQ backend
+      - name: Deploy isolated dynamic IQ backend and run bounded provider smoke test
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
         if: github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          # Derive the same private token in each step. Masked GitHub outputs are
-          # not reliable for passing secrets between steps.
-          SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
-          echo "::add-mask::$SMOKE_TOKEN"
-          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
-      - name: Run one-shot Gemini and Groq free-tier provider smoke test
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[provider-smoke]')
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           BACKEND_URL: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
         run: |
           set -euo pipefail
+          # Keep deployment and authenticated smoke call in one shell so the exact
+          # per-run token is reused without writing it to a GitHub output.
           SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
           echo "::add-mask::$SMOKE_TOKEN"
-          status=$(curl --silent --show-error --write-out '%{http_code}' \
-            --header "x-iq-smoke: $SMOKE_TOKEN" \
-            "$BACKEND_URL/diagnostics/smoke/providers" \
-            -o /tmp/iq-provider-smoke.json)
-          echo "Provider smoke HTTP status: $status"
-          cat /tmp/iq-provider-smoke.json
-          node <<'NODE'
-          const fs = require('fs');
-          const result = JSON.parse(fs.readFileSync('/tmp/iq-provider-smoke.json', 'utf8'));
-          const calls = result.modelCalls || [];
-          console.log(JSON.stringify({
-            previewOnly: result.previewOnly,
-            persisted: result.persisted,
-            providers: result.providers,
-            ok: result.ok,
-            accepted: result.accepted,
-            sourcesAccepted: result.sourcesAccepted,
-            modelCalls: calls.map(c => ({ stage: c.stage, model: c.model, ok: c.ok, error: c.error })),
-            elapsedMs: result.elapsedMs
-          }));
-          const expected = [
-            ['generation', 'gemini-3.5-flash-lite'],
-            ['review', 'openai/gpt-oss-20b'],
-            ['blind_answer', 'openai/gpt-oss-20b']
-          ];
-          if (result.previewOnly !== true || result.persisted !== false || result.ok !== true || result.accepted !== 20 || calls.length !== 3) process.exit(1);
-          for (const [stage, model] of expected) {
-            if (!calls.some(c => c.stage === stage && c.model === model && c.ok === true)) process.exit(1);
-          }
-          NODE
+          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_EVENT_HEAD_COMMIT_MESSAGE:-}" == *"[provider-smoke]"* ]]; then
+            status=$(curl --silent --show-error --write-out '%{http_code}' \
+              --header "x-iq-smoke: $SMOKE_TOKEN" \
+              "$BACKEND_URL/diagnostics/smoke/providers" \
+              -o /tmp/iq-provider-smoke.json)
+            echo "Provider smoke HTTP status: $status"
+            cat /tmp/iq-provider-smoke.json
+            node <<'NODE'
+            const fs = require('fs');
+            const result = JSON.parse(fs.readFileSync('/tmp/iq-provider-smoke.json', 'utf8'));
+            const calls = result.modelCalls || [];
+            console.log(JSON.stringify({
+              previewOnly: result.previewOnly,
+              persisted: result.persisted,
+              providers: result.providers,
+              ok: result.ok,
+              accepted: result.accepted,
+              sourcesAccepted: result.sourcesAccepted,
+              modelCalls: calls.map(c => ({ stage: c.stage, model: c.model, ok: c.ok, error: c.error })),
+              elapsedMs: result.elapsedMs
+            }));
+            const expected = [
+              ['generation', 'gemini-3.5-flash-lite'],
+              ['review', 'openai/gpt-oss-20b'],
+              ['blind_answer', 'openai/gpt-oss-20b']
+            ];
+            if (result.previewOnly !== true || result.persisted !== false || result.ok !== true || result.accepted !== 20 || calls.length !== 3) process.exit(1);
+            for (const [stage, model] of expected) {
+              if (!calls.some(c => c.stage === stage && c.model === model && c.ok === true)) process.exit(1);
+            }
+            NODE
+          fi
       - name: Deploy isolated integrated preview
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
         if: github.event_name != 'pull_request'
