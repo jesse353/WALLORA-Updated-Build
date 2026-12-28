@@ -309,7 +309,7 @@ export default {
       if (url.pathname === "/health" && request.method === "GET") {
         const readiness = await getReadiness(env);
         const ready = readiness.ready;
-        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers: readiness.blockers, aiProviders: { geminiConfigured: !!env.GEMINI_API_KEY, groqConfigured: !!env.GROQ_API_KEY, routing: "gemini-generation-groq-verification" }, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: env.IQ_ENVIRONMENT || "preview-only", ...readiness, ready, blockers: readiness.blockers, aiProviders: { geminiConfigured: !!env.GEMINI_API_KEY, groqConfigured: !!env.GROQ_API_KEY, routing: "gemini-generation-groq-verification" }, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       // One-shot preview provider smoke test. CI derives a per-run token;
       // the call is bounded to one 20-question wave and never persists questions.
@@ -406,7 +406,7 @@ export default {
       // Authenticated diagnostic: reports credential shape only, never credential values.
       if (url.pathname === "/diagnostics/firebase" && request.method === "GET") {
         await auth(request);
-        return json({ service: "wallora-iq-ranked-api", status: "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
+        return json({ service: "wallora-iq-ranked-api", status: env.IQ_ENVIRONMENT || "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
       }
       const identity = await auth(request);
       if (request.method === "GET" && url.pathname === "/api/iq/diagnostics/firestore") {
