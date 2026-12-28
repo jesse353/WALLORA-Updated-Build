@@ -71,9 +71,6 @@ describe("Gemini and Groq generation routing", () => {
     for (const [batch, generator] of generators) expect(validators.get(batch)).toBe(generator === "gemini" ? "groq" : "gemini");
     expect(result.accepted.every(item => item.verification.generatorModel !== item.verification.validatorModel)).toBe(true);
   });
-});
-
-describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("uses the separate Workers AI validator when Groq is unavailable", async () => {
     const fetchImpl = externalFetch({ failGroqReview: true });
     const ai = makeAi({
@@ -87,6 +84,9 @@ describe("the live failure: Gemma 4 hidden reasoning", () => {
     expect(result.diagnostics.providerErrors.some(error => error.provider === "groq" && error.status === 429)).toBe(true);
   });
 
+});
+ 
+describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
     const result = await wave(ai);
