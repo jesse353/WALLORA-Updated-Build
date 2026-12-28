@@ -62,6 +62,15 @@ jobs:
             echo "$path -> $code"
             test "$code" = "200"
           done
+          readiness_code=$(curl -sS -o /tmp/iq-readiness.json -w '%{http_code}' "$BASE_URL/api/iq/health")
+          echo "Ranked readiness route -> $readiness_code"
+          test "$readiness_code" = "200"
+          grep -q '"approvedPerLevel"' /tmp/iq-readiness.json
+          grep -q '"requiredPerLevel"' /tmp/iq-readiness.json
+          test_readiness_code=$(curl -sS -o /tmp/iq-test-readiness.json -w '%{http_code}' -H "Authorization: Bearer readiness-probe" "$BASE_URL/api/__test/iq/health")
+          echo "Synthetic readiness route -> $test_readiness_code"
+          test "$test_readiness_code" = "200"
+          grep -q '"testMode":true' /tmp/iq-test-readiness.json
           code=$(curl -sS -o /tmp/iq-auth.json -w '%{http_code}' "$BASE_URL/api/iq/leaderboard?scope=global")
           echo "Unauthenticated IQ route -> $code"
           test "$code" = "401"
