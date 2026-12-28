@@ -47,7 +47,7 @@ function renderLaunchState(){
  }
  if(note){
   if(testMode)note.textContent='Synthetic test rounds use isolated sample questions and never affect real rankings.';
-  else if(IQ.readiness.ready)note.textContent=IQ.readiness.dynamicGeneration?'The expanding question engine is ready. Fresh questions are source-grounded, independently checked and never recycled for the same player.':'Ranked play is ready. Questions, timing and scoring are verified by the WALLORA server.';
+  else if(IQ.readiness.ready)note.textContent=IQ.readiness.dynamicGeneration?'Dynamic engine ready. Questions are source-grounded and independently checked, with per-player no-repeat rotation. Automated checks are not human editorial approval.':'Ranked play is ready. Questions, timing and scoring are verified by the WALLORA server.';
   else if(IQ.readiness.blockers?.includes('reviewed_question_bank_incomplete')){
    const counts=IQ.readiness.approvedPerLevel||{};
    note.textContent='Ranked play is paused: '+['advanced','expert','master','insane'].map(k=>k[0].toUpperCase()+k.slice(1)+' '+Number(counts[k]||0)+'/'+IQ.readiness.requiredPerLevel).join(' · ')+'. The question bank must pass editorial review before ranked play opens.';
@@ -100,7 +100,7 @@ async function start(){
   const s=await api('/start','POST',{attemptId:IQ.attemptId});
   if(!Number.isFinite(Number(s.deadlineAt)))throw Error('The server did not return a valid countdown deadline. Your challenge is saved; use Resume Challenge.');
   quiz();clock(s.deadlineAt);
- }catch(e){status(e.message||'The challenge could not be started. Please retry.',true)}
+ }catch(e){if(e.message===err('attempt_in_progress')){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
  finally{IQ.busy=false;renderLaunchState()}
 }
 async function resume(){
