@@ -9092,15 +9092,15 @@
       "id": "m137",
       "level": "master",
       "topic": "GREEK SCULPTURE",
-      "prompt": "A marble statue's hips tilt as weight settles onto one leg, while the shoulders counterbalance the pelvis. Which formal device is being used?",
+      "prompt": "In the Doryphoros, the supporting leg and relaxed leg create different heights at the hips, while the shoulders respond in the opposite direction. Which formal principle organizes this pose?",
       "options": [
+        "Axial symmetry",
         "Contrapposto",
-        "Foreshortening",
-        "Tessellation",
-        "Chiaroscuro"
+        "Hieratic scale",
+        "Foreshortening"
       ],
-      "correctIndex": 0,
-      "explanation": "Contrapposto organizes the body around an asymmetrical weight shift and counterbalancing axes.",
+      "correctIndex": 1,
+      "explanation": "The Doryphoros uses contrapposto: a weight shift onto one leg creates counterbalancing relationships between the pelvis and shoulders.",
       "source": {
         "title": "Greek Sculpture — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/greek-sculpture"
@@ -9113,15 +9113,15 @@
       "id": "m138",
       "level": "master",
       "topic": "SCULPTURE MATERIALS",
-      "prompt": "Why can bronze casting allow sculptors to create complex projecting forms that would be difficult to carve in stone?",
+      "prompt": "A sculptor wants a figure with a raised arm, separated legs, and deep undercuts. Compared with carving the same design from a single stone block, what production advantage can bronze casting offer?",
       "options": [
-        "Bronze is always lighter than air",
-        "Casting can form undercuts and extended elements within a mould",
-        "Bronze cannot fracture under any condition",
-        "The process eliminates the need for a model"
+        "It removes every need for internal support or engineering",
+        "A mould can reproduce undercuts and projecting forms that are difficult to carve from a solid block",
+        "It guarantees the finished figure will be lighter than stone",
+        "It prevents shrinkage and defects during manufacture"
       ],
       "correctIndex": 1,
-      "explanation": "Casting can reproduce complex forms and undercuts that may be structurally difficult to carve from a solid stone block.",
+      "explanation": "Casting can reproduce complex projections and undercuts, although the design still has to account for cores, wall thickness, metal flow, and structural strength.",
       "source": {
         "title": "The Materials of Sculpture — Victoria and Albert Museum",
         "url": "https://www.vam.ac.uk/articles/sculpture"
@@ -9133,18 +9133,18 @@
     {
       "id": "m139",
       "level": "master",
-      "topic": "ROMAN SCULPTURE",
-      "prompt": "What does the term verism describe in Roman portraiture?",
+      "topic": "ROMAN PORTRAITURE",
+      "prompt": "A late Republican Roman portrait emphasizes an individual's age and distinctive facial features. Which interpretation is most defensible?",
       "options": [
-        "A preference for smooth, youthful idealization only",
-        "The use of coloured glass in portrait heads",
-        "An emphasis on individualized, often age-marked facial features",
-        "A ban on depicting political leaders"
+        "It exemplifies veristic tendencies that could signal experience and civic seriousness",
+        "It proves Roman portraiture rejected Greek models in every period",
+        "It is a standard feature of all imperial portraits",
+        "It identifies the subject as a mythological deity"
       ],
-      "correctIndex": 2,
-      "explanation": "Veristic portraiture emphasizes individualized features, including wrinkles and signs of age, rather than idealized youth.",
+      "correctIndex": 0,
+      "explanation": "Veristic tendencies in some Republican portraits emphasized age and individuality, often in ways associated with status, experience, and public virtue; Roman portrait conventions varied by period and context.",
       "source": {
-        "title": "Roman Sculpture — The Metropolitan Museum of Art",
+        "title": "Roman Portrait Sculpture — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/roman-sculpture"
       },
       "license": "Text rewritten as an original educational question; no source image used.",
@@ -9155,15 +9155,15 @@
       "id": "m140",
       "level": "master",
       "topic": "SCULPTURE MATERIALS",
-      "prompt": "In direct carving, what is the sculptor's main working principle?",
+      "prompt": "A conservator finds a stone figure whose surface was progressively removed with chisels, without first building the form in clay or making a mould. Which process best describes its making?",
       "options": [
-        "Build a form by adding clay to a metal armature",
-        "Pour molten material into a reusable mould",
-        "Assemble prefabricated parts with screws",
-        "Remove material from the chosen block to reveal the form"
+        "Lost-wax casting",
+        "Additive modelling",
+        "Direct carving",
+        "Repoussé"
       ],
-      "correctIndex": 3,
-      "explanation": "Direct carving subtracts material from a block, unlike additive modeling or casting.",
+      "correctIndex": 2,
+      "explanation": "Direct carving is subtractive: the sculptor removes material from the block to reveal the form, unlike additive modelling or mould-based casting.",
       "source": {
         "title": "The Materials of Sculpture — Victoria and Albert Museum",
         "url": "https://www.vam.ac.uk/articles/sculpture"
@@ -9176,15 +9176,15 @@
       "id": "i137",
       "level": "insane",
       "topic": "SCULPTURE ANALYSIS",
-      "prompt": "A bronze figure is shown with one leg bearing most of the body's weight and the torso subtly counter-rotating. Which interpretation best explains the pose's significance in classical Greek sculpture?",
+      "prompt": "A Greek marble version of a standing athlete preserves the Doryphoros-type stance: one leg bears the weight, the opposite hip drops, and the torso counterbalances the pelvis. Which reading best connects form and effect?",
       "options": [
-        "It uses contrapposto to suggest natural bodily balance and potential movement",
-        "It is a strict frontal pose designed to eliminate bodily motion",
-        "It is a relief convention used only on sarcophagi",
-        "It indicates the figure was made from assembled wooden parts"
+        "Contrapposto creates a coordinated bodily balance that suggests potential movement rather than rigid frontality",
+        "Hieratic scale makes the athlete appear larger than surrounding figures",
+        "Foreshortening compresses the figure into a shallow pictorial plane",
+        "Polychromy creates the illusion of a moving background"
       ],
       "correctIndex": 0,
-      "explanation": "Contrapposto creates a lifelike distribution of weight and a sense of potential movement through opposing body axes.",
+      "explanation": "Contrapposto coordinates weight-bearing and counterbalancing body axes. Its significance is not simply a label: it changes the figure's balance, rhythm, and implied capacity for movement.",
       "source": {
         "title": "Greek Sculpture — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/greek-sculpture"
@@ -9197,15 +9197,15 @@
       "id": "i138",
       "level": "insane",
       "topic": "SCULPTURE TECHNOLOGY",
-      "prompt": "A bronze object's mould was built around a wax model, the wax drained away, and molten bronze poured into the cavity. Which process is described?",
+      "prompt": "In a typical investment lost-wax bronze process, which sequence is technically sound?",
       "options": [
-        "Sandstone point carving",
-        "Lost-wax casting",
-        "Repoussé hammering",
-        "Woodblock printing"
+        "Pour bronze over the finished wax model, then remove the wax mechanically",
+        "Build a mould around a wax model, remove the wax by heating, then pour molten metal into the cavity",
+        "Carve the final bronze from a cooled ingot, then coat it with clay",
+        "Cast the wax inside a bronze mould and leave it as the finished surface"
       ],
       "correctIndex": 1,
-      "explanation": "The wax is sacrificed to create the cavity that receives the molten bronze.",
+      "explanation": "In investment casting, a mould is built around the wax model; heating removes or burns out the wax, leaving a cavity for molten metal. Specific methods vary, including the use of cores and separate mould components.",
       "source": {
         "title": "The Materials of Sculpture — Victoria and Albert Museum",
         "url": "https://www.vam.ac.uk/articles/sculpture"
@@ -9218,15 +9218,15 @@
       "id": "i139",
       "level": "insane",
       "topic": "ROMAN PORTRAITURE",
-      "prompt": "A Roman portrait head emphasizes a subject's wrinkles, sagging cheeks, and individualized features instead of youthful perfection. Which stylistic tendency does this exemplify?",
+      "prompt": "Two Roman portraits differ sharply: one uses individualized wrinkles and age-marked features, while the other presents an emperor with an idealized, ageless face. What conclusion best accounts for this contrast?",
       "options": [
-        "Idealism",
-        "Hellenistic theatricality",
-        "Verism",
-        "Mannerism"
+        "Only the first can be Roman, because Roman portraiture followed one fixed style",
+        "The contrast reflects different representational aims and changing conventions; verism was not universal across Roman portraiture",
+        "The second must be Greek because idealization was unknown in Rome",
+        "The difference is caused solely by the use of marble rather than bronze"
       ],
-      "correctIndex": 2,
-      "explanation": "Verism is associated with individualized and often unsparing realism in Roman portraiture.",
+      "correctIndex": 1,
+      "explanation": "Roman portraiture encompassed both individualized, veristic tendencies and idealizing imperial images. Style depended on period, subject, audience, and political purpose.",
       "source": {
         "title": "Roman Sculpture — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/roman-sculpture"
@@ -9239,15 +9239,15 @@
       "id": "i140",
       "level": "insane",
       "topic": "SCULPTURE FORM",
-      "prompt": "A sculpted figure is attached to a vertical stone slab, and its forms project only partially from the background. How should the work be classified?",
+      "prompt": "On a carved stone panel, the figures project only slightly from the background, with shallow modelling and little separation from the ground plane. Which relief type is most likely?",
       "options": [
-        "Freestanding sculpture",
-        "Kinetic sculpture",
-        "Assemblage",
-        "Relief sculpture"
+        "High relief",
+        "Sculpture in the round",
+        "Low relief (bas-relief)",
+        "Freestanding assemblage"
       ],
-      "correctIndex": 3,
-      "explanation": "Relief sculpture remains connected to a background plane, with figures projecting to varying degrees.",
+      "correctIndex": 2,
+      "explanation": "Low relief projects only a small distance from its background. High relief projects more deeply, while sculpture in the round is not attached to a background plane.",
       "source": {
         "title": "Sculpture — Museum of Modern Art",
         "url": "https://www.moma.org/collection/terms/sculpture"
@@ -9260,18 +9260,18 @@
       "id": "a141",
       "level": "advanced",
       "topic": "ISLAMIC ART",
-      "prompt": "Which art form gives special visual prominence to the written Arabic script in many Islamic artistic traditions?",
+      "prompt": "A manuscript page uses carefully proportioned Arabic script as a major visual element as well as a carrier of text. Which practice is central to this design?",
       "options": [
         "Calligraphy",
         "Etching",
-        "Pastel drawing",
-        "Mezzotint"
+        "Mezzotint",
+        "Sfumato"
       ],
       "correctIndex": 0,
-      "explanation": "Calligraphy is a major art form across many Islamic cultures, appearing in manuscripts, architecture, and objects.",
+      "explanation": "Calligraphy gives written script a highly developed visual role in many Islamic artistic traditions; its forms and uses vary by region, period, and context.",
       "source": {
-        "title": "Islamic Art and Culture — National Gallery of Art",
-        "url": "https://www.nga.gov/educational-resources/islamic-art-and-culture"
+        "title": "Islamic Art — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/departments/islamic-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -9281,15 +9281,15 @@
       "id": "a142",
       "level": "advanced",
       "topic": "ISLAMIC ART",
-      "prompt": "What is an arabesque in Islamic decorative art?",
+      "prompt": "In art-historical writing, the conventional term “arabesque” is most often used for which kind of ornament?",
       "options": [
-        "A portrait of a ruler",
-        "A flowing ornament of interlacing vegetal forms",
-        "A type of bronze casting",
-        "A perspective grid"
+        "A naturalistic royal portrait in profile",
+        "Stylized, flowing vegetal forms arranged in rhythmic, often interlacing patterns",
+        "A single-point perspective system for architectural interiors",
+        "A process for casting calligraphic inscriptions in bronze"
       ],
       "correctIndex": 1,
-      "explanation": "Arabesque ornament uses flowing vegetal forms, often stylized and interlaced.",
+      "explanation": "“Arabesque” is a conventional term for stylized vegetal ornament, but it is historically situated and should not be treated as a single universal style across Islamic regions and periods.",
       "source": {
         "title": "Islamic Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/departments/islamic-art"
@@ -9302,18 +9302,18 @@
       "id": "a143",
       "level": "advanced",
       "topic": "AFRICAN ART",
-      "prompt": "Which material is especially prominent in many historical African sculptural traditions, alongside metal, terracotta, and ivory?",
+      "prompt": "A group of ancient figurative sculptures discovered in central Nigeria is made from hollow, coil-built fired clay. Which named tradition is most closely associated with these works?",
       "options": [
-        "Concrete",
-        "Aluminium foil",
-        "Wood",
-        "Plexiglass"
+        "Benin court bronzes",
+        "Kuba raffia weaving",
+        "Nok terracottas",
+        "Akan goldweights"
       ],
       "correctIndex": 2,
-      "explanation": "Wood is a major medium in many African sculptural traditions, though media vary widely by region and period.",
+      "explanation": "Nok sculptures from central Nigeria are renowned for terracotta figures and heads, many of which were hollow and coil-built. Their precise social meanings remain uncertain.",
       "source": {
-        "title": "The Art of Africa — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+        "title": "Nok Terracottas (500 B.C.–200 A.D.) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -9323,15 +9323,15 @@
       "id": "a144",
       "level": "advanced",
       "topic": "ISLAMIC ART",
-      "prompt": "Which design principle is frequently used in Islamic decorative arts alongside calligraphy and vegetal ornament?",
+      "prompt": "A designer constructs a surface from a repeating unit, arranging rotations and reflections so the pattern extends without gaps. Which geometric principle is most directly involved?",
       "options": [
-        "Single-point perspective",
-        "Impressionist brushwork",
-        "Naturalistic oil portraiture",
-        "Geometric patterning"
+        "Atmospheric perspective",
+        "Single-point recession",
+        "Chiaroscuro",
+        "Tessellation"
       ],
       "correctIndex": 3,
-      "explanation": "Geometric patterning is a major recurring feature in many Islamic artistic traditions.",
+      "explanation": "Tessellation uses repeated shapes that fit together without gaps or overlaps; geometric patterning is one important strand of Islamic decorative art, alongside calligraphy and vegetal ornament.",
       "source": {
         "title": "Islamic Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/departments/islamic-art"
@@ -9344,15 +9344,15 @@
       "id": "e141",
       "level": "expert",
       "topic": "ISLAMIC ART",
-      "prompt": "Why is it misleading to treat Islamic art as a single uniform regional style?",
+      "prompt": "A curator compares a manuscript from medieval Iran with architectural decoration from Nasrid Spain. Both use calligraphy and geometric pattern, but their scripts, materials, patrons, and local visual vocabularies differ. Which conclusion is best supported?",
       "options": [
-        "It spans diverse regions, dynasties, communities, and media",
-        "It was produced only in one capital city",
-        "It consists exclusively of religious architecture",
-        "It ended in the medieval period"
+        "Shared artistic practices could be adapted to distinct regional and historical settings",
+        "The two works must belong to one centralized workshop",
+        "Islamic art remained unchanged across all regions",
+        "Geometric ornament replaced calligraphy in every Islamic context"
       ],
       "correctIndex": 0,
-      "explanation": "Islamic art spans a vast geography and many centuries, with distinct regional and cultural traditions.",
+      "explanation": "Islamic art spans many regions and centuries. Shared practices such as calligraphy and geometric ornament were adapted to different local, dynastic, material, and functional contexts.",
       "source": {
         "title": "Islamic Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/departments/islamic-art"
@@ -9365,15 +9365,15 @@
       "id": "e142",
       "level": "expert",
       "topic": "AFRICAN ART",
-      "prompt": "In several African artistic contexts, why can a mask's meaning not be understood from its appearance alone?",
+      "prompt": "When interpreting a masquerade work from a specific African community, which evidence would most responsibly inform its meaning?",
       "options": [
-        "Masks were always made as wall decoration",
-        "Their significance may depend on performance, ritual, and community context",
-        "Masks were never worn by people",
-        "Their meaning is determined only by their material"
+        "The mask's appearance alone, treated as a universal symbol",
+        "Its performance setting, associated costume, music, audience, occasion, and community-specific explanations",
+        "A general claim that all masks represent ancestors",
+        "The assumption that the object was originally made for museum display"
       ],
       "correctIndex": 1,
-      "explanation": "Masks can be activated in masquerade performance and carry social, spiritual, or political meanings.",
+      "explanation": "Some masks are understood through performance and community context. Meanings and roles differ across societies, occasions, and masquerade traditions, so interpretation should be specific rather than pan-African.",
       "source": {
         "title": "The Art of Africa — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
@@ -9386,15 +9386,15 @@
       "id": "e143",
       "level": "expert",
       "topic": "ISLAMIC ART",
-      "prompt": "Which range of media is represented in the Met's Islamic art collection?",
+      "prompt": "A museum exhibition includes mosque lamps, courtly metalwork, manuscript pages, carpets, and glazed ceramics from different centuries. Which curatorial approach best avoids reducing these objects to a single religious function?",
       "options": [
-        "Only architecture",
-        "Only illuminated manuscripts",
-        "Ceramics, glass, metalwork, textiles, works on paper, and more",
-        "Only stone sculpture"
+        "Classify every object as a ritual object",
+        "Treat all works as products of one empire",
+        "Examine both sacred and secular uses, alongside regional, material, and patronage contexts",
+        "Assume that only architecture qualifies as Islamic art"
       ],
       "correctIndex": 2,
-      "explanation": "The Met's collection includes a wide range of media and reflects diverse cultural traditions.",
+      "explanation": "Islamic artistic traditions include sacred and secular works across many media, regions, and periods. Function and meaning need to be established from each object's context.",
       "source": {
         "title": "Islamic Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/departments/islamic-art"
@@ -9407,18 +9407,18 @@
       "id": "e144",
       "level": "expert",
       "topic": "AFRICAN ART",
-      "prompt": "Which statement best describes the social roles of many traditional African artworks?",
+      "prompt": "A researcher studies a named African sculpture but finds that its original community, use, and archaeological context are incompletely documented. What is the most responsible interpretive position?",
       "options": [
-        "They were made only for export markets",
-        "They were always anonymous household decoration",
-        "They had no connection to political life",
-        "They could express religious, social, political, or ancestral meanings"
+        "Assign a universal religious meaning based on its appearance",
+        "Treat the lack of documentation as proof it had no social function",
+        "Infer one continent-wide meaning from its material",
+        "Separate documented evidence from hypotheses and avoid claiming a single function without supporting context"
       ],
       "correctIndex": 3,
-      "explanation": "African artworks have served varied social, religious, political, and commemorative roles.",
+      "explanation": "African artistic traditions are diverse, and the context of many objects is incomplete. Responsible interpretation distinguishes documented facts from plausible but unproven hypotheses.",
       "source": {
-        "title": "The Art of Africa — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa"
+        "title": "African Art in The Michael C. Rockefeller Wing — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/ja/departments/african-art"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
