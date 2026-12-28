@@ -24,3 +24,6 @@ Do not deploy this source to production or merge it without explicit approval. T
 ## Automated integration tests
 
 From this directory, run `npm install` and `npm test`. The Cloudflare Workers Vitest integration executes the real Durable Object classes against isolated local SQLite and R2 bindings. Coverage includes four full non-overlapping rounds followed by oldest-round recycling, distinct fresh combinations across players, same-user concurrency locking, cross-user reservation isolation, topic balance, exact resume/deadline recovery, hidden answer keys, server-side scoring, duplicate-submit protection, and persisted per-user timestamps. The GitHub Actions workflow runs this suite for changes to this preview backend. These tests use synthetic fixtures only and do not approve or open ranked play.
+
+
+Preview verification note: the provider smoke route is protected by a per-deployment CI token, runs a single bounded batch, and reports provider stage counts without saving generated questions to the R2 bank.
