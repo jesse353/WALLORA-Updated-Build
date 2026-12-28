@@ -266,8 +266,7 @@ function cors(request, env) {
   const url = new URL(request.url);
   // Authenticated machine-only smoke routes are authorized by the private
   // diagnostic token, not browser CORS. Keep this exception GET-only.
-  const smokePath = env.IQ_PREVIEW_DIAGNOSTICS === "true" &&
-    url.pathname.startsWith("/diagnostics/smoke/") && request.method === "GET";
+  const smokePath = url.pathname.startsWith("/diagnostics/smoke/") && request.method === "GET";
   // CORS is not authentication: the handler below still requires the private
   // smoke token. This avoids rejecting CI requests based on incidental Origin.
   if (smokePath) return {};
