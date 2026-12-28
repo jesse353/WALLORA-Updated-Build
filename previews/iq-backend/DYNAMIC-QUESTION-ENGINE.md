@@ -60,3 +60,14 @@ Workers Free includes 10,000 Workers AI Neurons per day; the allowance resets at
 ## Verification
 
 Run `npm test`. Live checks are opt-in by commit message so they do not spend the free allowance on every push: `[live-model]`, `[live-sources]`, and `[live-generate] [advanced]` (or another level). Mocked tests do not prove live generation.
+
+
+## Gemini and Groq preview connectivity
+
+The preview Worker can perform an opt-in, authenticated smoke check of the two external provider secrets without generating or storing questions:
+
+- Add `GEMINI_API_KEY` and `GROQ_API_KEY` as encrypted Worker secrets.
+- The protected `GET /diagnostics/smoke/providers` route checks Gemini `gemini-2.5-flash` and Groq `openai/gpt-oss-20b`.
+- It returns only provider name, configured/ok status, model, HTTP status, coarse error category, and elapsed time. It never returns response bodies or credentials.
+- Trigger the preview workflow with `[live-providers]` in the commit message. This diagnostic is opt-in and does not consume Workers AI Neurons; the providers may apply their own request quotas.
+- This check proves API authentication and a minimal model response only. It does not yet switch question generation or validation to these providers.
