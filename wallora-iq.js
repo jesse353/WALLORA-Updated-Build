@@ -165,8 +165,30 @@ function result(x,recovered){
  const v=$('iqView');if(!v)return;
  IQ.lastResult={score:Number(x.score||0),total:Number(x.total||20),accuracy:Number(x.accuracy||0),xp:Number(x.xpAwarded||0),elapsed:Number(x.elapsedMs||0),level:String(x.level||IQ.level||'advanced'),rank:String(x.rank||'RANK PENDING'),name:profileName()};
  const eligible=x.newYearGiftEligible===true;
- v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p>'+(eligible?'<p class="iq-gift-qualified">You meet the New Year gift score requirements. Final placement depends on the verified qualifying leaderboard.</p>':'')+'<div class="iq-share-actions"><button class="iq-share-button" data-iq="share-score">SHARE SCORE AS IMAGE ↗</button></div><button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
+ v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p>'+(eligible?'<p class="iq-gift-qualified">You meet the New Year gift score requirements. Final placement depends on the verified qualifying leaderboard.</p>':'')+'<div class="iq-share-actions"><button class="iq-share-button" data-iq="share-score">SHARE SCORE AS IMAGE ↗</button></div>'+(eligible?'<button class="iq-gift-wallet-open" data-iq="gift-wallet">SUBMIT SOLANA WALLET ↗</button>':'')+'<button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
 }
+async function openGiftWalletModal(){
+ let state={submitted:false};try{state=await api('/gift-wallet','GET')}catch(e){}
+ if(state.submitted){showGiftWalletModal(true);return}
+ showGiftWalletModal(false);
+}
+function showGiftWalletModal(submitted){
+ let el=document.getElementById('iqGiftWalletModal');if(el)el.remove();
+ el=document.createElement('div');el.id='iqGiftWalletModal';el.className='iq-gift-modal-backdrop';el.setAttribute('role','presentation');
+ el.innerHTML='<section class="iq-gift-modal" role="dialog" aria-modal="true" aria-labelledby="iqGiftWalletTitle"><button class="iq-gift-modal-close" type="button" data-iq="gift-wallet-close" aria-label="Close">×</button><div class="iq-gift-modal-mark">✦</div><small class="iq-gift-modal-kicker">WALLORA / NEW YEAR SURPRISE</small><h2 id="iqGiftWalletTitle">'+(submitted?'Wallet received.':'You’ve earned your place.')+'</h2><p>'+(submitted?'Your Solana wallet address has already been securely submitted for this account.':'Your verified challenge meets the qualification score. Add your Solana wallet address so we can contact the confirmed winners.')+'</p>'+(submitted?'<div class="iq-gift-modal-success">WALLET RECEIVED · AWAITING FINAL VERIFICATION</div>':'<label for="iqGiftWalletAddress">SOLANA WALLET ADDRESS</label><input id="iqGiftWalletAddress" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="44" placeholder="Paste your Solana public address"><small class="iq-gift-modal-hint">Public address only. Never enter your seed phrase or private key.</small><p id="iqGiftWalletError" class="iq-gift-modal-error" role="alert"></p><button type="button" class="iq-gift-modal-submit" data-iq="gift-wallet-submit">SUBMIT WALLET ADDRESS ↗</button>')+'<button type="button" class="iq-gift-modal-later" data-iq="gift-wallet-close">'+(submitted?'CLOSE':'I’LL DO THIS LATER')+'</button><small class="iq-gift-modal-foot">Submission does not guarantee a prize. Final winner verification applies.</small></section>';
+ document.body.appendChild(el);
+ const input=el.querySelector('#iqGiftWalletAddress');if(input)input.focus();
+}
+async function submitGiftWalletFromModal(){
+ const el=document.getElementById('iqGiftWalletModal'),input=el?.querySelector('#iqGiftWalletAddress'),button=el?.querySelector('[data-iq="gift-wallet-submit"]'),error=el?.querySelector('#iqGiftWalletError');
+ const address=String(input?.value||'').trim();
+ if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)){if(error)error.textContent='That address doesn’t look like a valid Solana public address.';input?.focus();return}
+ if(button){button.disabled=true;button.textContent='SECURELY SUBMITTING…'}
+ if(error)error.textContent='';
+ try{await api('/gift-wallet','POST',{address});showGiftWalletModal(true)}
+ catch(e){if(error)error.textContent=e.message||'We couldn’t save your wallet. Please try again.';if(button){button.disabled=false;button.textContent='SUBMIT WALLET ADDRESS ↗'}}
+}
+
 function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};return String(p.displayName||p.name||user()?.displayName||'WALLORA Seeker').slice(0,48)}
 async function shareImageCard(kind,data){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
@@ -235,6 +257,9 @@ document.addEventListener('click',e=>{
  else if(a==='scope'){leaderboard(b.dataset.scope)}
  else if(a==='share-score'){if(IQ.lastResult)shareImageCard('score',IQ.lastResult).catch(e=>status(e.message,true))}
  else if(a==='share-standing'){if(IQ.lastStanding)shareImageCard('standing',{...IQ.lastStanding,scope:IQ.scope,name:IQ.lastStanding.displayName||profileName()}).catch(e=>status(e.message,true))}
+ else if(a==='gift-wallet'){openGiftWalletModal()}
+ else if(a==='gift-wallet-submit'){submitGiftWalletFromModal()}
+ else if(a==='gift-wallet-close'){const modal=document.getElementById('iqGiftWalletModal');if(modal)modal.remove()}
  else if(a==='gift-challenge'){open();IQ.level='insane';home();}
 });
 window.WALLORA_IQ={open,livingEntry,newYearGiftEntry};
