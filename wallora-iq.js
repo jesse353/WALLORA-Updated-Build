@@ -165,7 +165,7 @@ function result(x,recovered){
  const v=$('iqView');if(!v)return;
  IQ.lastResult={score:Number(x.score||0),total:Number(x.total||20),accuracy:Number(x.accuracy||0),xp:Number(x.xpAwarded||0),elapsed:Number(x.elapsedMs||0),level:String(x.level||IQ.level||'advanced'),rank:String(x.rank||'RANK PENDING'),name:profileName()};
  const eligible=x.newYearGiftEligible===true;
- v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p>'+(eligible?'<p class="iq-gift-qualified">You meet the New Year gift score requirements. Final placement depends on the verified qualifying leaderboard.</p>':'')+'<div class="iq-share-actions"><button class="iq-share-button" data-iq="share-score">SHARE SCORE AS IMAGE ↗</button></div>'+(eligible?'<button class="iq-gift-wallet-open" data-iq="gift-wallet">SUBMIT SOLANA WALLET ↗</button>':'')+'<button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
+ v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p>'+(eligible?'<p class="iq-gift-qualified">You meet the New Year gift score requirements. Final placement depends on the verified qualifying leaderboard.</p>':'')+(Array.isArray(x.explanations)&&x.explanations.some(item=>!item.correct)?'<section class="iq-answer-review"><div class="iq-answer-review-head"><small>LEARN FROM THE ROUND</small><h4>Answers to review</h4><p>Here are the questions you missed and the correct answers.</p></div>'+x.explanations.filter(item=>!item.correct).map((item,i)=>'<article class="iq-review-item"><small>QUESTION '+String(i+1).padStart(2,'0')+'</small><h5>'+esc(item.prompt||'Question')+'</h5><p class="iq-your-answer"><b>Your answer:</b> '+esc(item.selectedAnswer||'Not answered')+'</p><p class="iq-correct-answer"><b>Correct answer:</b> '+esc(item.correctAnswer||'See explanation below')+'</p>'+(item.explanation?'<p class="iq-review-explanation">'+esc(item.explanation)+'</p>':'')+(item.source?.url?'<a href="'+esc(item.source.url)+'" target="_blank" rel="noopener noreferrer">SOURCE ↗</a>':'')+'</article>').join('')+'</section>':'')+'<div class="iq-share-actions"><button class="iq-share-button" data-iq="share-score">SHARE SCORE AS IMAGE ↗</button></div>'+(eligible?'<button class="iq-gift-wallet-open" data-iq="gift-wallet">SUBMIT SOLANA WALLET ↗</button>':'')+'<button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
 }
 async function openGiftWalletModal(){
  let state={submitted:false};try{state=await api('/gift-wallet','GET')}catch(e){}
@@ -209,7 +209,7 @@ async function shareImageCard(kind,data){
  else{g.fillStyle='#342116';g.fillRect(ax-ar,ay-ar,ar*2,ar*2);g.fillStyle='#f2a24d';g.font='bold 48px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText((name.trim()[0]||'W').toUpperCase(),ax,ay)}
  g.restore();g.beginPath();g.arc(ax,ay,ar+2,0,Math.PI*2);g.strokeStyle='rgba(242,162,77,.9)';g.lineWidth=4;g.stroke();
  g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#f6eadc';g.font='bold 42px Arial';g.fillText(name,242,425,700);
- g.fillStyle='#b9a691';g.font='21px Arial';g.fillText('WALLORA PLAYER',244,466);
+ 
  g.strokeStyle='rgba(242,162,77,.3)';g.beginPath();g.moveTo(96,535);g.lineTo(984,535);g.stroke();
  if(kind==='score'){
   g.fillStyle='#f2a24d';g.font='bold 190px Georgia';g.fillText(String(data.score),92,735);
@@ -224,7 +224,7 @@ async function shareImageCard(kind,data){
  }
  g.fillStyle='#b9a691';g.font='26px Arial';g.fillText('SEE DEEPER. THINK SHARPER.',96,1170);
  g.fillStyle='#f2a24d';g.font='22px Arial';g.fillText('wallorawall.com',96,1220);
- g.fillStyle='#806b57';g.font='18px Arial';g.fillText('A WALLORA IQ PLAYER CARD',96,1260);
+ g.fillStyle='#806b57';g.font='18px Arial';g.fillText('WALLORA IQ',96,1260);
  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('Could not create your share image. Please try again.');
  const file=new File([blob],kind==='score'?'wallora-iq-score.png':'wallora-iq-leaderboard.png',{type:'image/png'});
  if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){try{await navigator.share({files:[file],title:'WALLORA IQ',text:kind==='score'?'My WALLORA IQ challenge result':'My WALLORA IQ leaderboard standing'});return}catch(e){if(e&&e.name==='AbortError')return}}
