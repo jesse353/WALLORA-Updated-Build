@@ -388,17 +388,26 @@ export function classifyModelError(error) {
 // OpenRouter is the sole production AI gateway. Separate models are used for
 // generation and independent review; both consume the same OpenRouter credit pool.
 const OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_MODELS = { generator: "openai/gpt-5.5", validator: "z-ai/glm-5.2" };
+// Zero-budget only: both pinned model variants are explicitly free catalog entries.
+// Environment overrides are accepted only when they retain the :free suffix.
+const DEFAULT_MODELS = {
+  generator: "google/gemma-4-26b-a4b-it:free",
+  validator: "z-ai/glm-5.3:free",
+};
 function externalModels(env = {}) {
-  return { openrouter_generator: env.IQ_GENERATOR_MODEL || DEFAULT_MODELS.generator,
-    openrouter_validator: env.IQ_VALIDATOR_MODEL || DEFAULT_MODELS.validator };
+  const generator = env.IQ_GENERATOR_MODEL || DEFAULT_MODELS.generator;
+  const validator = env.IQ_VALIDATOR_MODEL || DEFAULT_MODELS.validator;
+  return {
+    openrouter_generator: typeof generator === "string" && generator.endsWith(":free") ? generator : DEFAULT_MODELS.generator,
+    openrouter_validator: typeof validator === "string" && validator.endsWith(":free") ? validator : DEFAULT_MODELS.validator,
+  };
 }
 
 async function callExternalProvider(ctx, provider, system, payload, options, timeoutMs) {
   const key = ctx.env.OPENROUTER_API_KEY;
   if (!key) throw new Error("openrouter_api_key_missing");
   const model = externalModels(ctx.env)[provider];
-  if (!model) throw new Error("openrouter_model_not_configured");
+  if (!model || !model.endsWith(":free")) throw new Error("openrouter_paid_model_blocked");
   const fetchImpl = ctx.fetchImpl;
   const maxTokens = Math.max(1024, options.max_tokens || 3072);
   const requestBody = {
@@ -794,12 +803,17 @@ export async function probeExternalProviders(env, fetchImpl = fetch) {
         : response.status === 429 ? "rate_limited" : "gateway_unavailable";
       return { ...base, ok: false, providers: [{ ...base.providers[0], status: response.status, error }] };
     }
-    const body = await response.json().catch(() => ({}));
-    const available = new Set(Array.isArray(body?.data) ? body.data.map(item => item?.id).filter(Boolean) : []);
-    const missingModels = [models.openrouter_generator, models.openrouter_validator].filter(model => !available.has(model));
-    const ok = missingModels.length === 0;
+    const catalog = new Map(Array.isArray(body?.data) ? body.data.filter(item => item?.id).map(item => [item.id, item]) : []);
+    const selected = [models.openrouter_generator, models.openrouter_validator];
+    const missingModels = selected.filter(model => !catalog.has(model));
+    const nonFreeModels = selected.filter(model => {
+      const pricing = catalog.get(model)?.pricing;
+      return !model.endsWith(":free") || !pricing || Number(pricing.prompt) !== 0 || Number(pricing.completion) !== 0;
+    });
+    const ok = missingModels.length === 0 && nonFreeModels.length === 0;
     return { ...base, ok, providers: [{ ...base.providers[0], ok, status: response.status,
-      error: ok ? null : "configured_model_unavailable", missingModels }] };
+      error: missingModels.length ? "configured_model_unavailable" : nonFreeModels.length ? "zero_price_not_verified" : null,
+      missingModels, nonFreeModels }] };
   } catch (error) {
     return { ...base, ok: false, providers: [{ ...base.providers[0], error:
       error?.name === "TimeoutError" ? "timeout" : "network_error" }] };
