@@ -32,13 +32,15 @@ describe("isolated test adapter routing", () => {
 describe("Gemini and Groq production routing", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("sends generation to Gemini and both independent checks to Groq", async () => {
+  it("sends generation to Gemini and combines Groq review plus blind solve without exposing the key", async () => {
     const ai = makeAi();
     const requests = [];
+    let generated = [];
     vi.stubGlobal("fetch", vi.fn(async (url, init) => {
       const body = JSON.parse(init.body);
-      requests.push({ url: String(url), headers: init.headers, body });
-      if (String(url).includes("generativelanguage.googleapis.com")) {
+      const urlText = String(url);
+      requests.push({ url: urlText, headers: init.headers, body });
+      if (urlText.includes("generativelanguage.googleapis.com")) {
         const input = {
           messages: [
             { role: "system", content: body.systemInstruction.parts[0].text },
@@ -47,10 +49,15 @@ describe("Gemini and Groq production routing", () => {
           chat_template_kwargs: { enable_thinking: false },
         };
         const result = await ai.run("@cf/google/gemma-4-26b-a4b-it", input);
+        generated = JSON.parse(result.choices[0].message.content).questions;
         return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: result.choices[0].message.content }] } }] }), { status: 200 });
       }
-      const result = await ai.run("@cf/zai-org/glm-4.7-flash", body);
-      return new Response(JSON.stringify(result), { status: 200 });
+      const payload = JSON.parse(body.messages[1].content);
+      const decisions = payload.candidates.map(candidate => ({
+        candidateId: candidate.candidateId, supported: true, singleAnswer: true, levelFit: true,
+        duplicate: false, correctOptions: [generated[candidate.candidateId].correctIndex],
+      }));
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ decisions }) } }] }), { status: 200 });
     }));
 
     const result = await runGenerationWave(
@@ -58,18 +65,18 @@ describe("Gemini and Groq production routing", () => {
       options(),
     );
     expect(result.accepted).toHaveLength(8);
-    expect(requests).toHaveLength(3);
+    expect(requests).toHaveLength(2);
     expect(requests[0].url).toContain("generativelanguage.googleapis.com");
     expect(requests[0].url).toContain("gemini-3.8-flash");
     expect(requests[0].headers["x-goog-api-key"]).toBe("gemini-test-secret");
     expect(requests[0].body.generationConfig.responseMimeType).toBe("application/json");
     expect(requests[0].body.generationConfig.responseSchema.properties.questions.type).toBe("ARRAY");
     expect(requests[1].url).toBe("https://api.groq.com/openai/v1/chat/completions");
-    expect(requests[2].url).toBe("https://api.groq.com/openai/v1/chat/completions");
     expect(requests[1].body.model).toBe("openai/gpt-oss-20b");
-    expect(requests[2].body.messages[1].content).not.toContain("correctIndex");
-    expect(requests[2].body.messages[1].content).not.toContain("explanation");
-    expect(requests[2].body.max_completion_tokens).toBe(1024);
+    expect(requests[1].body.messages[0].content).toContain("blind solver");
+    expect(requests[1].body.messages[1].content).not.toContain("correctIndex");
+    expect(requests[1].body.messages[1].content).not.toContain("explanation");
+    expect(requests[1].body.max_completion_tokens).toBe(1536);
     expect(result.accepted.every(item =>
       item.verification.generatorModel === "gemini-3.8-flash" &&
       item.verification.validatorModel === "openai/gpt-oss-20b"
@@ -264,7 +271,7 @@ describe("limits and outages", () => {
     let calls = 0;
     const ai = { run: async () => { calls++; throw new Error("429 too many requests"); } };
     const result = await wave(ai);
-    expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
+    expect(result.diagnostics.fatal).toBe("question_model_rate_limited");
     expect(calls).toBe(1);
   });
 
