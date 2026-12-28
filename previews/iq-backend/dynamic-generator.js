@@ -639,7 +639,11 @@ async function runBatch(ctx, sourcePack) {
   // External reviewers already returned blind correctOptions without seeing
   // correctIndex. Keep the separate second model call for the Workers AI path.
   const answers = externalReview
-    ? reviews.map(item => ({ candidateId: item.candidateId, correctOptions: item.correctOptions }))
+    ? reviewed.map((question, candidateId) => {
+      const originalId = candidates.indexOf(question);
+      const decision = reviewById.get(originalId);
+      return { candidateId, correctOptions: Array.isArray(decision?.correctOptions) ? decision.correctOptions : [] };
+    })
     : await callForArray(batchCtx, "blind_answer", VALIDATOR_MODEL,
       'Using only the source excerpt, test every option of every question on its own as a possible answer. correctOptions lists the 0-based indexes of ALL options that are true answers, including ones that restate the same value in other units or words. Use an empty list if the excerpt settles none. Return JSON only: {"answers":[{"candidateId":0,"correctOptions":[0]}]}.',
       {
