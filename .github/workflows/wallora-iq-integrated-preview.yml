@@ -149,5 +149,5 @@ jobs:
             case "$HEAD_MESSAGE" in *"[$level]"*) ;; *) continue ;; esac
             echo "LIVE $level"
             curl -sS --max-time 200 -H "x-iq-smoke: $IQ_SMOKE_TOKEN" "https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/smoke/generate?level=$level" > /tmp/iq-live.json
-            node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-live.json","utf8")); if(!d.diagnostics){console.log(JSON.stringify(d));process.exit(0)} const {modelCalls,...rest}=d.diagnostics; console.log("DIAG", JSON.stringify(rest)); console.log("CALLS", modelCalls.map(c=>c.stage+":"+c.ms+"ms:"+(c.ok?"ok":c.error)).join(" ")); for (const q of d.samples) console.log("Q", JSON.stringify(q))'
+            node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-live.json","utf8")); if(!d.diagnostics){console.log(JSON.stringify(d));process.exit(1)} const {modelCalls,...rest}=d.diagnostics; console.log("DIAG", JSON.stringify(rest)); console.log("CALLS", modelCalls.map(c=>c.stage+":"+c.ms+"ms:"+(c.ok?"ok":c.error)).join(" ")); for (const q of d.samples||[]) console.log("Q", JSON.stringify(q)); if(d.diagnostics.fatal || d.diagnostics.accepted!==20) process.exit(1)'
           done
