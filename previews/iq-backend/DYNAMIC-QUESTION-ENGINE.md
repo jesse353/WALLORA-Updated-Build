@@ -8,18 +8,18 @@ WALLORA IQ uses an expanding source-grounded question reserve, not a fixed 800-q
 
 1. The per-level `IQAllocator` Durable Object serializes preparation when a player's unseen supply falls below 20.
 2. The Worker retrieves article content from its curated institutional source catalogue. Only trusted HTTPS sources and validated redirects are accepted; executable markup and navigation are removed before use.
-3. AgentRouter is the sole production AI gateway. The backend uses the encrypted `AGENTROUTER_API_KEY` secret and the OpenAI-compatible Chat Completions endpoint documented by AgentRouter.
-4. `gpt-5.5` generates candidate questions from the supplied evidence excerpts. `glm-5.2` independently reviews every candidate and blind-solves the correct options without seeing the generator's answer key. Both models use the same AgentRouter key and credit balance.
+3. OpenRouter is the sole production AI gateway. The backend uses the encrypted `OPENROUTER_API_KEY` secret and the OpenAI-compatible Chat Completions endpoint documented by OpenRouter.
+4. `openai/gpt-5.5` generates candidate questions from the supplied evidence excerpts. `z-ai/glm-5.2` independently reviews every candidate and blind-solves the correct options without seeing the generator's answer key. Both models use the same OpenRouter key and credit balance.
 5. The pipeline checks exact evidence-quote matches, question structure, four distinct options, one defensible answer, difficulty fit, and duplicate concepts/prompts. Only passing questions are appended to the private per-level R2 bank.
 6. Generated items remain `approved:false`; automated verification is not represented as human editorial approval.
-7. If AgentRouter credentials, credits, either model, trusted evidence or storage are unavailable, generation fails closed. The challenge timer does not start until a complete set of 20 questions is ready.
+7. If OpenRouter credentials, credits, either model, trusted evidence or storage are unavailable, generation fails closed. The challenge timer does not start until a complete set of 20 questions is ready.
 
 ## Provider and credit safeguards
 
 - Gemini and Groq are not part of the active generation or validation route. Any old secrets left in Cloudflare are ignored.
 - There is no Workers AI, Gemini or Groq fallback in the preview's player-facing generation path.
-- Generator and validator are separate models behind the same AgentRouter gateway.
-- A failed or ambiguous AgentRouter request is not automatically retried, to avoid duplicate prepaid usage.
+- Generator and validator are separate models behind the same OpenRouter gateway.
+- A failed or ambiguous OpenRouter request is not automatically retried, to avoid duplicate prepaid usage.
 - HTTP 402 / insufficient-credit responses stop generation. No automatic top-up or alternate paid provider is configured.
 - Billable provider smoke-generation endpoints have been removed. Routine preview deployment does not call a paid model.
 
@@ -36,9 +36,9 @@ The isolated backend Worker is `wallora-iq-ranked-api-preview`, configured by `p
 
 Required encrypted secret on the backend Worker:
 
-- `AGENTROUTER_API_KEY`
+- `OPENROUTER_API_KEY`
 
-AgentRouter's published integration guide documents the OpenAI-compatible base URL as `https://co.agentrouter.org/v1`; the backend sends non-streaming Chat Completions requests to `/chat/completions`. The current model catalogue lists `gpt-5.5` and `glm-5.2`.
+OpenRouter's published integration guide documents the OpenAI-compatible base URL as `https://openrouter.ai/api/v1`; the backend sends non-streaming Chat Completions requests to `/chat/completions`. The current model catalogue lists `openai/gpt-5.5` and `z-ai/glm-5.2`.
 
 ## Release boundary
 
