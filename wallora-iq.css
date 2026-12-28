@@ -412,3 +412,24 @@
 .iq-count-arrived{grid-column:1/-1;display:grid;gap:6px;text-align:center;color:#ffcf91}
 .iq-count-arrived span{font-size:9px;letter-spacing:.14em;color:#bda083}
 @media(max-width:360px){.iq-newyear-count{gap:4px;padding:11px 5px}.iq-count-unit b{font-size:18px}.iq-count-unit span{font-size:7px;letter-spacing:.1em}}
+
+
+/* Winner eligibility wallet submission modal */
+.iq-gift-modal-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.iq-gift-modal{position:relative;width:min(100%,430px);max-height:min(88dvh,760px);overflow:auto;padding:34px 24px 22px;border:1px solid rgba(231,166,91,.5);border-radius:24px;background:radial-gradient(ellipse at 50% 0,rgba(184,116,49,.2),transparent 48%),linear-gradient(155deg,#19130e,#080807 68%);box-shadow:0 20px 80px rgba(0,0,0,.72),0 0 35px rgba(220,147,69,.12);color:#f6eadc;text-align:center}
+.iq-gift-modal-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:1px solid rgba(230,179,118,.22);border-radius:50%;background:rgba(255,255,255,.04);color:#d8c4ac;font-size:22px;cursor:pointer}
+.iq-gift-modal-mark{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 13px;border-radius:50%;background:rgba(242,162,77,.12);color:#ffca85;font-size:22px;box-shadow:0 0 24px rgba(242,162,77,.2)}
+.iq-gift-modal-kicker{font-size:9px;letter-spacing:.2em;font-weight:800;color:#c79a69}
+.iq-gift-modal h2{margin:12px 0 9px;font:600 27px/1.15 Georgia,serif;color:#ffe0b2}
+.iq-gift-modal p{margin:0 0 20px;color:#c8b8a5;font-size:13px;line-height:1.6}
+.iq-gift-modal label{display:block;margin:0 0 8px;text-align:left;font-size:9px;letter-spacing:.15em;font-weight:800;color:#d5ad7c}
+.iq-gift-modal input{display:block;width:100%;box-sizing:border-box;padding:14px 13px;border:1px solid rgba(221,162,95,.35);border-radius:12px;outline:none;background:#0c0b09;color:#fff0dc;font:12px ui-monospace,monospace}
+.iq-gift-modal input:focus{border-color:#dca15e;box-shadow:0 0 0 3px rgba(220,161,94,.12)}
+.iq-gift-modal-hint{display:block;margin:9px 0 0;text-align:left;color:#9c8974;font-size:10px;line-height:1.5}
+.iq-gift-modal-error{min-height:16px;margin:8px 0!important;color:#f19b83!important;font-size:11px!important}
+.iq-gift-modal-submit{width:100%;padding:15px 12px;border:0;border-radius:12px;background:linear-gradient(110deg,#e4ae70,#b97739);color:#1a1008;font-size:10px;font-weight:900;letter-spacing:.12em;cursor:pointer}
+.iq-gift-modal-submit:disabled{opacity:.65;cursor:wait}
+.iq-gift-modal-later{display:block;margin:13px auto 0;padding:9px 12px;border:0;background:transparent;color:#bda78e;font-size:9px;letter-spacing:.12em;cursor:pointer}
+.iq-gift-modal-foot{display:block;margin-top:12px;color:#887865;font-size:9px;line-height:1.5}
+.iq-gift-modal-success{padding:14px 12px;border:1px solid rgba(129,173,132,.28);border-radius:12px;background:rgba(82,125,83,.1);color:#c6dfc3;font-size:10px;line-height:1.5;font-weight:800;letter-spacing:.07em}
+.iq-gift-wallet-open{width:100%;margin:10px 0;padding:14px;border:1px solid rgba(242,162,77,.48);border-radius:12px;background:rgba(242,162,77,.12);color:#ffd39a;font-size:10px;font-weight:800;letter-spacing:.12em}
