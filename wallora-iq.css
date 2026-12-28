@@ -391,3 +391,13 @@
 .iq-home-countdown-copy b{font:700 9px ui-monospace,monospace;letter-spacing:.01em;color:#ffd08f;white-space:nowrap}
 @keyframes iqHomeGlow{from{box-shadow:0 0 6px rgba(242,162,77,.1),inset 0 0 5px rgba(242,162,77,.04)}to{box-shadow:0 0 15px rgba(242,162,77,.28),inset 0 0 9px rgba(242,162,77,.1)}}
 @media(max-width:390px){.iq-home-countdown{min-width:90px;padding:5px 6px;gap:5px}.iq-home-countdown-copy b{font-size:8px}.iq-home-gift-dot{width:19px;height:19px;flex-basis:19px}}
+
+
+/* Compact illuminated New Year tree for the Home header countdown */
+.iq-home-tree{display:grid;place-items:center;width:25px;height:27px;flex:0 0 25px;color:#d89a56;filter:drop-shadow(0 0 5px rgba(255,181,91,.45));}
+.iq-home-tree svg{width:24px;height:27px;overflow:visible}
+.iq-home-tree .tree-light{fill:#ffe1a2;filter:drop-shadow(0 0 3px #ffbd65);animation:iqTreeTwinkle 1.8s ease-in-out infinite alternate}
+.iq-home-tree .l2{animation-delay:.35s}.iq-home-tree .l3{animation-delay:.8s}.iq-home-tree .l4{animation-delay:1.15s}
+@keyframes iqTreeTwinkle{from{opacity:.45; r:1px}to{opacity:1; r:1.7px}}
+.iq-home-countdown{box-shadow:0 0 12px rgba(242,162,77,.2),0 0 22px rgba(242,162,77,.08),inset 0 0 8px rgba(242,162,77,.07)}
+@media(prefers-reduced-motion:reduce){.iq-home-tree .tree-light,.iq-home-countdown{animation:none}}
