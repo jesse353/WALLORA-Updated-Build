@@ -45,3 +45,12 @@ The `/health` response reports only whether each secret is configured; it never 
 ## Release boundary
 
 This branch and its Workers remain preview-only. Production WALLORA routes, production Firestore IQ collections and production R2 objects are untouched. Do not merge or promote without explicit user approval.
+
+
+## Production provider verification
+
+- Gemini generates the candidate question batch from retrieved source excerpts.
+- Groq performs an editorial/source-support review with the generated key and explanation.
+- A separate Groq blind-solve request receives only the source excerpts, question prompts, and options; it does not receive the answer key or explanation.
+- A question is accepted only when both Groq checks pass and the blind-solve answer agrees with Gemini's answer key.
+- The preview smoke route runs one bounded 20-question batch and does not persist its output. It must never be exposed as a public player route.
