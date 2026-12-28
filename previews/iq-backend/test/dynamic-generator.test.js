@@ -76,6 +76,45 @@ describe("Gemini and Groq production routing", () => {
   });
 });
 
+  it("falls back only to the second documented free Gemini Flash-Lite model on temporary primary-model outage", async () => {
+    const ai = makeAi();
+    const requests = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, init) => {
+      const urlText = String(url);
+      requests.push({ url: urlText, body: JSON.parse(init.body) });
+      if (urlText.includes("gemini-3.5-flash-lite")) {
+        return new Response(JSON.stringify({ error: { message: "temporary capacity" } }), { status: 503 });
+      }
+      if (urlText.includes("generativelanguage.googleapis.com")) {
+        const body = JSON.parse(init.body);
+        const input = {
+          messages: [
+            { role: "system", content: body.systemInstruction.parts[0].text },
+            { role: "user", content: body.contents[0].parts[0].text },
+          ],
+          chat_template_kwargs: { enable_thinking: false },
+        };
+        const result = await ai.run("@cf/google/gemma-4-26b-a4b-it", input);
+        return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: result.choices[0].message.content }] } }] }), { status: 200 });
+      }
+      return new Response(JSON.stringify(await ai.run("@cf/zai-org/glm-4.7-flash", JSON.parse(init.body))), { status: 200 });
+    }));
+
+    const result = await runGenerationWave(
+      { GEMINI_API_KEY: "gemini-test-secret", GROQ_API_KEY: "groq-test-secret" },
+      options(),
+    );
+    expect(result.accepted).toHaveLength(20);
+    expect(requests.filter(item => item.url.includes("generativelanguage.googleapis.com")).map(item => item.url)).toEqual([
+      expect.stringContaining("gemini-3.5-flash-lite"),
+      expect.stringContaining("gemini-3.1-flash-lite"),
+    ]);
+    expect(result.diagnostics.modelCalls.filter(call => call.stage === "generation").map(call => [call.model, call.ok])).toEqual([
+      ["gemini-3.5-flash-lite", false],
+      ["gemini-3.1-flash-lite", true],
+    ]);
+    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3.1-flash-lite")).toBe(true);
+  });
 describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
