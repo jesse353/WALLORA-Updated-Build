@@ -8,6 +8,65 @@ import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from
 const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, ...extra });
 const wave = (ai, extra) => runGenerationWave({ AI: ai }, options(extra));
 
+describe("Gemini and Groq generation routing", () => {
+  function externalFetch({ failGeminiGeneration = false } = {}) {
+    const keys = new Map();
+    const calls = [];
+    let generationCount = 0;
+    const source = articleFetch;
+    const fetchImpl = async (url, init = {}) => {
+      if (url.startsWith("https://archive.example.edu/")) return source(url);
+      const isGemini = url.includes("generativelanguage.googleapis.com");
+      const provider = isGemini ? "gemini" : "groq";
+      const body = JSON.parse(init.body || "{}");
+      const payloadText = isGemini ? body.contents?.[0]?.parts?.[0]?.text : body.messages?.[1]?.content;
+      const payload = JSON.parse(payloadText);
+      const stage = payload.requestedCount ? "generation" : payload.candidates ? "review" : "blind";
+      calls.push({ provider, stage });
+      if (failGeminiGeneration && provider === "gemini" && stage === "generation" && generationCount++ === 0) {
+        return { ok: false, status: 429, json: async () => ({}) };
+      }
+      let result;
+      if (stage === "generation") {
+        const questions = Array.from({ length: payload.requestedCount }, () => question());
+        for (const item of questions) keys.set(item.prompt, item.correctIndex);
+        result = { questions };
+      } else if (stage === "review") {
+        result = { decisions: payload.candidates.map(item => ({ candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false })) };
+      } else {
+        result = { answers: payload.questions.map(item => ({ candidateId: item.candidateId, correctOptions: [keys.get(item.prompt) ?? 0] })) };
+      }
+      const text = JSON.stringify(result);
+      return {
+        ok: true, status: 200,
+        json: async () => isGemini
+          ? { candidates: [{ content: { parts: [{ text }] }, finishReason: "STOP" }] }
+          : { choices: [{ message: { content: text }, finish_reason: "stop" }] },
+      };
+    };
+    fetchImpl.calls = calls;
+    return fetchImpl;
+  }
+
+  it("uses Gemini for generation and Groq for both independent validation passes", async () => {
+    const fetchImpl = externalFetch();
+    const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
+    expect(result.accepted).toHaveLength(20);
+    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.provider === "gemini")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.provider === "groq")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3-flash-preview" && item.verification.validatorModel === "openai/gpt-oss-120b")).toBe(true);
+  });
+
+  it("switches generation to Groq when Gemini is rate-limited, then validates with Gemini", async () => {
+    const fetchImpl = externalFetch({ failGeminiGeneration: true });
+    const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
+    expect(result.accepted).toHaveLength(20);
+    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.provider === "groq")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.provider === "gemini")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "openai/gpt-oss-120b" && item.verification.validatorModel === "gemini-3-flash-preview")).toBe(true);
+  });
+});
+
 describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
