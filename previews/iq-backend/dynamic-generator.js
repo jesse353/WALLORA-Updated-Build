@@ -469,11 +469,11 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       const result = await callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs);
       const parsed = parseArray(result, key);
       if (parsed.truncated || result?.choices?.[0]?.finish_reason === "length") ctx.diagnostics.truncatedResponses++;
-      ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: true });
+      ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: true });
       return parsed.items;
     } catch (error) {
       const kind = classifyModelError(error);
-      ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
+      ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: false, error: kind });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
       if (kind === "quota_exhausted" || kind === "rate_limited") {
         ctx.quotaExhausted = true;
