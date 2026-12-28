@@ -326,6 +326,9 @@ export default {
           error: call.error || null,
           detail: call.detail || null,
           model: call.model || null,
+          itemCount: Number(call.itemCount) || 0,
+          responseChars: Number(call.responseChars) || 0,
+          truncated: call.truncated === true,
           ms: Number(call.ms) || 0,
         }));
         const ok = result.accepted?.length === 20 &&
