@@ -66,8 +66,7 @@ jobs:
           readiness_code=$(curl -sS -o /tmp/iq-readiness.json -w '%{http_code}' "$BASE_URL/api/iq/health")
           echo "Ranked readiness route -> $readiness_code"
           test "$readiness_code" = "200"
-          grep -q '"approvedPerLevel"' /tmp/iq-readiness.json
-          grep -q '"requiredPerLevel"' /tmp/iq-readiness.json
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-readiness.json","utf8")); console.log("Dynamic readiness:", JSON.stringify({ready:d.ready,dynamicGeneration:d.dynamicGeneration,requiredPerLevel:d.requiredPerLevel,firebaseCredentialReady:d.firebaseCredentialCheck?.ready,blockers:d.blockers})); if(d.ready!==true || d.dynamicGeneration!==true || d.requiredPerLevel!==0 || d.firebaseCredentialCheck?.ready!==true) process.exit(1);'
           test_readiness_code=$(curl -sS -o /tmp/iq-test-readiness.json -w '%{http_code}' -H "Authorization: Bearer readiness-probe" "$BASE_URL/api/__test/iq/health")
           echo "Synthetic readiness route -> $test_readiness_code"
           test "$test_readiness_code" = "200"
