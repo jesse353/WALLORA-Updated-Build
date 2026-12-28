@@ -54,8 +54,8 @@ const CURATED_SOURCES = [
 
 const TEST_GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const TEST_VALIDATOR_MODEL = "@cf/zai-org/glm-4.7-flash";
-const GEMINI_MODEL = "gemini-3.5-flash-lite";
-const GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite";
+const GEMINI_MODEL = "gemini-3.8-flash";
+const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const GROQ_MODEL = "openai/gpt-oss-20b";
 const BATCH_SIZE = 20;
 const MAX_SOURCE_BYTES = 900_000;
@@ -487,8 +487,11 @@ function providerModel(ctx, role) {
 
 // One model call plus at most one retry for recoverable failures.
 async function callForArray(ctx, stage, model, system, payload, key, options, timeoutMs) {
-  let activeModel = model;
-  let usedGeminiFallback = false;
+  const generationModels = stage === "generation" && !ctx.testMode
+    ? [model, ...GEMINI_FALLBACK_MODELS]
+    : [model];
+  let modelIndex = 0;
+  let activeModel = generationModels[modelIndex];
   for (let attempt = 0; ; attempt++) {
     if (stage === "generation" && ctx.generatorQuotaExhausted) throw new Error("free_generator_quota_exhausted");
     if (stage !== "generation" && ctx.validatorQuotaExhausted) throw new Error("free_validator_quota_exhausted");
@@ -526,11 +529,11 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       // temporary 503/429 capacity errors. Switch once to Google's second
       // documented free Flash-Lite model; never switch to a paid model.
       const fallbackAllowed = stage === "generation" && !ctx.testMode &&
-        !usedGeminiFallback && activeModel === GEMINI_MODEL &&
-        ["malformed", "model_error"].includes(kind);
+        modelIndex < generationModels.length - 1 &&
+        ["malformed", "model_error", "timeout"].includes(kind);
       if (fallbackAllowed) {
-        activeModel = GEMINI_FALLBACK_MODEL;
-        usedGeminiFallback = true;
+        modelIndex++;
+        activeModel = generationModels[modelIndex];
         continue;
       }
 
