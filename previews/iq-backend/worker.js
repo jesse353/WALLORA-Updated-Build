@@ -26,7 +26,8 @@ const RANKS = [
 const ROUND_SIZE = 20;
 const sourceProbeCache = new Map();
 const PREPARATION_ERRORS = {
-  question_quota_exhausted: "Free question generation is temporarily unavailable because a provider quota was reached. No timer started. Please try again after the free allowance resets.",
+  question_quota_exhausted: "The free question-generation allowance is exhausted for now. No timer started. Please try again when the free allowance resets.",
+  question_model_rate_limited: "The free question service is temporarily busy. No timer started. Please wait a little and try again.",
   question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
   question_model_timeout: "The question models took too long to respond. No timer started. Please retry.",
   question_model_rate_limited: "The question service is busy right now. No timer started. Please retry in a minute.",
