@@ -772,22 +772,30 @@ export async function generateVerifiedQuestions(env, { count = 20, existingQuest
   return accepted.slice(0, count);
 }
 
-// Protected configuration diagnostic. This deliberately makes no billable
-// request; it only reports whether the sole gateway secret is present.
-export async function probeExternalProviders(env) {
-  const configured = Boolean(env?.AGENTROUTER_API_KEY);
-  return {
-    previewOnly: true,
-    checkedAt: new Date().toISOString(),
-    ok: configured,
-    providers: [{
-      provider: "AgentRouter",
-      configured,
-      ok: configured,
-      endpoint: AGENTROUTER_ENDPOINT,
-      generatorModel: EXTERNAL_MODELS.agentrouter_generator,
-      validatorModel: EXTERNAL_MODELS.agentrouter_validator,
-      error: configured ? null : "secret_missing",
-    }],
+// Preview-only, non-generation authentication probe. GET /models does not
+// create a completion and therefore does not consume model-generation credits.
+export async function probeExternalProviders(env, fetchImpl = fetch) {
+  const key = typeof env?.AGENTROUTER_API_KEY === "string" ? env.AGENTROUTER_API_KEY.trim() : "";
+  const configured = key.length > 0;
+  if (!configured) return {
+    previewOnly: true, checkedAt: new Date().toISOString(), ok: false,
+    providers: [{ provider: "AgentRouter", configured: false, ok: false, endpoint: AGENTROUTER_ENDPOINT, generatorModel: EXTERNAL_MODELS.agentrouter_generator, validatorModel: EXTERNAL_MODELS.agentrouter_validator, status: null, error: "secret_missing" }],
   };
+  try {
+    const response = await fetchImpl("https://co.agentrouter.org/v1/models", {
+      method: "GET",
+      headers: { authorization: "Bearer " + key, accept: "application/json" },
+      signal: AbortSignal.timeout(10000),
+    });
+    const ok = response.ok;
+    return {
+      previewOnly: true, checkedAt: new Date().toISOString(), ok,
+      providers: [{ provider: "AgentRouter", configured: true, ok, endpoint: AGENTROUTER_ENDPOINT, generatorModel: EXTERNAL_MODELS.agentrouter_generator, validatorModel: EXTERNAL_MODELS.agentrouter_validator, status: response.status, error: ok ? null : response.status === 401 || response.status === 403 ? "authentication_rejected" : response.status === 429 ? "rate_limited" : "gateway_unavailable" }],
+    };
+  } catch (error) {
+    return {
+      previewOnly: true, checkedAt: new Date().toISOString(), ok: false,
+      providers: [{ provider: "AgentRouter", configured: true, ok: false, endpoint: AGENTROUTER_ENDPOINT, generatorModel: EXTERNAL_MODELS.agentrouter_generator, validatorModel: EXTERNAL_MODELS.agentrouter_validator, status: null, error: error?.name === "TimeoutError" ? "timeout" : "network_error" }],
+    };
+  }
 }
