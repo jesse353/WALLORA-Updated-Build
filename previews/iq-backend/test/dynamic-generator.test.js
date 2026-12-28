@@ -5,7 +5,7 @@ import {
 } from "../dynamic-generator.js";
 import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from "./helpers.js";
 
-const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervalMs: 0, ...extra });
+const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { gemini: 0, groq: 0 }, ...extra });
 const wave = (ai, extra) => runGenerationWave({ AI: ai }, options(extra));
 
 describe("Gemini and Groq generation routing", () => {
@@ -33,7 +33,7 @@ describe("Gemini and Groq generation routing", () => {
         for (const item of questions) keys.set(item.prompt, item.correctIndex);
         result = { questions };
       } else if (stage === "review") {
-        result = { decisions: payload.candidates.map(item => ({ candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false })) };
+        result = { decisions: payload.candidates.map(item => ({ candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false, correctOptions: [keys.get(item.prompt) ?? 0] })) };
       } else {
         result = { answers: payload.questions.map(item => ({ candidateId: item.candidateId, correctOptions: [keys.get(item.prompt) ?? 0] })) };
       }
@@ -49,7 +49,7 @@ describe("Gemini and Groq generation routing", () => {
     return fetchImpl;
   }
 
-  it("uses Gemini for generation and Groq for both independent validation passes", async () => {
+  it("uses Gemini for generation and Groq for independent review plus blind answer validation", async () => {
     const fetchImpl = externalFetch();
     const result = await runGenerationWave({ GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(20);
