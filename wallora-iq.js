@@ -1,7 +1,7 @@
 /* WALLORA IQ integrated feature. Reuses WALLORA's existing Firebase session. */
 (function(){
 'use strict';
-const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global'};
+const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{}}};
 const levels=['advanced','expert','master','insane'];
 const testMode=location.hostname==='wallora-iq-integrated-preview.walloraapp.workers.dev'&&new URLSearchParams(location.search).get('test')==='1';
 const $=id=>document.getElementById(id);
@@ -22,6 +22,38 @@ async function api(path,method,body){
  if(r.status===401||r.status===403)r=await send(true);
  let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(err(d.error));return d;
 }
+async function refreshReadiness(){
+ const u=user();
+ if(!u){IQ.readiness={ready:false,loading:false,approvedPerLevel:{}};renderLaunchState();return}
+ IQ.readiness={...IQ.readiness,loading:true};
+ try{
+  const token=await u.getIdToken();
+  const path=testMode?'/api/__test/iq/health':'/api/iq/health';
+  const response=await fetch(path,{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(data.error||'readiness_unavailable');
+  IQ.readiness={ready:data.ready===true,loading:false,approvedPerLevel:data.approvedPerLevel||{},blockers:data.blockers||[],requiredPerLevel:Number(data.requiredPerLevel||200)};
+ }catch(e){IQ.readiness={ready:false,loading:false,approvedPerLevel:{},blockers:['readiness_unavailable'],error:e.message||'readiness_unavailable'};}
+ renderLaunchState();
+}
+function renderLaunchState(){
+ const button=$('iqStartButton'),note=$('iqReviewText');
+ if(button){
+  const canResume=!!IQ.attemptId,ready=IQ.readiness.ready;
+  button.disabled=!(ready||canResume);
+  button.setAttribute('aria-disabled',String(button.disabled));
+  const label=canResume?(testMode?'RESUME TEST CHALLENGE':'RESUME CHALLENGE'):testMode?'START SYNTHETIC CHALLENGE':'START RANKED CHALLENGE';
+  button.innerHTML=(IQ.readiness.loading&&!canResume?'CHECKING READINESS':!ready&&!canResume?(testMode?'SYNTHETIC TEST UNAVAILABLE':'RANKED PLAY IN REVIEW'):label)+' <span>↗</span>';
+ }
+ if(note){
+  if(testMode)note.textContent='Synthetic test rounds use isolated sample questions and never affect real rankings.';
+  else if(IQ.readiness.ready)note.textContent='Ranked play is ready. Questions, timing and scoring are verified by the WALLORA server.';
+  else if(IQ.readiness.blockers?.includes('reviewed_question_bank_incomplete')){
+   const counts=IQ.readiness.approvedPerLevel||{};
+   note.textContent='Ranked play is paused: '+['advanced','expert','master','insane'].map(k=>k[0].toUpperCase()+k.slice(1)+' '+Number(counts[k]||0)+'/'+IQ.readiness.requiredPerLevel).join(' · ')+'. The question bank must pass editorial review before ranked play opens.';
+  }else note.textContent='Ranked readiness could not be verified. Play remains safely locked until the service is available.';
+ }
+}
 function livingEntry(){return '<section class="iq-living-entry"><div class="iq-entry-art" aria-hidden="true"></div><div class="iq-entry-copy"><small>WALLORA / INTELLIGENCE</small><h2>WALLORA <em>IQ</em></h2><p>Clarity is a competitive edge. Twenty questions. One continuous clock. A rank that is earned.</p><button type="button" data-iq="open">ENTER THE IQ EXPERIENCE <span>↗</span></button></div><div class="iq-entry-mark">IQ</div></section>'}
 function open(){
  if(!user()){toast('Sign in to WALLORA first to access IQ.');if(typeof showGate==='function')showGate('welcome');return}
@@ -38,10 +70,11 @@ function home(){
  '<section class="iq-record"><div class="iq-section-label"><span>01</span> YOUR IQ RECORD</div><div id="iqProfile" class="iq-profile"><span class="iq-profile-note">Loading your record…</span></div></section>'+
  '<section class="iq-arena"><div class="iq-section-label"><span>02</span> SELECT YOUR ARENA</div><div class="iq-arena-heading"><h2>Choose your<br><em>level of play.</em></h2><p>Four levels. Twenty questions. One continuous clock. Your result is verified by the WALLORA engine.</p></div>'+
  '<div class="iq-levels">'+levels.map((l,i)=>'<button class="iq-level '+(IQ.level===l?'active':'')+'" data-iq="level" data-level="'+l+'" aria-pressed="'+(IQ.level===l?'true':'false')+'"><span class="iq-level-index">0'+(i+1)+'</span><span class="iq-level-main"><b>'+l.toUpperCase()+'</b><small>'+descriptor[l]+'</small></span><span class="iq-level-time">'+duration[l]+'</span><span class="iq-level-arrow">↗</span></button>').join('')+'</div></section>'+
- '<section class="iq-launch"><div class="iq-launch-copy"><small>THE CHALLENGE</small><strong>20 questions <i>·</i> one countdown</strong><span>Time never resets between questions.</span></div><button class="iq-primary iq-launch-button" data-iq="start" '+(!testMode?'disabled aria-disabled="true"':'')+'>'+(testMode?(IQ.attemptId?'RESUME TEST CHALLENGE':'START SYNTHETIC CHALLENGE'):'RANKED PLAY IN REVIEW')+' <span>↗</span></button></section>'+
- '<div class="iq-review-note '+(testMode?'iq-review-note-test':'')+'"><span class="iq-review-mark">i</span><p>'+(testMode?'Synthetic test rounds use isolated sample questions and never affect real rankings.':'Ranked challenges are temporarily paused while the 800-question bank completes independent editorial review. No unapproved questions will be served.')+'</p></div>'+
+ '<section class="iq-launch"><div class="iq-launch-copy"><small>THE CHALLENGE</small><strong>20 questions <i>·</i> one countdown</strong><span>Time never resets between questions.</span></div><button id="iqStartButton" class="iq-primary iq-launch-button" data-iq="start" disabled aria-disabled="true">CHECKING READINESS <span>↗</span></button></section>'+
+ '<div class="iq-review-note '+(testMode?'iq-review-note-test':'')+'"><span class="iq-review-mark">i</span><p id="iqReviewText">'+(testMode?'Checking isolated synthetic challenge readiness…':'Checking ranked challenge readiness…')+'</p></div>'+
  '<div class="iq-lower-actions"><button class="iq-secondary" data-iq="leaderboard">VIEW LEADERBOARD <span>↗</span></button><p id="iqStatus" class="iq-status">'+(IQ.attemptId?'An active challenge is saved. Resume it on its original countdown.':'')+'</p></div><div id="iqBoard"></div>';
  refreshProfile();
+ refreshReadiness();
 }
 async function refreshProfile(){const n=$('iqProfile');if(!n)return;try{const p=await api('/profile','GET');n.innerHTML='<div><b>'+Number(p.lifetimeXp||0).toLocaleString()+'</b><small>LIFETIME XP</small></div><div><b>'+esc(p.rank||'Novice')+'</b><small>CURRENT RANK</small></div><div><b>'+Number(p.attempts||0)+'</b><small>ROUNDS</small></div><div><b>'+(p.accuracy==null?'—':esc(p.accuracy)+'%')+'</b><small>ACCURACY</small></div>';}catch(e){n.innerHTML='<span class="iq-profile-note">Your IQ stats will appear here once the ranked service is available.</span>';}}
 function quiz(){
@@ -52,7 +85,7 @@ function quiz(){
 function tick(){const n=$('iqTimer');if(!n)return;const s=Math.max(0,Math.ceil((IQ.deadline-Date.now())/1000));n.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');n.classList.toggle('is-urgent',s<=20&&s>0);n.classList.toggle('is-expired',s<=0);if(s<=0&&IQ.timer){clearInterval(IQ.timer);IQ.timer=null;submit(true)}}
 function clock(deadline){IQ.deadline=Number(deadline);if(IQ.timer)clearInterval(IQ.timer);IQ.timer=setInterval(tick,200);tick()}
 async function start(){
- try{status('Allocating your server-ranked challenge…');if(IQ.attemptId){await resume();return}
+ try{if(!IQ.attemptId&&!IQ.readiness.ready){status('Ranked play is not ready yet. The question bank and server readiness checks must pass first.',true);return}status('Allocating your server-ranked challenge…');if(IQ.attemptId){await resume();return}
  const c=await api('/challenge','POST',{level:IQ.level});IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions||[];IQ.answers={};IQ.index=0;saveAnswers();
  const s=await api('/start','POST',{attemptId:IQ.attemptId});quiz();clock(s.deadlineAt);
  }catch(e){home();status(e.message,true)}
