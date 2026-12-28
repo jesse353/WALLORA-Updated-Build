@@ -30,7 +30,6 @@ const PREPARATION_ERRORS = {
   question_model_rate_limited: "The free question service is temporarily busy. No timer started. Please wait a little and try again.",
   question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
   question_model_timeout: "The question models took too long to respond. No timer started. Please retry.",
-  question_model_rate_limited: "The question service is busy right now. No timer started. Please retry in a minute.",
   question_model_malformed: "The question models returned unreadable answers. No timer started. Please retry.",
   question_model_error: "The question service is unavailable right now. No timer started. Please retry shortly.",
   question_provider_credentials_missing: "The free AI providers are not configured yet. No timer started.",
