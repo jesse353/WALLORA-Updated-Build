@@ -751,7 +751,7 @@ export async function runGenerationWave(env, {
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
     providerThrottle: { queues: {}, lastCallAt: {}, intervals: {} },
     startedAt: Date.now(), quotaExhausted: false, generatorQuotaExhausted: false, validatorQuotaExhausted: false,
-    generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
+    generationTimeoutMs: modelTimeoutMs || 20000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
   const { pages, retrieved, failures } = await searchSources(sourceCatalog, fetchImpl, sourceCache, batches * 4);
   diagnostics.sourcesRetrieved = retrieved;
