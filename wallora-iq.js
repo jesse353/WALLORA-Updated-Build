@@ -20,7 +20,7 @@ async function api(path,method,body){
  const send=async(force)=>{const token=await u.getIdToken(!!force);return fetch((testMode?'/api/__test/iq':'/api/iq')+path,{method:method||'GET',headers:Object.assign({Authorization:'Bearer '+token},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'})};
  let r;try{r=await send(false)}catch(e){throw Error('Could not reach the ranked service. Your saved answers have been kept; retry when connected.')}
  if(r.status===401||r.status===403)r=await send(true);
- let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Error(d.message||err(d.error));return d;
+ let d={};try{d=await r.json()}catch(e){}if(!r.ok){const failure=Error(d.message||err(d.error));failure.code=d.error||'';failure.status=r.status;throw failure}return d;
 }
 async function refreshReadiness(){
  const u=user();
@@ -100,14 +100,15 @@ async function start(){
   const s=await api('/start','POST',{attemptId:IQ.attemptId});
   if(!Number.isFinite(Number(s.deadlineAt)))throw Error('The server did not return a valid countdown deadline. Your challenge is saved; use Resume Challenge.');
   quiz();clock(s.deadlineAt);
- }catch(e){if(e.message===err('attempt_in_progress')){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
+ }catch(e){if(e.code==='attempt_in_progress'||e.message==='Finish or let your current challenge expire before starting another.'){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
  finally{IQ.busy=false;renderLaunchState()}
 }
 async function resume(){
  try{const id=IQ.attemptId||saved(),r=await api('/resume'+(id?'?attemptId='+encodeURIComponent(id):''),'GET');
  if(r.completed&&r.result){clearAnswers();saveId('');IQ.attemptId=null;result(r.result,true);return}
  if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
- IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions||[];restoreAnswers();const firstUnanswered=IQ.questions.findIndex(q=>!IQ.answers[q.id]);IQ.index=firstUnanswered>=0?firstUnanswered:Math.max(0,IQ.questions.length-1);
+ if(!Array.isArray(r.questions)||r.questions.length!==20||r.questions.some(q=>!q||typeof q.id!=='string'||typeof q.prompt!=='string'||!Array.isArray(q.options)||q.options.length!==4))throw Error('Your saved challenge could not be restored as 20 complete questions. The server has kept the attempt; please retry recovery.');
+ IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions;restoreAnswers();const firstUnanswered=IQ.questions.findIndex(q=>!IQ.answers[q.id]);IQ.index=firstUnanswered>=0?firstUnanswered:Math.max(0,IQ.questions.length-1);
  if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});clock(s.deadlineAt)}else clock(r.deadlineAt);quiz();
  }catch(e){status(e.message,true)}
 }
