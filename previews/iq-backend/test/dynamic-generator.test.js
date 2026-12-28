@@ -5,10 +5,10 @@ import {
 } from "../dynamic-generator.js";
 import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from "./helpers.js";
 
-const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { agentrouter_generator: 0, agentrouter_validator: 0 }, ...extra });
+const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { openrouter_generator: 0, openrouter_validator: 0 }, ...extra });
 const wave = (ai, extra) => runGenerationWave({ AI: ai, IQ_TEST_MODE: true }, options(extra));
 
-describe("AgentRouter-only generation routing", () => {
+describe("OpenRouter-only generation routing", () => {
   function externalFetch({ failGeneration = false, failReview = false } = {}) {
     const keys = new Map();
     const calls = [];
@@ -16,17 +16,17 @@ describe("AgentRouter-only generation routing", () => {
     const fetchImpl = async function(url, init = {}) {
       if (this !== undefined) throw new TypeError("fetch was called with a receiver");
       if (url.startsWith("https://archive.example.edu/")) return source(url);
-      if (url !== "https://co.agentrouter.org/v1/chat/completions") throw new Error("unexpected_provider_endpoint");
+      if (url !== "https://openrouter.ai/api/v1/chat/completions") throw new Error("unexpected_provider_endpoint");
       const body = JSON.parse(init.body || "{}");
       const model = body.model;
-      const provider = model === "gpt-5.5" ? "agentrouter_generator" : "agentrouter_validator";
+      const provider = model === "openai/gpt-5.5" ? "openrouter_generator" : "openrouter_validator";
       const payload = JSON.parse(body.messages?.[1]?.content || "{}");
       const stage = payload.requestedCount ? "generation" : payload.candidates ? "review" : "blind";
       calls.push({ provider, model, stage, batch: payload.sources?.[0]?.url || "unknown" });
-      if (failGeneration && provider === "agentrouter_generator" && stage === "generation") {
+      if (failGeneration && provider === "openrouter_generator" && stage === "generation") {
         return { ok: false, status: 402, headers: { get: () => null }, json: async () => ({ error: "credit exhausted" }) };
       }
-      if (failReview && provider === "agentrouter_validator" && stage === "review") {
+      if (failReview && provider === "openrouter_validator" && stage === "review") {
         return { ok: false, status: 429, headers: { get: name => name === "retry-after" ? "13" : null }, json: async () => ({}) };
       }
       let result;
@@ -48,18 +48,18 @@ describe("AgentRouter-only generation routing", () => {
 
   it("uses GPT-5.5 for generation and GLM-5.2 for independent review and blind answers", async () => {
     const fetchImpl = externalFetch();
-    const result = await runGenerationWave({ AGENTROUTER_API_KEY: "test-agentrouter" }, options({ fetchImpl }));
+    const result = await runGenerationWave({ OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(30);
-    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "gpt-5.5")).toBe(true);
-    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "glm-5.2")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "gpt-5.5" && item.verification.validatorModel === "glm-5.2")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "openai/gpt-5.5")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "z-ai/glm-5.2")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "openai/gpt-5.5" && item.verification.validatorModel === "z-ai/glm-5.2")).toBe(true);
     expect(fetchImpl.calls.every(call => call.provider.startsWith("agentrouter_"))).toBe(true);
   });
 
-  it("does not fall back or retry when AgentRouter credits are exhausted", async () => {
+  it("does not fall back or retry when OpenRouter credits are exhausted", async () => {
     const fetchImpl = externalFetch({ failGeneration: true });
     const ai = makeAi();
-    const result = await runGenerationWave({ AI: ai, AGENTROUTER_API_KEY: "test-agentrouter" }, options({ fetchImpl }));
+    const result = await runGenerationWave({ AI: ai, OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(0);
     expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
     expect(fetchImpl.calls).toHaveLength(1);
@@ -69,11 +69,11 @@ describe("AgentRouter-only generation routing", () => {
   it("does not fall back to Workers AI or repeat a failed independent review", async () => {
     const fetchImpl = externalFetch({ failReview: true });
     const ai = makeAi();
-    const result = await runGenerationWave({ AI: ai, AGENTROUTER_API_KEY: "test-agentrouter" }, options({ fetchImpl }));
+    const result = await runGenerationWave({ AI: ai, OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(0);
     expect(fetchImpl.calls.filter(call => call.stage === "review")).toHaveLength(1);
     expect(ai.calls).toHaveLength(0);
-    expect(result.diagnostics.providerErrors.some(error => error.provider === "agentrouter" && error.status === 429)).toBe(true);
+    expect(result.diagnostics.providerErrors.some(error => error.provider === "openrouter" && error.status === 429)).toBe(true);
   });
 });
 
@@ -242,7 +242,7 @@ describe("limits and outages", () => {
   });
 
   it("rejects an unavailable AI binding", async () => {
-    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("agentrouter_api_key_missing");
+    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("openrouter_api_key_missing");
   });
 });
 
