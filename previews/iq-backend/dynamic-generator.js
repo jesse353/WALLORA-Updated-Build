@@ -42,7 +42,7 @@ const CURATED_SOURCES = [
 const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const VALIDATOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const MAX_SOURCE_BYTES = 900_000;
-const MAX_SOURCE_TEXT = 7_000;
+const MAX_SOURCE_TEXT = 4_200;
 const TRUSTED_DOMAINS = [
   "britannica.com", "metmuseum.org", "moma.org", "tate.org.uk",
   "nationalgallery.org.uk", "vam.ac.uk", "getty.edu", "si.edu",
@@ -50,7 +50,7 @@ const TRUSTED_DOMAINS = [
   "nih.gov", "nps.gov", "rsc.org", "nature.com", "science.org",
   "jstor.org", "unesco.org", "kew.org", "bl.uk", "ox.ac.uk",
   "cam.ac.uk", "harvard.edu", "mit.edu", "stanford.edu",
-  "cornell.edu", "ucl.ac.uk", "worldhistory.org",
+  "cornell.edu", "ucl.ac.uk", "worldhistory.org", "computerhistory.org", "cooperhewitt.org",
 ];
 
 function randomOrder(values) {
@@ -201,7 +201,7 @@ async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES)
       return null;
     }
   }));
-  return pages.filter(Boolean).slice(0, 12);
+  return pages.filter(Boolean).slice(0, 8);
 }
 
 function validateShape(question, sources) {
