@@ -352,7 +352,25 @@ export default {
           truncated: call.truncated === true,
           ms: Number(call.ms) || 0,
         }));
+        const verifiedCount = accepted.filter(item =>
+          item?.verification?.status === "passed" &&
+          item?.verification?.method === "source-grounded-dual-model" &&
+          typeof item?.verification?.verifiedAt === "string" &&
+          typeof item?.verification?.sourceId === "string" &&
+          typeof item?.evidenceQuote === "string" && item.evidenceQuote.length >= 35 &&
+          typeof item?.source?.url === "string"
+        ).length;
+        const countFor = stage => safeCalls
+          .filter(call => call.stage === stage && call.ok)
+          .reduce((total, call) => total + call.itemCount, 0);
+        const generatedCount = countFor("generation");
+        const reviewedCount = countFor("review");
+        const blindSolvedCount = countFor("blind_answer");
         const ok = accepted.length >= ROUND_SIZE &&
+          verifiedCount === accepted.length &&
+          generatedCount >= ROUND_SIZE &&
+          reviewedCount >= blindSolvedCount &&
+          blindSolvedCount >= accepted.length &&
           safeCalls.some(call => call.stage === "generation" && call.ok) &&
           safeCalls.some(call => call.stage === "review" && call.ok) &&
           safeCalls.some(call => call.stage === "blind_answer" && call.ok);
@@ -362,6 +380,8 @@ export default {
           providers: { generation: "Gemini", reviewAndBlindSolve: "Groq" },
           ok,
           accepted: accepted.length,
+          verifiedCount,
+          verificationCounts: { generated: generatedCount, reviewed: reviewedCount, blindSolved: blindSolvedCount },
           sourcesRetrieved,
           sourcesAccepted,
           candidatesGenerated,
