@@ -56,16 +56,16 @@ jobs:
           NODE
           for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
       - name: Deploy isolated dynamic IQ backend
-        id: deploy-iq-backend
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
         if: github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          SMOKE_TOKEN=$(openssl rand -hex 32)
+          # Derive the same private token in each step. Masked GitHub outputs are
+          # not reliable for passing secrets between steps.
+          SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
           echo "::add-mask::$SMOKE_TOKEN"
-          echo "smoke_token=$SMOKE_TOKEN" >> "$GITHUB_OUTPUT"
           npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
       - name: Deploy isolated integrated preview
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
@@ -135,9 +135,11 @@ jobs:
         if: contains(github.event.head_commit.message, '[live-providers]')
         env:
           BASE_URL: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
-          IQ_SMOKE_TOKEN: ${{ steps.deploy-iq-backend.outputs.smoke_token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -euo pipefail
+          IQ_SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
+          echo "::add-mask::$IQ_SMOKE_TOKEN"
           code=$(curl -sS --max-time 35 -o /tmp/iq-providers.json -w '%{http_code}' -H "x-iq-smoke: $IQ_SMOKE_TOKEN" "$BASE_URL/diagnostics/smoke/providers")
           echo "Provider diagnostic -> $code"
           if [ "$code" != "200" ]; then cat /tmp/iq-providers.json; exit 1; fi
@@ -146,8 +148,10 @@ jobs:
         if: contains(github.event.head_commit.message, '[live-generate]')
         env:
           HEAD_MESSAGE: ${{ github.event.head_commit.message }}
-          IQ_SMOKE_TOKEN: ${{ steps.deploy-iq-backend.outputs.smoke_token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
+          IQ_SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
+          echo "::add-mask::$IQ_SMOKE_TOKEN"
           for level in advanced expert master insane; do
             case "$HEAD_MESSAGE" in *"[$level]"*) ;; *) continue ;; esac
             echo "LIVE $level"
