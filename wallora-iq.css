@@ -281,7 +281,7 @@
 .iq-board-empty span{font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#89827b}
 .iq-reference-launch{margin:20px 0 0;text-align:center}
 .iq-original-page .iq-reference-launch .iq-launch-button{width:100%;min-height:66px;justify-content:center;border:1px solid #e6a15f;border-radius:999px;background:linear-gradient(180deg,#f3bd7c,#d77d2f);box-shadow:0 12px 32px rgba(196,111,45,.18);color:#1b1008;font-size:11px;font-weight:800;letter-spacing:.22em;text-align:center}
-.iq-original-page .iq-reference-launch .iq-launch-button:disabled{background:linear-gradient(180deg,#5c4635,#38271b);border-color:#745035;color:#dfc2a4}
+.iq-original-page .iq-reference-launch .iq-launch-button:disabled{background:linear-gradient(180deg,#d99a59,#a95120);border-color:#c77a3e;color:#211108;box-shadow:0 8px 22px rgba(196,111,45,.12);opacity:.78;cursor:not-allowed}
 .iq-reference-launch .iq-status{margin:9px 0 0;text-align:center}
 .iq-reference-footnote{margin:10px 0 0;color:#7f7770;font-size:10px;line-height:1.5}
 .iq-reference-page .iq-page-footer{justify-content:center;margin-top:25px;font-size:8px}
