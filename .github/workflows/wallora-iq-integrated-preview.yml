@@ -71,6 +71,13 @@ jobs:
           echo "::add-mask::$SMOKE_TOKEN"
           npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
           if [[ "${GITHUB_EVENT_NAME}" == "push" && "${HEAD_COMMIT_MESSAGE:-}" == *"[provider-smoke]"* ]]; then
+            # Read the exact deployed preview-only token from Worker settings;
+            # never print it or write it to a repository file.
+            SMOKE_TOKEN=$(curl --fail --silent --show-error \
+              --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/wallora-iq-ranked-api-preview/settings" \
+              | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s);const b=(x.result?.bindings||[]).find(v=>v.name==="IQ_SMOKE_TOKEN");if(!x.success||!b?.text)process.exit(2);process.stdout.write(b.text);});')
+            echo "::add-mask::$SMOKE_TOKEN"
             status=$(curl --silent --show-error --write-out '%{http_code}' \
               --header "x-iq-smoke: $SMOKE_TOKEN" \
               "$BACKEND_URL/diagnostics/smoke/providers" \
