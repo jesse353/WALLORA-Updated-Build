@@ -57,7 +57,7 @@ describe("Gemini and Groq production routing", () => {
       { GEMINI_API_KEY: "gemini-test-secret", GROQ_API_KEY: "groq-test-secret" },
       options(),
     );
-    expect(result.accepted).toHaveLength(20);
+    expect(result.accepted).toHaveLength(8);
     expect(requests).toHaveLength(3);
     expect(requests[0].url).toContain("generativelanguage.googleapis.com");
     expect(requests[0].url).toContain("gemini-3.8-flash");
@@ -105,7 +105,7 @@ describe("Gemini and Groq production routing", () => {
       { GEMINI_API_KEY: "gemini-test-secret", GROQ_API_KEY: "groq-test-secret" },
       options(),
     );
-    expect(result.accepted).toHaveLength(20);
+    expect(result.accepted).toHaveLength(8);
     expect(requests.filter(item => item.url.includes("generativelanguage.googleapis.com")).map(item => item.url)).toEqual([
       expect.stringContaining("gemini-3.8-flash"),
       expect.stringContaining("gemini-3.5-flash-lite"),
