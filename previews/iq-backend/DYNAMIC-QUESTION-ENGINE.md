@@ -74,3 +74,6 @@ Run `npm test`. Live checks are opt-in by commit message so they do not spend th
 
 
 A fresh live Gemini/Groq connectivity check is being run after the latest provider fallback and response-parsing changes.
+
+
+Live preview verification note: the Gemini and Groq provider connectivity smoke test completed successfully on 2026-12-28. The separate Insane-level generation check is being run independently.
