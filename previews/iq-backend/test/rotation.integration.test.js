@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
 import { runInDurableObject } from "cloudflare:test";
+import { cleanQuestion, getReadiness, dynamicBankObjectKey } from "../worker.js";
 
 const LEVELS = ["advanced", "expert", "master", "insane"];
 const TOPICS = ["Art", "Architecture", "Science", "History"];
@@ -68,8 +69,21 @@ beforeAll(async () => {
   await env.IQ_BANK.put(BANK_KEY, JSON.stringify({ items: makeBank() }));
 });
 
+describe("WALLORA IQ dynamic bank storage", () => {
+  it("uses a separate generated R2 object for each level", () => {
+    const env = { IQ_DYNAMIC_BANK_OBJECT_KEY: "generated-bank-preview.json" };
+    expect(LEVELS.map(level => dynamicBankObjectKey(env, level))).toEqual([
+      "generated-bank-preview-advanced.json",
+      "generated-bank-preview-expert.json",
+      "generated-bank-preview-master.json",
+      "generated-bank-preview-insane.json",
+    ]);
+    expect(dynamicBankObjectKey({}, "advanced")).toBe("generated-bank-advanced.json");
+  });
+});
+
 describe("WALLORA IQ question rotation — isolated Workers runtime", () => {
-  it("serves four non-overlapping rounds to one player, then recycles the oldest round", async () => {
+  it("keeps legacy recycling isolated to bank-only mode when dynamic generation is off", async () => {
     const uid = "rotation-cycle-" + crypto.randomUUID();
     const rounds = [];
 
@@ -166,6 +180,46 @@ describe("WALLORA IQ question rotation — isolated Workers runtime", () => {
     expect(repeatedSubmit.response.status).toBe(200);
     expect(repeatedSubmit.data.alreadySubmitted).toBe(true);
     expect(repeatedSubmit.data.lifetimeXp).toBe(submitted.data.lifetimeXp);
+  });
+
+
+  it("accepts only dynamically verified items without pretending they were human-approved", () => {
+    const item = {
+      id: "g-dynamic-fixture-001",
+      level: "advanced",
+      topic: "History",
+      prompt: "Which archival record identifies the instrument's navigational use?",
+      options: ["Star navigation", "Crop irrigation", "Textile dyeing", "Bridge surveying"],
+      correctIndex: 0,
+      explanation: "The source excerpt explicitly identifies the instrument's use in celestial navigation.",
+      source: { title: "University archive", url: "https://archive.example.edu/catalogue/item-1" },
+      license: "Original WALLORA IQ question; source cited for factual verification.",
+      approved: false,
+      reviewedAt: null,
+      evidenceQuote: "The instrument was used to measure star positions during navigation.",
+      verification: {
+        status: "passed",
+        method: "source-grounded-dual-model",
+        verifiedAt: "2026-12-28T00:00:00.000Z",
+      },
+    };
+    expect(cleanQuestion(item, "advanced")).toBe(item);
+    expect(cleanQuestion({ ...item, verification: { ...item.verification, status: "pending" } }, "advanced")).toBeNull();
+    expect(cleanQuestion({ ...item, evidenceQuote: "" }, "advanced")).toBeNull();
+  });
+
+  it("does not require a fixed 200-question bank when dynamic generation is configured", async () => {
+    const readiness = await getReadiness({
+      IQ_TEST_MODE: "true",
+      IQ_DYNAMIC_GENERATION: "true",
+      IQ_BANK: env.IQ_BANK,
+      IQ_BANK_OBJECT_KEY: BANK_KEY,
+      AI: { run: async () => ({}) },
+    });
+    expect(readiness.dynamicGeneration).toBe(true);
+    expect(readiness.requiredPerLevel).toBe(0);
+    expect(readiness.ready).toBe(true);
+    expect(readiness.blockers).toEqual([]);
   });
 
   it("persists per-user seen timestamps in SQLite for the selected difficulty", async () => {

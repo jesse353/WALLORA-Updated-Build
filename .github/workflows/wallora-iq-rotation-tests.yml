@@ -1,6 +1,7 @@
 name: WALLORA IQ Rotation Tests
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "previews/iq-backend/**"
@@ -8,6 +9,7 @@ on:
   push:
     branches:
       - "feat/iq-question-rotation-backend"
+      - "feat/wallora-iq-dynamic-question-engine"
     paths:
       - "previews/iq-backend/**"
       - ".github/workflows/wallora-iq-rotation-tests.yml"
