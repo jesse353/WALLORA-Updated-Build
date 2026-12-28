@@ -462,7 +462,8 @@ function providerModel(ctx, role) {
 async function callForArray(ctx, stage, model, system, payload, key, options, timeoutMs) {
   for (let attempt = 0; ; attempt++) {
     // Candidates already paid for may still be checked; no new generation starts.
-    if (ctx.quotaExhausted) throw new Error("free_provider_quota_exhausted");
+    if (stage === "generation" && ctx.generatorQuotaExhausted) throw new Error("free_generator_quota_exhausted");
+    if (stage !== "generation" && ctx.validatorQuotaExhausted) throw new Error("free_validator_quota_exhausted");
     const startedAt = Date.now();
     try {
       const result = await callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs);
@@ -474,7 +475,11 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       const kind = classifyModelError(error);
       ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
-      if (kind === "quota_exhausted" || kind === "rate_limited") ctx.quotaExhausted = true;
+      if (kind === "quota_exhausted" || kind === "rate_limited") {
+        ctx.quotaExhausted = true;
+        if (stage === "generation") ctx.generatorQuotaExhausted = true;
+        else ctx.validatorQuotaExhausted = true;
+      }
       if (kind === "malformed") ctx.diagnostics.malformedResponses++;
       // Retry only malformed JSON once. Provider limits and provider errors stop immediately to avoid extra free-tier usage.
       const retryable = kind === "malformed";
@@ -520,10 +525,12 @@ async function runBatch(ctx, sourcePack) {
   // Provider choice is per batch: generation calls run concurrently, so one
   // batch falling back must not change the validator selected by another.
   const batchCtx = { ...ctx };
-  Object.defineProperty(batchCtx, "quotaExhausted", {
-    get: () => ctx.quotaExhausted,
-    set: value => { ctx.quotaExhausted = value; },
-  });
+  for (const flag of ["quotaExhausted", "generatorQuotaExhausted", "validatorQuotaExhausted"]) {
+    Object.defineProperty(batchCtx, flag, {
+      get: () => ctx[flag],
+      set: value => { ctx[flag] = value; },
+    });
+  }
   const { level } = ctx;
   const knownFromSources = [...ctx.existing, ...ctx.accepted]
     .filter(item => sourcePack.some(source => source.url === item.source?.url))
@@ -684,7 +691,7 @@ export async function runGenerationWave(env, {
     ai: env?.AI, env, fetchImpl, externalRouting: false, testMode, generatorProvider: null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
     providerThrottle: { queues: {}, lastCallAt: {}, intervals: {} },
-    startedAt: Date.now(), quotaExhausted: false,
+    startedAt: Date.now(), quotaExhausted: false, generatorQuotaExhausted: false, validatorQuotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
   const { pages, retrieved, failures } = await searchSources(sourceCatalog, fetchImpl, sourceCache, batches * 4);
