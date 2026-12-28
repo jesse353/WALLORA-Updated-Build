@@ -431,3 +431,34 @@ export async function generateVerifiedQuestions(env, {
   if (accepted.length < 20) throw new Error("question_quality_threshold_not_met");
   return accepted;
 }
+
+// Preview diagnostic: sends the same small generation request with and without
+// hidden reasoning, and reports only sizes and timings (never question content).
+export async function probeGeneratorModel(env) {
+  const messages = [
+    { role: "system", content: "You write source-grounded assessment items. Return JSON only: { questions: [{ prompt, options, correctIndex, explanation, evidenceQuote }] }." },
+    { role: "user", content: "Write 6 four-option questions using only this excerpt: Mars is the fourth planet from the Sun. It has two small moons, Phobos and Deimos. Its largest volcano is Olympus Mons, and Valles Marineris is a canyon system more than 4,000 kilometres long. The thin atmosphere is mostly carbon dioxide. A day on Mars lasts about 24.6 hours and a year lasts 687 Earth days." },
+  ];
+  const runs = [];
+  for (const [label, extra] of [["current", {}], ["thinking_disabled", { chat_template_kwargs: { enable_thinking: false } }]]) {
+    const startedAt = Date.now();
+    try {
+      const result = await runModelWithTimeout(env.AI, GENERATOR_MODEL, {
+        messages, response_format: { type: "json_object" }, temperature: 0.55, max_tokens: 3072, ...extra,
+      }, 90000, "probe");
+      const choice = result?.choices?.[0];
+      let parsed = 0;
+      try { parsed = parseJsonResult(result).questions?.length || 0; } catch {}
+      runs.push({
+        label, ms: Date.now() - startedAt, finishReason: choice?.finish_reason || null,
+        contentChars: String(choice?.message?.content || result?.response || "").length,
+        reasoningChars: String(choice?.message?.reasoning_content || choice?.message?.reasoning || "").length,
+        completionTokens: result?.usage?.completion_tokens ?? null,
+        parsedQuestions: parsed,
+      });
+    } catch (error) {
+      runs.push({ label, ms: Date.now() - startedAt, error: String(error?.message || error).slice(0, 200) });
+    }
+  }
+  return { model: GENERATOR_MODEL, runs };
+}

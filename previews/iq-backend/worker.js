@@ -1,4 +1,4 @@
-import { generateVerifiedQuestions, probeCuratedSources } from "./dynamic-generator.js";
+import { generateVerifiedQuestions, probeCuratedSources, probeGeneratorModel } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -249,12 +249,18 @@ async function auth(request) {
   if (!value.startsWith("Bearer ")) throw new Error("signed_out");
   return verifyFirebaseToken(value.slice(7));
 }
+// Preview-only live checks. The token is random per deployment and set by CI.
+function smokeAuthorized(request, env) {
+  const expected = env.IQ_SMOKE_TOKEN || "";
+  return expected.length >= 32 && request.headers.get("x-iq-smoke") === expected;
+}
 function cors(request, env) {
   const origin = request.headers.get("origin") || "";
   if (!origin) {
     const url = new URL(request.url);
     const publicPreviewDiagnostic = env.IQ_PREVIEW_DIAGNOSTICS === "true" && url.pathname === "/diagnostics/sources";
-    return request.method === "GET" && (url.pathname === "/health" || publicPreviewDiagnostic) ? {} : null;
+    const smoke = env.IQ_PREVIEW_DIAGNOSTICS === "true" && url.pathname.startsWith("/diagnostics/smoke/") && smokeAuthorized(request, env);
+    return request.method === "GET" && (url.pathname === "/health" || publicPreviewDiagnostic || smoke) ? {} : null;
   }
   const allowed = (env.ALLOWED_ORIGINS || "https://wallora-iq-preview.walloraapp.workers.dev")
     .split(",").map(s => s.trim());
@@ -289,6 +295,11 @@ export default {
           sources: sourceProbeCache.sources,
           checkedAt: new Date().toISOString(),
         }, 200, corsHeaders);
+      }
+
+      if (url.pathname === "/diagnostics/smoke/model") {
+        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return json({ error: "not_found" }, 404, corsHeaders);
+        return json(await probeGeneratorModel(env), 200, corsHeaders);
       }
 
       // Authenticated diagnostic: reports credential shape only, never credential values.
