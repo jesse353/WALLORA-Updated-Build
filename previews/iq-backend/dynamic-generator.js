@@ -620,14 +620,14 @@ async function runBatch(ctx, sourcePack) {
     {
       level,
       difficulty: levelBrief(level),
-      sources: externalReview ? compactReviewSources(sourcePack, candidates) : sourcePack,
+      sources: compactReviewSources(sourcePack, candidates),
       avoidConcepts: externalReview ? knownFromSources.slice(-20) : knownFromSources,
       candidates: candidates.map((q, candidateId) => ({
         candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options, explanation: q.explanation,
         ...(externalReview ? {} : { correctIndex: q.correctIndex }),
       })),
     },
-    "decisions", { temperature: 0, max_tokens: externalReview ? 3072 : 1024 }, ctx.validationTimeoutMs);
+    "decisions", { temperature: 0, max_tokens: externalReview ? 1536 : 768 }, ctx.validationTimeoutMs);
   const reviewById = new Map(reviews.map(item => [Number(item?.candidateId), item]));
   const reviewed = [];
   candidates.forEach((question, index) => {
@@ -652,10 +652,10 @@ async function runBatch(ctx, sourcePack) {
     : await callForArray(batchCtx, "blind_answer", providerModel(batchCtx, "validator"),
       'Using only the source excerpt, test every option of every question on its own as a possible answer. correctOptions lists the 0-based indexes of ALL options that are true answers, including ones that restate the same value in other units or words. Use an empty list if the excerpt settles none. Return JSON only: {"answers":[{"candidateId":0,"correctOptions":[0]}]}.',
       {
-        sources: sourcePack,
+        sources: compactReviewSources(sourcePack, reviewed),
         questions: reviewed.map((q, candidateId) => ({ candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options })),
       },
-      "answers", { temperature: 0, max_tokens: 512 }, ctx.validationTimeoutMs);
+      "answers", { temperature: 0, max_tokens: 256 }, ctx.validationTimeoutMs);
   const answerById = new Map(answers.map(item => [Number(item?.candidateId), Array.isArray(item?.correctOptions) ? item.correctOptions.map(Number) : []]));
   const verified = [];
   reviewed.forEach((question, index) => {
