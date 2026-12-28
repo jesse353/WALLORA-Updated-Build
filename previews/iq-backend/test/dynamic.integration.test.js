@@ -8,7 +8,7 @@ const SERVICE_ACCOUNT = JSON.stringify({ client_email: "test@example.com", priva
 
 async function configure(uid, level, ai, bankKey) {
   const overrides = {
-    IQ_TEST_MODE: "false", IQ_PREVIEW_MODE: "true", IQ_DYNAMIC_GENERATION: "true",
+    IQ_TEST_MODE: "true", IQ_PREVIEW_MODE: "true", IQ_DYNAMIC_GENERATION: "true",
     IQ_BANK_OBJECT_KEY: "no-approved-bank.json", IQ_DYNAMIC_BANK_OBJECT_KEY: bankKey,
     FIREBASE_SERVICE_ACCOUNT_JSON: SERVICE_ACCOUNT, AI: ai,
   };
