@@ -55,6 +55,7 @@ const CURATED_SOURCES = [
 const TEST_GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const TEST_VALIDATOR_MODEL = "@cf/zai-org/glm-4.7-flash";
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const GEMINI_FALLBACK_MODEL = "gemini-3.1-flash-lite";
 const GROQ_MODEL = "openai/gpt-oss-20b";
 const BATCH_SIZE = 20;
 const MAX_SOURCE_BYTES = 900_000;
@@ -389,7 +390,7 @@ export function classifyModelError(error) {
 
 // Production routing: Gemini generates; Groq independently reviews and blind-solves.
 // Cloudflare Workers AI is retained only as a deterministic unit-test adapter.
-async function callRoutedModel(ctx, stage, _model, system, payload, options, timeoutMs) {
+async function callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs) {
   const messages = [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }];
   if (ctx.testMode && ctx.ai && typeof ctx.ai.run === "function") {
     const aiInput = {
@@ -407,7 +408,7 @@ async function callRoutedModel(ctx, stage, _model, system, payload, options, tim
   try {
     if (stage === "generation") {
       if (!ctx.env.GEMINI_API_KEY) throw new Error("gemini_api_key_missing");
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent", {
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": ctx.env.GEMINI_API_KEY },
         body: JSON.stringify({
@@ -483,18 +484,20 @@ function providerModel(ctx, role) {
 
 // One model call plus at most one retry for recoverable failures.
 async function callForArray(ctx, stage, model, system, payload, key, options, timeoutMs) {
+  let activeModel = model;
+  let usedGeminiFallback = false;
   for (let attempt = 0; ; attempt++) {
-    // Candidates already paid for may still be checked; no new generation starts.
     if (stage === "generation" && ctx.generatorQuotaExhausted) throw new Error("free_generator_quota_exhausted");
     if (stage !== "generation" && ctx.validatorQuotaExhausted) throw new Error("free_validator_quota_exhausted");
     const startedAt = Date.now();
     try {
-      const result = await callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs);
+      const result = await callRoutedModel(ctx, stage, activeModel, system, payload, options, timeoutMs);
       const parsed = parseArray(result, key);
       if (!parsed.items.length) throw new Error("model_json_invalid_empty_array");
       if (parsed.truncated || result?.choices?.[0]?.finish_reason === "length") ctx.diagnostics.truncatedResponses++;
+      if (stage === "generation") ctx.generatorModelUsed = activeModel;
       ctx.diagnostics.modelCalls.push({
-        stage, model, ms: Date.now() - startedAt, ok: true,
+        stage, model: activeModel, ms: Date.now() - startedAt, ok: true,
         itemCount: parsed.items.length,
         responseChars: modelText(result).length,
         truncated: parsed.truncated === true,
@@ -506,22 +509,34 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
         .replace(/(key|authorization|token)[=: ]+[^ ]+/ig, "$1=[redacted]")
         .replace(/https?:\/\/[^ ]+/g, "[provider-url]")
         .slice(0, 220);
-      ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: false, error: kind, detail: safeDetail });
+      ctx.diagnostics.modelCalls.push({ stage, model: activeModel, ms: Date.now() - startedAt, ok: false, error: kind, detail: safeDetail, itemCount: 0, responseChars: 0, truncated: false });
       ctx.diagnostics.providerErrors.push({ stage, detail: safeDetail });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
-      if (kind === "quota_exhausted" || kind === "rate_limited") {
+      if (kind === "quota_exhausted") {
         ctx.quotaExhausted = true;
         if (stage === "generation") ctx.generatorQuotaExhausted = true;
         else ctx.validatorQuotaExhausted = true;
       }
       if (kind === "malformed") ctx.diagnostics.malformedResponses++;
-      // Retry only malformed JSON once. Provider limits and provider errors stop immediately to avoid extra free-tier usage.
-      const retryable = kind === "malformed";
+
+      // Gemini's primary free model can return an empty structured array or
+      // temporary 503/429 capacity errors. Switch once to Google's second
+      // documented free Flash-Lite model; never switch to a paid model.
+      const fallbackAllowed = stage === "generation" && !ctx.testMode &&
+        !usedGeminiFallback && activeModel === GEMINI_MODEL &&
+        ["malformed", "rate_limited", "model_error"].includes(kind);
+      if (fallbackAllowed) {
+        activeModel = GEMINI_FALLBACK_MODEL;
+        usedGeminiFallback = true;
+        continue;
+      }
+
+      // The deterministic unit-test adapter retains one malformed-response retry.
+      const retryable = ctx.testMode && kind === "malformed";
       if (attempt > 0 || !retryable || Date.now() - ctx.startedAt > 45000) {
         console.error("[WALLORA IQ] model call failed", stage, kind, String(error?.message || error).replace(/(key|authorization|token)[=: ]+[^ ]+/ig, "$1=[redacted]").slice(0, 200));
         throw new Error(String(error?.message || error));
       }
-      
     }
   }
 }
@@ -682,7 +697,7 @@ async function runBatch(ctx, sourcePack) {
       verification: {
         status: "passed",
         method: "source-grounded-dual-model",
-        generatorModel: providerModel(batchCtx, "generator"),
+        generatorModel: batchCtx.generatorModelUsed || providerModel(batchCtx, "generator"),
         validatorModel: providerModel(batchCtx, "validator"),
         verifiedAt: new Date().toISOString(),
         sourceId: source.sourceId,
