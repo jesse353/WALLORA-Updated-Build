@@ -377,7 +377,7 @@ function isDuplicate(question, existing) {
 
 export function classifyModelError(error) {
   const message = String(error?.message || error);
-  if (/4006|daily free allocation|used up your|neurons/i.test(message)) return "quota_exhausted";
+  if (/4006|daily free allocation|used up your|neurons|http_402|insufficient_quota|credit.*(exhaust|insufficient)/i.test(message)) return "quota_exhausted";
   if (/subrequests/i.test(message)) return "subrequest_limit";
   if (/3040|\b429\b|http_429|capacity|rate.?limit|too many requests/i.test(message)) return "rate_limited";
   if (/question_model_timeout|timeout/i.test(message)) return "timeout";
@@ -385,61 +385,58 @@ export function classifyModelError(error) {
   return "model_error";
 }
 
-// Gemini creates candidates; Groq independently reviews them. If the first
-// generator is unavailable, Groq takes over and Gemini becomes the reviewer.
+// AgentRouter is the sole production AI gateway. Separate models are used for
+// generation and independent review; both consume the same AgentRouter credit pool.
+const AGENTROUTER_ENDPOINT = "https://co.agentrouter.org/v1/chat/completions";
 const EXTERNAL_MODELS = {
-  gemini: "gemini-3-flash-preview",
-  groq: "openai/gpt-oss-120b",
+  agentrouter_generator: "gpt-5.5",
+  agentrouter_validator: "glm-5.2",
 };
-function otherProvider(provider) { return provider === "gemini" ? "groq" : "gemini"; }
 
 async function callExternalProvider(ctx, provider, system, payload, options, timeoutMs) {
-  const signal = AbortSignal.timeout(timeoutMs);
-  const prompt = JSON.stringify(payload);
-  // Keep fetch as a bare function call. Calling ctx.fetchImpl(...) binds the
-  // Durable Object context as the receiver, which breaks the Workers fetch binding.
+  const key = ctx.env.AGENTROUTER_API_KEY;
+  if (!key) throw new Error("agentrouter_api_key_missing");
+  const model = EXTERNAL_MODELS[provider];
+  if (!model) throw new Error("agentrouter_model_not_configured");
   const fetchImpl = ctx.fetchImpl;
-  let response, body, text = "";
-  if (provider === "gemini") {
-    const key = ctx.env.GEMINI_API_KEY;
-    const model = EXTERNAL_MODELS.gemini;
-    response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 }, temperature: Number.isFinite(options.temperature) ? options.temperature : 0.2, maxOutputTokens: Math.max(1024, options.max_tokens || 3072) },
-      }),
-      signal,
-    });
-    body = await response.json().catch(() => ({}));
-    text = (body.candidates || []).flatMap(candidate => candidate.content?.parts || [])
-      .map(part => part.text).filter(value => typeof value === "string" && value.trim()).join("\n");
-  } else {
-    const key = ctx.env.GROQ_API_KEY;
-    const model = EXTERNAL_MODELS.groq;
-    response = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST", headers: { authorization: "Bearer " + key, "content-type": "application/json" },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
-        response_format: { type: "json_object" },
-        ...(model.startsWith("openai/gpt-oss-") ? { max_completion_tokens: Math.max(1024, options.max_tokens || 3072) } : { max_tokens: Math.max(1024, options.max_tokens || 3072) }),
-      }),
-      signal,
-    });
-    body = await response.json().catch(() => ({}));
-    text = typeof body.choices?.[0]?.message?.content === "string" ? body.choices[0].message.content.trim() : "";
-  }
+  const isGpt = model.startsWith("gpt-");
+  const maxTokens = Math.max(1024, options.max_tokens || 3072);
+  const requestBody = {
+    model,
+    messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }],
+    response_format: { type: "json_object" },
+    stream: false,
+    ...(isGpt ? { max_completion_tokens: maxTokens } : {
+      max_tokens: maxTokens,
+      temperature: Number.isFinite(options.temperature) ? options.temperature : 0.2,
+    }),
+  };
+  const response = await fetchImpl(AGENTROUTER_ENDPOINT, {
+    method: "POST",
+    headers: {
+      authorization: "Bearer " + key,
+      "content-type": "application/json",
+      accept: "application/json",
+    },
+    body: JSON.stringify(requestBody),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error("provider_" + provider + "_http_" + response.status);
+    const error = new Error("provider_agentrouter_http_" + response.status);
     const retryAfter = Number(response.headers?.get("retry-after"));
     if (Number.isFinite(retryAfter) && retryAfter > 0) error.retryAfterMs = retryAfter * 1000;
     throw error;
   }
+  const content = body.choices?.[0]?.message?.content;
+  const text = typeof content === "string" ? content.trim()
+    : Array.isArray(content) ? content.map(part => typeof part?.text === "string" ? part.text : "").join("\n").trim()
+    : "";
   if (!text) throw new Error("model_response_empty");
-  const finishReason = provider === "gemini" ? body.candidates?.[0]?.finishReason : body.choices?.[0]?.finish_reason;
-  return { response: text, choices: [{ finish_reason: finishReason === "MAX_TOKENS" ? "length" : finishReason }] };
+  return {
+    response: text,
+    choices: [{ finish_reason: body.choices?.[0]?.finish_reason === "length" ? "length" : body.choices?.[0]?.finish_reason }],
+  };
 }
 
 async function callProviderWithThrottle(ctx, provider, system, payload, options, timeoutMs) {
@@ -466,77 +463,24 @@ async function callRoutedModel(ctx, stage, model, system, payload, options, time
     messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }],
     response_format: { type: "json_object" }, ...options,
   };
-  if (!ctx.externalRouting) return runModelWithTimeout(ctx.ai, model, aiInput, timeoutMs, stage);
-
-  if (stage === "generation") {
-    const first = ctx.generatorProvider && ctx.generatorProvider !== "workers_ai" ? ctx.generatorProvider : "gemini";
-    const second = otherProvider(first);
-    try {
-      const result = await callProviderWithThrottle(ctx, first, system, payload, options, timeoutMs);
-      ctx.generatorProvider = first;
-      return result;
-    } catch (firstError) {
-      ctx.diagnostics.providerErrors.push(safeProviderError(first, firstError));
-      ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
-      try {
-        const result = await callProviderWithThrottle(ctx, second, system, payload, options, timeoutMs);
-        ctx.generatorProvider = second;
-        return result;
-      } catch (secondError) {
-        ctx.diagnostics.providerErrors.push(safeProviderError(second, secondError));
-        ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
-        // Cloudflare Workers AI is the tertiary generator when both external
-        // providers are unavailable. Its validator model remains separate.
-        try {
-          const result = await runModelWithTimeout(ctx.ai, GENERATOR_MODEL, aiInput, timeoutMs, stage);
-          ctx.generatorProvider = "workers_ai";
-          return result;
-        } catch (aiError) {
-          ctx.diagnostics.providerErrors.push(safeProviderError("workers_ai", aiError));
-          throw aiError;
-        }
-      }
-    }
+  if (!ctx.externalRouting) {
+    if (!ctx.testMode) throw new Error("agentrouter_api_key_missing");
+    return runModelWithTimeout(ctx.ai, model, aiInput, timeoutMs, stage);
   }
-
-  // Never let a provider validate its own generated questions. If the
-  // independent external reviewer is unavailable, use the separate
-  // Cloudflare validator model rather than falling back to the generator.
-  const generator = ctx.generatorProvider || "gemini";
-  const reviewers = generator === "gemini" ? ["groq"]
-    : generator === "groq" ? ["gemini"] : ["gemini", "groq"];
-  let lastExternalError;
-  for (const reviewer of reviewers) {
-    try {
-      const result = await callProviderWithThrottle(ctx, reviewer, system, payload, options, timeoutMs);
-      ctx.validatorProvider = reviewer;
-      return result;
-    } catch (error) {
-      lastExternalError = error;
-      ctx.diagnostics.providerErrors.push(safeProviderError(reviewer, error));
-      ctx.diagnostics.providerFallbacks = (ctx.diagnostics.providerFallbacks || 0) + 1;
-    }
-  }
-  try {
-    const result = await runModelWithTimeout(ctx.ai, VALIDATOR_MODEL, aiInput, timeoutMs, stage);
-    ctx.validatorProvider = "workers_ai";
-    return result;
-  } catch (aiError) {
-    ctx.diagnostics.providerErrors.push(safeProviderError("workers_ai", aiError));
-    throw aiError || lastExternalError;
-  }
+  const provider = stage === "generation" ? "agentrouter_generator" : "agentrouter_validator";
+  const result = await callProviderWithThrottle(ctx, provider, system, payload, options, timeoutMs);
+  if (stage === "generation") ctx.generatorProvider = provider;
+  else ctx.validatorProvider = provider;
+  return result;
 }
 
 function providerModel(ctx, role) {
   if (!ctx.externalRouting) return role === "generator" ? GENERATOR_MODEL : VALIDATOR_MODEL;
-  if (role === "generator" && ctx.generatorProvider === "workers_ai") return GENERATOR_MODEL;
-  if (role === "validator" && ctx.validatorProvider === "workers_ai") return VALIDATOR_MODEL;
-  const provider = role === "generator" ? (ctx.generatorProvider || "gemini") : (ctx.validatorProvider || otherProvider(ctx.generatorProvider || "gemini"));
-  return EXTERNAL_MODELS[provider];
+  return EXTERNAL_MODELS[role === "generator" ? "agentrouter_generator" : "agentrouter_validator"];
 }
 function safeProviderError(provider, error) {
   const message = String(error?.message || error).toLowerCase();
-  const status = message.match(/provider_(?:gemini|groq)_http_(\d{3})/i);
+  const status = message.match(/provider_agentrouter_http_(\\d{3})/i);
   const reason = status ? "http_response"
     : /fetch failed|network/.test(message) ? "network_error"
     : /timeout|abort/.test(message) ? "timeout"
@@ -544,7 +488,7 @@ function safeProviderError(provider, error) {
     : /invalid url/.test(message) ? "invalid_url"
     : error?.name === "TypeError" ? "type_error"
     : "provider_error";
-  return { provider, status: status ? Number(status[1]) : null, retryAfterMs: Number(error?.retryAfterMs) || null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
+  return { provider: "agentrouter", status: status ? Number(status[1]) : null, retryAfterMs: Number(error?.retryAfterMs) || null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
 }
 
 // One model call plus at most one retry for recoverable failures.
@@ -561,15 +505,16 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       return parsed.items;
     } catch (error) {
       const kind = classifyModelError(error);
-      if (ctx.externalRouting && stage !== "generation") {
-        const reviewer = ctx.validatorProvider || otherProvider(ctx.generatorProvider || "gemini");
-        ctx.diagnostics.providerErrors.push(safeProviderError(reviewer, error));
+      if (ctx.externalRouting) {
+        ctx.diagnostics.providerErrors.push(safeProviderError("agentrouter", error));
       }
       ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
       if (kind === "quota_exhausted") ctx.quotaExhausted = true;
       if (kind === "malformed") ctx.diagnostics.malformedResponses++;
-      const retryable = kind === "malformed" || kind === "rate_limited" || kind === "model_error";
+      // AgentRouter calls consume prepaid credit. Never repeat a billable request
+      // automatically after an ambiguous or failed response.
+      const retryable = !ctx.externalRouting && (kind === "malformed" || kind === "rate_limited" || kind === "model_error");
       if (attempt > 0 || !retryable || Date.now() - ctx.startedAt > 45000) {
         console.error("[WALLORA IQ] model call failed", stage, kind, String(error?.message || error).slice(0, 200));
         throw new Error(String(error?.message || error));
@@ -611,7 +556,7 @@ function compactReviewSources(sourcePack, candidates) {
 async function runBatch(ctx, sourcePack) {
   // Provider choice is per batch: generation calls run concurrently, so one
   // batch falling back must not change the validator selected by another.
-  const batchCtx = { ...ctx, generatorProvider: ctx.externalRouting ? "gemini" : null };
+  const batchCtx = { ...ctx, generatorProvider: ctx.externalRouting ? "agentrouter_generator" : null };
   Object.defineProperty(batchCtx, "quotaExhausted", {
     get: () => ctx.quotaExhausted,
     set: value => { ctx.quotaExhausted = value; },
@@ -755,21 +700,23 @@ export async function runGenerationWave(env, {
   onAccepted,
   modelTimeoutMs,
   retryDelayMs = 3000,
-  providerThrottleIntervals = { gemini: 0, groq: 0 },
+  providerThrottleIntervals = { agentrouter_generator: 0, agentrouter_validator: 0 },
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
   const ai = env?.AI;
-  const externalRouting = Boolean(env?.GEMINI_API_KEY && env?.GROQ_API_KEY);
-  if ((!ai || typeof ai.run !== "function") && !externalRouting) throw new Error("question_generator_unavailable");
+  const externalRouting = Boolean(env?.AGENTROUTER_API_KEY);
+  const testMode = env?.IQ_TEST_MODE === true || env?.IQ_TEST_MODE === "true";
+  if (!externalRouting && !testMode) throw new Error("agentrouter_api_key_missing");
+  if (!externalRouting && (!ai || typeof ai.run !== "function")) throw new Error("question_generator_unavailable");
   const diagnostics = {
     level, sourcesRetrieved: 0, sourcesAccepted: 0, sourceFailures: {}, candidatesGenerated: 0,
     accepted: 0, acceptedPerBatch: [], rejections: {}, providerErrors: [], duplicates: 0, malformedResponses: 0,
     truncatedResponses: 0, errors: {}, modelCalls: [], failedBatches: 0, fatal: null, ms: 0,
   };
   const ctx = {
-    ai, env, fetchImpl, externalRouting, generatorProvider: externalRouting ? "gemini" : null,
+    ai, env, fetchImpl, externalRouting, testMode, generatorProvider: externalRouting ? "agentrouter_generator" : null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
-    providerThrottle: { queues: { gemini: Promise.resolve(), groq: Promise.resolve() }, lastCallAt: { gemini: 0, groq: 0 }, intervals: providerThrottleIntervals },
+    providerThrottle: { queues: { agentrouter_generator: Promise.resolve(), agentrouter_validator: Promise.resolve() }, lastCallAt: { agentrouter_generator: 0, agentrouter_validator: 0 }, intervals: providerThrottleIntervals },
     startedAt: Date.now(), quotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
@@ -821,110 +768,22 @@ export async function generateVerifiedQuestions(env, { count = 20, existingQuest
   return accepted.slice(0, count);
 }
 
-// Preview-only provider discovery and live text-generation smoke test.
-// Model IDs are selected from each key's live model catalogue.
-export async function probeExternalProviders(env, fetchImpl = fetch) {
-  const timeout = () => AbortSignal.timeout(15000);
-  const safeError = status => status === 401 || status === 403 ? "authentication_failed"
-    : status === 429 ? "quota_or_rate_limit"
-    : status === 404 ? "endpoint_or_model_not_found"
-    : status >= 500 ? "provider_unavailable" : "request_rejected";
-  const geminiKey = env.GEMINI_API_KEY || "";
-  const groqKey = env.GROQ_API_KEY || "";
-  const probeGemini = async () => {
-    if (!geminiKey) return { provider: "Gemini", configured: false, ok: false, error: "secret_missing" };
-    const started = Date.now();
-    try {
-      const listResponse = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(geminiKey), { headers: { accept: "application/json" }, signal: timeout() });
-      const listing = await listResponse.json().catch(() => ({}));
-      if (!listResponse.ok) return { provider: "Gemini", configured: true, ok: false, listStatus: listResponse.status, error: safeError(listResponse.status), ms: Date.now() - started };
-      const models = (listing.models || []).filter(model => (model.supportedGenerationMethods || []).includes("generateContent"));
-      const preferred = ["models/gemini-2.5-flash", "models/gemini-3-flash-preview", "models/gemini-2.0-flash"];
-      const selected = [...preferred.map(name => models.find(model => model.name === name)).filter(Boolean), ...models.filter(model => /flash/i.test(model.name || ""))].filter((model, index, all) => all.findIndex(other => other.name === model.name) === index).slice(0, 3);
-      if (!selected.length) return { provider: "Gemini", configured: true, ok: false, listStatus: listResponse.status, availableModels: models.slice(0, 12).map(model => model.name), error: "no_supported_text_model", ms: Date.now() - started };
-      const attempts = [];
-      for (const model of selected) {
-        const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/" + model.name + ":generateContent?key=" + encodeURIComponent(geminiKey), {
-          method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: "Reply with the single word OK." }] }], generationConfig: { thinkingConfig: { thinkingBudget: 0 }, maxOutputTokens: 256, temperature: 0 } }),
-          signal: timeout(),
-        });
-        const payload = await response.json().catch(() => ({}));
-        const candidates = payload.candidates || [];
-        const text = candidates.flatMap(candidate => candidate.content?.parts || []).map(part => part.text).filter(value => typeof value === "string" && value.trim()).join("");
-        attempts.push({ model: model.name.replace(/^models\//, ""), status: response.status, finishReason: candidates[0]?.finishReason || null, blockReason: payload.promptFeedback?.blockReason || null, candidateCount: candidates.length, partKeys: (candidates[0]?.content?.parts || []).map(part => Object.keys(part).slice(0, 5)) });
-        if (response.ok && text) return { provider: "Gemini", configured: true, ok: true, model: model.name.replace(/^models\//, ""), catalogueCount: models.length, listStatus: listResponse.status, status: response.status, ms: Date.now() - started };
-        if (!response.ok && response.status !== 404) break;
-      }
-      const last = attempts[attempts.length - 1] || {};
-      return { provider: "Gemini", configured: true, ok: false, catalogueCount: models.length, listStatus: listResponse.status, modelAttempts: attempts, status: last.status, error: last.status && last.status !== 200 ? safeError(last.status) : "empty_model_response", ms: Date.now() - started };
-    } catch (error) {
-      return { provider: "Gemini", configured: true, ok: false, error: error?.name === "TimeoutError" ? "timeout" : "network_error", ms: Date.now() - started };
-    }
+// Protected configuration diagnostic. This deliberately makes no billable
+// request; it only reports whether the sole gateway secret is present.
+export async function probeExternalProviders(env) {
+  const configured = Boolean(env?.AGENTROUTER_API_KEY);
+  return {
+    previewOnly: true,
+    checkedAt: new Date().toISOString(),
+    ok: configured,
+    providers: [{
+      provider: "AgentRouter",
+      configured,
+      ok: configured,
+      endpoint: AGENTROUTER_ENDPOINT,
+      generatorModel: EXTERNAL_MODELS.agentrouter_generator,
+      validatorModel: EXTERNAL_MODELS.agentrouter_validator,
+      error: configured ? null : "secret_missing",
+    }],
   };
-  const probeGroq = async () => {
-    if (!groqKey) return { provider: "Groq", configured: false, ok: false, error: "secret_missing" };
-    const started = Date.now();
-    try {
-      const listResponse = await fetchImpl("https://api.groq.com/openai/v1/models", { headers: { authorization: "Bearer " + groqKey, accept: "application/json" }, signal: timeout() });
-      const listing = await listResponse.json().catch(() => ({}));
-      if (!listResponse.ok) return { provider: "Groq", configured: true, ok: false, listStatus: listResponse.status, error: safeError(listResponse.status), ms: Date.now() - started };
-      const models = (listing.data || []).map(model => model.id).filter(id => typeof id === "string");
-      const preferred = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "openai/gpt-oss-20b"];
-      const selected = [...preferred.filter(id => models.includes(id)), ...models.filter(id => /(?:llama|gpt-oss|qwen)/i.test(id))].filter((id, index, all) => all.indexOf(id) === index).slice(0, 3);
-      if (!selected.length) return { provider: "Groq", configured: true, ok: false, catalogueCount: models.length, availableModels: models.slice(0, 12), error: "no_supported_chat_model", ms: Date.now() - started };
-      const attempts = [];
-      for (const model of selected) {
-        const isGptOss = model.startsWith("openai/gpt-oss");
-        const response = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST", headers: { authorization: "Bearer " + groqKey, "content-type": "application/json" },
-          body: JSON.stringify({ model, messages: [{ role: "user", content: "Reply with the single word OK." }], ...(isGptOss ? { max_completion_tokens: 128 } : { max_tokens: 128 }), temperature: 0 }),
-          signal: timeout(),
-        });
-        const payload = await response.json().catch(() => ({}));
-        const message = payload.choices?.[0]?.message || {};
-        const text = typeof message.content === "string" ? message.content.trim() : "";
-        attempts.push({ model, status: response.status, finishReason: payload.choices?.[0]?.finish_reason || null, messageKeys: Object.keys(message).slice(0, 8), contentType: typeof message.content, contentLength: text.length, reasoningLength: typeof message.reasoning === "string" ? message.reasoning.length : 0 });
-        if (response.ok && text) return { provider: "Groq", configured: true, ok: true, model, catalogueCount: models.length, listStatus: listResponse.status, status: response.status, ms: Date.now() - started };
-        if (!response.ok && response.status !== 404) break;
-      }
-      const last = attempts[attempts.length - 1] || {};
-      return { provider: "Groq", configured: true, ok: false, catalogueCount: models.length, listStatus: listResponse.status, modelAttempts: attempts, status: last.status, error: last.status && last.status !== 200 ? safeError(last.status) : "empty_model_response", ms: Date.now() - started };
-    } catch (error) {
-      return { provider: "Groq", configured: true, ok: false, error: error?.name === "TimeoutError" ? "timeout" : "network_error", ms: Date.now() - started };
-    }
-  };
-  const [gemini, groq] = await Promise.all([probeGemini(), probeGroq()]);
-  return { previewOnly: true, checkedAt: new Date().toISOString(), ok: gemini.ok && groq.ok, providers: [gemini, groq] };
-}
-
-// Preview diagnostic: sends the same small generation request with and without
-// hidden reasoning, and reports only sizes and timings (never question content).
-export async function probeGeneratorModel(env) {
-  const messages = [
-    { role: "system", content: "You write source-grounded assessment items. Return JSON only: { questions: [{ prompt, options, correctIndex, explanation, evidenceQuote }] }." },
-    { role: "user", content: "Write 6 four-option questions using only this excerpt: Mars is the fourth planet from the Sun. It has two small moons, Phobos and Deimos. Its largest volcano is Olympus Mons, and Valles Marineris is a canyon system more than 4,000 kilometres long. The thin atmosphere is mostly carbon dioxide. A day on Mars lasts about 24.6 hours and a year lasts 687 Earth days." },
-  ];
-  const runs = [];
-  for (const [label, extra] of [["current", {}], ["thinking_disabled", { chat_template_kwargs: { enable_thinking: false } }]]) {
-    const startedAt = Date.now();
-    try {
-      const result = await runModelWithTimeout(env.AI, GENERATOR_MODEL, {
-        messages, response_format: { type: "json_object" }, temperature: 0.55, max_tokens: 3072, ...extra,
-      }, 90000, "probe");
-      const choice = result?.choices?.[0];
-      let parsed = 0;
-      try { parsed = parseArray(result, "questions").items.length; } catch {}
-      runs.push({
-        label, ms: Date.now() - startedAt, finishReason: choice?.finish_reason || null,
-        contentChars: String(choice?.message?.content || result?.response || "").length,
-        reasoningChars: String(choice?.message?.reasoning_content || choice?.message?.reasoning || "").length,
-        completionTokens: result?.usage?.completion_tokens ?? null,
-        parsedQuestions: parsed,
-      });
-    } catch (error) {
-      runs.push({ label, ms: Date.now() - startedAt, error: String(error?.message || error).slice(0, 200) });
-    }
-  }
-  return { model: GENERATOR_MODEL, runs };
 }
