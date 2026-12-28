@@ -1,0 +1,21 @@
+# WALLORA IQ ranked API preview
+
+This source mirrors the isolated Cloudflare Worker `wallora-iq-ranked-api-preview`. It is preview-only and is not wired to the production WALLORA Worker.
+
+## Question rotation
+
+- The IQCore Durable Object stores per-Firebase-UID question history by difficulty, with a `seenAt` timestamp.
+- The IQAllocator Durable Object serializes reservations by difficulty, preventing concurrent allocations from issuing the same question IDs at once.
+- Allocation prioritizes questions never seen by this user. Among those, questions not globally allocated before are preferred; globally used questions are ordered by oldest allocation.
+- When a user has exhausted the unseen pool, their least-recently-seen questions are recycled first.
+- Allocated IDs are recorded against the user when a challenge is issued, including an abandoned ready challenge, so refreshing or abandoning cannot immediately surface the same set again.
+- The question set and shuffled option IDs remain stored in the attempt payload. Resume returns that exact set; it does not allocate again.
+- Existing server-side answer mapping, scoring, one continuous timer, reservation commit/release, and fail-closed editorial readiness remain intact.
+
+## Storage migration
+
+The existing `seen(uid, level, qid)` table is upgraded in place by adding `seenAt` with a zero default for prior rows and an index on `(uid, level, seenAt)`. Existing history is retained.
+
+## Safety
+
+Do not deploy this source to production or merge it without explicit approval. The preview bank remains editorial-review-pending; ranked play must remain closed until the required independent editorial approval is complete.
