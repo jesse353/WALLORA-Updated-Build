@@ -12624,18 +12624,18 @@
       "id": "a197",
       "level": "advanced",
       "topic": "MODERN DESIGN",
-      "prompt": "Which school founded in Germany in 1919 sought to unite art, craft, and technology?",
+      "prompt": "In which city was the Staatliches Bauhaus founded in 1919 under Walter Gropius?",
       "options": [
-        "Bauhaus",
-        "De Stijl",
-        "Arts and Crafts",
-        "Futurism"
+        "Berlin",
+        "Dessau",
+        "Weimar",
+        "Dresden"
       ],
-      "correctIndex": 0,
-      "explanation": "The Bauhaus was founded in Weimar in 1919 and pursued integration of art, craft, and technology.",
+      "correctIndex": 2,
+      "explanation": "The Bauhaus Dessau Foundation's chronology identifies the school's first phase as the State Bauhaus in Weimar, founded in 1919.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Chronology — Stiftung Bauhaus Dessau",
+        "url": "https://bauhaus-dessau.de/en/institution/chronology/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12645,18 +12645,18 @@
       "id": "a198",
       "level": "advanced",
       "topic": "MODERN DESIGN",
-      "prompt": "Which Dutch movement is associated with Piet Mondrian and strict geometric abstraction?",
+      "prompt": "Which publication gave the Dutch movement De Stijl its name when it was founded in 1917?",
       "options": [
-        "Dada",
-        "De Stijl",
-        "Surrealism",
-        "Art Nouveau"
+        "The Blue Rider",
+        "De Stijl (The Style)",
+        "The New Bauhaus",
+        "L'Esprit Nouveau"
       ],
       "correctIndex": 1,
-      "explanation": "De Stijl emphasized geometric abstraction and primary colours, with Mondrian as a key figure.",
+      "explanation": "MoMA identifies De Stijl as a journal founded in 1917 by painter and architect Theo van Doesburg.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "de Stijl — The Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/de-stijl"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12666,15 +12666,15 @@
       "id": "a199",
       "level": "advanced",
       "topic": "MODERN FURNITURE DESIGN",
-      "prompt": "According to MoMA, which materials form the Barcelona Chair's principal frame and upholstery?",
+      "prompt": "MoMA's record for Mies van der Rohe's Barcelona Chair identifies which pairing of frame and upholstery materials?",
       "options": [
         "Stainless-steel bars and leather",
-        "Bent plywood and wool",
-        "Cast iron and cane",
-        "Chrome-plated brass and velvet"
+        "Bent plywood and canvas",
+        "Cast aluminium and wool",
+        "Chrome-plated brass and cane"
       ],
       "correctIndex": 0,
-      "explanation": "MoMA lists stainless-steel bars and leather upholstery as the Barcelona Chair's materials.",
+      "explanation": "MoMA lists stainless-steel bars and leather as the Barcelona Chair's materials.",
       "source": {
         "title": "Ludwig Mies van der Rohe. Barcelona Chair. Designed 1929 — MoMA",
         "url": "https://www.moma.org/collection/works/4369"
@@ -12687,18 +12687,18 @@
       "id": "a200",
       "level": "advanced",
       "topic": "MODERN DESIGN",
-      "prompt": "Which movement emphasized functional design and the integration of art with industrial production?",
+      "prompt": "Which sequence correctly traces the Bauhaus school's final three locations before its closure in 1933?",
       "options": [
-        "Rococo",
-        "Symbolism",
-        "Mannerism",
-        "Bauhaus"
+        "Berlin → Weimar → Dessau",
+        "Weimar → Dessau → Berlin",
+        "Dessau → Munich → Berlin",
+        "Weimar → Berlin → Dessau"
       ],
-      "correctIndex": 3,
-      "explanation": "The Bauhaus aimed to connect artistic practice, craft, and industrial design.",
+      "correctIndex": 1,
+      "explanation": "The Bauhaus was founded in Weimar, moved to Dessau in 1925, and then to Berlin in 1932 before closing in 1933.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Bauhaus Knowledge in a Nutshell — Bauhaus-Archiv",
+        "url": "https://www.bauhaus.de/en/discover/article/bauhaus-knowledge-in-a-nutshell/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12708,18 +12708,18 @@
       "id": "e197",
       "level": "expert",
       "topic": "MODERN DESIGN",
-      "prompt": "Which Bauhaus figure is associated with the preliminary course and colour theory teaching?",
+      "prompt": "In the Bauhaus preliminary course under Johannes Itten, which set of exercises was used to develop students' visual and material understanding?",
       "options": [
-        "Johannes Itten",
-        "Walter Gropius",
-        "Hannes Meyer",
-        "László Moholy-Nagy"
+        "Studies of rhythm, formal contrasts and light contrasts",
+        "Only copying Renaissance frescoes",
+        "Architectural surveying and structural engineering alone",
+        "Memorizing industrial catalogues without practical work"
       ],
       "correctIndex": 0,
-      "explanation": "Johannes Itten developed and taught the influential Bauhaus preliminary course.",
+      "explanation": "The Bauhaus-Archiv describes Itten's exercises in rhythm, formal contrasts and light contrasts as central to the early preliminary course.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "14 Years of Bauhaus — Bauhaus-Archiv",
+        "url": "https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12729,18 +12729,18 @@
       "id": "e198",
       "level": "expert",
       "topic": "MODERN DESIGN",
-      "prompt": "Which designer created the Wassily Chair, using tubular steel?",
+      "prompt": "What everyday object did Marcel Breuer cite as an inspiration for experimenting with tubular steel in furniture?",
       "options": [
-        "Ludwig Mies van der Rohe",
-        "Marcel Breuer",
-        "Eileen Gray",
-        "Gerrit Rietveld"
+        "A bicycle's handlebars",
+        "A ship's anchor chain",
+        "A typewriter carriage",
+        "A railway signal arm"
       ],
-      "correctIndex": 1,
-      "explanation": "Marcel Breuer designed the tubular-steel chair later known as the Wassily Chair.",
+      "correctIndex": 0,
+      "explanation": "MoMA's record says Breuer was inspired by the strong, lightweight, mass-produced tubular-steel handlebars of his bicycle.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Marcel Breuer. Club chair (model B3 / Wassily) — MoMA",
+        "url": "https://www.moma.org/collection/works/2851/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12750,18 +12750,18 @@
       "id": "e199",
       "level": "expert",
       "topic": "MODERN DESIGN",
-      "prompt": "Which design movement used horizontal and vertical lines with primary colours as a visual language?",
+      "prompt": "Which compositional principle does MoMA's account of De Stijl identify alongside rectangular form and primary colours?",
       "options": [
-        "Constructivism",
-        "Futurism",
-        "De Stijl",
-        "Art Deco"
+        "Strict central symmetry around a single axis",
+        "Asymmetric balance",
+        "Illusionistic perspective and chiaroscuro",
+        "Continuous curvilinear ornament"
       ],
-      "correctIndex": 2,
-      "explanation": "De Stijl used a reduced vocabulary of straight lines, rectangles, and primary colours.",
+      "correctIndex": 1,
+      "explanation": "MoMA's De Stijl catalogue identifies the rectangle, primary hues and asymmetric balance as core principles.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "De Stijl, 1917–1928 — The Museum of Modern Art",
+        "url": "https://assets.moma.org/documents/moma_catalogue_1798_300159061.pdf#page=8"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12771,18 +12771,18 @@
       "id": "e200",
       "level": "expert",
       "topic": "MODERN DESIGN",
-      "prompt": "Which architect designed the Villa Savoye, a key example of modernist architecture?",
+      "prompt": "At Villa Savoye, what spatial consequence did Le Corbusier associate with the use of pilotis?",
       "options": [
-        "Frank Lloyd Wright",
-        "Walter Gropius",
-        "Mies van der Rohe",
-        "Le Corbusier"
+        "The ground floor could be opened up and circulation reorganized beneath the raised living levels",
+        "The building required load-bearing walls on every façade",
+        "The roof had to be pitched to support a timber truss",
+        "The interior plan became fixed by thick masonry partitions"
       ],
-      "correctIndex": 3,
-      "explanation": "Le Corbusier designed Villa Savoye, illustrating several of his Five Points.",
+      "correctIndex": 0,
+      "explanation": "The Villa Savoye's official site explains that pilotis raise the living levels and free much of the ground-floor space for new circulation and use.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Le Corbusier's 5 Points of Modern Architecture — Villa Savoye",
+        "url": "https://www.villa-savoye.fr/en/discover/le-corbusier-s-5-points-of-modern-architecture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12792,18 +12792,18 @@
       "id": "m197",
       "level": "master",
       "topic": "MODERN DESIGN",
-      "prompt": "A chair uses bent tubular steel to create a lightweight frame and a visually open structure. Which designer is most closely associated with this Bauhaus-era innovation?",
+      "prompt": "MoMA describes the Barcelona Chair as a composition of a steel frame and leather cushions. Which design reading best connects those materials to its visual construction?",
       "options": [
-        "Marcel Breuer",
-        "Antoni Gaudí",
-        "William Morris",
-        "Victor Horta"
+        "The exposed steel frame forms the supporting structure while the leather creates the upholstered seating surfaces",
+        "The leather acts as a load-bearing shell and the steel is only decorative trim",
+        "The steel is hidden inside a solid wooden body",
+        "The chair is formed from a single moulded plastic shell"
       ],
       "correctIndex": 0,
-      "explanation": "Breuer explored tubular steel furniture, including the chair later known as the Wassily Chair.",
+      "explanation": "MoMA's object record identifies stainless-steel bars and leather; the visible frame and upholstered surfaces are distinct parts of the chair's construction.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Ludwig Mies van der Rohe. Barcelona Chair. Designed 1929 — MoMA",
+        "url": "https://www.moma.org/collection/works/4369"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12813,18 +12813,18 @@
       "id": "m198",
       "level": "master",
       "topic": "MODERN DESIGN",
-      "prompt": "A painting is built from black horizontal and vertical lines with rectangular fields of red, yellow, and blue. Which movement does it evoke?",
+      "prompt": "Gerrit Rietveld's Red Blue Chair uses separate coloured planes and linear members. Which design movement's principles most directly inform this construction?",
       "options": [
-        "Futurism",
         "De Stijl",
-        "Dada",
-        "Surrealism"
+        "Art Nouveau",
+        "Rococo Revival",
+        "Futurism"
       ],
-      "correctIndex": 1,
-      "explanation": "De Stijl works often use orthogonal grids and primary-colour rectangles.",
+      "correctIndex": 0,
+      "explanation": "Rietveld's Red Blue Chair is associated with De Stijl's reduction of form to geometric elements and primary colours.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Red Blue Chair — The Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/de-stijl"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12834,18 +12834,18 @@
       "id": "m199",
       "level": "master",
       "topic": "MODERN DESIGN",
-      "prompt": "Which of Le Corbusier's Five Points raises a building above ground on supporting columns?",
+      "prompt": "At Villa Savoye, the structural columns are set back from the outer wall plane. What architectural effect does this make possible in Le Corbusier's Five Points?",
       "options": [
-        "Free façade",
-        "Ribbon window",
-        "Pilotis",
-        "Roof garden"
+        "A free façade that is not constrained by the load-bearing wall system",
+        "A continuous load-bearing stone façade",
+        "A return to a central masonry bearing wall",
+        "A façade that must mirror the interior partitions"
       ],
-      "correctIndex": 2,
-      "explanation": "Pilotis elevate the building and free the ground plane.",
+      "correctIndex": 0,
+      "explanation": "The Villa Savoye's official site explains that the façade is independent of the structure, allowing a thinner, freer envelope.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Le Corbusier's 5 Points of Modern Architecture — Villa Savoye",
+        "url": "https://www.villa-savoye.fr/en/discover/le-corbusier-s-5-points-of-modern-architecture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12855,18 +12855,18 @@
       "id": "m200",
       "level": "master",
       "topic": "MODERN DESIGN",
-      "prompt": "What was the Bauhaus's intended relationship between art and industrial production?",
+      "prompt": "How did the early Bauhaus organize responsibility in its workshops to connect artistic form with practical craft?",
       "options": [
-        "To prohibit machine production",
-        "To preserve art as entirely separate from daily life",
-        "To return all design to medieval guild practice",
-        "To develop design that could engage with modern industry"
+        "An artist as form master worked alongside a craftsperson as work master",
+        "Only architects taught every workshop",
+        "Students selected finished industrial products instead of making objects",
+        "A single master taught theory while workshops were prohibited"
       ],
-      "correctIndex": 3,
-      "explanation": "The Bauhaus sought to shape modern environments by linking design education and industrial production.",
+      "correctIndex": 0,
+      "explanation": "The Bauhaus-Archiv chronology describes workshops led jointly by a craftsman as work master and an artist as form master.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "14 Years of Bauhaus — Bauhaus-Archiv",
+        "url": "https://www.bauhaus.de/en/discover/article/14-years-of-bauhaus"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12876,18 +12876,18 @@
       "id": "i197",
       "level": "insane",
       "topic": "MODERN DESIGN",
-      "prompt": "A furniture design uses a cantilevered tubular-steel frame to support a seat without conventional rear legs. Which designer's experiments are most relevant?",
+      "prompt": "MoMA notes that Breuer's B3 chair left the sitter's body apparently floating within an elegant tubular-steel outline. Which design strategy best explains this effect?",
       "options": [
-        "Marcel Breuer",
-        "Louis Sullivan",
-        "Antoni Gaudí",
-        "Charles Rennie Mackintosh"
+        "The seat, back and arms are suspended as separate surfaces within the exposed steel frame",
+        "The chair's weight is carried by a solid upholstered plinth",
+        "The frame is concealed beneath a continuous wooden shell",
+        "The chair uses a central pedestal and a cantilevered stone seat"
       ],
       "correctIndex": 0,
-      "explanation": "Breuer and other modern designers explored tubular steel and cantilevered furniture structures.",
+      "explanation": "MoMA describes the canvas seat, back and arms as seeming to float in space, with the sitter's body not touching the steel framework.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Marcel Breuer. Club chair (model B3 / Wassily) — MoMA",
+        "url": "https://www.moma.org/collection/works/2851/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12897,18 +12897,18 @@
       "id": "i198",
       "level": "insane",
       "topic": "MODERN DESIGN",
-      "prompt": "A building is raised on pilotis, has a free façade, ribbon windows, and a roof garden. Which architect's theoretical framework does this explicitly reference?",
+      "prompt": "At Villa Savoye, pilotis support the building independently of many interior partitions. What planning freedom follows most directly from this structural separation?",
       "options": [
-        "Walter Gropius",
-        "Le Corbusier",
-        "Frank Lloyd Wright",
-        "Louis Kahn"
+        "Interior partitions can be arranged without serving as the primary load-bearing system",
+        "Every interior wall must align vertically through all floors",
+        "The building must use a central load-bearing masonry core",
+        "Window placement becomes fixed by the structural façade"
       ],
-      "correctIndex": 1,
-      "explanation": "These features correspond to Le Corbusier's Five Points of a New Architecture.",
+      "correctIndex": 0,
+      "explanation": "The Villa Savoye's official account explains that separating structural and partition functions creates a free plan, allowing interior layout to be arranged more freely.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Le Corbusier's 5 Points of Modern Architecture — Villa Savoye",
+        "url": "https://www.villa-savoye.fr/en/discover/le-corbusier-s-5-points-of-modern-architecture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12918,18 +12918,18 @@
       "id": "i199",
       "level": "insane",
       "topic": "MODERN DESIGN",
-      "prompt": "A design manifesto reduces composition to orthogonal lines and primary colours, rejecting ornamental representation. Which historical movement is the closest match?",
+      "prompt": "MoMA explains that De Stijl artists responded to the devastation of the First World War by seeking visual harmony as a model for what broader purpose?",
       "options": [
-        "Bauhaus typography",
-        "Russian Suprematism",
-        "De Stijl",
-        "Art Nouveau"
+        "Restoring order and balance to everyday life",
+        "Recreating historical court decoration",
+        "Promoting naturalistic landscape illusion",
+        "Rejecting all forms of architecture and design"
       ],
-      "correctIndex": 2,
-      "explanation": "De Stijl promoted geometric abstraction using horizontal and vertical lines and primary colours.",
+      "correctIndex": 0,
+      "explanation": "MoMA's De Stijl entry describes the movement's search for visual harmony as a model for restoring order and balance to everyday life.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "de Stijl — The Museum of Modern Art",
+        "url": "https://www.moma.org/collection/terms/de-stijl"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -12939,18 +12939,18 @@
       "id": "i200",
       "level": "insane",
       "topic": "MODERN DESIGN",
-      "prompt": "Which statement best captures the Bauhaus pedagogical ambition beyond training individual fine artists?",
+      "prompt": "Which sequence best describes the early Bauhaus educational structure before a student entered specialized workshop training?",
       "options": [
-        "To teach only monumental sculpture",
-        "To separate craft from industrial design",
-        "To reject architecture as an art form",
-        "To integrate workshops, material knowledge, design, and architecture"
+        "Preliminary course first, followed by workshop study led through artistic and craft instruction",
+        "Workshop apprenticeship first, followed by an optional history lecture",
+        "Architectural diploma first, followed by colour theory",
+        "Industrial factory placement only, with no preparatory course"
       ],
-      "correctIndex": 3,
-      "explanation": "The Bauhaus joined workshop training and artistic experimentation with architecture and modern design.",
+      "correctIndex": 0,
+      "explanation": "The Bauhaus-Archiv describes the preliminary course as preceding workshop training, with workshops jointly guided by form masters and work masters.",
       "source": {
-        "title": "Modern Art and Design — Museum of Modern Art",
-        "url": "https://www.moma.org/collection/terms"
+        "title": "Preliminary Course, Workshops and Bauhaus Diploma — Bauhaus-Archiv",
+        "url": "https://www.bauhaus.de/en/discover/article/preliminary-course-workshops-and-bauhaus-diploma/"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
