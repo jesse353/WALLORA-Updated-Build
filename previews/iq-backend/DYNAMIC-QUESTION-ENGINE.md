@@ -60,3 +60,5 @@ This branch and its Workers remain preview-only. Production WALLORA routes, prod
 - If Gemini 3.5 Flash-Lite is temporarily unavailable or returns unusable structured output, generation may try Gemini 3.1 Flash-Lite once; both are explicitly listed as free-tier models. Actual quota/rate-limit exhaustion stops without fallback.
 
 - Groq blind-solve JSON receives a 1,024-token completion budget so its independent answer list can finish cleanly; quota/rate-limit errors still stop the batch.
+
+- Free Gemini generation chain: Gemini 3.8 Flash, then 3.5 Flash-Lite, then 3.1 Flash-Lite for temporary model errors/timeouts only. Actual quota/rate-limit exhaustion never triggers a fallback. Production requests are capped at eight candidates per wave and assemble the 20-question round across bounded waves.
