@@ -382,3 +382,12 @@
 .iq-gift-standing>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d6c5b1}
 .iq-gift-standing>strong{color:#f6eadc;font-size:8px;white-space:nowrap}
 .iq-gift-own{color:#f2a24d!important}
+
+/* Compact New Year countdown in the Home header */
+.iq-home-countdown{display:flex;align-items:center;gap:7px;min-width:98px;padding:5px 8px;border:1px solid rgba(242,162,77,.42);border-radius:999px;background:linear-gradient(110deg,rgba(242,162,77,.13),rgba(18,12,8,.9));box-shadow:0 0 10px rgba(242,162,77,.14),inset 0 0 8px rgba(242,162,77,.06);color:#f6eadc;cursor:pointer;animation:iqHomeGlow 3.8s ease-in-out infinite alternate}
+.iq-home-gift-dot{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:rgba(242,162,77,.16);color:#ffc477;text-shadow:0 0 9px rgba(255,190,105,.9);font-size:13px}
+.iq-home-countdown-copy{display:grid;gap:1px;text-align:left;line-height:1}
+.iq-home-countdown-copy small{font-size:6px;letter-spacing:.16em;color:#c69b6d;font-weight:800}
+.iq-home-countdown-copy b{font:700 9px ui-monospace,monospace;letter-spacing:.01em;color:#ffd08f;white-space:nowrap}
+@keyframes iqHomeGlow{from{box-shadow:0 0 6px rgba(242,162,77,.1),inset 0 0 5px rgba(242,162,77,.04)}to{box-shadow:0 0 15px rgba(242,162,77,.28),inset 0 0 9px rgba(242,162,77,.1)}}
+@media(max-width:390px){.iq-home-countdown{min-width:90px;padding:5px 6px;gap:5px}.iq-home-countdown-copy b{font-size:8px}.iq-home-gift-dot{width:19px;height:19px;flex-basis:19px}}
