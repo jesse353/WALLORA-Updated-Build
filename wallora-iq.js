@@ -189,8 +189,8 @@ async function submitGiftWalletFromModal(){
  catch(e){if(error)error.textContent=e.message||'We couldn’t save your wallet. Please try again.';if(button){button.disabled=false;button.textContent='SUBMIT WALLET ADDRESS ↗'}}
 }
 
-function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};const local=typeof S!=='undefined'&&S.prof?S.prof:{};return String(p.displayName||p.name||local.name||user()?.displayName||'WALLORA Seeker').slice(0,48)}
-function profileAvatarUrl(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};const local=typeof S!=='undefined'&&S.prof?S.prof:{};const u=user()||{};return String(p.avatarUrl||p.photoURL||p.photoUrl||local.avatarUrl||u.photoURL||'').trim()}
+function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};const u=user()||{};return String(p.displayName||p.name||u.displayName||u.email?.split('@')[0]||'WALLORA Seeker').trim().slice(0,48)}
+function profileAvatarUrl(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};const u=user()||{};return String(p.avatarUrl||p.photoURL||p.photoUrl||u.photoURL||'').trim()}
 function loadShareAvatar(url){return new Promise(resolve=>{if(!url){resolve(null);return}const im=new Image();im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=url})}
 async function shareImageCard(kind,data){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
