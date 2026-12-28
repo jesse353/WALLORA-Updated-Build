@@ -163,12 +163,54 @@ async function submit(auto){
 }
 function result(x,recovered){
  const v=$('iqView');if(!v)return;
- v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p><button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
+ IQ.lastResult={score:Number(x.score||0),total:Number(x.total||20),accuracy:Number(x.accuracy||0),xp:Number(x.xpAwarded||0),elapsed:Number(x.elapsedMs||0),level:String(x.level||IQ.level||'advanced'),rank:String(x.rank||'RANK PENDING'),name:profileName()};
+ const eligible=IQ.lastResult.level==='insane'&&IQ.lastResult.score>=18&&IQ.lastResult.total===20&&IQ.lastResult.elapsed<=200000;
+ v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p>'+(eligible?'<p class="iq-gift-qualified">You meet the New Year gift score requirements. Final placement depends on the verified qualifying leaderboard.</p>':'')+'<div class="iq-share-actions"><button class="iq-share-button" data-iq="share-score">SHARE SCORE AS IMAGE ↗</button></div><button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
+}
+function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};return String(p.displayName||p.name||user()?.displayName||'WALLORA Seeker').slice(0,48)}
+async function shareImageCard(kind,data){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+ const bg=g.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#21140c');bg.addColorStop(.48,'#0c0907');bg.addColorStop(1,'#030303');g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+ const glow=g.createRadialGradient(850,150,20,850,150,650);glow.addColorStop(0,'rgba(242,162,77,.28)');glow.addColorStop(1,'rgba(242,162,77,0)');g.fillStyle=glow;g.fillRect(0,0,1080,900);
+ g.strokeStyle='rgba(242,162,77,.42)';g.lineWidth=2;g.strokeRect(54,54,972,1242);
+ g.fillStyle='#f2a24d';g.font='700 32px Arial';g.fillText('W A L L O R A',94,145);
+ g.fillStyle='#f6eadc';g.font='600 76px Georgia';g.fillText('IQ',94,245);
+ g.fillStyle='#b9a691';g.font='24px Arial';g.fillText(kind==='score'?'VERIFIED CHALLENGE RESULT':'LEADERBOARD STANDING',96,305);
+ g.strokeStyle='rgba(242,162,77,.3)';g.beginPath();g.moveTo(96,350);g.lineTo(984,350);g.stroke();
+ if(kind==='score'){
+  g.fillStyle='#f2a24d';g.font='bold 190px Georgia';g.fillText(String(data.score),92,610);
+  g.fillStyle='#9d8a76';g.font='54px Georgia';g.fillText('/ '+data.total,350,605);
+  g.fillStyle='#f6eadc';g.font='bold 34px Arial';g.fillText(String(data.level).toUpperCase()+' LEVEL',98,700);
+  [['ACCURACY',data.accuracy+'%'],['XP EARNED','+'+data.xp],['TIME USED',Math.round(data.elapsed/1000)+'s']].forEach((s,i)=>{const x=96+i*300;g.fillStyle='#9d8a76';g.font='22px Arial';g.fillText(s[0],x,850);g.fillStyle='#f2a24d';g.font='bold 48px Arial';g.fillText(s[1],x,920)});
+ }else{
+  g.fillStyle='#9d8a76';g.font='26px Arial';g.fillText(data.scope.toUpperCase()+' RANK',98,490);
+  g.fillStyle='#f2a24d';g.font='bold 180px Georgia';g.fillText('#'+data.rank,92,720);
+  g.fillStyle='#f6eadc';g.font='bold 44px Arial';g.fillText(String(data.name||'WALLORA Seeker').slice(0,28),98,830);
+  g.fillStyle='#9d8a76';g.font='24px Arial';g.fillText('VERIFIED WALLORA IQ POINTS',98,930);
+  g.fillStyle='#f2a24d';g.font='bold 60px Arial';g.fillText(Number(data.points||0).toLocaleString()+' XP',98,1010);
+ }
+ g.fillStyle='#b9a691';g.font='26px Arial';g.fillText('SEE DEEPER. THINK SHARPER.',96,1170);
+ g.fillStyle='#f2a24d';g.font='22px Arial';g.fillText('wallorawall.com',96,1220);
+ g.fillStyle='#806b57';g.font='18px Arial';g.fillText('A WALLORA IQ PLAYER CARD',96,1260);
+ const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('Could not create your share image. Please try again.');
+ const file=new File([blob],kind==='score'?'wallora-iq-score.png':'wallora-iq-leaderboard.png',{type:'image/png'});
+ if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){try{await navigator.share({files:[file],title:'WALLORA IQ',text:kind==='score'?'My WALLORA IQ challenge result':'My WALLORA IQ leaderboard standing'});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);if(typeof toast==='function')toast('Your WALLORA IQ image is ready to share.');
+}
+function newYearGiftEntry(){
+ return '<section class="iq-newyear-card"><div class="iq-gift-glow"></div><div class="iq-gift-art" aria-hidden="true"><span class="iq-gift-lid"></span><span class="iq-gift-box"></span><span class="iq-gift-ribbon"></span></div><div class="iq-gift-copy"><small>WALLORA / A NEW YEAR SURPRISE</small><h2>A gift is waiting.<br><em>Earn your place.</em></h2><p>A limited New Year challenge for the sharpest minds in WALLORA.</p><div class="iq-newyear-count" id="iqNewYearCount"><b>--</b><span>COUNTING DOWN TO 2027</span></div><div class="iq-gift-rule"><b>HOW TO QUALIFY</b><span>Complete one INSANE challenge: 20 questions, at least 18 correct, within the 200-second clock.</span><span>Use your verified WALLORA account. One qualifying attempt per account.</span><span>The three highest verified qualifying scores earn the gift. Ties are decided by the fastest completion time.</span></div><button type="button" class="iq-gift-cta" data-iq="gift-challenge">TAKE THE INSANE CHALLENGE ↗</button><small class="iq-gift-note">The surprise itself stays sealed until the New Year.</small></div></section>';
+}
+let giftClock=null;
+function updateNewYearCountdown(){
+ const n=$('iqNewYearCount');if(!n)return;const target=new Date(2027,0,1,0,0,0,0).getTime(),left=Math.max(0,target-Date.now());
+ if(left===0){n.innerHTML='<b>THE NEW YEAR IS HERE</b><span>THE SURPRISE AWAITS</span>';if(giftClock){clearInterval(giftClock);giftClock=null}return}
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027</span>';
 }
 async function leaderboard(scope){
  IQ.scope=scope||'global';const b=$('iqBoard');if(!b)return;if(testMode){b.innerHTML='<p class="iq-status">Leaderboards are disabled in synthetic test mode. Test scores stay isolated from real WALLORA rankings.</p>';return}b.innerHTML='<p class="iq-status">Loading leaderboard…</p>';
- try{const d=await api('/leaderboard?scope='+encodeURIComponent(IQ.scope),'GET'),rows=d.entries||[];
- b.innerHTML='<div class="iq-board-head"><b>LEADERBOARD</b>'+['global','weekly','friends'].map(s=>'<button data-iq="scope" data-scope="'+s+'" class="'+(IQ.scope===s?'active':'')+'">'+s.toUpperCase()+'</button>').join('')+'</div>'+(rows.length?rows.map(x=>'<div class="iq-row"><b>#'+esc(x.rank)+'</b><span>'+esc(x.displayName||'WALLORA member')+'</span><strong>'+Number(x.points||0).toLocaleString()+' XP</strong></div>').join(''):'<p class="iq-status">No verified scores yet. Complete a ranked challenge to appear here.</p>');
+ try{const d=await api('/leaderboard?scope='+encodeURIComponent(IQ.scope),'GET'),rows=d.entries||[];IQ.lastStanding=d.ownStanding||null;
+ b.innerHTML='<div class="iq-board-head"><b>LEADERBOARD</b>'+['global','weekly','friends'].map(s=>'<button data-iq="scope" data-scope="'+s+'" class="'+(IQ.scope===s?'active':'')+'">'+s.toUpperCase()+'</button>').join('')+'</div>'+(rows.length?rows.map(x=>'<div class="iq-row"><b>#'+esc(x.rank)+'</b><span>'+esc(x.displayName||'WALLORA member')+'</span><strong>'+Number(x.points||0).toLocaleString()+' XP</strong></div>').join(''):'<p class="iq-status">No verified scores yet. Complete a ranked challenge to appear here.</p>')+(IQ.lastStanding?'<button class="iq-share-button iq-board-share" data-iq="share-standing">SHARE MY '+IQ.scope.toUpperCase()+' POSITION AS IMAGE ↗</button>':'');
  }catch(e){b.innerHTML='<p class="iq-status bad">'+esc(e.message)+'</p>'}
 }
 document.addEventListener('click',e=>{
@@ -182,8 +224,12 @@ document.addEventListener('click',e=>{
  else if(a==='home'){home()}
  else if(a==='leaderboard'){leaderboard('global')}
  else if(a==='scope'){leaderboard(b.dataset.scope)}
+ else if(a==='share-score'){if(IQ.lastResult)shareImageCard('score',IQ.lastResult).catch(e=>status(e.message,true))}
+ else if(a==='share-standing'){if(IQ.lastStanding)shareImageCard('standing',{...IQ.lastStanding,scope:IQ.scope,name:IQ.lastStanding.displayName||profileName()}).catch(e=>status(e.message,true))}
+ else if(a==='gift-challenge'){open();IQ.level='insane';home();}
 });
-window.WALLORA_IQ={open,livingEntry};
+window.WALLORA_IQ={open,livingEntry,newYearGiftEntry};
+if(giftClock)clearInterval(giftClock);giftClock=setInterval(updateNewYearCountdown,1000);updateNewYearCountdown();
 /* Re-render once so the LIVING IQ entry is mounted without changing auth or navigation. */
 if(typeof render==='function')render();
 })();
