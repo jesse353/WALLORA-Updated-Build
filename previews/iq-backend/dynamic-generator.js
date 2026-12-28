@@ -51,6 +51,38 @@ function isTrustedSource(value) {
   }
 }
 
+async function readBoundedText(response, maxBytes) {
+  if (!response.body?.getReader) {
+    const text = await response.text();
+    if (text.length > maxBytes) throw new Error("source_page_too_large");
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw new Error("source_page_too_large");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(merged);
+}
+
 function decodeHtml(value) {
   return value
     .replace(/&nbsp;/gi, " ")
@@ -157,8 +189,7 @@ async function searchSources(ai, topics, fetchImpl) {
       if (!/text\/html|text\/plain|application\/xhtml\+xml/i.test(type)) return null;
       const declaredLength = Number(response.headers.get("content-length") || 0);
       if (declaredLength > MAX_SOURCE_BYTES) return null;
-      const html = await response.text();
-      if (html.length > MAX_SOURCE_BYTES) return null;
+      const html = await readBoundedText(response, MAX_SOURCE_BYTES);
       const finalUrl = response.url || source.url;
       if (!isTrustedSource(finalUrl)) return null;
       const text = extractReadableText(html);
@@ -180,8 +211,8 @@ function validateShape(question, sources) {
       new Set(question.options.map(option => normalize(option))).size !== 4) return false;
   if (!Number.isInteger(question.correctIndex) || question.correctIndex < 0 || question.correctIndex > 3) return false;
   if (typeof question.explanation !== "string" || question.explanation.trim().length < 35 || question.explanation.length > 650) return false;
-  if (typeof question.conceptKey !== "string" || normalize(question.conceptKey).length < 5) return false;
-  if (typeof question.evidenceQuote !== "string" || question.evidenceQuote.trim().length < 35) return false;
+  if (typeof question.conceptKey !== "string" || normalize(question.conceptKey).length < 5 || question.conceptKey.length > 160) return false;
+  if (typeof question.evidenceQuote !== "string" || question.evidenceQuote.trim().length < 35 || question.evidenceQuote.trim().length > 180) return false;
   const source = sources.find(item => item.sourceId === question.sourceId);
   if (!source) return false;
   const evidence = normalize(question.evidenceQuote);
