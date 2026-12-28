@@ -26,7 +26,7 @@ const RANKS = [
 const ROUND_SIZE = 20;
 const sourceProbeCache = new Map();
 const PREPARATION_ERRORS = {
-  question_quota_exhausted: "Today's free question-generation allowance is used up. It resets at 00:00 UTC. No timer started.",
+  question_quota_exhausted: "Free question generation is temporarily unavailable. Cloudflare's daily allowance resets at 00:00 UTC; external provider limits may recover sooner. No timer started.",
   question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
   question_model_timeout: "The question models took too long to respond. No timer started. Please retry.",
   question_model_rate_limited: "The question service is busy right now. No timer started. Please retry in a minute.",
