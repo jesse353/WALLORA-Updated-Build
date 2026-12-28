@@ -3,7 +3,7 @@
 'use strict';
 const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{},dynamicGeneration:false}};
 const levels=['advanced','expert','master','insane'];
-const testMode=location.hostname==='wallora-iq-integrated-preview.walloraapp.workers.dev'&&new URLSearchParams(location.search).get('test')==='1';
+const testMode=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const user=()=>((typeof FB!=='undefined'&&FB.user)||(typeof FB!=='undefined'&&FB.auth&&FB.auth.currentUser)||null);
@@ -85,10 +85,23 @@ function quiz(){
 function tick(){const n=$('iqTimer');if(!n)return;const s=Math.max(0,Math.ceil((IQ.deadline-Date.now())/1000));n.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');n.classList.toggle('is-urgent',s<=20&&s>0);n.classList.toggle('is-expired',s<=0);if(s<=0&&IQ.timer){clearInterval(IQ.timer);IQ.timer=null;submit(true)}}
 function clock(deadline){IQ.deadline=Number(deadline);if(IQ.timer)clearInterval(IQ.timer);IQ.timer=setInterval(tick,200);tick()}
 async function start(){
- try{if(!IQ.attemptId&&!IQ.readiness.ready){status('Ranked play is not ready yet. The question bank and server readiness checks must pass first.',true);return}status('Allocating your server-ranked challenge…');if(IQ.attemptId){await resume();return}
- const c=await api('/challenge','POST',{level:IQ.level});IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions||[];IQ.answers={};IQ.index=0;saveAnswers();
- const s=await api('/start','POST',{attemptId:IQ.attemptId});quiz();clock(s.deadlineAt);
- }catch(e){home();status(e.message,true)}
+ const button=$('iqStartButton');
+ if(IQ.busy)return;
+ if(!IQ.attemptId&&!IQ.readiness.ready){status('The ranked service has not confirmed readiness yet. Please wait for the readiness check.',true);return}
+ IQ.busy=true;
+ if(button){button.disabled=true;button.textContent=IQ.attemptId?'RESUMING CHALLENGE…':'PREPARING YOUR CHALLENGE…'}
+ status('Preparing 20 fresh questions and reserving your challenge…');
+ try{
+  if(IQ.attemptId){await resume();return}
+  const c=await api('/challenge','POST',{level:IQ.level});
+  if(!c.attemptId||!Array.isArray(c.questions)||c.questions.length!==20)throw Error('The server did not return a complete 20-question challenge. No timer has started. Please retry.');
+  if(c.questions.some(q=>!q||typeof q.id!=='string'||typeof q.prompt!=='string'||!Array.isArray(q.options)||q.options.length!==4))throw Error('The server returned an incomplete question set. No timer has started. Please retry.');
+  IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions;IQ.answers={};IQ.index=0;saveAnswers();
+  const s=await api('/start','POST',{attemptId:IQ.attemptId});
+  if(!Number.isFinite(Number(s.deadlineAt)))throw Error('The server did not return a valid countdown deadline. Your challenge is saved; use Resume Challenge.');
+  quiz();clock(s.deadlineAt);
+ }catch(e){status(e.message||'The challenge could not be started. Please retry.',true)}
+ finally{IQ.busy=false;renderLaunchState()}
 }
 async function resume(){
  try{const id=IQ.attemptId||saved(),r=await api('/resume'+(id?'?attemptId='+encodeURIComponent(id):''),'GET');
@@ -96,7 +109,7 @@ async function resume(){
  if(!r.active){IQ.attemptId=null;saveId('');home();status(r.expired?'Your previous challenge expired. Start a new one.':'No active challenge found.');return}
  IQ.attemptId=r.attemptId;saveId(IQ.attemptId);IQ.level=r.level;IQ.questions=r.questions||[];restoreAnswers();const firstUnanswered=IQ.questions.findIndex(q=>!IQ.answers[q.id]);IQ.index=firstUnanswered>=0?firstUnanswered:Math.max(0,IQ.questions.length-1);
  if(r.status==='ready'){const s=await api('/start','POST',{attemptId:IQ.attemptId});clock(s.deadlineAt)}else clock(r.deadlineAt);quiz();
- }catch(e){home();status(e.message,true)}
+ }catch(e){status(e.message,true)}
 }
 async function submit(auto){
  if(IQ.busy||!IQ.attemptId)return;IQ.busy=true;status(auto?'Time is up. Submitting recorded answers…':'Submitting to the ranked server…');
