@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wallora-iq-rotation-tests",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-13",
+  "workers_dev": false,
+  "vars": {
+    "IQ_TEST_MODE": "true",
+    "IQ_BANK_OBJECT_KEY": "rotation-test-bank.json",
+    "IQ_BANK_VERSION": "rotation-test-v1"
+  },
+  "r2_buckets": [
+    {
+      "binding": "IQ_BANK",
+      "bucket_name": "wallora-iq-test-bank"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "IQ_ALLOCATOR",
+        "class_name": "IQAllocator"
+      },
+      {
+        "name": "IQ_CORE",
+        "class_name": "IQCore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "IQAllocator",
+        "IQCore"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
