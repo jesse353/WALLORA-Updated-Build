@@ -512,7 +512,7 @@ async function runBatch(ctx, sourcePack) {
   // The external independent reviewer combines editorial checks and a blind
   // answer solve in one call to conserve free-tier tokens. It never sees the
   // generator's answer key. Workers AI retains its existing two-pass path.
-  const externalReview = true;
+  const externalReview = false;
   const reviewPrompt = externalReview
     ? 'You are an independent assessment editor and blind solver. Judge each item only against its source excerpt. supported: every factual claim in the question and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Independently solve each question without an answer key and return correctOptions with ALL 0-based option indexes supported by the excerpt. Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false,"correctOptions":[0]}]} with one decision per candidate.'
     : 'You are an independent assessment editor. Judge each item only against its source excerpt. supported: every factual claim in the question, keyed answer and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false}]} with one decision per candidate.';
