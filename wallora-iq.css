@@ -288,3 +288,23 @@
 .iq-reference-page .iq-page-footer:after{display:none}
 @media(max-width:370px){.iq-panel.iq-reference-page{padding-left:15px;padding-right:15px}.iq-reference-level{min-height:100px}.iq-reference-level b{font-size:8px;letter-spacing:.07em}.iq-reference-record{grid-template-columns:1.1fr .5fr .6fr .7fr}.iq-standing strong{font-size:21px}.iq-record-stat b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.iq-reference-page *{transition:none!important}}
+
+
+/* Live segmented countdown instrument — mirrors the Claude IQ home dial. */
+.iq-game-clock-wrap{display:grid;justify-items:center;padding:17px 0 4px}
+.iq-game-clock{--iq-angle:360deg;--iq-remaining:1;position:relative;width:min(48vw,220px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.iq-game-clock-segments{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,#e5a061 0deg var(--iq-angle),#33271f var(--iq-angle) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));filter:drop-shadow(0 0 7px rgba(218,139,75,.16));transition:background .18s linear,filter .3s ease}
+.iq-game-clock-segments:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -90deg,transparent 0deg 10deg,#080706 10deg 12deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px));mask:radial-gradient(farthest-side,transparent calc(100% - 10px),#000 calc(100% - 9px))}
+.iq-game-clock-ticks{position:absolute;inset:12%;border-radius:50%;background:repeating-conic-gradient(#6e5947 0deg .55deg,transparent .8deg 3deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));opacity:.48}
+.iq-game-clock-center{display:grid;justify-items:center;gap:3px}
+.iq-game-clock-center small{font-size:9px;letter-spacing:.22em;color:#a99a8a;font-weight:700}
+.iq-game-clock-center strong{font:clamp(42px,11vw,62px)/1 Georgia,serif;color:#f4eee5;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.iq-game-clock-center span{font-size:8px;letter-spacing:.24em;color:#a99a8a}
+.iq-game-clock-caption{margin-top:13px;font-size:9px;letter-spacing:.24em;color:#c6bdb2}
+.iq-game-clock-caption i{font-style:normal;color:#d99050}
+.iq-game-clock.is-urgent .iq-game-clock-segments{filter:drop-shadow(0 0 12px rgba(231,133,67,.45));animation:iqUrgencyPulse 1.1s ease-in-out infinite}
+.iq-game-clock.is-expired .iq-game-clock-segments{filter:drop-shadow(0 0 12px rgba(210,91,66,.35))}
+.iq-question-enter{animation:iqQuestionEnter .28s ease-out both}
+@keyframes iqQuestionEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes iqUrgencyPulse{0%,100%{opacity:1}50%{opacity:.78}}
+@media(prefers-reduced-motion:reduce){.iq-game-clock-segments,.iq-question-enter{animation:none;transition:none}}
