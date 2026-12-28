@@ -474,10 +474,10 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       const kind = classifyModelError(error);
       ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
-      if (kind === "quota_exhausted") ctx.quotaExhausted = true;
+      if (kind === "quota_exhausted" || kind === "rate_limited") ctx.quotaExhausted = true;
       if (kind === "malformed") ctx.diagnostics.malformedResponses++;
-      // Retry only bounded, recoverable Workers AI failures; quota exhaustion is never retried.
-      const retryable = kind === "malformed" || kind === "model_error";
+      // Retry only malformed JSON once. Provider limits and provider errors stop immediately to avoid extra free-tier usage.
+      const retryable = kind === "malformed";
       if (attempt > 0 || !retryable || Date.now() - ctx.startedAt > 45000) {
         console.error("[WALLORA IQ] model call failed", stage, kind, String(error?.message || error).replace(/(key|authorization|token)[=: ]+[^ ]+/ig, "$1=[redacted]").slice(0, 200));
         throw new Error(String(error?.message || error));
