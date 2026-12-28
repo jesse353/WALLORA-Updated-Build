@@ -421,8 +421,10 @@ export async function generateVerifiedQuestions(env, {
       }
     } catch (error) {
       // A transiently malformed/truncated batch should not discard earlier
-      // verified items or prevent another bounded attempt.
-      if (/question_model_timeout|quota|limit|billing|exceeded/i.test(lastFailure)) throw error;
+      // verified items or prevent another bounded attempt. Timeouts and
+      // account limits are terminal and must be surfaced immediately.
+      const failureMessage = String(error?.message || error);
+      if (/question_model_timeout|quota|limit|billing|exceeded/i.test(failureMessage)) throw error;
     }
   }
   if (accepted.length < 20) throw new Error("question_quality_threshold_not_met");
