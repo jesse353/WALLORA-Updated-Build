@@ -1,6 +1,6 @@
 # WALLORA IQ ranked API preview
 
-This source mirrors the isolated Cloudflare Worker `wallora-iq-ranked-api-preview`. It is preview-only and is not wired to the production WALLORA Worker.
+This source mirrors the isolated Cloudflare Workers `wallora-iq-ranked-api-preview` and `wallora-iq-ranked-test-preview`. Both are preview-only and are not wired to the production WALLORA Worker; the test service uses its separate synthetic question bank.
 
 ## Question rotation
 
