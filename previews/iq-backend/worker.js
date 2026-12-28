@@ -1,3 +1,4 @@
+import { generateVerifiedQuestions } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -105,15 +106,23 @@ function shouldApplyFirestoreSnapshot(existingFields, incomingData) {
   const incoming = Date.parse(incomingData?.updatedAt || "");
   return !Number.isFinite(existing) || !Number.isFinite(incoming) || incoming >= existing;
 }
-async function loadQuestionBank(env) {
-  if (!env.IQ_BANK || typeof env.IQ_BANK.get !== "function") throw new Error("question_bank_binding_missing");
-  const object = await env.IQ_BANK.get(env.IQ_BANK_OBJECT_KEY || "approved-bank.json");
-  if (!object) throw new Error("question_bank_not_uploaded");
+async function parseBankObject(object) {
+  if (!object) return [];
   const payload = await object.json();
-  // The editorial source of truth is a versioned object with an items array.
-  // Also accept a bare array for backward-compatible preview fixtures.
   const bank = Array.isArray(payload) ? payload : payload && Array.isArray(payload.items) ? payload.items : null;
   if (!bank) throw new Error("question_bank_invalid");
+  return bank;
+}
+async function loadQuestionBank(env) {
+  if (!env.IQ_BANK || typeof env.IQ_BANK.get !== "function") throw new Error("question_bank_binding_missing");
+  const primaryKey = env.IQ_BANK_OBJECT_KEY || "approved-bank.json";
+  const primaryObject = await env.IQ_BANK.get(primaryKey);
+  if (!primaryObject && env.IQ_DYNAMIC_GENERATION !== "true") throw new Error("question_bank_not_uploaded");
+  const bank = await parseBankObject(primaryObject);
+  if (env.IQ_DYNAMIC_GENERATION === "true" && env.IQ_TEST_MODE !== "true") {
+    const generatedObject = await env.IQ_BANK.get(env.IQ_DYNAMIC_BANK_OBJECT_KEY || "generated-bank.json");
+    bank.push(...await parseBankObject(generatedObject));
+  }
   return bank;
 }
 function parseFirebaseServiceAccount(raw) {
@@ -195,12 +204,21 @@ async function getReadiness(env) {
   if (env.IQ_TEST_MODE !== "true" && !hasFirebaseServiceAccount(env)) blockers.push("firebase_service_account_missing");
   if (bankLoadFailed) blockers.push("question_bank_unavailable");
   if (duplicateIds) blockers.push("question_bank_duplicate_ids");
-  const requiredPerLevel = env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
-  if (Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
-  return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, testMode: env.IQ_TEST_MODE === "true" };
+  const dynamicGeneration = env.IQ_DYNAMIC_GENERATION === "true";
+  const requiredPerLevel = dynamicGeneration ? 0 : env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
+  if (!dynamicGeneration && Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
+  if (dynamicGeneration && (!env.AI || typeof env.AI.run !== "function" || typeof env.AI.websearch !== "function")) blockers.push("question_generator_binding_missing");
+  return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, dynamicGeneration, testMode: env.IQ_TEST_MODE === "true" };
 }
 function cleanQuestion(q, level) {
-  if (!q || q.level !== level || q.approved !== true) return null;
+  const humanApproved = q?.approved === true && typeof q.reviewedAt === "string" && Number.isFinite(Date.parse(q.reviewedAt));
+  const dynamicallyVerified = q?.approved === false &&
+    q?.verification?.status === "passed" &&
+    q?.verification?.method === "source-grounded-dual-model" &&
+    typeof q?.verification?.verifiedAt === "string" &&
+    Number.isFinite(Date.parse(q.verification.verifiedAt)) &&
+    typeof q.evidenceQuote === "string" && q.evidenceQuote.trim().length >= 35;
+  if (!q || q.level !== level || (!humanApproved && !dynamicallyVerified)) return null;
   if (typeof q.id !== "string" || !/^[a-z0-9][a-z0-9._-]{1,95}$/i.test(q.id)) return null;
   if (typeof q.topic !== "string" || !q.topic.trim() || typeof q.prompt !== "string" || !q.prompt.trim()) return null;
   if (!Array.isArray(q.options) || q.options.length !== 4 ||
@@ -677,22 +695,54 @@ export class IQAllocator {
       return json({ ids: JSON.parse(existing.ids), level, bankVersion: this.env.IQ_BANK_VERSION || "unversioned" });
     }
     let bank; try { bank = await loadQuestionBank(this.env); } catch { return json({ error: "question_bank_unavailable" }, 503); }
-    const approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
-    const minimumApproved = this.env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
+    let approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
     const ids = new Set(approved.map(q => q.id));
     if (ids.size !== approved.length) return json({ error: "question_bank_duplicate_ids" }, 503);
-    if (approved.length < minimumApproved) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: minimumApproved, available: approved.length, testMode: this.env.IQ_TEST_MODE === "true" }, 503);
+    if (this.env.IQ_DYNAMIC_GENERATION !== "true") {
+      const minimumApproved = this.env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
+      if (approved.length < minimumApproved) return json({ error: "reviewed_bank_not_ready", requiredPerLevel: minimumApproved, available: approved.length, testMode: this.env.IQ_TEST_MODE === "true" }, 503);
+    }
     const reservedRows = this.sql.exec("SELECT ids FROM reservations WHERE level=?", level).toArray();
     const reserved = new Set(reservedRows.flatMap(row => JSON.parse(row.ids)));
     const userHistory = Array.isArray(body.userHistory) ? body.userHistory : [];
     const userSeenAt = new Map(userHistory.filter(item => item && typeof item.id === "string").map(item => [item.id, Number.isFinite(item.seenAt) ? item.seenAt : 0]));
-    const available = approved.filter(q => !reserved.has(q.id));
-    const freshForUser = available.filter(q => !userSeenAt.has(q.id));
-    const recycledForUser = available.filter(q => userSeenAt.has(q.id));
+    let available = approved.filter(q => !reserved.has(q.id));
+    let freshForUser = available.filter(q => !userSeenAt.has(q.id));
+    if (this.env.IQ_DYNAMIC_GENERATION === "true" && freshForUser.length < ROUND_SIZE) {
+      try {
+        const byId = new Map(approved.map(question => [question.id, question]));
+        const avoidConcepts = userHistory.map(item => byId.get(item.id)?.conceptKey || item.id);
+        const generated = await generateVerifiedQuestions(this.env, {
+          level,
+          count: Math.max(24, ROUND_SIZE - freshForUser.length),
+          existingQuestions: approved,
+          avoidConcepts,
+        });
+        const generatedKey = this.env.IQ_DYNAMIC_BANK_OBJECT_KEY || "generated-bank.json";
+        const currentObject = await this.env.IQ_BANK.get(generatedKey);
+        const currentPayload = currentObject ? await currentObject.json() : { version: 1, items: [] };
+        const currentItems = Array.isArray(currentPayload) ? currentPayload : Array.isArray(currentPayload?.items) ? currentPayload.items : [];
+        const known = new Set(currentItems.map(item => item.id));
+        const additions = generated.filter(item => !known.has(item.id));
+        if (additions.length !== generated.length) throw new Error("generated_question_id_collision");
+        await this.env.IQ_BANK.put(generatedKey, JSON.stringify({
+          version: 1,
+          generatedAt: new Date().toISOString(),
+          items: [...currentItems, ...generated],
+        }), { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+        bank.push(...generated);
+        approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
+        available = approved.filter(q => !reserved.has(q.id));
+        freshForUser = available.filter(q => !userSeenAt.has(q.id));
+      } catch (error) {
+        const reason = String(error?.message || "generation_failed").slice(0, 100);
+        return json({ error: "question_generation_unavailable", reason, message: "Fresh questions could not pass the source and quality checks. No repeated questions were issued." }, 503);
+      }
+    }
     const globalSeenAt = new Map(this.sql.exec("SELECT qid,allocatedAt FROM global_seen WHERE level=?", level).toArray().map(row => [row.qid,row.allocatedAt]));
     const globallyFresh = freshForUser.filter(q => !globalSeenAt.has(q.id));
     const globallyUsed = freshForUser.filter(q => globalSeenAt.has(q.id)).sort((a,b) => globalSeenAt.get(a.id) - globalSeenAt.get(b.id));
-    recycledForUser.sort((a,b) => userSeenAt.get(a.id) - userSeenAt.get(b.id));
+    const recycledForUser = this.env.IQ_DYNAMIC_GENERATION === "true" ? [] : available.filter(q => userSeenAt.has(q.id)).sort((a,b) => userSeenAt.get(a.id) - userSeenAt.get(b.id));
     const eligible = [...shuffle(globallyFresh), ...globallyUsed, ...recycledForUser];
     if (eligible.length < ROUND_SIZE) return json({ error: "question_pool_low", available: eligible.length, required: ROUND_SIZE, message: "The remaining questions are reserved; no duplicate set will be issued." }, 409);
     const selected = balancedPick(eligible, ROUND_SIZE), expiry = now + 120000;
