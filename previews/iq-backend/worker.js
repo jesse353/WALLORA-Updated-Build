@@ -552,9 +552,9 @@ export class IQCore {
     const explanation = payload.questions.map(qid => ({ questionId: qid, correct: submitted.get(qid) === payload.answers[qid].correct, explanation: payload.answers[qid].explanation, source: payload.answers[qid].source }));
     this.sql.exec("INSERT OR REPLACE INTO pending_sync(id,uid,level,result,profile,week,weeklyXp) VALUES(?,?,?,?,?,?,?)", row.id, uid, row.level, JSON.stringify(result), JSON.stringify(syncProfile), weekKey, weekly + xp);
     const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, syncProfile, weekKey, weekly + xp);
-    if (mirror === true || mirror === "test_only") this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
+    if (mirror === true || mirror === "test_only" || mirror === "preview_only") this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
     else await this.ctx.storage.setAlarm(Date.now() + 30000);
-    const responsePayload = { ...result, explanations: explanation, persistence: mirror === true ? "firebase_synced" : mirror === "test_only" ? "test_fixture_only" : "firebase_sync_pending" };
+    const responsePayload = { ...result, explanations: explanation, persistence: mirror === true ? "firebase_synced" : mirror === "test_only" ? "test_fixture_only" : mirror === "preview_only" ? "preview_local_only" : "firebase_sync_pending" };
     this.sql.exec("UPDATE attempts SET result=? WHERE id=? AND status='complete'", JSON.stringify(responsePayload), row.id);
     return json(responsePayload, 200);
   }
@@ -596,6 +596,7 @@ export class IQCore {
   }
   async leaderboard(uid, url) {
     const scope = url.searchParams.get("scope") || "global";
+    if (this.env.IQ_PREVIEW_MODE === "true") return json({ scope, entries: [], verifiedOnly: true, previewOnly: true });
     if (!["global","weekly","friends"].includes(scope)) return json({ error: "invalid_scope" }, 400);
     try {
       const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
@@ -646,6 +647,7 @@ export class IQCore {
     }
   }
   async mirrorFirestore(uid, attemptId, level, result, profile, week, weeklyXp) {
+    if (this.env.IQ_PREVIEW_MODE === "true") return "preview_only";
     if (this.env.IQ_TEST_MODE === "true") return "test_only";
     try {
       const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
