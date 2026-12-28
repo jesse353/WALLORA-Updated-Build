@@ -389,7 +389,7 @@ export function classifyModelError(error) {
 // generator is unavailable, Groq takes over and Gemini becomes the reviewer.
 const EXTERNAL_MODELS = {
   gemini: "gemini-3-flash-preview",
-  groq: "llama-3.3-70b-versatile",
+  groq: "openai/gpt-oss-120b",
 };
 function otherProvider(provider) { return provider === "gemini" ? "groq" : "gemini"; }
 
@@ -424,7 +424,7 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
         model,
         messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
         response_format: { type: "json_object" },
-        max_tokens: Math.max(1024, options.max_tokens || 3072),
+        ...(model.startsWith("openai/gpt-oss-") ? { max_completion_tokens: Math.max(1024, options.max_tokens || 3072) } : { max_tokens: Math.max(1024, options.max_tokens || 3072) }),
       }),
       signal,
     });
