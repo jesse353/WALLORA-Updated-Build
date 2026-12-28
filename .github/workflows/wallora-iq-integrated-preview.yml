@@ -5,6 +5,7 @@ on:
     branches:
       - feat/wallora-iq-integration
       - feat/wallora-iq-living-original
+      - feat/wallora-iq-dynamic-integrated-preview
     paths:
       - "index.html"
       - "wallora-iq.js"
