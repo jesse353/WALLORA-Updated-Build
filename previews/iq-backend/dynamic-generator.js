@@ -388,7 +388,7 @@ export function classifyModelError(error) {
 // Gemini creates candidates; Groq independently reviews them. If the first
 // generator is unavailable, Groq takes over and Gemini becomes the reviewer.
 const EXTERNAL_MODELS = {
-  gemini: "gemini-2.5-flash",
+  gemini: "gemini-3-flash-preview",
   groq: "openai/gpt-oss-120b",
 };
 function otherProvider(provider) { return provider === "gemini" ? "groq" : "gemini"; }
@@ -508,7 +508,7 @@ function safeProviderError(provider, error) {
     : /invalid url/.test(message) ? "invalid_url"
     : error?.name === "TypeError" ? "type_error"
     : "provider_error";
-  return { provider, status: status ? Number(status[1]) : null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
+  return { provider, status: status ? Number(status[1]) : null, retryAfterMs: Number(error?.retryAfterMs) || null, name: String(error?.name || "Error").slice(0, 32), reason, category: classifyModelError(error) };
 }
 
 // One model call plus at most one retry for recoverable failures.
@@ -525,6 +525,10 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       return parsed.items;
     } catch (error) {
       const kind = classifyModelError(error);
+      if (ctx.externalRouting && stage !== "generation") {
+        const reviewer = otherProvider(ctx.generatorProvider || "gemini");
+        ctx.diagnostics.providerErrors.push(safeProviderError(reviewer, error));
+      }
       ctx.diagnostics.modelCalls.push({ stage, ms: Date.now() - startedAt, ok: false, error: kind });
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
       if (kind === "quota_exhausted") ctx.quotaExhausted = true;
