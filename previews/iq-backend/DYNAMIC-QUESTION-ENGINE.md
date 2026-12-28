@@ -79,3 +79,6 @@ A fresh live Gemini/Groq connectivity check is being run after the latest provid
 Live preview verification note: the Gemini and Groq provider connectivity smoke test completed successfully on 2026-12-28. The separate Insane-level generation check is being run independently.
 
 Live Insane generation diagnostic requested to verify the full Gemini/Groq generation and independent-review path, not just provider connectivity.
+
+
+The live INSANE diagnostic now exercises Gemini generation with Groq Llama 3.3 independent review, using the Groq Chat Completions token parameter supported by that model.
