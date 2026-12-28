@@ -583,7 +583,7 @@ async function runBatch(ctx, sourcePack) {
   // Provider choice is per batch: generation calls run concurrently, so one
   // batch falling back must not change the validator selected by another.
   const batchCtx = { ...ctx };
-  for (const flag of ["quotaExhausted", "generatorQuotaExhausted", "validatorQuotaExhausted"]) {
+  for (const flag of ["quotaExhausted", "rateLimited", "generatorQuotaExhausted", "validatorQuotaExhausted"]) {
     Object.defineProperty(batchCtx, flag, {
       get: () => ctx[flag],
       set: value => { ctx[flag] = value; },
