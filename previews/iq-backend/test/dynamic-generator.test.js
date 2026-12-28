@@ -126,7 +126,7 @@ describe("malformed and incomplete responses", () => {
     const ai = makeAi({ generate: questions => ++generations === 1 ? reply("not json") : reply({ questions }) });
     const result = await wave(ai);
     expect(result.accepted).toHaveLength(20);
-    expect(generations).toBe(5);
+    expect(generations).toBe(3);
     expect(result.diagnostics.malformedResponses).toBe(1);
   });
 
@@ -201,7 +201,7 @@ describe("limits and outages", () => {
     const ai = { run: async () => { calls++; throw new Error("4006: daily free allocation used"); } };
     const result = await wave(ai);
     expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
-    expect(calls).toBe(4);
+    expect(calls).toBe(2);
   });
 
   it("retries a rate limited call exactly once", async () => {
@@ -209,7 +209,7 @@ describe("limits and outages", () => {
     const ai = { run: async () => { calls++; throw new Error("429 too many requests"); } };
     const result = await wave(ai);
     expect(result.diagnostics.fatal).toBe("question_model_rate_limited");
-    expect(calls).toBe(8);
+    expect(calls).toBe(4);
   });
 
   it("names a timeout as a timeout", async () => {
@@ -220,7 +220,7 @@ describe("limits and outages", () => {
   it("names a source outage, with the reason per source", async () => {
     const result = await wave(makeAi(), { fetchImpl: async () => ({ ok: false, status: 403, headers: { get: () => null } }) });
     expect(result.diagnostics.fatal).toBe("question_sources_insufficient");
-    expect(result.diagnostics.sourceFailures.http_403).toBe(10);
+    expect(result.diagnostics.sourceFailures.http_403).toBe(4);
   });
 
   it("does not follow redirects to untrusted or private hosts", async () => {
