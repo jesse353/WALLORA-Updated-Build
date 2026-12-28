@@ -5,7 +5,7 @@ import {
 } from "../dynamic-generator.js";
 import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from "./helpers.js";
 
-const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, ...extra });
+const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervalMs: 0, ...extra });
 const wave = (ai, extra) => runGenerationWave({ AI: ai }, options(extra));
 
 describe("Gemini and Groq generation routing", () => {
