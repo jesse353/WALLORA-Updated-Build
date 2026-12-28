@@ -136,7 +136,7 @@ async function loadQuestionBank(env) {
   const primaryObject = await env.IQ_BANK.get(primaryKey);
   if (!primaryObject && env.IQ_DYNAMIC_GENERATION !== "true") throw new Error("question_bank_not_uploaded");
   const bank = await parseBankObject(primaryObject);
-  if (env.IQ_DYNAMIC_GENERATION === "true" && env.IQ_TEST_MODE !== "true") {
+  if (env.IQ_DYNAMIC_GENERATION === "true") {
     for (const level of Object.keys(LEVELS)) {
       const generatedObject = await env.IQ_BANK.get(dynamicBankObjectKey(env, level));
       bank.push(...await parseBankObject(generatedObject));
