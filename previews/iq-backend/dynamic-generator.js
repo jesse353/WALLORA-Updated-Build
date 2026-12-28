@@ -388,7 +388,7 @@ export function classifyModelError(error) {
 // Gemini creates candidates; Groq independently reviews them. If the first
 // generator is unavailable, Groq takes over and Gemini becomes the reviewer.
 const EXTERNAL_MODELS = {
-  gemini: "gemini-3-flash-preview",
+  gemini: "gemini-2.5-flash",
   groq: "openai/gpt-oss-120b",
 };
 function otherProvider(provider) { return provider === "gemini" ? "groq" : "gemini"; }
@@ -408,7 +408,7 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: Number.isFinite(options.temperature) ? options.temperature : 0.2, maxOutputTokens: Math.max(1024, options.max_tokens || 3072) },
+        generationConfig: { responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 }, temperature: Number.isFinite(options.temperature) ? options.temperature : 0.2, maxOutputTokens: Math.max(1024, options.max_tokens || 3072) },
       }),
       signal,
     });
@@ -431,7 +431,12 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
     body = await response.json().catch(() => ({}));
     text = typeof body.choices?.[0]?.message?.content === "string" ? body.choices[0].message.content.trim() : "";
   }
-  if (!response.ok) throw new Error("provider_" + provider + "_http_" + response.status);
+  if (!response.ok) {
+    const error = new Error("provider_" + provider + "_http_" + response.status);
+    const retryAfter = Number(response.headers?.get("retry-after"));
+    if (Number.isFinite(retryAfter) && retryAfter > 0) error.retryAfterMs = retryAfter * 1000;
+    throw error;
+  }
   if (!text) throw new Error("model_response_empty");
   const finishReason = provider === "gemini" ? body.candidates?.[0]?.finishReason : body.choices?.[0]?.finish_reason;
   return { response: text, choices: [{ finish_reason: finishReason === "MAX_TOKENS" ? "length" : finishReason }] };
@@ -529,13 +534,38 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
         console.error("[WALLORA IQ] model call failed", stage, kind, String(error?.message || error).slice(0, 200));
         throw new Error(String(error?.message || error));
       }
-      if (kind === "rate_limited") await new Promise(resolve => setTimeout(resolve, ctx.retryDelayMs));
+      if (kind === "rate_limited") await new Promise(resolve => setTimeout(resolve, Math.max(ctx.retryDelayMs, Number(error?.retryAfterMs) || 0)));
     }
   }
 }
 
 function reject(ctx, reason) {
   ctx.diagnostics.rejections[reason] = (ctx.diagnostics.rejections[reason] || 0) + 1;
+}
+
+function compactReviewSources(sourcePack, candidates) {
+  return sourcePack.map(source => {
+    const quotes = [...new Set(candidates
+      .filter(question => question.sourceId === source.sourceId)
+      .map(question => question.evidenceQuote)
+      .filter(Boolean))];
+    const windows = [];
+    for (const quote of quotes) {
+      const index = source.excerpt.indexOf(quote);
+      if (index < 0) continue;
+      const start = Math.max(0, index - 180);
+      const end = Math.min(source.excerpt.length, index + quote.length + 180);
+      if (windows.some(window => start <= window.end && end >= window.start)) {
+        const window = windows.find(item => start <= item.end && end >= item.start);
+        window.start = Math.min(window.start, start);
+        window.end = Math.max(window.end, end);
+      } else windows.push({ start, end });
+    }
+    const excerpt = windows.length
+      ? windows.sort((a, b) => a.start - b.start).map(window => source.excerpt.slice(window.start, window.end)).join("\n[...source gap...]\n")
+      : source.excerpt.slice(0, 900);
+    return { sourceId: source.sourceId, title: source.title, excerpt };
+  });
 }
 
 async function runBatch(ctx, sourcePack) {
@@ -600,14 +630,14 @@ async function runBatch(ctx, sourcePack) {
     {
       level,
       difficulty: levelBrief(level),
-      sources: sourcePack,
-      avoidConcepts: knownFromSources,
+      sources: externalReview ? compactReviewSources(sourcePack, candidates) : sourcePack,
+      avoidConcepts: externalReview ? knownFromSources.slice(-20) : knownFromSources,
       candidates: candidates.map((q, candidateId) => ({
         candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options, explanation: q.explanation,
         ...(externalReview ? {} : { correctIndex: q.correctIndex }),
       })),
     },
-    "decisions", { temperature: 0, max_tokens: externalReview ? 2048 : 1024 }, ctx.validationTimeoutMs);
+    "decisions", { temperature: 0, max_tokens: 1024 }, ctx.validationTimeoutMs);
   const reviewById = new Map(reviews.map(item => [Number(item?.candidateId), item]));
   const reviewed = [];
   candidates.forEach((question, index) => {
@@ -776,7 +806,7 @@ export async function probeExternalProviders(env, fetchImpl = fetch) {
       for (const model of selected) {
         const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/" + model.name + ":generateContent?key=" + encodeURIComponent(geminiKey), {
           method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: "Reply with the single word OK." }] }], generationConfig: { maxOutputTokens: 128, temperature: 0 } }),
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Reply with the single word OK." }] }], generationConfig: { thinkingConfig: { thinkingBudget: 0 }, maxOutputTokens: 256, temperature: 0 } }),
           signal: timeout(),
         });
         const payload = await response.json().catch(() => ({}));
