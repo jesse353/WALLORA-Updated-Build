@@ -324,6 +324,8 @@ export default {
           stage: call.stage,
           ok: call.ok === true,
           error: call.error || null,
+          detail: call.detail || null,
+          model: call.model || null,
           ms: Number(call.ms) || 0,
         }));
         const ok = result.accepted?.length === 20 &&
