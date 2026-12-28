@@ -10,6 +10,7 @@ on:
     branches:
       - "feat/iq-question-rotation-backend"
       - "feat/wallora-iq-dynamic-question-engine"
+      - "feat/wallora-iq-dynamic-integrated-preview"
     paths:
       - "previews/iq-backend/**"
       - ".github/workflows/wallora-iq-rotation-tests.yml"
