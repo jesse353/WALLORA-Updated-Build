@@ -90,6 +90,33 @@ describe("WALLORA IQ dynamic question engine", () => {
     )).rejects.toThrow("question_quality_threshold_not_met");
   });
 
+  it("does not follow redirects to untrusted or private hosts", async () => {
+    const { ai } = makeAi();
+    let fetchCalls = 0;
+    const sourceCatalog = Array.from({ length: 5 }, (_, index) => ({
+      topic: "Art",
+      title: "University archive source " + index,
+      url: "https://archive.example.edu/item/" + index,
+    }));
+    await expect(generateVerifiedQuestions(
+      { AI: ai },
+      {
+        level: "master",
+        sourceCatalog,
+        fetchImpl: async () => {
+          fetchCalls++;
+          return {
+            ok: false,
+            status: 302,
+            url: "",
+            headers: { get: name => name === "location" ? "http://127.0.0.1/private" : null },
+          };
+        },
+      },
+    )).rejects.toThrow("question_sources_insufficient");
+    expect(fetchCalls).toBe(5);
+  });
+
   it("rejects an unavailable AI binding instead of serving unverified items", async () => {
     await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
   });
