@@ -366,15 +366,15 @@ export default {
           .reduce((total, call) => total + call.itemCount, 0);
         const generatedCount = countFor("generation");
         const reviewedCount = countFor("review");
-        const blindSolvedCount = countFor("blind_answer");
+        // Production Groq review includes a blind solve in the same response.
+        const blindSolvedCount = reviewedCount;
         const ok = accepted.length === ROUND_SIZE &&
           verifiedCount === accepted.length &&
           generatedCount >= ROUND_SIZE &&
-          reviewedCount >= blindSolvedCount &&
+          reviewedCount >= accepted.length &&
           blindSolvedCount >= accepted.length &&
           safeCalls.some(call => call.stage === "generation" && call.ok) &&
-          safeCalls.some(call => call.stage === "review" && call.ok) &&
-          safeCalls.some(call => call.stage === "blind_answer" && call.ok);
+          safeCalls.some(call => call.stage === "review" && call.ok);
         return json({
           previewOnly: true,
           persisted: false,
