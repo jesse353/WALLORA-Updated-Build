@@ -217,6 +217,20 @@ async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES)
   return pages.filter(Boolean).slice(0, 8);
 }
 
+export async function probeCuratedSources(fetchImpl = fetch, sourceCatalog = CURATED_SOURCES) {
+  const sources = await searchSources(TOPICS, fetchImpl, sourceCatalog);
+  return {
+    checked: sourceCatalog.length,
+    reachable: sources.length,
+    sources: sources.map(source => ({
+      topic: source.topic,
+      title: source.title,
+      url: source.finalUrl,
+      textLength: source.text.length,
+    })),
+  };
+}
+
 function validateShape(question, sources) {
   if (!question || typeof question !== "object") return false;
   if (typeof question.topic !== "string" || !question.topic.trim()) return false;
