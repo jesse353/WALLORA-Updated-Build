@@ -362,6 +362,7 @@ export class IQCore {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS gift_attempts (
       uid TEXT PRIMARY KEY, attemptId TEXT NOT NULL, startedAt INTEGER NOT NULL
     )`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS gift_wallets (uid TEXT PRIMARY KEY, address TEXT NOT NULL, submittedAt INTEGER NOT NULL)`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS attempts_uid ON attempts(uid, issued)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS seen (uid TEXT NOT NULL, level TEXT NOT NULL, qid TEXT NOT NULL, seenAt INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(uid,level,qid))`);
     const seenColumns = this.sql.exec("PRAGMA table_info(seen)").toArray();
@@ -394,6 +395,8 @@ export class IQCore {
     if (request.method === "GET" && url.pathname === "/api/iq/profile") return this.profile(uid);
     if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
     if (request.method === "GET" && url.pathname === "/api/iq/gift-leaderboard") return this.giftLeaderboard(uid);
+    if (request.method === "GET" && url.pathname === "/api/iq/gift-wallet") return this.giftWalletStatus(uid);
+    if (request.method === "POST" && url.pathname === "/api/iq/gift-wallet") return this.submitGiftWallet(uid, request);
     return json({ error: "not_found" }, 404);
   }
   rateLimit(uid, max = 5) {
@@ -562,6 +565,45 @@ export class IQCore {
     return json({ startedAt: now, deadlineAt: now + payload.duration, expiresAt: expires, durationSeconds: payload.duration / 1000 });
   }
 
+  async giftWalletStatus(uid) {
+    const row = this.sql.exec("SELECT submittedAt FROM gift_wallets WHERE uid=?", uid).toArray()[0];
+    return json({ submitted: !!row, submittedAt: row?.submittedAt || null });
+  }
+  async submitGiftWallet(uid, request) {
+    let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+    const address = typeof body.address === "string" ? body.address.trim() : "";
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)) return json({ error: "invalid_solana_address", message: "Enter a valid Solana public wallet address." }, 400);
+    const prior = this.sql.exec("SELECT address,submittedAt FROM gift_wallets WHERE uid=?", uid).toArray()[0];
+    if (prior) return prior.address === address
+      ? json({ submitted: true, alreadySubmitted: true, submittedAt: prior.submittedAt })
+      : json({ error: "wallet_already_submitted", message: "A wallet address has already been submitted for this account. Contact WALLORA support if it needs correcting." }, 409);
+    const now = Date.now();
+    if (this.env.IQ_PREVIEW_MODE !== "true" && this.env.IQ_TEST_MODE !== "true") {
+      try {
+        const account = parseFirebaseServiceAccount(this.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+        if (!account?.client_email || !account?.private_key) return json({ error: "wallet_storage_unavailable" }, 503);
+        const token = await serviceToken(account);
+        const root = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/";
+        const path = "iqNewYearGiftWallets/" + uid;
+        const url = root + path;
+        const headers = { authorization: "Bearer " + token, "content-type": "application/json" };
+        const existing = await fetch(url, { headers });
+        if (existing.ok) return json({ error: "wallet_already_submitted", message: "A wallet address has already been submitted for this account. Contact WALLORA support if it needs correcting." }, 409);
+        if (existing.status !== 404) return json({ error: "wallet_storage_unavailable" }, 503);
+        const created = await fetch(root + "iqNewYearGiftWallets?documentId=" + encodeURIComponent(uid), {
+          method: "POST", headers,
+          body: JSON.stringify({ fields: {
+            uid: { stringValue: uid },
+            solanaAddress: { stringValue: address },
+            submittedAt: { timestampValue: new Date(now).toISOString() }
+          } })
+        });
+        if (!created.ok) return json({ error: "wallet_storage_unavailable", message: "We couldn't securely save your wallet. Please try again." }, 503);
+      } catch { return json({ error: "wallet_storage_unavailable", message: "We couldn't securely save your wallet. Please try again." }, 503); }
+    }
+    this.sql.exec("INSERT INTO gift_wallets(uid,address,submittedAt) VALUES(?,?,?)", uid, address, now);
+    return json({ submitted: true, submittedAt: now });
+  }
   async submit(uid, request) {
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
     if (typeof body.attemptId !== "string" || !Array.isArray(body.answers) || body.answers.length > ROUND_SIZE) return json({ error: "invalid_submission" }, 400);
