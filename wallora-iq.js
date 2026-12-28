@@ -164,7 +164,7 @@ async function submit(auto){
 function result(x,recovered){
  const v=$('iqView');if(!v)return;
  IQ.lastResult={score:Number(x.score||0),total:Number(x.total||20),accuracy:Number(x.accuracy||0),xp:Number(x.xpAwarded||0),elapsed:Number(x.elapsedMs||0),level:String(x.level||IQ.level||'advanced'),rank:String(x.rank||'RANK PENDING'),name:profileName()};
- const eligible=IQ.lastResult.level==='insane'&&IQ.lastResult.score>=18&&IQ.lastResult.total===20&&IQ.lastResult.elapsed<=200000;
+ const eligible=x.newYearGiftEligible===true;
  v.innerHTML='<div class="iq-result"><small>CHALLENGE COMPLETE</small><div class="iq-score">'+esc(x.score)+'<span> / '+esc(x.total)+'</span></div><h3>'+esc(x.rank||'RANK PENDING')+'</h3><div class="iq-stats"><div><b>'+esc(x.accuracy)+'%</b><small>ACCURACY</small></div><div><b>+'+esc(x.xpAwarded)+'</b><small>XP EARNED</small></div><div><b>'+Math.round(Number(x.elapsedMs||0)/1000)+'s</b><small>TIME USED</small></div></div><p>'+(recovered?'Your verified result was recovered.':'Your result was calculated by the ranked server.')+'</p>'+(eligible?'<p class="iq-gift-qualified">You meet the New Year gift score requirements. Final placement depends on the verified qualifying leaderboard.</p>':'')+'<div class="iq-share-actions"><button class="iq-share-button" data-iq="share-score">SHARE SCORE AS IMAGE ↗</button></div><button class="iq-primary" data-iq="home">BACK TO IQ ↗</button></div>';
 }
 function profileName(){const p=window.WALLORA_PROFILE||window.currentUserProfile||{};return String(p.displayName||p.name||user()?.displayName||'WALLORA Seeker').slice(0,48)}
@@ -202,10 +202,10 @@ function newYearGiftEntry(){
 }
 let giftClock=null;
 function updateNewYearCountdown(){
- const n=$('iqNewYearCount');if(!n)return;const target=new Date(2027,0,1,0,0,0,0).getTime(),left=Math.max(0,target-Date.now());
+ const n=$('iqNewYearCount');if(!n)return;const target=Date.UTC(2027,0,1,0,0,0,0),left=Math.max(0,target-Date.now());
  if(left===0){n.innerHTML='<b>THE NEW YEAR IS HERE</b><span>THE SURPRISE AWAITS</span>';if(giftClock){clearInterval(giftClock);giftClock=null}return}
  const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
- n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027</span>';
+ n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027 UTC</span>';
 }
 async function leaderboard(scope){
  IQ.scope=scope||'global';const b=$('iqBoard');if(!b)return;if(testMode){b.innerHTML='<p class="iq-status">Leaderboards are disabled in synthetic test mode. Test scores stay isolated from real WALLORA rankings.</p>';return}b.innerHTML='<p class="iq-status">Loading leaderboard…</p>';
