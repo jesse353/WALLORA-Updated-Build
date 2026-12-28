@@ -150,3 +150,91 @@
  .iq-original-page .iq-option,.iq-original-page .iq-quiz-top b,.iq-original-page .iq-progress i{transition:none}
  .iq-original-page .iq-option:active{transform:none}
 }
+
+
+/* WALLORA IQ — flagship editorial polish, preview branch only. */
+.iq-panel.iq-original-page{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 22%,rgba(111,70,39,.105),transparent 31%),
+    radial-gradient(ellipse at 91% 8%,rgba(181,91,42,.16),transparent 34%),
+    linear-gradient(180deg,#0b0a08 0%,#080807 54%,#0c0a08 100%);
+}
+.iq-panel.iq-original-page:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.18;
+  background-image:linear-gradient(rgba(230,196,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(230,196,160,.055) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:linear-gradient(180deg,black,transparent 76%);
+}
+.iq-page-head{height:72px;border-color:rgba(238,226,209,.14)}
+.iq-brand{font-size:14px;letter-spacing:.34em}
+.iq-head-actions small{font-size:8px;letter-spacing:.2em}
+.iq-page-head .iq-close{transition:background .2s,border-color .2s,transform .2s}
+.iq-page-head .iq-close:hover{background:#2a1b11;border-color:#c98045;transform:rotate(90deg)}
+.iq-original-hero{position:relative;min-height:300px;align-items:center;padding:58px 0 42px}
+.iq-original-hero:after{content:"IQ";position:absolute;right:2%;top:14px;z-index:-1;font:italic clamp(150px,25vw,290px)/1 Georgia,serif;letter-spacing:-.12em;color:rgba(224,151,91,.045);pointer-events:none}
+.iq-original-hero h1{max-width:700px;font-size:clamp(48px,8vw,86px);line-height:.9;letter-spacing:-.078em}
+.iq-original-hero h1 em{color:#efb47d;text-shadow:0 0 42px rgba(217,137,76,.13)}
+.iq-original-hero>div>p{max-width:430px;font-size:12px;line-height:1.9}
+.iq-engine-card{position:relative;overflow:hidden;padding:19px 18px;border-color:rgba(222,157,105,.2);background:linear-gradient(145deg,rgba(31,25,19,.96),rgba(12,11,9,.96));box-shadow:0 18px 50px rgba(0,0,0,.22),inset 0 1px rgba(255,235,214,.045)}
+.iq-engine-card:after{content:"";position:absolute;width:150px;height:150px;right:-76px;top:-78px;border:1px solid rgba(221,148,88,.18);border-radius:50%;box-shadow:0 0 0 18px rgba(221,148,88,.025),0 0 0 38px rgba(221,148,88,.02)}
+.iq-engine-card>strong{font-size:23px}
+.iq-engine-card>div b{font-size:32px}
+.iq-original-page .iq-record{margin-bottom:42px}
+.iq-original-page .iq-profile{position:relative;overflow:hidden;min-height:88px;align-items:center;border-color:rgba(230,190,151,.15);background:linear-gradient(105deg,rgba(35,28,21,.9),rgba(15,13,10,.92));box-shadow:inset 0 1px rgba(255,240,220,.035)}
+.iq-original-page .iq-profile:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22%;background:linear-gradient(90deg,transparent,rgba(185,108,59,.045));pointer-events:none}
+.iq-original-page .iq-profile b{font-size:27px}
+.iq-original-page .iq-profile small{font-size:8px;letter-spacing:.16em;color:#a99a87}
+.iq-original-page .iq-arena{margin-top:0}
+.iq-arena-heading{padding:24px 0 22px;grid-template-columns:1fr .72fr}
+.iq-arena-heading h2{font-size:clamp(36px,5.4vw,54px);line-height:.94}
+.iq-arena-heading p{max-width:320px;font-size:11px;line-height:1.85}
+.iq-original-page .iq-level{min-height:94px;padding:16px 15px;border-color:rgba(235,218,198,.13);background:linear-gradient(135deg,rgba(25,23,19,.98),rgba(13,12,10,.98));transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
+.iq-original-page .iq-level:hover{transform:translateY(-2px);border-color:rgba(218,145,88,.58);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.iq-original-page .iq-level.active{border-color:#d9945c;box-shadow:inset 0 0 0 1px rgba(217,148,92,.14),0 12px 30px rgba(0,0,0,.2);background:linear-gradient(135deg,rgba(100,55,29,.32),rgba(19,15,11,.98) 76%)}
+.iq-level-index{font-size:18px}
+.iq-level-main b{font-size:11px;letter-spacing:.17em}
+.iq-level-main small{font-size:9px;color:#a79a8a}
+.iq-level-time{font-size:19px}
+.iq-launch{position:relative;overflow:hidden;margin-top:22px;padding:20px;border-color:rgba(231,166,111,.3);background:linear-gradient(105deg,rgba(54,34,20,.78),rgba(18,15,12,.96) 70%);box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.iq-launch:after{content:"";position:absolute;right:28%;top:-64px;width:170px;height:170px;border:1px solid rgba(225,155,99,.12);border-radius:50%;box-shadow:0 0 0 18px rgba(225,155,99,.025),0 0 0 38px rgba(225,155,99,.018);pointer-events:none}
+.iq-launch-copy strong{font-size:22px}
+.iq-original-page .iq-launch-button{position:relative;z-index:1;min-height:48px;transition:filter .2s,transform .2s,box-shadow .2s}
+.iq-original-page .iq-launch-button:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,122,61,.18)}
+.iq-review-note{border-left-width:1px;border:1px solid rgba(176,116,70,.18);border-left:2px solid #a76a3e;background:linear-gradient(90deg,rgba(100,58,31,.13),rgba(100,58,31,.035))}
+.iq-page-footer{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:44px;padding:18px 0 4px;letter-spacing:.19em}
+.iq-page-footer:after{content:"EST. WALLORA";color:#9a795d;font-size:8px;letter-spacing:.14em}
+.iq-original-page button:focus-visible{outline:2px solid #efb47d;outline-offset:4px}
+.iq-original-page .iq-option{min-height:62px;border-color:rgba(235,218,198,.15);background:linear-gradient(110deg,#171511,#100f0d);transition:border-color .18s,background .18s}
+.iq-original-page .iq-option:hover{border-color:rgba(222,157,105,.55)}
+.iq-original-page .iq-option.selected{border-color:#d9945c;background:linear-gradient(100deg,rgba(116,64,34,.28),rgba(24,18,13,.9));box-shadow:inset 0 0 0 1px rgba(217,148,92,.12)}
+.iq-quiz-top b{font-size:28px;font-variant-numeric:tabular-nums}
+.iq-progress{height:4px;background:#28221b}
+.iq-progress i{background:linear-gradient(90deg,#b96f3e,#f0b47a);box-shadow:0 0 12px rgba(226,138,67,.3)}
+.iq-result{padding-top:48px}
+.iq-result .iq-score{font-size:clamp(76px,13vw,112px);letter-spacing:-.07em;text-shadow:0 0 42px rgba(217,137,76,.12)}
+.iq-stats{background:linear-gradient(100deg,rgba(31,25,19,.72),rgba(12,11,9,.75));border-color:rgba(230,190,151,.17)}
+.iq-board-head{padding-bottom:10px;border-bottom:1px solid rgba(238,226,209,.12)}
+.iq-row{padding:15px 5px;border-color:rgba(238,226,209,.1)}
+@media(max-width:700px){
+ .iq-page-head{height:62px}
+ .iq-original-hero{min-height:0;padding:42px 0 28px}
+ .iq-original-hero:after{right:-8%;top:4px;font-size:160px}
+ .iq-original-hero h1{font-size:clamp(45px,12vw,64px)}
+ .iq-engine-card{padding:16px}
+ .iq-original-page .iq-record{margin-bottom:32px}
+ .iq-arena-heading{grid-template-columns:1fr;gap:12px;padding:20px 0 17px}
+ .iq-arena-heading h2{font-size:39px}
+ .iq-arena-heading p{max-width:420px}
+ .iq-original-page .iq-profile{min-height:80px;padding:13px 5px;gap:3px}
+ .iq-original-page .iq-profile b{font-size:21px}
+ .iq-original-page .iq-profile small{font-size:7px;letter-spacing:.1em}
+ .iq-original-page .iq-level{grid-template-columns:20px minmax(0,1fr) auto 10px;gap:6px;min-height:83px;padding:12px 9px}
+ .iq-level-main b{font-size:9px;letter-spacing:.11em}
+ .iq-level-main small{font-size:8px}
+ .iq-level-time{font-size:16px}
+ .iq-launch{display:grid;gap:14px;padding:16px}
+ .iq-original-page .iq-launch-button{width:100%;min-width:0}
+ .iq-launch:after{right:-30px}
+ .iq-page-footer{margin-top:34px;font-size:7px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){.iq-original-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
