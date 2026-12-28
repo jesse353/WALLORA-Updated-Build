@@ -3,9 +3,10 @@ import { extractReadableText, generateVerifiedQuestions } from "../dynamic-gener
 
 function makeAi() {
   const evidence = "The archive records that the bronze instrument was made for measuring the position of stars during navigation.";
+  const concepts = ["amber","basalt","cedar","delta","ember","fossil","granite","harbor","ivory","jasper","kelp","linen","marble","nickel","onyx","pewter","quartz","rattan","saffron","topaz","umber","velvet","willow","xenon"];
   const questions = Array.from({ length: 24 }, (_, index) => ({
     topic: ["Art", "History", "Science", "Design"][index % 4],
-    prompt: "Which distinct archival detail identifies the purpose of the bronze instrument in research case " + index + "?",
+    prompt: "Which archival detail links the bronze instrument to the " + concepts[index] + " research record?",
     options: [
       "Measuring the position of stars during navigation " + index,
       "Recording seasonal rainfall totals " + index,
@@ -14,7 +15,7 @@ function makeAi() {
     ],
     correctIndex: 0,
     explanation: "The cited archive explicitly identifies the instrument's navigational purpose by describing its use in measuring star positions.",
-    conceptKey: "bronze navigation instrument star measurement case " + index,
+    conceptKey: "bronze navigation instrument star measurement " + concepts[index],
     sourceId: "S1",
     evidenceQuote: evidence,
   }));
