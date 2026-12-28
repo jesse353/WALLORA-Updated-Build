@@ -329,7 +329,7 @@ export default {
           ms: Number(call.ms) || 0,
         }));
         const ok = result.accepted?.length === 20 &&
-          modelCalls.length === 2 &&
+          modelCalls.length === 3 &&
           modelCalls.every(call => call.ok);
         return json({
           previewOnly: true,
