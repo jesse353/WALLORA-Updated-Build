@@ -1,6 +1,7 @@
 name: WALLORA IQ Rotation Tests
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "previews/iq-backend/**"
