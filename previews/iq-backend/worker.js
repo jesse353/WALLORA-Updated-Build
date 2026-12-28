@@ -26,12 +26,13 @@ const RANKS = [
 const ROUND_SIZE = 20;
 const sourceProbeCache = new Map();
 const PREPARATION_ERRORS = {
-  question_quota_exhausted: "Free question generation is temporarily unavailable. Cloudflare's daily allowance resets at 00:00 UTC. No timer started.",
+  question_quota_exhausted: "Free question generation is temporarily unavailable because a provider quota was reached. No timer started. Please try again after the free allowance resets.",
   question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
   question_model_timeout: "The question models took too long to respond. No timer started. Please retry.",
   question_model_rate_limited: "The question service is busy right now. No timer started. Please retry in a minute.",
   question_model_malformed: "The question models returned unreadable answers. No timer started. Please retry.",
   question_model_error: "The question service is unavailable right now. No timer started. Please retry shortly.",
+  question_provider_credentials_missing: "The free AI providers are not configured yet. No timer started.",
   question_storage_failed: "Verified questions could not be saved. No timer started. Please retry.",
 };
 const PROJECT_ID = "wallora-9c038";
@@ -226,7 +227,8 @@ async function getReadiness(env) {
   const dynamicGeneration = env.IQ_DYNAMIC_GENERATION === "true";
   const requiredPerLevel = dynamicGeneration ? 0 : env.IQ_TEST_MODE === "true" ? ROUND_SIZE : 200;
   if (!dynamicGeneration && Object.values(approvedPerLevel).some(count => count < requiredPerLevel)) blockers.push("reviewed_question_bank_incomplete");
-  if (dynamicGeneration && (!env.AI || typeof env.AI.run !== "function")) blockers.push("workers_ai_binding_missing");
+  if (dynamicGeneration && !env.GEMINI_API_KEY) blockers.push("gemini_api_key_missing");
+  if (dynamicGeneration && !env.GROQ_API_KEY) blockers.push("groq_api_key_missing");
   return { ready: blockers.length === 0, blockers, approvedPerLevel, requiredPerLevel, dynamicGeneration, testMode: env.IQ_TEST_MODE === "true" };
 }
 function cleanQuestion(q, level) {
@@ -306,7 +308,7 @@ export default {
       if (url.pathname === "/health" && request.method === "GET") {
         const readiness = await getReadiness(env);
         const ready = readiness.ready;
-        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers: readiness.blockers, workersAiBinding: { configured: !!env.AI && typeof env.AI.run === "function" }, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
+        return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers: readiness.blockers, aiProviders: { geminiConfigured: !!env.GEMINI_API_KEY, groqConfigured: !!env.GROQ_API_KEY, routing: "gemini-generation-groq-verification" }, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
       }
       if (url.pathname === "/diagnostics/sources" && request.method === "GET") {
         if (env.IQ_PREVIEW_DIAGNOSTICS !== "true") return json({ error: "not_found" }, 404, corsHeaders);
