@@ -314,7 +314,7 @@ export async function generateVerifiedQuestions(env, {
   const prompt = {
     level,
     difficulty: levelBrief(level),
-    requestedCount: Math.max(24, Math.min(32, count)),
+    requestedCount: Math.max(32, Math.min(40, count)),
     avoidConcepts: avoid,
     sources: sourcePack,
     instructions: [
