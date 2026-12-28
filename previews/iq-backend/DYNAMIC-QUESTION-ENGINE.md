@@ -71,3 +71,6 @@ Run `npm test`. Live checks are opt-in by commit message so they do not spend th
 - The protected `GET /diagnostics/smoke/providers` route remains an opt-in connectivity check. Trigger the workflow with `[live-providers]`; it reports only safe status metadata and never returns credentials or generated content. The protected smoke endpoints are machine-only and do not relax authentication or CORS for player-facing routes.
 - Trigger a full live generation test with `[live-generate] [advanced]` (or another level). The workflow must fail unless all 20 questions pass generation and independent validation. This is separate from the small connectivity smoke test; allocator-backed challenge tests are still required to verify R2 persistence.
 - Routine CI uses mocked provider responses and does not spend live provider quotas.
+
+
+A fresh live Gemini/Groq connectivity check is being run after the latest provider fallback and response-parsing changes.
