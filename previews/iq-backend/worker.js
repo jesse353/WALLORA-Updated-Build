@@ -330,7 +330,6 @@ export default {
             existingQuestions: accepted,
             sourceCache,
             batches: 1,
-            modelTimeoutMs: 25000,
           });
           const diagnostics = result.diagnostics || {};
           accepted.push(...(result.accepted || []));
