@@ -220,7 +220,7 @@ describe("limits and outages", () => {
   it("names a source outage, with the reason per source", async () => {
     const result = await wave(makeAi(), { fetchImpl: async () => ({ ok: false, status: 403, headers: { get: () => null } }) });
     expect(result.diagnostics.fatal).toBe("question_sources_insufficient");
-    expect(result.diagnostics.sourceFailures.http_403).toBe(4);
+    expect(result.diagnostics.sourceFailures.http_403).toBe(10);
   });
 
   it("does not follow redirects to untrusted or private hosts", async () => {
