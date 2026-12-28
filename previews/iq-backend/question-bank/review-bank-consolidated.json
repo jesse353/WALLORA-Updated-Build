@@ -13971,16 +13971,16 @@
     {
       "id": "a213",
       "level": "advanced",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "What is a kylix?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A shallow Greek drinking vessel with two horizontal handles and a broad bowl is identified by which term?",
       "options": [
-        "A shallow drinking cup with handles",
-        "A monumental stone gateway",
-        "A funerary pyramid",
-        "A bronze helmet"
+        "Kylix",
+        "Krater",
+        "Lekythos",
+        "Amphora"
       ],
       "correctIndex": 0,
-      "explanation": "A kylix is a shallow, two-handled drinking cup used in ancient Greece.",
+      "explanation": "A kylix is a shallow, two-handled drinking cup associated with Greek symposia.",
       "source": {
         "title": "Ancient Greek Art — The Metropolitan Museum of Art",
         "url": "https://www.metmuseum.org/essays/ancient-greek-art"
@@ -13992,19 +13992,19 @@
     {
       "id": "a214",
       "level": "advanced",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "Which Greek vase-painting technique uses black figures against the natural red clay background?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "On a black-figure vase, which area is typically reserved in the natural red-orange colour of the clay?",
       "options": [
-        "White-ground",
-        "Black-figure",
-        "Red-figure",
-        "Polychrome mosaic"
+        "The figures, while the surrounding ground is covered with dark slip",
+        "The entire background, while figures are left black",
+        "Only the vessel's handles and foot",
+        "The figures after they are painted with white oil paint"
       ],
-      "correctIndex": 1,
-      "explanation": "Black-figure pottery uses dark silhouettes against the reddish clay body.",
+      "correctIndex": 0,
+      "explanation": "In black-figure technique, figures appear as dark silhouettes against the reserved clay-coloured ground; internal details were often incised.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Athenian Vase Painting: Black- and Red-Figure Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/vase/hd_vase.htm"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14013,19 +14013,19 @@
     {
       "id": "a215",
       "level": "advanced",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "Which Greek vase-painting technique allows figures to appear in the red colour of the clay against a dark background?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "In red-figure vase painting, what is the basic relationship between the figures and the surrounding ground?",
       "options": [
-        "Black-figure",
-        "White-ground",
-        "Red-figure",
-        "Encaustic"
+        "Figures are reserved in the clay colour against a dark ground",
+        "Figures are incised as black silhouettes against a red ground",
+        "Figures are modelled in raised bronze relief",
+        "Figures are painted only after the vessel has been glazed"
       ],
-      "correctIndex": 2,
-      "explanation": "Red-figure reverses the black-figure approach, leaving figures in the clay colour.",
+      "correctIndex": 0,
+      "explanation": "Red-figure technique reserves the clay-coloured figures while the surrounding background is covered with dark slip; details are commonly added with a brush.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Athenian Vase Painting: Black- and Red-Figure Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/vase/hd_vase.htm"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14034,19 +14034,19 @@
     {
       "id": "a216",
       "level": "advanced",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "What is a kore in ancient Greek sculpture?",
+      "topic": "ANCIENT GREEK SCULPTURE",
+      "prompt": "Which term is commonly used for an Archaic Greek statue of a standing young woman, often shown wearing drapery?",
       "options": [
-        "A reclining male athlete",
-        "A horse-drawn chariot",
-        "A temple roof tile",
-        "A standing statue of a young woman"
+        "Kore",
+        "Kouros",
+        "Herm",
+        "Caryatid"
       ],
-      "correctIndex": 3,
-      "explanation": "A kore is a statue of a young woman, often shown standing and clothed.",
+      "correctIndex": 0,
+      "explanation": "Kore (plural korai) refers to an Archaic Greek statue of a young woman; kouros refers to a youthful male figure.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14055,19 +14055,19 @@
     {
       "id": "e213",
       "level": "expert",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "What is the principal technical difference between black-figure and red-figure vase painting?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A vase painter wants to render fine internal anatomy lines on dark figures. Which technical difference gives red-figure painting an advantage over black-figure for this purpose?",
       "options": [
-        "The reserved and painted areas are reversed, changing how details are drawn",
-        "One uses only marble and the other only bronze",
-        "Black-figure is a relief technique",
-        "Red-figure is a form of mosaic"
+        "Red-figure details can be drawn with a brush on reserved clay-coloured forms, rather than relying primarily on incision through a dark silhouette",
+        "Red-figure vessels are carved from stone, while black-figure vessels are moulded from bronze",
+        "Black-figure firing prevents all internal detail, while red-figure uses transparent glass",
+        "Red-figure decoration is applied only after firing and cannot be altered"
       ],
       "correctIndex": 0,
-      "explanation": "The two techniques reverse the figure/background relationship and the method for adding detail.",
+      "explanation": "Black-figure commonly uses incision to reveal details within dark silhouettes; red-figure permits brush-drawn lines on the reserved clay-coloured figures, allowing different kinds of detail and line variation.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Athenian Vase Painting: Black- and Red-Figure Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/vase/hd_vase.htm"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14076,19 +14076,19 @@
     {
       "id": "e214",
       "level": "expert",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "Which sculptural type is a kore?",
+      "topic": "ANCIENT GREEK SCULPTURE",
+      "prompt": "A marble statue of a standing young woman is clothed in carefully arranged drapery, while an Archaic male counterpart is typically nude. Which term best identifies the female type?",
       "options": [
-        "A bearded male figure",
-        "A standing female figure",
-        "A seated sphinx",
-        "A horse and rider"
+        "Kore",
+        "Kouros",
+        "Athlete",
+        "Herm"
       ],
-      "correctIndex": 1,
-      "explanation": "Kore is the term for a standing statue of a young woman.",
+      "correctIndex": 0,
+      "explanation": "Kore identifies the Archaic female statue type; korai are generally clothed, while kouroi are typically nude youthful male figures.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14097,19 +14097,19 @@
     {
       "id": "e215",
       "level": "expert",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "What is a krater?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "At a symposium, wine is diluted with water before being served. Which vessel was designed primarily for mixing the liquids?",
       "options": [
-        "A small oil flask",
-        "A shallow drinking cup",
-        "A large vessel for mixing wine and water",
-        "A ceremonial shield"
+        "Kylix",
+        "Krater",
+        "Lekythos",
+        "Oinochoe"
       ],
-      "correctIndex": 2,
-      "explanation": "A krater was a large vessel used for mixing wine and water.",
+      "correctIndex": 1,
+      "explanation": "A krater was used to mix wine and water; a kylix was a drinking cup and a lekythos commonly held oil.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Vase Collection — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14118,19 +14118,19 @@
     {
       "id": "e216",
       "level": "expert",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "Which feature is characteristic of the severe style in early Classical Greek sculpture?",
+      "topic": "ANCIENT GREEK SCULPTURE",
+      "prompt": "An early Classical statue abandons the rigid symmetry of many Archaic figures, using more natural body weight distribution and a restrained expression. Which stylistic transition does this most closely suggest?",
       "options": [
-        "Highly theatrical Baroque movement",
-        "Elaborate Rococo ornament",
-        "Extreme late Hellenistic emotion",
-        "A move toward restrained expression and more naturalistic bodies"
+        "The Severe Style",
+        "Late Gothic naturalism",
+        "Hellenistic theatricality",
+        "Roman verism"
       ],
-      "correctIndex": 3,
-      "explanation": "The Severe Style marks a transition toward more naturalistic and restrained Classical sculpture.",
+      "correctIndex": 0,
+      "explanation": "The Severe Style marks an early Classical shift toward more naturalistic bodies and restrained expression, though the transition involved several formal changes rather than one isolated feature.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14139,19 +14139,19 @@
     {
       "id": "m213",
       "level": "master",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "A Greek vessel was used to mix wine and water at a symposium. What is its name?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A symposium scene shows attendants drawing diluted wine from a large central vessel before serving guests. Which vessel's function best fits this role?",
       "options": [
         "Krater",
         "Kylix",
         "Lekythos",
-        "Amphora"
+        "Hydria"
       ],
       "correctIndex": 0,
-      "explanation": "A krater is a mixing vessel used in Greek drinking culture.",
+      "explanation": "A krater was used to mix wine and water before serving; drinking cups such as kylikes were used by individual participants.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Vase Collection — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14160,19 +14160,19 @@
     {
       "id": "m214",
       "level": "master",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "A vase painter incises fine details into black silhouettes laid against a red clay ground. Which technique is used?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "In black-figure painting, why was incision particularly important for depicting anatomy and clothing folds?",
       "options": [
-        "Red-figure",
-        "Black-figure",
-        "White-ground",
-        "Slip painting"
+        "It cut through the dark slip to expose the lighter clay beneath, creating internal lines",
+        "It added raised clay strips to the vessel after firing",
+        "It dissolved the clay body to create transparent outlines",
+        "It replaced the need for firing the vessel"
       ],
-      "correctIndex": 1,
-      "explanation": "Black-figure decoration uses incision to add details to dark figures.",
+      "correctIndex": 0,
+      "explanation": "Incision revealed the lighter clay beneath the dark slip and was a defining means of adding internal detail in black-figure technique.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Athenian Vase Painting: Black- and Red-Figure Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/vase/hd_vase.htm"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14181,19 +14181,19 @@
     {
       "id": "m215",
       "level": "master",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "Which vessel type is commonly associated with funerary oil offerings?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A white-ground lekythos is found in a funerary context and depicts a visit to a grave stele. Which interpretation best connects vessel type and setting?",
       "options": [
-        "Krater",
-        "Hydria",
-        "Lekythos",
-        "Kylix"
+        "An oil vessel associated with funerary ritual and remembrance",
+        "A mixing bowl used for diluted wine at a symposium",
+        "A drinking cup intended for competitive athletic events",
+        "A storage amphora used exclusively for grain export"
       ],
-      "correctIndex": 2,
-      "explanation": "Lekythoi were often used to hold oil and are frequently associated with funerary contexts.",
+      "correctIndex": 0,
+      "explanation": "Lekythoi held oil and some white-ground examples are closely associated with funerary contexts; not every lekythos had an exclusively funerary use.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Athenian Vase Painting — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/vase/hd_vase.htm"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14202,19 +14202,19 @@
     {
       "id": "m216",
       "level": "master",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "Which term describes a standing statue of a young man in ancient Greek sculpture?",
+      "topic": "ANCIENT GREEK SCULPTURE",
+      "prompt": "Which comparison between the Archaic kouros and kore types is most accurate?",
       "options": [
-        "Kore",
-        "Caryatid",
-        "Herm",
-        "Kouros"
+        "Kouroi are generally youthful male figures, often nude; korai are youthful female figures, generally clothed",
+        "Kouroi are always seated rulers; korai are exclusively architectural columns",
+        "Kouroi are reliefs, while korai are painted vessels",
+        "Both terms refer only to Hellenistic portrait busts"
       ],
-      "correctIndex": 3,
-      "explanation": "Kouros is the term for a standing statue of a young man.",
+      "correctIndex": 0,
+      "explanation": "Kouros and kore identify Archaic Greek youthful male and female statue types respectively, with typical differences in nudity and drapery.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14223,19 +14223,19 @@
     {
       "id": "i213",
       "level": "insane",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "A vase painter leaves the figures in the natural red of the clay and paints the surrounding field black, adding details with a brush. Which technique is this?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A conservator examines a red-figure vessel and identifies clay-coloured figures, dark background slip, and fine internal lines drawn with a brush. Which account best explains the technique's visual capabilities?",
       "options": [
-        "Red-figure",
-        "Black-figure",
-        "White-ground",
-        "Slip trailing"
+        "Reserving the figures and drawing details with a brush allowed more varied internal line work than the incision typical of black-figure",
+        "The figures were cast in bronze and attached after firing",
+        "The design was painted onto a finished vessel with oil pigments only",
+        "The background was left uncoated so the figures became black during firing"
       ],
       "correctIndex": 0,
-      "explanation": "Red-figure pottery reserves the figures in the clay colour against a dark background.",
+      "explanation": "Red-figure technique reserves the clay-coloured figures and uses brush-applied details; black-figure typically uses dark silhouettes with incised internal lines. Both depend on controlled firing of the slip.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Athenian Vase Painting: Black- and Red-Figure Techniques — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/toah/hd/vase/hd_vase.htm"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14244,19 +14244,19 @@
     {
       "id": "i214",
       "level": "insane",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "A funerary vessel is identified by its elongated form and association with oil offerings at graves. Which vessel is most likely?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A grave assemblage contains a slender oil flask with a white-ground scene of mourners approaching a grave marker. Which interpretation is best supported by the vessel's form and archaeological context?",
       "options": [
-        "Amphora",
-        "Lekythos",
-        "Krater",
-        "Kylix"
+        "A lekythos used in an oil-related funerary context",
+        "A krater used to mix wine for a symposium",
+        "A kylix used as an individual drinking cup",
+        "An amphora intended only for transporting grain"
       ],
-      "correctIndex": 1,
-      "explanation": "Lekythoi were commonly used for oil and often placed in funerary contexts.",
+      "correctIndex": 0,
+      "explanation": "The lekythos was an oil vessel, and white-ground examples are often associated with funerary use. The archaeological setting and decoration strengthen that interpretation.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Vase Collection — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14265,19 +14265,19 @@
     {
       "id": "i215",
       "level": "insane",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "A symposium scene depicts a shallow handled cup designed for drinking wine. Which vessel is being represented?",
+      "topic": "ANCIENT GREEK CERAMICS",
+      "prompt": "A kylix's interior tondo is designed to become visible as a drinker empties the cup. What does this feature suggest about the relationship between decoration and use?",
       "options": [
-        "Hydria",
-        "Oinochoe",
-        "Kylix",
-        "Pithos"
+        "The image could be revealed gradually during drinking, making viewing part of the symposium experience",
+        "The tondo was hidden permanently beneath a fitted lid",
+        "The interior image served as a structural support for the handles",
+        "The cup was designed primarily as a sealed funerary container"
       ],
-      "correctIndex": 2,
-      "explanation": "A kylix is a shallow drinking cup with two horizontal handles.",
+      "correctIndex": 0,
+      "explanation": "The interior tondo of a kylix could be revealed as wine was consumed, linking painted imagery to the social and performative setting of the symposium.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Vase Collection — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -14286,19 +14286,19 @@
     {
       "id": "i216",
       "level": "insane",
-      "topic": "ANCIENT GREEK ART",
-      "prompt": "A museum label describes a freestanding archaic statue of a youthful male, typically nude and front-facing. Which term is correct?",
+      "topic": "ANCIENT GREEK SCULPTURE",
+      "prompt": "A museum compares an Archaic kouros with a later Classical standing athlete. The kouros retains frontal rigidity and a more symmetrical stance, while the later figure shifts weight and counterbalances the body. Which interpretation best explains the change?",
       "options": [
-        "Kore",
-        "Caryatid",
-        "Herm",
-        "Kouros"
+        "A move toward more naturalistic bodily organization, including contrapposto",
+        "A shift from sculpture in the round to painted vase decoration",
+        "A rejection of human anatomy in favour of geometric abstraction",
+        "The adoption of Roman verism in all Greek sculpture"
       ],
-      "correctIndex": 3,
-      "explanation": "Kouros describes an archaic Greek statue of a youthful male.",
+      "correctIndex": 0,
+      "explanation": "The comparison points to the development of more naturalistic bodily balance in Greek sculpture; contrapposto is one important formal innovation in the Classical period.",
       "source": {
-        "title": "Ancient Greek Art — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/ancient-greek-art"
+        "title": "Greek Sculpture — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/greek-sculpture"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
