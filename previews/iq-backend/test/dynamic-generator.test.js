@@ -60,7 +60,7 @@ describe("Gemini and Groq production routing", () => {
     expect(result.accepted).toHaveLength(20);
     expect(requests).toHaveLength(3);
     expect(requests[0].url).toContain("generativelanguage.googleapis.com");
-    expect(requests[0].url).toContain("gemini-3.5-flash-lite");
+    expect(requests[0].url).toContain("gemini-3.8-flash");
     expect(requests[0].headers["x-goog-api-key"]).toBe("gemini-test-secret");
     expect(requests[0].body.generationConfig.responseMimeType).toBe("application/json");
     expect(requests[0].body.generationConfig.responseSchema.properties.questions.type).toBe("ARRAY");
@@ -77,13 +77,13 @@ describe("Gemini and Groq production routing", () => {
   });
 });
 
-  it("falls back only to the second documented free Gemini Flash-Lite model on temporary primary-model outage", async () => {
+  it("falls back to the first documented free Gemini Flash-Lite model on temporary primary-model outage", async () => {
     const ai = makeAi();
     const requests = [];
     vi.stubGlobal("fetch", vi.fn(async (url, init) => {
       const urlText = String(url);
       requests.push({ url: urlText, body: JSON.parse(init.body) });
-      if (urlText.includes("gemini-3.5-flash-lite")) {
+      if (urlText.includes("gemini-3.8-flash")) {
         return new Response(JSON.stringify({ error: { message: "temporary capacity" } }), { status: 503 });
       }
       if (urlText.includes("generativelanguage.googleapis.com")) {
@@ -107,14 +107,14 @@ describe("Gemini and Groq production routing", () => {
     );
     expect(result.accepted).toHaveLength(20);
     expect(requests.filter(item => item.url.includes("generativelanguage.googleapis.com")).map(item => item.url)).toEqual([
+      expect.stringContaining("gemini-3.8-flash"),
       expect.stringContaining("gemini-3.5-flash-lite"),
-      expect.stringContaining("gemini-3.1-flash-lite"),
     ]);
     expect(result.diagnostics.modelCalls.filter(call => call.stage === "generation").map(call => [call.model, call.ok])).toEqual([
-      ["gemini-3.5-flash-lite", false],
-      ["gemini-3.1-flash-lite", true],
+      ["gemini-3.8-flash", false],
+      ["gemini-3.5-flash-lite", true],
     ]);
-    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3.1-flash-lite")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3.5-flash-lite")).toBe(true);
   });
 describe("the live failure: Gemma 4 hidden reasoning", () => {
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
