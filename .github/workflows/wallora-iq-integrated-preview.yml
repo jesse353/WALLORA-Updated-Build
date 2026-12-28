@@ -69,6 +69,12 @@ jobs:
             echo "$path -> $code"
             test "$code" = "200"
           done
+          curl -fsS "$BASE_URL/" -o /tmp/iq-shell.html
+          grep -q '/wallora-iq.js?v=3' /tmp/iq-shell.html
+          curl -fsS "$BASE_URL/wallora-iq.js?v=3" -o /tmp/iq-ui.js
+          grep -q 'SOURCE-GROUNDED QUESTION LIBRARY' /tmp/iq-ui.js
+          grep -q 'Preparing 20 fresh questions' /tmp/iq-ui.js
+          echo "Integrated IQ UI asset -> loaded and current"
           readiness_code=$(curl -sS -o /tmp/iq-readiness.json -w '%{http_code}' "$BASE_URL/api/iq/health")
           echo "Ranked readiness route -> $readiness_code"
           test "$readiness_code" = "200"
