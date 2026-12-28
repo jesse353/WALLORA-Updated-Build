@@ -324,6 +324,10 @@ export default {
         return json({ service: "wallora-iq-ranked-api", status: "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
       }
       const identity = await auth(request);
+      if (url.pathname === "/api/iq/diagnostics/agentrouter" && request.method === "GET") {
+        const diagnostic = await probeExternalProviders(env);
+        return json({ service: "wallora-iq-ranked-api", ...diagnostic }, diagnostic.ok ? 200 : 503, corsHeaders);
+      }
       if (request.method === "GET" && url.pathname === "/api/iq/diagnostics/firestore") {
         if (env.IQ_TEST_MODE === "true") return json({ connected: false, testMode: true, error: "firestore_disabled_in_test_mode" }, 409, corsHeaders);
         const account = parseFirebaseServiceAccount(env.FIREBASE_SERVICE_ACCOUNT_JSON);
