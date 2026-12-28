@@ -54,7 +54,7 @@ const CURATED_SOURCES = [
 
 const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const VALIDATOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const BATCH_SIZE = 5;
+const BATCH_SIZE = 8;
 const MAX_SOURCE_BYTES = 900_000;
 const MAX_SOURCE_TEXT = 4_200;
 const MAX_PROSE = 30_000;
@@ -438,17 +438,18 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
 }
 
 async function callProviderWithThrottle(ctx, provider, system, payload, options, timeoutMs) {
-  if (provider !== "groq") return callExternalProvider(ctx, provider, system, payload, options, timeoutMs);
   const throttle = ctx.providerThrottle;
-  const previous = throttle.groqQueue;
+  const previous = throttle.queues[provider] || Promise.resolve();
   let release;
   const turn = new Promise(resolve => { release = resolve; });
-  throttle.groqQueue = previous.then(() => turn);
+  throttle.queues[provider] = previous.then(() => turn);
   await previous;
   try {
-    const waitMs = Math.max(0, throttle.intervalMs - (Date.now() - throttle.groqLastCallAt));
+    const intervalMs = throttle.intervals[provider] || 0;
+    const lastCallAt = throttle.lastCallAt[provider] || 0;
+    const waitMs = Math.max(0, intervalMs - (Date.now() - lastCallAt));
     if (waitMs) await new Promise(resolve => setTimeout(resolve, waitMs));
-    throttle.groqLastCallAt = Date.now();
+    throttle.lastCallAt[provider] = Date.now();
     return await callExternalProvider(ctx, provider, system, payload, options, timeoutMs);
   } finally {
     release();
@@ -573,7 +574,7 @@ async function runBatch(ctx, sourcePack) {
     },
     "questions",
     // Gemma 4 reasons by default; hidden reasoning consumed the time and token budget.
-    { temperature: 0.55, max_tokens: 3072, chat_template_kwargs: { enable_thinking: false } },
+    { temperature: 0.55, max_tokens: 4096, chat_template_kwargs: { enable_thinking: false } },
     ctx.generationTimeoutMs);
 
   const candidates = [];
@@ -588,17 +589,25 @@ async function runBatch(ctx, sourcePack) {
   }
   if (!candidates.length) return;
 
-  // Check 1: editorial review of the complete item.
-  const reviews = await callForArray(batchCtx, "review", VALIDATOR_MODEL,
-    'You are an independent assessment editor. Judge each item only against its source excerpt. supported: every factual claim in the question, keyed answer and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false}]} with one decision per candidate.',
+  // The external independent reviewer combines editorial checks and a blind
+  // answer solve in one call to conserve free-tier tokens. It never sees the
+  // generator's answer key. Workers AI retains its existing two-pass path.
+  const externalReview = batchCtx.externalRouting;
+  const reviewPrompt = externalReview
+    ? 'You are an independent assessment editor and blind solver. Judge each item only against its source excerpt. supported: every factual claim in the question and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Independently solve each question without an answer key and return correctOptions with ALL 0-based option indexes supported by the excerpt. Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false,"correctOptions":[0]}]} with one decision per candidate.'
+    : 'You are an independent assessment editor. Judge each item only against its source excerpt. supported: every factual claim in the question, keyed answer and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false}]} with one decision per candidate.';
+  const reviews = await callForArray(batchCtx, "review", VALIDATOR_MODEL, reviewPrompt,
     {
       level,
       difficulty: levelBrief(level),
       sources: sourcePack,
       avoidConcepts: knownFromSources,
-      candidates: candidates.map((q, candidateId) => ({ candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options, correctIndex: q.correctIndex, explanation: q.explanation })),
+      candidates: candidates.map((q, candidateId) => ({
+        candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options, explanation: q.explanation,
+        ...(externalReview ? {} : { correctIndex: q.correctIndex }),
+      })),
     },
-    "decisions", { temperature: 0, max_tokens: 1024 }, ctx.validationTimeoutMs);
+    "decisions", { temperature: 0, max_tokens: externalReview ? 2048 : 1024 }, ctx.validationTimeoutMs);
   const reviewById = new Map(reviews.map(item => [Number(item?.candidateId), item]));
   const reviewed = [];
   candidates.forEach((question, index) => {
@@ -612,14 +621,17 @@ async function runBatch(ctx, sourcePack) {
   });
   if (!reviewed.length) return;
 
-  // Check 2: the validator answers each question without seeing the key.
-  const answers = await callForArray(batchCtx, "blind_answer", VALIDATOR_MODEL,
-    'Using only the source excerpt, test every option of every question on its own as a possible answer. correctOptions lists the 0-based indexes of ALL options that are true answers, including ones that restate the same value in other units or words. Use an empty list if the excerpt settles none. Return JSON only: {"answers":[{"candidateId":0,"correctOptions":[0]}]}.',
-    {
-      sources: sourcePack,
-      questions: reviewed.map((q, candidateId) => ({ candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options })),
-    },
-    "answers", { temperature: 0, max_tokens: 512 }, ctx.validationTimeoutMs);
+  // External reviewers already returned blind correctOptions without seeing
+  // correctIndex. Keep the separate second model call for the Workers AI path.
+  const answers = externalReview
+    ? reviews.map(item => ({ candidateId: item.candidateId, correctOptions: item.correctOptions }))
+    : await callForArray(batchCtx, "blind_answer", VALIDATOR_MODEL,
+      'Using only the source excerpt, test every option of every question on its own as a possible answer. correctOptions lists the 0-based indexes of ALL options that are true answers, including ones that restate the same value in other units or words. Use an empty list if the excerpt settles none. Return JSON only: {"answers":[{"candidateId":0,"correctOptions":[0]}]}.',
+      {
+        sources: sourcePack,
+        questions: reviewed.map((q, candidateId) => ({ candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options })),
+      },
+      "answers", { temperature: 0, max_tokens: 512 }, ctx.validationTimeoutMs);
   const answerById = new Map(answers.map(item => [Number(item?.candidateId), Array.isArray(item?.correctOptions) ? item.correctOptions.map(Number) : []]));
   const verified = [];
   reviewed.forEach((question, index) => {
@@ -669,11 +681,11 @@ export async function runGenerationWave(env, {
   fetchImpl = fetch,
   sourceCatalog = CURATED_SOURCES,
   sourceCache = new Map(),
-  batches = 4,
+  batches = 3,
   onAccepted,
   modelTimeoutMs,
   retryDelayMs = 3000,
-  providerThrottleIntervalMs = 3000,
+  providerThrottleIntervals = { gemini: 2000, groq: 5000 },
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
   const ai = env?.AI;
@@ -687,7 +699,7 @@ export async function runGenerationWave(env, {
   const ctx = {
     ai, env, fetchImpl, externalRouting, generatorProvider: externalRouting ? "gemini" : null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
-    providerThrottle: { groqQueue: Promise.resolve(), groqLastCallAt: 0, intervalMs: providerThrottleIntervalMs },
+    providerThrottle: { queues: { gemini: Promise.resolve(), groq: Promise.resolve() }, lastCallAt: { gemini: 0, groq: 0 }, intervals: providerThrottleIntervals },
     startedAt: Date.now(), quotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 60000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
