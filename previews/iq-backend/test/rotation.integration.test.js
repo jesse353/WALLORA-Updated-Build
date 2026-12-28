@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { env } from "cloudflare:workers";
 import { runInDurableObject } from "cloudflare:test";
-import { cleanQuestion, getReadiness } from "../worker.js";
+import { cleanQuestion, getReadiness, dynamicBankObjectKey } from "../worker.js";
 
 const LEVELS = ["advanced", "expert", "master", "insane"];
 const TOPICS = ["Art", "Architecture", "Science", "History"];
@@ -67,6 +67,19 @@ function topicCounts(challenge) {
 
 beforeAll(async () => {
   await env.IQ_BANK.put(BANK_KEY, JSON.stringify({ items: makeBank() }));
+});
+
+describe("WALLORA IQ dynamic bank storage", () => {
+  it("uses a separate generated R2 object for each level", () => {
+    const env = { IQ_DYNAMIC_BANK_OBJECT_KEY: "generated-bank-preview.json" };
+    expect(LEVELS.map(level => dynamicBankObjectKey(env, level))).toEqual([
+      "generated-bank-preview-advanced.json",
+      "generated-bank-preview-expert.json",
+      "generated-bank-preview-master.json",
+      "generated-bank-preview-insane.json",
+    ]);
+    expect(dynamicBankObjectKey({}, "advanced")).toBe("generated-bank-advanced.json");
+  });
 });
 
 describe("WALLORA IQ question rotation — isolated Workers runtime", () => {
