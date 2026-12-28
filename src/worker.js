@@ -378,6 +378,7 @@ export default {
       if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
       const target = new URL(request.url);
       target.pathname = target.pathname.replace(/^\/api\/__test/, "/api");
+      if (target.pathname === "/api/iq/health") target.pathname = "/health";
       const headers = new Headers(request.headers);
       headers.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
       return env.WALLORA_IQ_TEST_API.fetch(new Request(target.toString(), {
@@ -395,7 +396,12 @@ export default {
       if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
       const upstreamHeaders = new Headers(request.headers);
       upstreamHeaders.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
-      return env.WALLORA_IQ_API.fetch(new Request(request, { headers: upstreamHeaders }));
+      const upstreamUrl = new URL(request.url);
+      if (upstreamUrl.pathname === "/api/iq/health") upstreamUrl.pathname = "/health";
+      return env.WALLORA_IQ_API.fetch(new Request(upstreamUrl.toString(), {
+        method: request.method, headers: upstreamHeaders,
+        body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body
+      }));
     }
 
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
