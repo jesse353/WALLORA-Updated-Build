@@ -202,10 +202,11 @@ function newYearGiftEntry(){
 }
 let giftClock=null;
 function updateNewYearCountdown(){
- const n=$('iqNewYearCount');if(!n)return;const target=new Date(2027,0,1,0,0,0,0).getTime(),left=Math.max(0,target-Date.now());
- if(left===0){n.innerHTML='<b>THE NEW YEAR IS HERE</b><span>THE SURPRISE AWAITS</span>';if(giftClock){clearInterval(giftClock);giftClock=null}return}
- const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
- n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027</span>';
+ const n=$('iqNewYearCount'),home=$('iqHomeNewYearCount'),target=new Date(2027,0,1,0,0,0,0).getTime(),left=Math.max(0,target-Date.now());
+ if(left===0){if(n)n.innerHTML='<b>THE NEW YEAR IS HERE</b><span>THE SURPRISE AWAITS</span>';if(home)home.textContent='IT’S HERE';if(giftClock){clearInterval(giftClock);giftClock=null}return}
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000),hh=String(h).padStart(2,'0'),mm=String(m).padStart(2,'0'),ss=String(s).padStart(2,'0');
+ if(home)home.textContent=d+'d '+hh+':'+mm+':'+ss;
+ if(n)n.innerHTML='<b>'+d+'d&nbsp; '+hh+':'+mm+':'+ss+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027</span>';
 }
 async function loadGiftStandings(){
  const el=$('iqGiftStandings');if(!el)return;
