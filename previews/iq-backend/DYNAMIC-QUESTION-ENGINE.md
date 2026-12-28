@@ -9,7 +9,7 @@ WALLORA IQ uses an expanding source-grounded question reserve, not a fixed 800-q
 1. The per-level `IQAllocator` Durable Object serializes preparation when a player's unseen supply falls below 20.
 2. The Worker retrieves article content from its curated institutional source catalogue. Only trusted HTTPS sources and validated redirects are accepted; executable markup and navigation are removed before use.
 3. **Gemini generates** candidate questions from supplied evidence excerpts. The preview uses the Gemini API model `gemini-3.5-flash-lite`.
-4. **Groq independently reviews and blind-solves** candidates using `openai/gpt-oss-20b`. The review sees the keyed answer for editorial checks; the separate blind-solve request does not receive the answer key or explanation.
+4. **Groq independently reviews and blind-solves** candidates in one request using `openai/gpt-oss-20b`. The request contains the source windows and candidate question/options but omits the generator's answer key and explanation. Groq returns editorial decisions and its independently solved answer; the server compares that answer with Gemini's hidden key. This avoids sending the same source/question material twice.
 5. The pipeline checks exact evidence-quote matches, question structure, four distinct options, one defensible answer, difficulty fit, and duplicate concepts/prompts. Only passing questions are appended to the private per-level R2 bank.
 6. Generated items remain `approved:false`; automated verification is not represented as human editorial approval.
 7. If either provider credential, free quota, model, trusted evidence or storage is unavailable, generation fails closed. The challenge timer does not start until a complete set of 20 questions is ready.
@@ -50,9 +50,9 @@ This branch and its Workers remain preview-only. Production WALLORA routes, prod
 ## Production provider verification
 
 - Gemini generates the candidate question batch from retrieved source excerpts.
-- Groq performs an editorial/source-support review with the generated key and explanation.
-- A separate Groq blind-solve request receives only the source excerpts, question prompts, and options; it does not receive the answer key or explanation.
-- A question is accepted only when both Groq checks pass and the blind-solve answer agrees with Gemini's answer key.
+- One Groq request performs editorial/source-support review and a blind solve. It receives compact source windows, question prompts, options and explanations, but not Gemini's answer key.
+- A question is accepted only when the editorial checks pass and Groq's independently solved answer agrees with Gemini's server-held answer key.
+- Combining both checks avoids a second Groq request containing repeated source/question context, reducing tokens-per-minute pressure without removing either validation gate.
 - The preview smoke route runs one bounded 20-question batch and does not persist its output. It must never be exposed as a public player route.
 
 - Gemini generation uses a constrained JSON response schema and retries an empty array once; empty provider output is never treated as successful verification.
