@@ -8,7 +8,7 @@ WALLORA IQ is no longer designed around a fixed 800-question ceiling. The questi
 
 1. When a player's unseen supply is below 20, the per-level `IQAllocator` Durable Object serializes generation for that difficulty.
 2. The Worker rotates through a small, version-controlled catalogue of public institutional source pages (NASA, NOAA, Smithsonian, museums, national archives, universities, and public reference collections). It fetches those pages directly; no Web Search provider, Exa account, API key, or paid search credits are used.
-3. Only HTTPS pages on trusted public institutional, educational, government, museum, and reference domains are fetched. Redirect destinations are checked again. Page scripts, navigation, and other executable markup are removed before the text is used as evidence.
+3. Only HTTPS pages on trusted public institutional, educational, government, museum, and reference domains are fetched. Redirects are handled manually; each destination is validated against the trusted HTTPS host policy before the next request, preventing a trusted page from redirecting the Worker to a private or untrusted host. Page scripts, navigation, and other executable markup are removed before the text is used as evidence.
 4. Gemma 4 generates a candidate batch using only those source excerpts. Each item must carry a source ID, an exact evidence quote, a concept key, four distinct options, one answer index, and an explanation.
 5. Llama 3.3 independently reviews every candidate against its supplied excerpt for factual support, one defensible answer, distractor quality, duplicate concepts, clarity, and difficulty fit.
 6. Deterministic checks require the evidence quote to appear in the retrieved source, validate the structure, and reject repeated concepts/prompts against the existing library.
@@ -25,7 +25,7 @@ WALLORA IQ is no longer designed around a fixed 800-question ceiling. The questi
 
 ## Preview configuration
 
-Enable only on an isolated preview Worker:
+Enable only on an isolated preview Worker. The current isolated preview configuration is `previews/iq-backend/wrangler.preview.jsonc`, deployed as `wallora-iq-ranked-api-preview` with the test R2 bucket `wallora-iq-test-bank`. Its generated object key is `generated-bank-preview.json`, and its optional legacy object key is `approved-bank-preview.json`.
 
 - `IQ_DYNAMIC_GENERATION=true`
 - `IQ_DYNAMIC_BANK_OBJECT_KEY=generated-bank.json`
@@ -51,4 +51,4 @@ Workers Free includes 10,000 Workers AI Neurons per day; the allowance resets at
 
 ## Verification
 
-The automated test suite covers extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, and fail-closed behavior. A separate isolated preview integration test is still required to confirm real Workers AI access, curated-source availability, R2 append behavior, repeated challenge uniqueness, and resume/timer invariants.
+The current GitHub Actions run passed **12/12 tests across 2 files**, covering extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, redirect allowlisting/private-host rejection, fail-closed behavior, per-user rotation, concurrency, resume/deadline recovery, answer secrecy, and duplicate-submit protection. The dedicated Cloudflare preview Worker deployed successfully with AI, private R2, and both Durable Object bindings. Small real inference smoke tests succeeded for both configured models (about 4.05 Neurons combined). The authenticated end-to-end challenge flow, live curated-source retrieval from inside the Worker, and R2 append behavior still need a final runtime check; mocked tests and a successful deployment do not prove those runtime paths.
