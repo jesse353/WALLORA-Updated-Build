@@ -557,7 +557,7 @@ nav.tabs .bar{background:rgba(13,15,17,.94);border-color:rgba(255,255,255,.12);b
 <script src="./wallora-daily.js"></script>
 <script type="module" src="./wallora-push.js"></script>
 <script type="module" src="./wallora-wallets.js"></script>
-<script src="./wallora-iq.js"></script>
+<!-- WALLORA IQ is loaded once below with a cache-versioned URL. -->
 <script>
 /* Temporary V1.3 preview art. Replace generated scenes with verified files listed in
    WALLORA_ASSET_MANIFEST.md before production; these canvases are not finished artwork. */
@@ -3312,6 +3312,6 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='rBri'||t.id===
  }catch(err){console.error('WALLORA startup error',err);const b=$('#boot');if(b)b.querySelector('span').textContent='Something went wrong while loading. Reload the page.'}
 })();
 </script>
-<script src="/wallora-iq.js?v=3" defer></script>
+<script src="/wallora-iq.js?v=4" defer></script>
 
 </body></html>
