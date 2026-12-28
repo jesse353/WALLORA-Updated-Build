@@ -20,13 +20,18 @@ function makeAi() {
     evidenceQuote: evidence,
   }));
   let runCount = 0;
+  let lastBatch = [];
   return {
     questions,
     ai: {
       run: async () => {
         runCount++;
-        if (runCount === 1) return { response: JSON.stringify({ questions }) };
-        return { response: JSON.stringify({ decisions: questions.map((_, candidateId) => ({ candidateId, pass: true, reason: "Supported by the cited source." })) }) };
+        if (runCount % 2 === 1) {
+          const batchIndex = Math.floor((runCount - 1) / 2);
+          lastBatch = questions.slice(batchIndex * 12, (batchIndex + 1) * 12);
+          return { response: JSON.stringify({ questions: lastBatch }) };
+        }
+        return { response: JSON.stringify({ decisions: lastBatch.map((_, candidateId) => ({ candidateId, pass: true, reason: "Supported by the cited source." })) }) };
       },
     },
   };
@@ -67,7 +72,7 @@ describe("WALLORA IQ dynamic question engine", () => {
       },
     );
     expect(questions).toHaveLength(20);
-    expect(requestedCount).toBe(40);
+    expect(requestedCount).toBe(12);
     expect(questions.every(question => question.approved === false)).toBe(true);
     expect(questions.every(question => question.verification.status === "passed")).toBe(true);
     expect(questions.every(question => question.source.url.startsWith("https://archive.example.edu/"))).toBe(true);
