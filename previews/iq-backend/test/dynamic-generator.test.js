@@ -19,7 +19,7 @@ describe("OpenRouter-only generation routing", () => {
       if (url !== "https://openrouter.ai/api/v1/chat/completions") throw new Error("unexpected_provider_endpoint");
       const body = JSON.parse(init.body || "{}");
       const model = body.model;
-      const provider = model === "openai/gpt-5.5" ? "openrouter_generator" : "openrouter_validator";
+      const provider = model === "google/gemma-4-26b-a4b-it:free" ? "openrouter_generator" : "openrouter_validator";
       const payload = JSON.parse(body.messages?.[1]?.content || "{}");
       const stage = payload.requestedCount ? "generation" : payload.candidates ? "review" : "blind";
       calls.push({ provider, model, stage, batch: payload.sources?.[0]?.url || "unknown" });
@@ -46,13 +46,13 @@ describe("OpenRouter-only generation routing", () => {
     return fetchImpl;
   }
 
-  it("uses GPT-5.5 for generation and GLM-5.2 for independent review and blind answers", async () => {
+  it("uses Gemma 4 free for generation and GLM 5.3 free for independent review and blind answers", async () => {
     const fetchImpl = externalFetch();
     const result = await runGenerationWave({ OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(30);
-    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "openai/gpt-5.5")).toBe(true);
-    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "z-ai/glm-5.2")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "openai/gpt-5.5" && item.verification.validatorModel === "z-ai/glm-5.2")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "google/gemma-4-26b-a4b-it:free")).toBe(true);
+    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "z-ai/glm-5.3:free")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "google/gemma-4-26b-a4b-it:free" && item.verification.validatorModel === "z-ai/glm-5.3:free")).toBe(true);
     expect(fetchImpl.calls.every(call => call.provider.startsWith("openrouter_"))).toBe(true);
   });
 
