@@ -332,7 +332,7 @@ export default {
             batches: 1,
           });
           const diagnostics = result.diagnostics || {};
-          accepted.push(...(result.accepted || []));
+          accepted.push(...(result.accepted || []).slice(0, Math.max(0, ROUND_SIZE - accepted.length)));
           modelCalls.push(...(diagnostics.modelCalls || []));
           sourcesRetrieved += Number(diagnostics.sourcesRetrieved) || 0;
           sourcesAccepted += Number(diagnostics.sourcesAccepted) || 0;
@@ -366,7 +366,7 @@ export default {
         const generatedCount = countFor("generation");
         const reviewedCount = countFor("review");
         const blindSolvedCount = countFor("blind_answer");
-        const ok = accepted.length >= ROUND_SIZE &&
+        const ok = accepted.length === ROUND_SIZE &&
           verifiedCount === accepted.length &&
           generatedCount >= ROUND_SIZE &&
           reviewedCount >= blindSolvedCount &&
