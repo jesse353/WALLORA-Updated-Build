@@ -71,7 +71,7 @@ describe("Gemini and Groq production routing", () => {
     expect(requests[2].body.messages[1].content).not.toContain("explanation");
     expect(requests[2].body.max_completion_tokens).toBe(1024);
     expect(result.accepted.every(item =>
-      item.verification.generatorModel === "gemini-3.5-flash-lite" &&
+      item.verification.generatorModel === "gemini-3.8-flash" &&
       item.verification.validatorModel === "openai/gpt-oss-20b"
     )).toBe(true);
   });
