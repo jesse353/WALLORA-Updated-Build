@@ -55,7 +55,7 @@ describe("Gemini and Groq generation routing", () => {
     expect(result.accepted).toHaveLength(20);
     expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.provider === "gemini")).toBe(true);
     expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.provider === "groq")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-3-flash-preview" && item.verification.validatorModel === "openai/gpt-oss-120b")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "gemini-2.5-flash" && item.verification.validatorModel === "openai/gpt-oss-120b")).toBe(true);
   });
 
   it("switches generation to Groq when Gemini is rate-limited, then validates with Gemini", async () => {
