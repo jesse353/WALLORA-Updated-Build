@@ -733,7 +733,15 @@ export class IQCore {
     this.sql.exec("INSERT INTO profiles(uid,xp,attempts,correct,total,best) VALUES(?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET xp=excluded.xp,attempts=excluded.attempts,correct=excluded.correct,total=excluded.total,best=excluded.best",
       uid, next.xp, next.attempts, next.correct, next.total, next.best);
     this.sql.exec("INSERT INTO weekly(week,uid,xp) VALUES(?,?,?) ON CONFLICT(week,uid) DO UPDATE SET xp=xp+excluded.xp", weekKey, uid, xp);
-    const explanation = payload.questions.map(qid => ({ questionId: qid, correct: submitted.get(qid) === payload.answers[qid].correct, explanation: payload.answers[qid].explanation, source: payload.answers[qid].source }));
+    const explanation = payload.questions.map(qid => {
+      const answer = payload.answers[qid], question = (payload.clientQuestions || []).find(item => item.id === qid);
+      const selectedId = submitted.get(qid) || null;
+      const selectedOption = question?.options?.find(option => option.id === selectedId);
+      const correctOption = question?.options?.find(option => option.id === answer.correct);
+      return { questionId: qid, prompt: question?.prompt || "", correct: selectedId === answer.correct,
+        selectedAnswer: selectedOption?.text || "Not answered", correctAnswer: correctOption?.text || "",
+        explanation: answer.explanation, source: answer.source };
+    });
     this.sql.exec("INSERT OR REPLACE INTO pending_sync(id,uid,level,result,profile,week,weeklyXp) VALUES(?,?,?,?,?,?,?)", row.id, uid, row.level, JSON.stringify(result), JSON.stringify(syncProfile), weekKey, weekly + xp);
     const mirror = await this.mirrorFirestore(uid, row.id, row.level, result, syncProfile, weekKey, weekly + xp);
     if (mirror === true || mirror === "test_only" || mirror === "preview_only") this.sql.exec("DELETE FROM pending_sync WHERE id=?", row.id);
