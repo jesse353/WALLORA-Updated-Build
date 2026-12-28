@@ -388,7 +388,7 @@ export function classifyModelError(error) {
 // OpenRouter is the sole production AI gateway. Separate models are used for
 // generation and independent review; both consume the same OpenRouter credit pool.
 const OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
-const DEFAULT_MODELS = { generator: "openai/openai/gpt-5.5", validator: "z-ai/z-ai/glm-5.2" };
+const DEFAULT_MODELS = { generator: "openai/gpt-5.5", validator: "z-ai/glm-5.2" };
 function externalModels(env = {}) {
   return { openrouter_generator: env.IQ_GENERATOR_MODEL || DEFAULT_MODELS.generator,
     openrouter_validator: env.IQ_VALIDATOR_MODEL || DEFAULT_MODELS.validator };
@@ -400,7 +400,6 @@ async function callExternalProvider(ctx, provider, system, payload, options, tim
   const model = externalModels(ctx.env)[provider];
   if (!model) throw new Error("openrouter_model_not_configured");
   const fetchImpl = ctx.fetchImpl;
-  const isGpt = model.startsWith("gpt-");
   const maxTokens = Math.max(1024, options.max_tokens || 3072);
   const requestBody = {
     model,
