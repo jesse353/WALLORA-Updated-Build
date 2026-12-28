@@ -524,7 +524,7 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       // documented free Flash-Lite model; never switch to a paid model.
       const fallbackAllowed = stage === "generation" && !ctx.testMode &&
         !usedGeminiFallback && activeModel === GEMINI_MODEL &&
-        ["malformed", "rate_limited", "model_error"].includes(kind);
+        ["malformed", "model_error"].includes(kind);
       if (fallbackAllowed) {
         activeModel = GEMINI_FALLBACK_MODEL;
         usedGeminiFallback = true;
