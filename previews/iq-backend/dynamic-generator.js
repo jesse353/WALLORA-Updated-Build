@@ -673,7 +673,7 @@ async function runBatch(ctx, sourcePack) {
         sources: compactReviewSources(sourcePack, reviewed),
         questions: reviewed.map((q, candidateId) => ({ candidateId, sourceId: q.sourceId, prompt: q.prompt, options: q.options })),
       },
-      "answers", { temperature: 0, max_tokens: 256 }, ctx.validationTimeoutMs);
+      "answers", { temperature: 0, max_tokens: 1024 }, ctx.validationTimeoutMs);
   const answerById = new Map(answers.map(item => [Number(item?.candidateId), Array.isArray(item?.correctOptions) ? item.correctOptions.map(Number) : []]));
   const verified = [];
   reviewed.forEach((question, index) => {
