@@ -54,7 +54,7 @@ const CURATED_SOURCES = [
 
 const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const VALIDATOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const BATCH_SIZE = 5;
+const BATCH_SIZE = 10;
 const MAX_SOURCE_BYTES = 900_000;
 const MAX_SOURCE_TEXT = 4_200;
 const MAX_PROSE = 30_000;
@@ -574,7 +574,7 @@ async function runBatch(ctx, sourcePack) {
     },
     "questions",
     // Gemma 4 reasons by default; hidden reasoning consumed the time and token budget.
-    { temperature: 0.55, max_tokens: 3072, chat_template_kwargs: { enable_thinking: false } },
+    { temperature: 0.55, max_tokens: 4096, chat_template_kwargs: { enable_thinking: false } },
     ctx.generationTimeoutMs);
 
   const candidates = [];
@@ -681,11 +681,11 @@ export async function runGenerationWave(env, {
   fetchImpl = fetch,
   sourceCatalog = CURATED_SOURCES,
   sourceCache = new Map(),
-  batches = 4,
+  batches = 2,
   onAccepted,
   modelTimeoutMs,
   retryDelayMs = 3000,
-  providerThrottleIntervals = { gemini: 2000, groq: 5000 },
+  providerThrottleIntervals = { gemini: 5000, groq: 10000 },
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
   const ai = env?.AI;
