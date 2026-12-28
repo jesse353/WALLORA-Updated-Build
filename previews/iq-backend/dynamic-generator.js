@@ -315,7 +315,6 @@ export async function generateVerifiedQuestions(env, {
   const now = new Date().toISOString();
   const BATCH_SIZE = 12;
   const MAX_BATCHES = 6;
-  let lastFailure = null;
 
   // Keep each model response deliberately small. A single 40-question JSON
   // response is prone to truncation; bounded batches let us validate and
@@ -356,7 +355,6 @@ export async function generateVerifiedQuestions(env, {
       const generated = parseJsonResult(generatedRaw);
       candidates = Array.isArray(generated.questions) ? generated.questions.slice(0, BATCH_SIZE) : [];
       if (!candidates.length) {
-        lastFailure = "question_generation_incomplete";
         continue;
       }
 
@@ -422,7 +420,6 @@ export async function generateVerifiedQuestions(env, {
         if (accepted.length === 20) break;
       }
     } catch (error) {
-      lastFailure = String(error?.message || "question_generation_failed");
       // A transiently malformed/truncated batch should not discard earlier
       // verified items or prevent another bounded attempt.
       if (/question_model_timeout|quota|limit|billing|exceeded/i.test(lastFailure)) throw error;
