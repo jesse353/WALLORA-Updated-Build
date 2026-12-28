@@ -6,8 +6,7 @@
     "test": "vitest run --reporter=verbose"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.4.0",
-    "vitest": "^4.1.0",
-    "wrangler": "^4.0.0"
+    "@cloudflare/vitest-plugin": "1.4.0",
+    "vitest": "4.1.0"
   }
 }
