@@ -238,3 +238,53 @@
  .iq-page-footer{margin-top:34px;font-size:7px;letter-spacing:.12em}
 }
 @media(prefers-reduced-motion:reduce){.iq-original-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* WALLORA IQ visual reference: premium black, editorial serif and amber instrument dial. */
+.iq-panel.iq-reference-page{width:100%;max-width:760px;margin:0 auto;padding:0 22px calc(34px + env(safe-area-inset-bottom));min-height:100dvh;background:#050505;color:#f4eee5;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.iq-reference-head{height:66px;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;border:0}
+.iq-reference-brand{text-align:center;font-size:12px;font-weight:650;letter-spacing:.25em;color:#eee8df;white-space:nowrap}
+.iq-reference-brand em{font-style:normal;color:#d99a5d}
+.iq-back,.iq-trophy{border:0;background:transparent;color:#eee8df;font-size:28px;padding:0;cursor:pointer}
+.iq-trophy{font-size:21px}
+.iq-reference-hero{text-align:center;padding:20px 0 8px}
+.iq-reference-hero h1{margin:0;font:clamp(39px,10vw,56px)/1.06 Georgia,serif;letter-spacing:-.045em;color:#f5f0e8}
+.iq-reference-hero h1 em{color:#e7a15f;font-weight:400}
+.iq-clock-wrap{display:grid;justify-items:center;padding:25px 0 24px}
+.iq-clock{position:relative;width:min(58vw,310px);aspect-ratio:1;display:grid;place-items:center}
+.iq-clock-track{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -7deg,transparent 0deg 9deg,#d88742 9.5deg 15deg,transparent 15.5deg 18deg);mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));filter:drop-shadow(0 0 8px rgba(213,132,61,.12))}
+.iq-clock-ticks{position:absolute;inset:13%;border-radius:50%;background:repeating-conic-gradient(#675443 0deg 0.6deg,transparent .8deg 3deg);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));opacity:.5}
+.iq-clock-center{display:grid;justify-items:center;gap:0}
+.iq-clock-center small{font-size:10px;letter-spacing:.24em;color:#9f9488;font-weight:700}
+.iq-clock-center strong{font:clamp(72px,19vw,112px)/1 Georgia,serif;color:#f4eee5;font-weight:400;letter-spacing:-.06em}
+.iq-clock-center span{margin-top:6px;font-size:10px;letter-spacing:.24em;color:#9f9488}
+.iq-clock-caption{margin-top:23px;font-size:11px;letter-spacing:.28em;color:#c6bdb2}
+.iq-clock-caption i{font-style:normal;color:#d99050}
+.iq-reference-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 22px}
+.iq-reference-level{min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(229,219,207,.13);border-radius:19px;background:linear-gradient(145deg,#171615,#0d0d0d);color:#eae2d8;padding:10px 3px}
+.iq-reference-level i{font:italic 18px Georgia,serif;color:#aaa095}
+.iq-reference-level b{font-size:9px;letter-spacing:.12em;white-space:nowrap}
+.iq-reference-level strong{font:italic 21px Georgia,serif;color:#c8b9a8}
+.iq-reference-level.active{border-color:#bd804c;background:linear-gradient(155deg,rgba(139,78,39,.27),rgba(24,18,14,.96));box-shadow:inset 0 0 0 1px rgba(225,154,94,.1),0 10px 28px rgba(122,68,33,.1)}
+.iq-reference-level.active i,.iq-reference-level.active b,.iq-reference-level.active strong{color:#e7a15f}
+.iq-reference-record{display:grid;grid-template-columns:1.3fr .55fr .65fr .8fr;align-items:center;gap:7px;margin:18px 0 0;padding:16px 0;border-top:1px solid rgba(232,222,210,.12);border-bottom:1px solid rgba(232,222,210,.12)}
+.iq-standing{display:grid;gap:7px;min-width:0}
+.iq-standing small,.iq-record-stat small{font-size:8px;letter-spacing:.2em;color:#91877d}
+.iq-standing strong{font:italic 25px Georgia,serif;color:#e6a15f;font-weight:400;white-space:nowrap}
+.iq-record-stat{display:grid;justify-items:center;gap:7px}
+.iq-record-stat b{font:25px Georgia,serif;color:#f2ece4;font-weight:400;white-space:nowrap}
+.iq-reference-board{padding:14px 0 5px}
+.iq-board-tabs{display:flex;justify-content:space-around;gap:12px}
+.iq-board-tabs button{padding:9px 4px 11px;border:0;border-bottom:2px solid transparent;background:none;color:#8c857d;font-size:9px;font-weight:700;letter-spacing:.2em}
+.iq-board-tabs button.active{border-color:#d18a50;color:#f2ece4}
+.iq-board-empty{text-align:center;padding:13px 0 7px;font:italic 17px Georgia,serif;color:#eee5dc}
+.iq-board-empty span{font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#89827b}
+.iq-reference-launch{margin:20px 0 0;text-align:center}
+.iq-original-page .iq-reference-launch .iq-launch-button{width:100%;min-height:66px;justify-content:center;border:1px solid #e6a15f;border-radius:999px;background:linear-gradient(180deg,#f3bd7c,#d77d2f);box-shadow:0 12px 32px rgba(196,111,45,.18);color:#1b1008;font-size:11px;font-weight:800;letter-spacing:.22em;text-align:center}
+.iq-original-page .iq-reference-launch .iq-launch-button:disabled{background:linear-gradient(180deg,#5c4635,#38271b);border-color:#745035;color:#dfc2a4}
+.iq-reference-launch .iq-status{margin:9px 0 0;text-align:center}
+.iq-reference-footnote{margin:10px 0 0;color:#7f7770;font-size:10px;line-height:1.5}
+.iq-reference-page .iq-page-footer{justify-content:center;margin-top:25px;font-size:8px}
+.iq-reference-page .iq-page-footer:after{display:none}
+@media(max-width:370px){.iq-panel.iq-reference-page{padding-left:15px;padding-right:15px}.iq-reference-level{min-height:100px}.iq-reference-level b{font-size:8px;letter-spacing:.07em}.iq-reference-record{grid-template-columns:1.1fr .5fr .6fr .7fr}.iq-standing strong{font-size:21px}.iq-record-stat b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.iq-reference-page *{transition:none!important}}
