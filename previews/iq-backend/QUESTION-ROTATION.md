@@ -6,6 +6,7 @@ This source mirrors the isolated Cloudflare Worker `wallora-iq-ranked-api-previe
 
 - The IQCore Durable Object stores per-Firebase-UID question history by difficulty, with a `seenAt` timestamp.
 - The IQAllocator Durable Object serializes reservations by difficulty, preventing concurrent allocations from issuing the same question IDs at once.
+- Each 20-question set is selected round-robin across available topics while preserving the unseen-first and least-recently-seen priority within each topic.
 - Allocation prioritizes questions never seen by this user. Among those, questions not globally allocated before are preferred; globally used questions are ordered by oldest allocation.
 - When a user has exhausted the unseen pool, their least-recently-seen questions are recycled first.
 - Allocated IDs are recorded against the user when a challenge is issued, including an abandoned ready challenge, so refreshing or abandoning cannot immediately surface the same set again.
