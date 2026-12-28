@@ -4,7 +4,6 @@
   "compatibility_date": "2026-10-13",
   "workers_dev": true,
   "previews": {},
-  "ai": { "binding": "AI" },
   "vars": {
     "IQ_DYNAMIC_GENERATION": "true",
     "IQ_PREVIEW_MODE": "true",
