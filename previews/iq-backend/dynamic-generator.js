@@ -612,6 +612,52 @@ export async function generateVerifiedQuestions(env, { count = 20, existingQuest
   return accepted.slice(0, count);
 }
 
+// Preview-only connectivity check for Gemini and Groq. Never returns or logs secret values.
+export async function probeExternalProviders(env, fetchImpl = fetch) {
+  const timeout = () => AbortSignal.timeout(12000);
+  const result = async (provider, configured, model, request) => {
+    if (!configured) return { provider, configured: false, ok: false, error: "secret_missing" };
+    const started = Date.now();
+    try {
+      const response = await fetchImpl(request.url, {
+        method: "POST",
+        headers: request.headers,
+        body: JSON.stringify(request.body),
+        signal: timeout(),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const status = response.status;
+        const error = status === 401 || status === 403 ? "authentication_failed"
+          : status === 429 ? "quota_or_rate_limit"
+          : status >= 500 ? "provider_unavailable" : "request_rejected";
+        return { provider, configured: true, ok: false, model, status, error, ms: Date.now() - started };
+      }
+      const hasText = provider === "Gemini"
+        ? Boolean(payload.candidates?.[0]?.content?.parts?.some(part => typeof part.text === "string" && part.text.trim()))
+        : Boolean(payload.choices?.[0]?.message?.content?.trim());
+      return { provider, configured: true, ok: hasText, model, status: response.status, ms: Date.now() - started, ...(hasText ? {} : { error: "empty_model_response" }) };
+    } catch (error) {
+      return { provider, configured: true, ok: false, model, error: error?.name === "TimeoutError" ? "timeout" : "network_error", ms: Date.now() - started };
+    }
+  };
+  const geminiKey = env.GEMINI_API_KEY || "";
+  const groqKey = env.GROQ_API_KEY || "";
+  const [gemini, groq] = await Promise.all([
+    result("Gemini", Boolean(geminiKey), "gemini-2.5-flash", {
+      url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(geminiKey),
+      headers: { "content-type": "application/json" },
+      body: { contents: [{ parts: [{ text: "Reply with exactly: WALLORA_GEMINI_OK" }] }], generationConfig: { maxOutputTokens: 24, temperature: 0 } },
+    }),
+    result("Groq", Boolean(groqKey), "openai/gpt-oss-20b", {
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      headers: { authorization: "Bearer " + groqKey, "content-type": "application/json" },
+      body: { model: "openai/gpt-oss-20b", messages: [{ role: "user", content: "Reply with exactly: WALLORA_GROQ_OK" }], max_tokens: 24, temperature: 0 },
+    }),
+  ]);
+  return { previewOnly: true, checkedAt: new Date().toISOString(), ok: gemini.ok && groq.ok, providers: [gemini, groq] };
+}
+
 // Preview diagnostic: sends the same small generation request with and without
 // hidden reasoning, and reports only sizes and timings (never question content).
 export async function probeGeneratorModel(env) {
