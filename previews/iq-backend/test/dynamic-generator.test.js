@@ -199,7 +199,7 @@ describe("quality gates", () => {
 describe("limits and outages", () => {
   it("classifies Workers AI errors", () => {
     expect(classifyModelError(new Error("4006: you have used up your daily free allocation of 10,000 neurons"))).toBe("quota_exhausted");
-    expect(classifyModelError(new Error("provider_agentrouter_http_402"))).toBe("quota_exhausted");
+    expect(classifyModelError(new Error("provider_openrouter_http_402"))).toBe("quota_exhausted");
     expect(classifyModelError(new Error("3040: Capacity temporarily exceeded, please try again."))).toBe("rate_limited");
     expect(classifyModelError(new Error("Too many subrequests."))).toBe("subrequest_limit");
   });
