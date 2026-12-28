@@ -8,10 +8,10 @@ import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from
 const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { openrouter_generator: 0, openrouter_validator: 0 }, ...extra });
 const wave = (ai, extra) => runGenerationWave({ AI: ai, IQ_TEST_MODE: true }, options(extra));
 
-describe("Cloudflare Workers AI-only generation routing", () => {
+describe("isolated test adapter routing", () => {
   it("uses the native AI binding without any provider API key", async () => {
     const ai = makeAi();
-    const result = await runGenerationWave({ AI: ai }, options());
+    const result = await runGenerationWave({ AI: ai, IQ_TEST_MODE: true }, options());
     expect(result.accepted).toHaveLength(20);
     expect(ai.calls.filter(call => call.stage === "generation").every(call => call.model === "@cf/google/gemma-4-26b-a4b-it")).toBe(true);
     expect(ai.calls.filter(call => call.stage !== "generation").every(call => call.model === "@cf/zai-org/glm-4.7-flash")).toBe(true);
@@ -24,7 +24,7 @@ describe("Cloudflare Workers AI-only generation routing", () => {
       if (String(url).startsWith("https://archive.example.edu/")) return articleFetch(url);
       throw new Error("external_ai_provider_must_not_be_called");
     };
-    const result = await runGenerationWave({ AI: ai, OPENROUTER_API_KEY: "obsolete-unused-secret" }, options({ fetchImpl }));
+    const result = await runGenerationWave({ AI: ai, IQ_TEST_MODE: true, OPENROUTER_API_KEY: "obsolete-unused-secret" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(20);
   });
 });
@@ -164,12 +164,12 @@ describe("limits and outages", () => {
     expect(calls).toBe(1);
   });
 
-  it("retries a rate limited call exactly once", async () => {
+  it("stops immediately on a provider rate limit to protect the free allowance", async () => {
     let calls = 0;
     const ai = { run: async () => { calls++; throw new Error("429 too many requests"); } };
     const result = await wave(ai);
-    expect(result.diagnostics.fatal).toBe("question_model_rate_limited");
-    expect(calls).toBe(2);
+    expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
+    expect(calls).toBe(1);
   });
 
   it("names a timeout as a timeout", async () => {
@@ -194,7 +194,7 @@ describe("limits and outages", () => {
   });
 
   it("rejects an unavailable AI binding", async () => {
-    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
+    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_provider_credentials_missing");
   });
 });
 
