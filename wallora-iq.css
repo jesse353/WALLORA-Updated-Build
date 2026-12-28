@@ -401,3 +401,14 @@
 @keyframes iqTreeTwinkle{from{opacity:.45; r:1px}to{opacity:1; r:1.7px}}
 .iq-home-countdown{box-shadow:0 0 12px rgba(242,162,77,.2),0 0 22px rgba(242,162,77,.08),inset 0 0 8px rgba(242,162,77,.07)}
 @media(prefers-reduced-motion:reduce){.iq-home-tree .tree-light,.iq-home-countdown{animation:none}}
+
+
+/* New Year gift countdown: four evenly aligned number/label columns */
+.iq-newyear-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:8px;width:100%;margin:18px 0 20px;padding:13px 10px;border:1px solid rgba(242,162,77,.22);border-radius:14px;background:linear-gradient(120deg,rgba(242,162,77,.09),rgba(10,9,8,.72));}
+.iq-count-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;text-align:center}
+.iq-count-unit b{display:block;font:700 clamp(20px,5vw,28px)/1 ui-monospace,monospace;letter-spacing:-.045em;color:#ffcf91;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(242,162,77,.2);white-space:nowrap}
+.iq-count-unit span{display:block;font-size:8px;line-height:1;letter-spacing:.14em;font-weight:800;color:#bda083}
+.iq-count-unit+.iq-count-unit{border-left:1px solid rgba(242,162,77,.16)}
+.iq-count-arrived{grid-column:1/-1;display:grid;gap:6px;text-align:center;color:#ffcf91}
+.iq-count-arrived span{font-size:9px;letter-spacing:.14em;color:#bda083}
+@media(max-width:360px){.iq-newyear-count{gap:4px;padding:11px 5px}.iq-count-unit b{font-size:18px}.iq-count-unit span{font-size:7px;letter-spacing:.1em}}
