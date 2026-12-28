@@ -469,7 +469,12 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       const result = await callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs);
       const parsed = parseArray(result, key);
       if (parsed.truncated || result?.choices?.[0]?.finish_reason === "length") ctx.diagnostics.truncatedResponses++;
-      ctx.diagnostics.modelCalls.push({ stage, model, ms: Date.now() - startedAt, ok: true });
+      ctx.diagnostics.modelCalls.push({
+        stage, model, ms: Date.now() - startedAt, ok: true,
+        itemCount: parsed.items.length,
+        responseChars: modelText(result).length,
+        truncated: parsed.truncated === true,
+      });
       return parsed.items;
     } catch (error) {
       const kind = classifyModelError(error);
