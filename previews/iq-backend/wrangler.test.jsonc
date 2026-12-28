@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wallora-iq-rotation-tests",
   "main": "worker.js",
-  "compatibility_date": "2026-12-25",
+  "compatibility_date": "2026-10-13",
   "workers_dev": false,
   "vars": {
     "IQ_TEST_MODE": "true",
