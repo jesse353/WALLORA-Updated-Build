@@ -187,11 +187,24 @@ async function searchSources(topics, fetchImpl, sourceCatalog = CURATED_SOURCES)
     .slice(0, 18);
   const pages = await Promise.all(candidates.map(async source => {
     try {
-      const response = await fetchImpl(source.url, { redirect: "follow", signal: AbortSignal.timeout(6500) });
-      if (!response.ok) return null;
+      let currentUrl = source.url;
+      let response = null;
+      for (let redirectCount = 0; redirectCount <= 3; redirectCount++) {
+        response = await fetchImpl(currentUrl, {
+          redirect: "manual",
+          signal: AbortSignal.timeout(6500),
+        });
+        if (![301, 302, 303, 307, 308].includes(response.status)) break;
+        const location = response.headers?.get?.("location");
+        if (!location || redirectCount === 3) return null;
+        const nextUrl = new URL(location, currentUrl).toString();
+        if (!isTrustedSource(nextUrl)) return null;
+        currentUrl = nextUrl;
+      }
+      if (!response?.ok) return null;
       const type = response.headers?.get?.("content-type") || "";
-      if (type && !/text\/html|text\/plain|application\/xhtml\+xml/i.test(type)) return null;
-      const finalUrl = response.url || source.url;
+      if (type && !/text\\/html|text\\/plain|application\\/xhtml\\+xml/i.test(type)) return null;
+      const finalUrl = response.url || currentUrl;
       if (!isTrustedSource(finalUrl)) return null;
       const html = await readBoundedText(response, MAX_SOURCE_BYTES);
       const text = extractReadableText(html);
@@ -251,7 +264,8 @@ export async function generateVerifiedQuestions(env, {
   if (!ai || typeof ai.run !== "function") {
     throw new Error("question_generator_unavailable");
   }
-  const topics = randomOrder(TOPICS).slice(0, 7);
+  const availableTopics = new Set(sourceCatalog.map(source => source.topic));
+  const topics = randomOrder(TOPICS.filter(item => availableTopics.has(item.topic))).slice(0, 7);
   const sources = await searchSources(topics, fetchImpl, sourceCatalog);
   if (sources.length < 5) throw new Error("question_sources_insufficient");
   const sourcePack = sources.map((source, index) => ({
