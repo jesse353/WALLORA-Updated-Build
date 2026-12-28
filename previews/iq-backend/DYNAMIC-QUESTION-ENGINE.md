@@ -12,20 +12,20 @@ WALLORA IQ is no longer designed around a fixed 800-question ceiling. The questi
 4. Gemma 4 generates a candidate batch using only those source excerpts. Each item must carry a source ID, an exact evidence quote, a concept key, four distinct options, one answer index, and an explanation.
 5. Llama 3.3 independently reviews every candidate against its supplied excerpt for factual support, one defensible answer, distractor quality, duplicate concepts, clarity, and difficulty fit.
 6. Deterministic checks require the evidence quote to appear in the retrieved source, validate the structure, and reject repeated concepts/prompts against the existing library.
-7. Exactly 20 passing questions are appended to the private R2 `generated-bank.json`. Generated questions remain `approved:false`; their separate `verification` record identifies the automated source-grounded checks. This is not represented as human editorial approval.
+7. Exactly 20 passing questions are appended to a private R2 object dedicated to that difficulty (for example, `generated-bank-preview-advanced.json`). Separate per-level objects prevent concurrent generation for different levels from overwriting each other's additions. Generated questions remain `approved:false`; their separate `verification` record identifies the automated source-grounded checks. This is not represented as human editorial approval.
 8. The allocator issues unseen questions only. If generation, retrieval, validation, or storage fails, the challenge fails closed instead of recycling a question.
 
 ## Storage and rotation
 
 - Existing `approved-bank.json` is retained as an optional legacy source; the engine does not require 200 approved questions per level when dynamic mode is enabled.
-- Generated items are appended to `generated-bank.json` in the private R2 bucket bound as `IQ_BANK`.
+- Generated items are appended to one private R2 object per difficulty in the bucket bound as `IQ_BANK`. The configured `IQ_DYNAMIC_BANK_OBJECT_KEY` is treated as a base name; the level suffix is added automatically.
 - `IQCore` records every issued question ID against the Firebase UID and difficulty. The allocator avoids all IDs in that player's history.
 - The Durable Object serializes generation and reservations so concurrent challenges cannot receive the same reserved IDs.
 - Resume returns the exact stored 20-question set and original deadline. It never generates a replacement set.
 
 ## Preview configuration
 
-Enable only on an isolated preview Worker. The current isolated preview configuration is `previews/iq-backend/wrangler.preview.jsonc`, deployed as `wallora-iq-ranked-api-preview` with the test R2 bucket `wallora-iq-test-bank`. Its generated object key is `generated-bank-preview.json`, and its optional legacy object key is `approved-bank-preview.json`.
+Enable only on an isolated preview Worker. The current isolated preview configuration is `previews/iq-backend/wrangler.preview.jsonc`, deployed as `wallora-iq-ranked-api-preview` with the test R2 bucket `wallora-iq-test-bank`. Its generated object key prefix is `generated-bank-preview.json` (the Worker adds `-advanced`, `-expert`, `-master`, or `-insane` before the `.json` suffix), and its optional legacy object key is `approved-bank-preview.json`.
 
 - `IQ_DYNAMIC_GENERATION=true`
 - `IQ_DYNAMIC_BANK_OBJECT_KEY=generated-bank.json`
@@ -51,4 +51,4 @@ Workers Free includes 10,000 Workers AI Neurons per day; the allowance resets at
 
 ## Verification
 
-The current GitHub Actions run passed **12/12 tests across 2 files**, covering extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, redirect allowlisting/private-host rejection, fail-closed behavior, per-user rotation, concurrency, resume/deadline recovery, answer secrecy, and duplicate-submit protection. The dedicated Cloudflare preview Worker deployed successfully with AI, private R2, and both Durable Object bindings. Small real inference smoke tests succeeded for both configured models (about 4.05 Neurons combined). The authenticated end-to-end challenge flow, live curated-source retrieval from inside the Worker, and R2 append behavior still need a final runtime check; mocked tests and a successful deployment do not prove those runtime paths.
+The current GitHub Actions run passed **13/13 tests across 2 files**, covering extraction safety, exact evidence matching, independent validator gating, structural validation, concept deduplication, redirect allowlisting/private-host rejection, per-level R2 key isolation, fail-closed behavior, per-user rotation, concurrency, resume/deadline recovery, answer secrecy, and duplicate-submit protection. The dedicated Cloudflare preview Worker deployed successfully with AI, private R2, and both Durable Object bindings. Small real inference smoke tests succeeded for both configured models (about 4.05 Neurons combined). The authenticated end-to-end challenge flow, live curated-source retrieval from inside the Worker, and R2 append behavior still need a final runtime check; mocked tests and a successful deployment do not prove those runtime paths.
