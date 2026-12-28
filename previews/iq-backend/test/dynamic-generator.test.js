@@ -9,7 +9,7 @@ const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetch
 const wave = (ai, extra) => runGenerationWave({ AI: ai }, options(extra));
 
 describe("Gemini and Groq generation routing", () => {
-  function externalFetch({ failGeminiGeneration = false } = {}) {
+  function externalFetch({ failGeminiGeneration = false, failGroqReview = false } = {}) {
     const keys = new Map();
     const calls = [];
     let generationCount = 0;
@@ -26,6 +26,9 @@ describe("Gemini and Groq generation routing", () => {
       calls.push({ provider, stage, batch: payload.sources?.[0]?.url || "unknown" });
       if (failGeminiGeneration && provider === "gemini" && stage === "generation" && generationCount++ === 0) {
         return { ok: false, status: 429, json: async () => ({}) };
+      }
+      if (failGroqReview && provider === "groq" && stage === "review") {
+        return { ok: false, status: 429, headers: { get: name => name === "retry-after" ? "13" : null }, json: async () => ({}) };
       }
       let result;
       if (stage === "generation") {
@@ -71,6 +74,19 @@ describe("Gemini and Groq generation routing", () => {
 });
 
 describe("the live failure: Gemma 4 hidden reasoning", () => {
+  it("uses the separate Workers AI validator when Groq is unavailable", async () => {
+    const fetchImpl = externalFetch({ failGroqReview: true });
+    const ai = makeAi({
+      review: decisions => reply({ decisions: decisions.map(item => ({ ...item, correctOptions: [0] })) }),
+    });
+    const result = await runGenerationWave({ AI: ai, GEMINI_API_KEY: "test-gemini", GROQ_API_KEY: "test-groq" }, options({ fetchImpl }));
+    expect(result.accepted).toHaveLength(30);
+    expect(ai.calls.map(call => call.stage)).toEqual(["review"]);
+    expect(result.accepted[0].verification.generatorModel).toBe("gemini-3-flash-preview");
+    expect(result.accepted[0].verification.validatorModel).not.toBe("gemini-3-flash-preview");
+    expect(result.diagnostics.providerErrors.some(error => error.provider === "groq" && error.status === 429)).toBe(true);
+  });
+
   it("disables thinking so the generator returns questions instead of an empty answer", async () => {
     const ai = makeAi();
     const result = await wave(ai);
