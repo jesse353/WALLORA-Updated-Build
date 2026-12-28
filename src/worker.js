@@ -395,7 +395,7 @@ export default {
       const requestOrigin = request.headers.get("origin");
       if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
       const upstreamHeaders = new Headers(request.headers);
-      upstreamHeaders.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
+      upstreamHeaders.set("origin", env.WALLORA_IQ_UPSTREAM_ORIGIN || url.origin);
       const upstreamUrl = new URL(request.url);
       if (upstreamUrl.pathname === "/api/iq/health") upstreamUrl.pathname = "/health";
       return env.WALLORA_IQ_API.fetch(new Request(upstreamUrl.toString(), {
