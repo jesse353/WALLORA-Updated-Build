@@ -8,72 +8,24 @@ import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from
 const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, providerThrottleIntervals: { openrouter_generator: 0, openrouter_validator: 0 }, ...extra });
 const wave = (ai, extra) => runGenerationWave({ AI: ai, IQ_TEST_MODE: true }, options(extra));
 
-describe("OpenRouter-only generation routing", () => {
-  function externalFetch({ failGeneration = false, failReview = false } = {}) {
-    const keys = new Map();
-    const calls = [];
-    const source = articleFetch;
-    const fetchImpl = async function(url, init = {}) {
-      if (this !== undefined) throw new TypeError("fetch was called with a receiver");
-      if (url.startsWith("https://archive.example.edu/")) return source(url);
-      if (url !== "https://openrouter.ai/api/v1/chat/completions") throw new Error("unexpected_provider_endpoint");
-      const body = JSON.parse(init.body || "{}");
-      const model = body.model;
-      const provider = model === "google/gemma-4-26b-a4b-it:free" ? "openrouter_generator" : "openrouter_validator";
-      const payload = JSON.parse(body.messages?.[1]?.content || "{}");
-      const stage = payload.requestedCount ? "generation" : payload.candidates ? "review" : "blind";
-      calls.push({ provider, model, stage, batch: payload.sources?.[0]?.url || "unknown" });
-      if (failGeneration && provider === "openrouter_generator" && stage === "generation") {
-        return { ok: false, status: 402, headers: { get: () => null }, json: async () => ({ error: "credit exhausted" }) };
-      }
-      if (failReview && provider === "openrouter_validator" && stage === "review") {
-        return { ok: false, status: 429, headers: { get: name => name === "retry-after" ? "13" : null }, json: async () => ({}) };
-      }
-      let result;
-      if (stage === "generation") {
-        const questions = Array.from({ length: payload.requestedCount }, () => question());
-        for (const item of questions) keys.set(item.prompt, item.correctIndex);
-        result = { questions };
-      } else if (stage === "review") {
-        result = { decisions: payload.candidates.map(item => ({ candidateId: item.candidateId, supported: true, singleAnswer: true, levelFit: true, duplicate: false, correctOptions: [keys.get(item.prompt) ?? 0] })) };
-      } else {
-        result = { answers: payload.questions.map(item => ({ candidateId: item.candidateId, correctOptions: [keys.get(item.prompt) ?? 0] })) };
-      }
-      const text = JSON.stringify(result);
-      return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ choices: [{ message: { content: text }, finish_reason: "stop" }] }) };
+describe("Cloudflare Workers AI-only generation routing", () => {
+  it("uses the native AI binding without any provider API key", async () => {
+    const ai = makeAi();
+    const result = await runGenerationWave({ AI: ai }, options());
+    expect(result.accepted).toHaveLength(20);
+    expect(ai.calls.filter(call => call.stage === "generation").every(call => call.model === "@cf/google/gemma-4-26b-a4b-it")).toBe(true);
+    expect(ai.calls.filter(call => call.stage !== "generation").every(call => call.model === "@cf/meta/llama-3.3-70b-instruct-fp8-fast")).toBe(true);
+    expect(result.accepted.every(item => item.verification.generatorModel === "@cf/google/gemma-4-26b-a4b-it" && item.verification.validatorModel === "@cf/meta/llama-3.3-70b-instruct-fp8-fast")).toBe(true);
+  });
+
+  it("never calls an external provider, even if an obsolete key remains configured", async () => {
+    const ai = makeAi();
+    const fetchImpl = async url => {
+      if (String(url).startsWith("https://archive.example.edu/")) return articleFetch(url);
+      throw new Error("external_ai_provider_must_not_be_called");
     };
-    fetchImpl.calls = calls;
-    return fetchImpl;
-  }
-
-  it("uses Gemma 4 free for generation and GLM 5.3 free for independent review and blind answers", async () => {
-    const fetchImpl = externalFetch();
-    const result = await runGenerationWave({ OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(30);
-    expect(fetchImpl.calls.filter(call => call.stage === "generation").every(call => call.model === "google/gemma-4-26b-a4b-it:free")).toBe(true);
-    expect(fetchImpl.calls.filter(call => call.stage !== "generation").every(call => call.model === "z-ai/glm-5.3:free")).toBe(true);
-    expect(result.accepted.every(item => item.verification.generatorModel === "google/gemma-4-26b-a4b-it:free" && item.verification.validatorModel === "z-ai/glm-5.3:free")).toBe(true);
-    expect(fetchImpl.calls.every(call => call.provider.startsWith("openrouter_"))).toBe(true);
-  });
-
-  it("does not fall back or retry when OpenRouter credits are exhausted", async () => {
-    const fetchImpl = externalFetch({ failGeneration: true });
-    const ai = makeAi();
-    const result = await runGenerationWave({ AI: ai, OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(0);
-    expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
-    expect(fetchImpl.calls).toHaveLength(1);
-    expect(ai.calls).toHaveLength(0);
-  });
-
-  it("does not fall back to Workers AI or repeat a failed independent review", async () => {
-    const fetchImpl = externalFetch({ failReview: true });
-    const ai = makeAi();
-    const result = await runGenerationWave({ AI: ai, OPENROUTER_API_KEY: "test-openrouter" }, options({ fetchImpl }));
-    expect(result.accepted).toHaveLength(0);
-    expect(fetchImpl.calls.filter(call => call.stage === "review")).toHaveLength(1);
-    expect(ai.calls).toHaveLength(0);
-    expect(result.diagnostics.providerErrors.some(error => error.provider === "openrouter" && error.status === 429)).toBe(true);
+    const result = await runGenerationWave({ AI: ai, OPENROUTER_API_KEY: "obsolete-unused-secret" }, options({ fetchImpl }));
+    expect(result.accepted).toHaveLength(20);
   });
 });
 
@@ -242,7 +194,7 @@ describe("limits and outages", () => {
   });
 
   it("rejects an unavailable AI binding", async () => {
-    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("openrouter_api_key_missing");
+    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
   });
 });
 
