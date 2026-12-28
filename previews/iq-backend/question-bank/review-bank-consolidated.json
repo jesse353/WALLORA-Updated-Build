@@ -13636,18 +13636,18 @@
       "id": "a209",
       "level": "advanced",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Which ancient civilization is especially associated with monumental lamassu guardian figures?",
+      "prompt": "The Metropolitan Museum identifies its Neo-Assyrian lamassu from Nimrud as being carved from which material?",
       "options": [
-        "Assyria",
-        "Minoan Crete",
-        "Etruria",
-        "Mycenae"
+        "Limestone",
+        "Gypsum alabaster",
+        "Basalt",
+        "Fired brick"
       ],
-      "correctIndex": 0,
-      "explanation": "Lamassu were protective hybrid beings placed at Assyrian palace gateways.",
+      "correctIndex": 1,
+      "explanation": "The Met's object record identifies the guardian as gypsum alabaster.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Human-headed winged lion (lamassu) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/322609"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13657,18 +13657,18 @@
       "id": "a210",
       "level": "advanced",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "What is a ziggurat?",
+      "prompt": "What qualification does the Met make about the original significance of Mesopotamian ziggurats?",
       "options": [
-        "A Roman amphitheatre",
-        "A stepped monumental temple platform",
-        "A Greek funerary vase",
-        "A Persian garden pavilion"
+        "Their function as royal tombs is firmly established",
+        "They were exclusively astronomical observatories",
+        "Their actual significance is unknown; they may have represented lofty homes of the gods",
+        "They were built only as defensive watchtowers"
       ],
-      "correctIndex": 1,
-      "explanation": "Ziggurats were stepped temple towers in ancient Mesopotamia.",
+      "correctIndex": 2,
+      "explanation": "The Met notes that the structures' actual significance is unknown and presents the lofty-home interpretation as a possibility.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Ur: The Ziggurat — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/ur-the-ziggurat"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13678,18 +13678,18 @@
       "id": "a211",
       "level": "advanced",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Which writing system was impressed into clay tablets using a wedge-shaped stylus?",
+      "prompt": "According to the British Museum's account of early Mesopotamian writing, what practical activity did the earliest Sumerian writing help record?",
       "options": [
-        "Hieroglyphs",
-        "Linear B",
-        "Cuneiform",
-        "Runes"
+        "The collection and distribution of food supplies",
+        "The measurement of planetary orbits",
+        "The performance order of temple music",
+        "The ownership of imported metal weapons"
       ],
-      "correctIndex": 2,
-      "explanation": "Cuneiform was written by pressing wedge-shaped marks into clay.",
+      "correctIndex": 0,
+      "explanation": "The British Museum describes early writing in Sumerian cities as a means of recording the collection and distribution of food supplies.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Visit Mesopotamia — The British Museum",
+        "url": "https://www.britishmuseum.org/sites/default/files/2019-09/Visit_Mesopotamia_KS2b.pdf"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13699,18 +13699,18 @@
       "id": "a212",
       "level": "advanced",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Which material was commonly used for cylinder seals in Mesopotamia?",
+      "prompt": "Which set of materials does the Met identify as having been used to make Mesopotamian cylinder seals?",
       "options": [
-        "Paper",
-        "Silk",
-        "Glass fibre",
-        "Stone"
+        "Papyrus, linen and ivory",
+        "Bronze, glass fibre and parchment",
+        "Stone, metal and fired clay",
+        "Wood, silk and unfired mudbrick"
       ],
-      "correctIndex": 3,
-      "explanation": "Cylinder seals were often carved from stone and rolled over clay to create impressions.",
+      "correctIndex": 2,
+      "explanation": "The Met notes that durable cylinder seals were made particularly from stone, as well as metal and fired clay.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Cylinder Seal and Modern Impression: Hunting Scene — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/art-of-the-ancient-near-east.pdf#page=69"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13720,18 +13720,18 @@
       "id": "e209",
       "level": "expert",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "What was the function of a Mesopotamian cylinder seal?",
+      "prompt": "Why can surviving Mesopotamian cylinder seals help scholars establish chronological phases in ancient Near Eastern art?",
       "options": [
-        "To authenticate documents and mark ownership by rolling an image into clay",
-        "To measure the height of a ziggurat",
-        "To store grain",
-        "To serve as a musical instrument"
+        "Their inscriptions always give an exact calendar date",
+        "Examples survive from many periods and preserve changing styles and iconography",
+        "Their dimensions correspond to a fixed sequence of royal reigns",
+        "Their stones contain datable annual growth rings"
       ],
-      "correctIndex": 0,
-      "explanation": "Cylinder seals served as personal identifiers and administrative tools.",
+      "correctIndex": 1,
+      "explanation": "The Met explains that seals survive from many periods and preserve imagery useful for tracing stylistic and iconographic change.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Cylinder Seal — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/327207"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13741,18 +13741,18 @@
       "id": "e210",
       "level": "expert",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Which feature identifies a lamassu in Assyrian palace sculpture?",
+      "prompt": "On the Met's Neo-Assyrian lamassu, what does the horned cap specifically attest to?",
       "options": [
-        "A human body with fish tail",
-        "A winged bull or lion with a human head",
-        "A seated bird with a human face",
-        "A horse with a serpent body"
+        "The figure's role as a human monarch",
+        "The sculpture's unfinished state",
+        "The figure's divinity",
+        "The owner's military rank"
       ],
-      "correctIndex": 1,
-      "explanation": "Lamassu are protective hybrid beings, commonly winged bulls or lions with human heads.",
+      "correctIndex": 2,
+      "explanation": "The Met's object record identifies the horned cap as an indication of the figure's divinity.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Human-headed winged lion (lamassu) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/322609"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13762,18 +13762,18 @@
       "id": "e211",
       "level": "expert",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Why do some Assyrian lamassu appear to have five legs when viewed from different angles?",
+      "prompt": "In the Met's description of the same Assyrian lamassu, what meaning is assigned to the belt worn by the figure?",
       "options": [
-        "They were assembled from separate statues",
-        "They represent five deities",
-        "The extra leg allows the figure to appear standing frontally and striding in profile",
-        "They were unfinished carvings"
+        "It signifies the figure's power",
+        "It identifies a specific trade guild",
+        "It marks the sculpture as a funerary portrait",
+        "It indicates a human ruler's age"
       ],
-      "correctIndex": 2,
-      "explanation": "The five-leg convention creates a stable frontal stance and a walking profile view.",
+      "correctIndex": 0,
+      "explanation": "The Met's object record states that the belt signifies the figure's power.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Human-headed winged lion (lamassu) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/322609"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13783,18 +13783,18 @@
       "id": "e212",
       "level": "expert",
       "topic": "MESOPOTAMIAN ARCHITECTURE",
-      "prompt": "According to the Met's account of Mesopotamian ziggurats, what kind of structure surmounted the stepped tower?",
+      "prompt": "Which sequence best reflects the Met's account of the architectural development that led to ziggurats?",
       "options": [
-        "A shrine",
-        "A royal tomb chamber",
-        "A public law court",
-        "A columned market hall"
+        "Freestanding stone obelisks were converted into underground tombs",
+        "Mud-brick platforms supported important buildings; later, temples were built on huge stepped platforms",
+        "Timber audience halls were enclosed by Roman concrete vaults",
+        "Fortified city walls developed into tiered residential towers"
       ],
-      "correctIndex": 0,
-      "explanation": "The Met describes ziggurats as large mud-brick stepped towers surmounted by a shrine.",
+      "correctIndex": 1,
+      "explanation": "The Met describes early enormous mud-brick platforms that likely supported important buildings, followed by temples on huge stepped platforms known as ziggurats.",
       "source": {
-        "title": "Mesopotamia, 8000–2000 B.C. — The Metropolitan Museum of Art",
-        "url": "https://artistproject.metmuseum.org/toah/ht/02/wam.html"
+        "title": "Ur: The Ziggurat — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/ur-the-ziggurat"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13804,18 +13804,18 @@
       "id": "m209",
       "level": "master",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "A carved stone cylinder is rolled across wet clay to leave a repeated scene and identifying marks. What object is being used?",
+      "prompt": "A cylinder-seal impression survives on a lump of clay that once closed a storage jar. What can the impression most directly establish?",
       "options": [
-        "Cylinder seal",
-        "Stele",
-        "Ostracon",
-        "Palette"
+        "The jar's exact contents and weight",
+        "The identity of the owner and evidence that the container was protected against unauthorized opening",
+        "The precise date the jar was fired",
+        "The geographic origin of the clay deposit"
       ],
-      "correctIndex": 0,
-      "explanation": "Cylinder seals were rolled over clay to create an impression.",
+      "correctIndex": 1,
+      "explanation": "The Met explains that sealings on jar or door closures identified the owner and helped protect against unauthorized opening.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Cylinder Seal and Modern Impression: Hunting Scene — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/art-of-the-ancient-near-east.pdf#page=69"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13825,18 +13825,18 @@
       "id": "m210",
       "level": "master",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "A palace gateway is flanked by colossal winged human-headed bulls. Which ancient culture is most strongly indicated?",
+      "prompt": "The Met notes that a Standard Inscription ran across many reliefs in Ashurnasirpal II's palace. What did this inscription primarily describe?",
       "options": [
-        "Achaemenid Persian",
-        "Neo-Assyrian",
-        "Ptolemaic Egyptian",
-        "Minoan"
+        "The palace as the king's royal dwelling and its construction",
+        "A census of every household in the empire",
+        "A treaty regulating Mediterranean sea trade",
+        "A sequence of astronomical observations"
       ],
-      "correctIndex": 1,
-      "explanation": "Monumental lamassu are especially associated with Assyrian palace entrances.",
+      "correctIndex": 0,
+      "explanation": "The Met's lamassu record quotes the Standard Inscription as describing the palace and its function as Ashurnasirpal's royal dwelling.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Human-headed winged lion (lamassu) — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/322609"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13846,18 +13846,18 @@
       "id": "m211",
       "level": "master",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "A stepped temple platform rises in successive terraces above a Mesopotamian city. What is its architectural name?",
+      "prompt": "When C. Leonard Woolley reconstructed the upper stages of the ziggurat at Ur, which evidence did the Met say he used because those stages had not survived?",
       "options": [
-        "Mastaba",
-        "Hypostyle hall",
-        "Ziggurat",
-        "Tholos"
+        "A complete original timber model found inside the shrine",
+        "Ancient descriptions and representations of ziggurats",
+        "A Roman engineering manual",
+        "A surviving blueprint written by Ur-Nammu"
       ],
-      "correctIndex": 2,
-      "explanation": "A ziggurat is a stepped temple tower or platform in ancient Mesopotamia.",
+      "correctIndex": 1,
+      "explanation": "The Met states that the upper stages had not survived and Woolley used ancient descriptions and representations to reconstruct the building.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Ur: The Ziggurat — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/ur-the-ziggurat"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13867,18 +13867,18 @@
       "id": "m212",
       "level": "master",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Which material surface was especially suited to wedge-shaped cuneiform impressions?",
+      "prompt": "Which sequence accurately describes the tablet-making process in the British Museum's account of early cuneiform?",
       "options": [
-        "Papyrus",
-        "Silk",
-        "Wax tablet only",
-        "Wet clay"
+        "A damp clay tablet was formed, signs were pressed with a stylus, and the tablet was left in the sun to harden",
+        "A papyrus sheet was inked, folded, and kiln-fired",
+        "A bronze plate was engraved, polished, and cast in wax",
+        "A stone slab was heated, painted, and cooled in water"
       ],
-      "correctIndex": 3,
-      "explanation": "Cuneiform signs were impressed into wet clay with a stylus.",
+      "correctIndex": 0,
+      "explanation": "The British Museum describes damp clay formed into a tablet, a stylus pressed into it to make signs, and the tablet left in the sun to harden.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Visit Mesopotamia — The British Museum",
+        "url": "https://www.britishmuseum.org/sites/default/files/2019-09/Visit_Mesopotamia_KS2b.pdf"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13888,18 +13888,18 @@
       "id": "i209",
       "level": "insane",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "An Assyrian gateway sculpture appears motionless from the front but walking from the side. Which sculptural convention creates this dual reading?",
+      "prompt": "Why did the introduction of carved cylinder seals in Mesopotamia allow more complex seal designs than earlier stamp seals?",
       "options": [
-        "A five-legged lamassu composition",
-        "Contrapposto",
-        "Foreshortening",
-        "Anamorphosis"
+        "A cylinder could be rolled across clay to produce a continuous, more elaborate impression",
+        "A cylinder could melt clay into a permanent metal plate",
+        "A cylinder automatically translated inscriptions into several languages",
+        "A cylinder made it possible to print on papyrus without ink"
       ],
       "correctIndex": 0,
-      "explanation": "The five-leg arrangement supports a frontal static and lateral moving appearance.",
+      "explanation": "The Met explains that carved cylinders rolled over clay enabled more complex seal designs than earlier engraved stones used to stamp impressions.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Cylinder Seal — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/327207"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13909,18 +13909,18 @@
       "id": "i210",
       "level": "insane",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "A rolled seal impression contains both a narrative image and a mark identifying its owner. What dual purpose did such seals serve?",
+      "prompt": "A broken clay sealing from an ancient storage jar bears a cylinder-seal impression. Which conclusion is justified by the Met's account, without claiming more than the evidence shows?",
       "options": [
-        "Ritual music and timekeeping",
-        "Authentication and personal identification",
-        "Architectural measurement and surveying",
-        "Textile weaving and dyeing"
+        "The sealing could identify its owner and indicate an attempt to prevent unauthorized opening",
+        "It proves the jar contained royal tax revenue",
+        "It records the exact date the jar was sealed",
+        "It identifies the person who physically transported the jar"
       ],
-      "correctIndex": 1,
-      "explanation": "Cylinder seals could authenticate transactions and identify the individual or institution responsible.",
+      "correctIndex": 0,
+      "explanation": "The Met says seal impressions on clay lumps closing jars identified the owner and protected against unauthorized opening; they do not by themselves prove contents or transporter.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Cylinder Seal and Modern Impression: Hunting Scene — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/art-of-the-ancient-near-east.pdf#page=69"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13930,18 +13930,18 @@
       "id": "i211",
       "level": "insane",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "Which combination correctly pairs the ancient object with its material or process?",
+      "prompt": "What makes cylinder seals a significant visual source for reconstructing ancient Near Eastern artistic traditions?",
       "options": [
-        "Lamassu—papyrus; ziggurat—bronze casting",
-        "Cuneiform—silk embroidery; seal—glass blowing",
-        "Cuneiform—wedge impressions in clay; cylinder seal—rolled impression",
-        "Ziggurat—woodblock printing; lamassu—mosaic"
+        "They preserve imagery and stylistic evidence across many periods, sometimes where other media no longer survive",
+        "They provide complete written biographies of every artist",
+        "Their inscriptions contain a standardized chronology of all Mesopotamian rulers",
+        "They preserve original pigments in the same condition as monumental wall paintings"
       ],
-      "correctIndex": 2,
-      "explanation": "Cuneiform was impressed into clay; cylinder seals created impressions by rolling across clay.",
+      "correctIndex": 0,
+      "explanation": "The Met describes cylinder seals as a visual chronicle of style and iconography, with examples surviving from many periods and imagery not extant in other media.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Cylinder Seal — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/327207"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
@@ -13951,18 +13951,18 @@
       "id": "i212",
       "level": "insane",
       "topic": "ANCIENT NEAR EAST",
-      "prompt": "A museum reconstructs an Assyrian palace entrance with protective hybrid guardians. Which interpretation best explains their placement?",
+      "prompt": "At Ur, the upper stages of the ziggurat had disappeared before its modern reconstruction. Which statement best distinguishes archaeological evidence from reconstruction?",
       "options": [
-        "They were decorative toys for children",
-        "They marked a marketplace stall",
-        "They were used as writing tablets",
-        "They served an apotropaic role, guarding the threshold"
+        "The complete original elevation survived intact beneath the lower platform",
+        "The upper stages were reconstructed using ancient descriptions and representations, so their exact surviving fabric was unavailable",
+        "The structure was reconstructed solely from a Roman copy",
+        "The original upper stages were known from a complete contemporary blueprint"
       ],
-      "correctIndex": 3,
-      "explanation": "Lamassu were protective figures intended to guard palace entrances and repel harmful forces.",
+      "correctIndex": 1,
+      "explanation": "The Met notes that the upper stages had not survived; Woolley's reconstruction drew on ancient descriptions and representations, so the reconstructed upper form should not be mistaken for fully preserved original fabric.",
       "source": {
-        "title": "Art of the Ancient Near East — The Metropolitan Museum of Art",
-        "url": "https://www.metmuseum.org/essays/art-of-the-ancient-near-east"
+        "title": "Ur: The Ziggurat — The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/ur-the-ziggurat"
       },
       "license": "Original educational wording based on cited museum learning resources; no source image used.",
       "reviewedAt": null,
