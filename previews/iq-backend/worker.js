@@ -318,22 +318,6 @@ export default {
         return json({ previewOnly: true, ok: cached.probe.reachable >= 4, ...cached.probe, checkedAt: new Date().toISOString() }, 200, corsHeaders);
       }
 
-      if (url.pathname === "/diagnostics/smoke/providers" && request.method === "GET") {
-        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return smokeNotFound(request, env, corsHeaders);
-        return json(await probeExternalProviders(env), 200, corsHeaders);
-      }
-
-
-      // Dry run through the same Durable Object code path. Nothing is stored or issued.
-      if (url.pathname === "/diagnostics/smoke/generate") {
-        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return smokeNotFound(request, env, corsHeaders);
-        const level = url.searchParams.get("level");
-        if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400, corsHeaders);
-        return env.IQ_ALLOCATOR.getByName(level).fetch(new Request("https://iq-allocator/dry-run", {
-          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ level, reservationId: randomId() }),
-        }));
-      }
-
       // Authenticated diagnostic: reports credential shape only, never credential values.
       if (url.pathname === "/diagnostics/firebase" && request.method === "GET") {
         await auth(request);
