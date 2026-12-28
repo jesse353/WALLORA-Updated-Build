@@ -198,7 +198,7 @@ async function shareImageCard(kind,data){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);if(typeof toast==='function')toast('Your WALLORA IQ image is ready to share.');
 }
 function newYearGiftEntry(){
- return '<section class="iq-newyear-card"><div class="iq-gift-glow"></div><div class="iq-gift-art" aria-hidden="true"><span class="iq-gift-lid"></span><span class="iq-gift-box"></span><span class="iq-gift-ribbon"></span></div><div class="iq-gift-copy"><small>WALLORA / A NEW YEAR SURPRISE</small><h2>A gift is waiting.<br><em>Earn your place.</em></h2><p>A limited New Year challenge for the sharpest minds in WALLORA.</p><div class="iq-newyear-count" id="iqNewYearCount"><b>--</b><span>COUNTING DOWN TO 2027</span></div><div class="iq-gift-rule"><b>HOW TO QUALIFY</b><span>Complete one INSANE challenge: 20 questions, at least 18 correct, within the 200-second clock.</span><span>Use your verified WALLORA account. One qualifying attempt per account.</span><span>The three highest verified qualifying scores earn the gift. Ties are decided by the fastest completion time.</span></div><button type="button" class="iq-gift-cta" data-iq="gift-challenge">TAKE THE INSANE CHALLENGE ↗</button><small class="iq-gift-note">The surprise itself stays sealed until the New Year.</small></div></section>';
+ return '<section class="iq-newyear-card"><div class="iq-gift-glow"></div><div class="iq-gift-art" aria-hidden="true"><span class="iq-gift-lid"></span><span class="iq-gift-box"></span><span class="iq-gift-ribbon"></span></div><div class="iq-gift-copy"><small>WALLORA / A NEW YEAR SURPRISE</small><h2>A gift is waiting.<br><em>Earn your place.</em></h2><p>A limited New Year challenge for the sharpest minds in WALLORA.</p><div class="iq-newyear-count" id="iqNewYearCount"><b>--</b><span>COUNTING DOWN TO 2027</span></div><div class="iq-gift-rule"><b>HOW TO QUALIFY</b><span>Complete one INSANE challenge: 20 questions, at least 18 correct, within the 200-second clock.</span><span>Use your verified WALLORA account. One qualifying attempt per account.</span><span>The three highest verified qualifying scores earn the gift. Ties are decided by the fastest completion time.</span></div><div class="iq-gift-standings" id="iqGiftStandings"><small>QUALIFYING STANDINGS</small><p>Sign in to view verified standings.</p></div><button type="button" class="iq-gift-cta" data-iq="gift-challenge">TAKE THE INSANE CHALLENGE ↗</button><small class="iq-gift-note">The surprise itself stays sealed until the New Year.</small></div></section>';
 }
 let giftClock=null;
 function updateNewYearCountdown(){
@@ -206,6 +206,14 @@ function updateNewYearCountdown(){
  if(left===0){n.innerHTML='<b>THE NEW YEAR IS HERE</b><span>THE SURPRISE AWAITS</span>';if(giftClock){clearInterval(giftClock);giftClock=null}return}
  const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
  n.innerHTML='<b>'+d+'d&nbsp; '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b><span>DAYS · HOURS · MINUTES · SECONDS TO 2027 UTC</span>';
+}
+async function loadGiftStandings(){
+ const el=$('iqGiftStandings');if(!el)return;
+ if(!user()){el.innerHTML='<small>QUALIFYING STANDINGS</small><p>Sign in to view verified standings.</p>';return}
+ try{
+  const d=await api('/gift-leaderboard','GET'),rows=d.entries||[];
+  el.innerHTML='<small>TOP QUALIFYING SCORES</small>'+(rows.length?rows.map(row=>'<div class="iq-gift-standing"><b>#'+esc(row.rank)+'</b><span>'+esc(row.displayName||'WALLORA member')+'</span><strong>'+esc(row.score)+'/20 · '+Math.round(Number(row.elapsedMs||0)/1000)+'s</strong></div>').join(''):'<p>No verified qualifying scores yet. The first place is open.</p>')+(d.ownEntry?'<p class="iq-gift-own">Your verified qualifying position: #'+esc(d.ownEntry.rank)+'</p>':'');
+ }catch(e){el.innerHTML='<small>QUALIFYING STANDINGS</small><p>Verified standings are temporarily unavailable.</p>'}
 }
 async function leaderboard(scope){
  IQ.scope=scope||'global';const b=$('iqBoard');if(!b)return;if(testMode){b.innerHTML='<p class="iq-status">Leaderboards are disabled in synthetic test mode. Test scores stay isolated from real WALLORA rankings.</p>';return}b.innerHTML='<p class="iq-status">Loading leaderboard…</p>';
@@ -229,7 +237,7 @@ document.addEventListener('click',e=>{
  else if(a==='gift-challenge'){open();IQ.level='insane';home();}
 });
 window.WALLORA_IQ={open,livingEntry,newYearGiftEntry};
-if(giftClock)clearInterval(giftClock);giftClock=setInterval(updateNewYearCountdown,1000);updateNewYearCountdown();
+if(giftClock)clearInterval(giftClock);giftClock=setInterval(updateNewYearCountdown,1000);updateNewYearCountdown();loadGiftStandings();setInterval(loadGiftStandings,60000);
 /* Re-render once so the LIVING IQ entry is mounted without changing auth or navigation. */
 if(typeof render==='function')render();
 })();
