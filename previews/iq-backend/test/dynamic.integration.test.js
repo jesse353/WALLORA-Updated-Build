@@ -31,7 +31,7 @@ async function call(uid, path, body) {
 // An AI that verifies only a few questions per step.
 const slowAi = perStep => {
   let generations = 0;
-  return makeAi({ generate: questions => reply({ questions: (generations++ % 4) === 0 ? questions.slice(0, perStep) : [] }) });
+  return makeAi({ generate: questions => reply({ questions: (generations++ % 2) === 0 ? questions.slice(0, perStep) : [] }) });
 };
 
 describe("dynamic challenge preparation end to end", () => {
