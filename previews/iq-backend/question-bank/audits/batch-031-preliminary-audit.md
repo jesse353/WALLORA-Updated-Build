@@ -67,3 +67,21 @@ e141 | Expert | Diversity of Islamic art | keyed=Regional/dynastic/media diversi
 e142 | Expert | African mask context | keyed=Performance, ritual, community context
 e143 | Expert | Met Islamic collection media | keyed=Ceramics, glass, metalwork, textiles, works on paper
 e144 | Expert | African art social roles | keyed=Religious, social, political, ancestral meanings
+
+
+---
+
+## Supplemental verification pass — 2026-12-28
+
+The following targeted sources were checked during the continuation pass:
+
+- V&A, “A guide to metalworking techniques” (https://www.vam.ac.uk/articles/metalworking-techniques) describes lost-wax casting: a wax model is surrounded by a plaster/loam mould, heated to remove the wax, and the cavity is filled with molten metal.
+- V&A, “Sculpture techniques” (https://www.vam.ac.uk/articles/sculpture-techniques) confirms bronze as a copper-tin alloy and distinguishes sand casting from lost-wax casting.
+- Getty, “Guidelines for the Technical Examination of Bronze Sculpture” (https://www.getty.edu/publications/bronze-guidelines/intro/) provides specialist terminology for refractory moulds, wax burnout and metal casting.
+- Met, “Islamic Art” (https://www.metmuseum.org/departments/islamic-art) confirms the collection's seventh-to-twenty-first-century span and geographic reach from Spain and Morocco to Central Asia and Indonesia, including calligraphy, vegetal ornament and geometric patterns.
+- Met, “The Goals of This Resource” (https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/introduction/goals-of-this-resource) emphasizes regional diversity and warns against treating Islamic art as a single monolithic tradition.
+- Met, “Geometric Patterns in Islamic Art” (https://www.metmuseum.org/essays/geometric-patterns-in-islamic-art) distinguishes geometric ornament from calligraphy and vegetal motifs.
+- Met, “Vegetal Patterns in Islamic Art” (https://www.metmuseum.org/essays/vegetal-patterns-in-islamic-art) documents the variety and historical development of vegetal ornament.
+- Met African art educator guide (https://www.metmuseum.org/learn/educators/curriculum-resources/the-art-of-africa) supports the diversity of materials, social roles and masquerade contexts. It describes wood as a major medium within the collection, not an exclusive medium for African art.
+
+This pass reinforces the original disposition: the factual keys are mostly broadly defensible, but repeated concepts, weak distractors, generalizing language and difficulty mismatch require revision. No question was marked approved.
