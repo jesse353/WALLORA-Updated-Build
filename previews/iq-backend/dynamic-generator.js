@@ -52,8 +52,10 @@ const CURATED_SOURCES = [
   { topic: "Nature", title: "National Park Service — Giant Sequoias", url: "https://www.nps.gov/seki/learn/nature/bigtrees.htm" },
 ];
 
-const GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const VALIDATOR_MODEL = "@cf/zai-org/glm-4.7-flash";
+const TEST_GENERATOR_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const TEST_VALIDATOR_MODEL = "@cf/zai-org/glm-4.7-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const GROQ_MODEL = "openai/gpt-oss-20b";
 const BATCH_SIZE = 20;
 const MAX_SOURCE_BYTES = 900_000;
 const MAX_SOURCE_TEXT = 4_200;
@@ -377,7 +379,7 @@ function isDuplicate(question, existing) {
 
 export function classifyModelError(error) {
   const message = String(error?.message || error);
-  if (/4006|daily free allocation|used up your|neurons|http_402|insufficient_quota|credit.*(exhaust|insufficient)/i.test(message)) return "quota_exhausted";
+  if (/4006|daily free allocation|used up your|neurons|http_402|insufficient_quota|credit.*(exhaust|insufficient)|gemini_http_403|free tier.*(unavailable|not available)|quota.*(exceed|exhaust)|resource_exhausted/i.test(message)) return "quota_exhausted";
   if (/subrequests/i.test(message)) return "subrequest_limit";
   if (/3040|\b429\b|http_429|capacity|rate.?limit|too many requests/i.test(message)) return "rate_limited";
   if (/question_model_timeout|timeout/i.test(message)) return "timeout";
@@ -385,26 +387,82 @@ export function classifyModelError(error) {
   return "model_error";
 }
 
-// All generation and independent verification use Cloudflare Workers AI.
-// No third-party API key or paid fallback is used.
-async function callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs) {
-  if (!ctx.ai || typeof ctx.ai.run !== "function") throw new Error("question_generator_unavailable");
-  const aiInput = {
-    messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }],
-    response_format: { type: "json_object" }, ...options,
-  };
-  return runModelWithTimeout(ctx.ai, model, aiInput, timeoutMs, stage);
+// Production routing: Gemini generates; Groq independently reviews and blind-solves.
+// Cloudflare Workers AI is retained only as a deterministic unit-test adapter.
+async function callRoutedModel(ctx, stage, _model, system, payload, options, timeoutMs) {
+  const messages = [{ role: "system", content: system }, { role: "user", content: JSON.stringify(payload) }];
+  if (ctx.testMode && ctx.ai && typeof ctx.ai.run === "function") {
+    const aiInput = {
+      messages,
+      response_format: { type: "json_object" },
+      temperature: options?.temperature ?? 0,
+      max_tokens: options?.max_tokens ?? 2048,
+      chat_template_kwargs: { enable_thinking: false },
+    };
+    return runModelWithTimeout(ctx.ai, stage === "generation" ? TEST_GENERATOR_MODEL : TEST_VALIDATOR_MODEL, aiInput, timeoutMs, stage);
+  }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    if (stage === "generation") {
+      if (!ctx.env.GEMINI_API_KEY) throw new Error("gemini_api_key_missing");
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": ctx.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: JSON.stringify(payload) }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: options?.temperature ?? 0.2,
+            maxOutputTokens: options?.max_tokens ?? 8192,
+          },
+        }),
+        signal: controller.signal,
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error("gemini_http_" + response.status + ": " + String(body?.error?.message || "provider request failed").slice(0, 240));
+      const text = (body?.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("");
+      if (!text.trim()) throw new Error("model_response_empty");
+      return { response: text };
+    }
+
+    if (!ctx.env.GROQ_API_KEY) throw new Error("groq_api_key_missing");
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + ctx.env.GROQ_API_KEY },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages,
+        response_format: { type: "json_object" },
+        temperature: options?.temperature ?? 0,
+        max_completion_tokens: options?.max_tokens ?? 2048,
+        reasoning_effort: "low",
+      }),
+      signal: controller.signal,
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error("groq_http_" + response.status + ": " + String(body?.error?.message || "provider request failed").slice(0, 240));
+    return body;
+  } catch (error) {
+    if (error?.name === "AbortError") throw new Error("question_model_timeout_" + stage);
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 function providerModel(ctx, role) {
-  return role === "generator" ? GENERATOR_MODEL : VALIDATOR_MODEL;
+  if (ctx.testMode) return role === "generator" ? TEST_GENERATOR_MODEL : TEST_VALIDATOR_MODEL;
+  return role === "generator" ? GEMINI_MODEL : GROQ_MODEL;
 }
 
 // One model call plus at most one retry for recoverable failures.
 async function callForArray(ctx, stage, model, system, payload, key, options, timeoutMs) {
   for (let attempt = 0; ; attempt++) {
     // Candidates already paid for may still be checked; no new generation starts.
-    if (ctx.quotaExhausted && stage === "generation") throw new Error("daily free allocation exhausted");
+    if (ctx.quotaExhausted) throw new Error("free_provider_quota_exhausted");
     const startedAt = Date.now();
     try {
       const result = await callRoutedModel(ctx, stage, model, system, payload, options, timeoutMs);
@@ -419,12 +477,12 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       if (kind === "quota_exhausted") ctx.quotaExhausted = true;
       if (kind === "malformed") ctx.diagnostics.malformedResponses++;
       // Retry only bounded, recoverable Workers AI failures; quota exhaustion is never retried.
-      const retryable = kind === "malformed" || kind === "rate_limited" || kind === "model_error";
+      const retryable = kind === "malformed" || kind === "model_error";
       if (attempt > 0 || !retryable || Date.now() - ctx.startedAt > 45000) {
-        console.error("[WALLORA IQ] model call failed", stage, kind, String(error?.message || error).slice(0, 200));
+        console.error("[WALLORA IQ] model call failed", stage, kind, String(error?.message || error).replace(/(key|authorization|token)[=: ]+[^ ]+/ig, "$1=[redacted]").slice(0, 200));
         throw new Error(String(error?.message || error));
       }
-      if (kind === "rate_limited") await new Promise(resolve => setTimeout(resolve, Math.max(ctx.retryDelayMs, Number(error?.retryAfterMs) || 0)));
+      
     }
   }
 }
@@ -461,7 +519,7 @@ function compactReviewSources(sourcePack, candidates) {
 async function runBatch(ctx, sourcePack) {
   // Provider choice is per batch: generation calls run concurrently, so one
   // batch falling back must not change the validator selected by another.
-  const batchCtx = { ...ctx, generatorProvider: ctx.externalRouting ? "openrouter_generator" : null };
+  const batchCtx = { ...ctx };
   Object.defineProperty(batchCtx, "quotaExhausted", {
     get: () => ctx.quotaExhausted,
     set: value => { ctx.quotaExhausted = value; },
@@ -611,16 +669,19 @@ export async function runGenerationWave(env, {
   retryDelayMs = 3000,
 } = {}) {
   if (!Object.hasOwn({ advanced: 1, expert: 1, master: 1, insane: 1 }, level)) throw new Error("invalid_level");
-  const ai = env?.AI;
   const testMode = env?.IQ_TEST_MODE === true || env?.IQ_TEST_MODE === "true";
-  if (!ai || typeof ai.run !== "function") throw new Error("question_generator_unavailable");
+  if (testMode) {
+    if (!env?.AI || typeof env.AI.run !== "function") throw new Error("question_generator_unavailable");
+  } else if (!env?.GEMINI_API_KEY || !env?.GROQ_API_KEY) {
+    throw new Error("question_provider_credentials_missing");
+  }
   const diagnostics = {
     level, sourcesRetrieved: 0, sourcesAccepted: 0, sourceFailures: {}, candidatesGenerated: 0,
     accepted: 0, acceptedPerBatch: [], rejections: {}, providerErrors: [], duplicates: 0, malformedResponses: 0,
     truncatedResponses: 0, errors: {}, modelCalls: [], failedBatches: 0, fatal: null, ms: 0,
   };
   const ctx = {
-    ai, env, fetchImpl, externalRouting: false, testMode, generatorProvider: null,
+    ai: env?.AI, env, fetchImpl, externalRouting: false, testMode, generatorProvider: null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
     providerThrottle: { queues: {}, lastCallAt: {}, intervals: {} },
     startedAt: Date.now(), quotaExhausted: false,
