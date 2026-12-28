@@ -62,6 +62,8 @@ describe("Gemini and Groq production routing", () => {
     expect(requests[0].url).toContain("generativelanguage.googleapis.com");
     expect(requests[0].url).toContain("gemini-3.5-flash-lite");
     expect(requests[0].headers["x-goog-api-key"]).toBe("gemini-test-secret");
+    expect(requests[0].body.generationConfig.responseMimeType).toBe("application/json");
+    expect(requests[0].body.generationConfig.responseSchema.properties.questions.type).toBe("ARRAY");
     expect(requests[1].url).toBe("https://api.groq.com/openai/v1/chat/completions");
     expect(requests[2].url).toBe("https://api.groq.com/openai/v1/chat/completions");
     expect(requests[1].body.model).toBe("openai/gpt-oss-20b");
@@ -123,6 +125,15 @@ describe("malformed and incomplete responses", () => {
     const parsed = parseArray(reply(full.slice(0, -8)), "questions");
     expect(parsed.truncated).toBe(true);
     expect(parsed.items).toEqual([{ prompt: "a } tricky \" string" }]);
+  });
+
+  it("retries an empty questions array once instead of treating it as a successful generation", async () => {
+    let generations = 0;
+    const ai = makeAi({ generate: questions => ++generations === 1 ? reply({ questions: [] }) : reply({ questions }) });
+    const result = await wave(ai);
+    expect(result.accepted).toHaveLength(20);
+    expect(generations).toBe(2);
+    expect(result.diagnostics.malformedResponses).toBe(1);
   });
 
   it("retries a malformed batch once, without restarting the others", async () => {
