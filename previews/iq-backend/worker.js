@@ -1,4 +1,4 @@
-import { generateVerifiedQuestions, probeCuratedSources, probeGeneratorModel } from "./dynamic-generator.js";
+import { runGenerationWave, probeCuratedSources, probeGeneratorModel } from "./dynamic-generator.js";
 /**
  * WALLORA IQ ranked API — isolated preview source.
  *
@@ -24,8 +24,16 @@ const RANKS = [
   ["Luminary", 3200], ["Grandmaster", 5000],
 ];
 const ROUND_SIZE = 20;
-let sourceProbeCache = null;
-let sourceProbeExpiresAt = 0;
+const sourceProbeCache = new Map();
+const PREPARATION_ERRORS = {
+  question_quota_exhausted: "Today's free question-generation allowance is used up. It resets at 00:00 UTC. No timer started.",
+  question_sources_insufficient: "Trusted source pages could not be reached just now. No timer started. Please retry shortly.",
+  question_model_timeout: "The question models took too long to respond. No timer started. Please retry.",
+  question_model_rate_limited: "The question service is busy right now. No timer started. Please retry in a minute.",
+  question_model_malformed: "The question models returned unreadable answers. No timer started. Please retry.",
+  question_model_error: "The question service is unavailable right now. No timer started. Please retry shortly.",
+  question_storage_failed: "Verified questions could not be saved. No timer started. Please retry.",
+};
 const PROJECT_ID = "wallora-9c038";
 const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const TOKEN_ISSUER = "https://securetoken.google.com/" + PROJECT_ID;
@@ -283,23 +291,28 @@ export default {
       }
       if (url.pathname === "/diagnostics/sources" && request.method === "GET") {
         if (env.IQ_PREVIEW_DIAGNOSTICS !== "true") return json({ error: "not_found" }, 404, corsHeaders);
-        if (!sourceProbeCache || Date.now() >= sourceProbeExpiresAt) {
-          sourceProbeCache = await probeCuratedSources();
-          sourceProbeExpiresAt = Date.now() + 5 * 60 * 1000;
+        const offset = Math.max(0, Math.min(200, Number.parseInt(url.searchParams.get("offset") || "0", 10) || 0));
+        let cached = sourceProbeCache.get(offset);
+        if (!cached || Date.now() >= cached.expiresAt) {
+          cached = { probe: await probeCuratedSources(fetch, undefined, { offset }), expiresAt: Date.now() + 5 * 60 * 1000 };
+          sourceProbeCache.set(offset, cached);
         }
-        return json({
-          previewOnly: true,
-          ok: sourceProbeCache.reachable >= 4,
-          checked: sourceProbeCache.checked,
-          reachable: sourceProbeCache.reachable,
-          sources: sourceProbeCache.sources,
-          checkedAt: new Date().toISOString(),
-        }, 200, corsHeaders);
+        return json({ previewOnly: true, ok: cached.probe.reachable >= 4, ...cached.probe, checkedAt: new Date().toISOString() }, 200, corsHeaders);
       }
 
       if (url.pathname === "/diagnostics/smoke/model") {
         if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return json({ error: "not_found" }, 404, corsHeaders);
         return json(await probeGeneratorModel(env), 200, corsHeaders);
+      }
+
+      // Dry run through the same Durable Object code path. Nothing is stored or issued.
+      if (url.pathname === "/diagnostics/smoke/generate") {
+        if (env.IQ_PREVIEW_DIAGNOSTICS !== "true" || !smokeAuthorized(request, env)) return json({ error: "not_found" }, 404, corsHeaders);
+        const level = url.searchParams.get("level");
+        if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400, corsHeaders);
+        return env.IQ_ALLOCATOR.getByName(level).fetch(new Request("https://iq-allocator/dry-run", {
+          method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ level, reservationId: randomId() }),
+        }));
       }
 
       // Authenticated diagnostic: reports credential shape only, never credential values.
@@ -371,6 +384,7 @@ export class IQCore {
     if (!uid) return json({ error: "signed_out" }, 401);
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/api/iq/challenge") return this.challenge(uid, request);
+    if (request.method === "POST" && url.pathname === "/api/iq/cancel") return this.cancel(uid);
     if (request.method === "POST" && url.pathname === "/api/iq/start") return this.startAttempt(uid, request);
     if (request.method === "POST" && url.pathname === "/api/iq/submit") return this.submit(uid, request);
     if (request.method === "GET" && url.pathname === "/api/iq/resume") return this.resume(uid, url);
@@ -378,17 +392,19 @@ export class IQCore {
     if (request.method === "GET" && url.pathname === "/api/iq/leaderboard") return this.leaderboard(uid, url);
     return json({ error: "not_found" }, 404);
   }
-  rateLimit(uid) {
+  rateLimit(uid, max = 5) {
     const bucket = Math.floor(Date.now() / 60000);
     const row = this.sql.exec("SELECT count FROM rate WHERE uid=? AND bucket=?", uid, bucket).toArray()[0];
-    if ((row?.count || 0) >= 5) return false;
+    if ((row?.count || 0) >= max) return false;
     this.sql.exec("INSERT INTO rate(uid,bucket,count) VALUES(?,?,1) ON CONFLICT(uid,bucket) DO UPDATE SET count=count+1", uid, bucket);
     return true;
   }
   async challenge(uid, request) {
     if (this.env.IQ_TEST_MODE !== "true" && !hasFirebaseServiceAccount(this.env)) return json({ error: "ranked_persistence_unavailable", message: "Ranked attempts are disabled until Firebase persistence is configured." }, 503);
-    if (!this.rateLimit(uid)) return json({ error: "rate_limited" }, 429);
     let body; try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
+    // Follow-up preparation steps have their own, separate ceiling.
+    const following = body?.continue === true && this.env.IQ_DYNAMIC_GENERATION === "true";
+    if (!this.rateLimit(following ? uid + "|prepare" : uid, following ? 30 : 5)) return json({ error: "rate_limited", message: "Too many requests. Please wait a minute and try again." }, 429);
     const level = body.level;
     if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
     const now = Date.now();
@@ -405,8 +421,9 @@ export class IQCore {
     this.sql.exec("DELETE FROM allocating WHERE expires<?", now);
     const active = this.sql.exec("SELECT id FROM attempts WHERE uid=? AND status IN ('ready','open') LIMIT 1", uid).toArray()[0];
     const lock = this.sql.exec("SELECT uid FROM allocating WHERE uid=?", uid).toArray()[0];
+    if (!active && lock && this.env.IQ_DYNAMIC_GENERATION === "true") return json({ error: "preparation_in_progress", message: "Your previous preparation step is still finishing." }, 409);
     if (active || lock) return json({ error: "attempt_in_progress", message: "Finish or let your current challenge expire before starting another." }, 409);
-    this.sql.exec("INSERT INTO allocating(uid,expires) VALUES(?,?)", uid, now + 120000);
+    this.sql.exec("INSERT INTO allocating(uid,expires) VALUES(?,?)", uid, now + 180000);
     const id = randomId();
     const userHistory = this.sql.exec("SELECT qid, seenAt FROM seen WHERE uid=? AND level=? ORDER BY seenAt ASC, qid ASC", uid, level).toArray().map(row => ({ id: row.qid, seenAt: row.seenAt }));
     let allocation;
@@ -421,6 +438,11 @@ export class IQCore {
         return new Response(allocated.body, { status: allocated.status, headers: allocated.headers });
       }
       allocation = await allocated.json();
+      if (allocated.status === 202) {
+        // Nothing is reserved while questions are still being prepared.
+        this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
+        return json(allocation, 202);
+      }
     } catch {
       try { await this.env.IQ_ALLOCATOR.getByName(level).fetch(new Request("https://iq-allocator/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: id }) })); } catch {}
       this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
@@ -457,6 +479,14 @@ export class IQCore {
       id, uid, level, issued, issued + 120000, JSON.stringify({ answers: answerMap, questions: ordered.map(q => q.id), clientQuestions: ordered, duration, version: this.env.IQ_BANK_VERSION || "unversioned" }));
     this.sql.exec("DELETE FROM allocating WHERE uid=?", uid);
     return json({ attemptId: id, level, readyUntil: issued + 120000, durationSeconds: LEVELS[level].seconds, questions: ordered });
+  }
+  async cancel(uid) {
+    const ready = this.sql.exec("SELECT id,level FROM attempts WHERE uid=? AND status='ready'", uid).toArray();
+    for (const row of ready) {
+      try { await this.env.IQ_ALLOCATOR.getByName(row.level).fetch(new Request("https://iq-allocator/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reservationId: row.id }) })); } catch {}
+      this.sql.exec("UPDATE attempts SET status='expired' WHERE id=? AND status='ready'", row.id);
+    }
+    return json({ cancelled: ready.length });
   }
   async resume(uid, url) {
     const now = Date.now();
@@ -705,6 +735,11 @@ export class IQAllocator {
   constructor(ctx, env) {
     this.ctx = ctx; this.env = env; this.sql = ctx.storage.sql;
     this.sql.exec("CREATE TABLE IF NOT EXISTS global_seen (level TEXT NOT NULL, qid TEXT NOT NULL, allocatedAt INTEGER NOT NULL, PRIMARY KEY(level,qid))");
+    // In memory only: shared preparation step, fetched pages, and test overrides.
+    this.step = null;
+    this.sourceCache = new Map();
+    this.generation = {};
+    this.writes = Promise.resolve();
     this.sql.exec("CREATE TABLE IF NOT EXISTS reservations (reservationId TEXT PRIMARY KEY, level TEXT NOT NULL, ids TEXT NOT NULL, expires INTEGER NOT NULL)");
   }
   async fetch(request) {
@@ -727,6 +762,7 @@ export class IQAllocator {
       this.sql.exec("DELETE FROM reservations WHERE reservationId=?", reservationId);
       return json({ committed: true, count: ids.length });
     }
+    if (route === "/dry-run" && this.env.IQ_PREVIEW_DIAGNOSTICS === "true") return this.dryRun(body.level);
     if (route !== "/allocate") return json({ error: "not_found" }, 404);
     const level = body.level;
     if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
@@ -750,34 +786,23 @@ export class IQAllocator {
     let available = approved.filter(q => !reserved.has(q.id));
     let freshForUser = available.filter(q => !userSeenAt.has(q.id));
     if (this.env.IQ_DYNAMIC_GENERATION === "true" && freshForUser.length < ROUND_SIZE) {
-      try {
-        const byId = new Map(approved.map(question => [question.id, question]));
-        const avoidConcepts = userHistory.map(item => byId.get(item.id)?.conceptKey || item.id);
-        const generated = await generateVerifiedQuestions(this.env, {
-          level,
-          count: 32,
-          existingQuestions: approved,
-          avoidConcepts,
-        });
-        const generatedKey = dynamicBankObjectKey(this.env, level);
-        const currentObject = await this.env.IQ_BANK.get(generatedKey);
-        const currentPayload = currentObject ? await currentObject.json() : { version: 1, items: [] };
-        const currentItems = Array.isArray(currentPayload) ? currentPayload : Array.isArray(currentPayload?.items) ? currentPayload.items : [];
-        const known = new Set(currentItems.map(item => item.id));
-        const additions = generated.filter(item => !known.has(item.id));
-        if (additions.length !== generated.length) throw new Error("generated_question_id_collision");
-        await this.env.IQ_BANK.put(generatedKey, JSON.stringify({
-          version: 1,
-          generatedAt: new Date().toISOString(),
-          items: [...currentItems, ...generated],
-        }), { httpMetadata: { contentType: "application/json; charset=utf-8" } });
-        bank.push(...generated);
-        approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
-        available = approved.filter(q => !reserved.has(q.id));
-        freshForUser = available.filter(q => !userSeenAt.has(q.id));
-      } catch (error) {
-        console.error("[WALLORA IQ] dynamic question generation failed", String(error?.message || "generation_failed").slice(0, 160));
-        return json({ error: "question_generation_unavailable", message: "Fresh questions could not pass the source and quality checks. No repeated questions were issued." }, 503);
+      // Concurrent players share one step instead of paying for two.
+      // Duplicates are checked across every level, not only the requested one.
+      if (!this.step) this.step = this.prepare(level, bank.filter(q => cleanQuestion(q, q?.level))).finally(() => { this.step = null; });
+      let step;
+      try { step = await this.step; } catch (error) {
+        console.error("[WALLORA IQ] question preparation failed", String(error?.message || "failed").slice(0, 200));
+        return json({ error: "question_storage_failed", message: PREPARATION_ERRORS.question_storage_failed }, 503);
+      }
+      try { bank = await loadQuestionBank(this.env); } catch { return json({ error: "question_bank_unavailable" }, 503); }
+      approved = bank.map(q => cleanQuestion(q, level)).filter(Boolean);
+      const reservedNow = new Set(this.sql.exec("SELECT ids FROM reservations WHERE level=?", level).toArray().flatMap(row => JSON.parse(row.ids)));
+      available = approved.filter(q => !reservedNow.has(q.id));
+      freshForUser = available.filter(q => !userSeenAt.has(q.id));
+      if (freshForUser.length < ROUND_SIZE) {
+        const fatal = step.fatal;
+        if (fatal) return json({ error: fatal, message: PREPARATION_ERRORS[fatal], ready: freshForUser.length, required: ROUND_SIZE, diagnostics: step }, 503);
+        return json({ status: "preparing", level, ready: freshForUser.length, required: ROUND_SIZE, added: step.accepted, diagnostics: step }, 202);
       }
     }
     const globalSeenAt = new Map(this.sql.exec("SELECT qid,allocatedAt FROM global_seen WHERE level=?", level).toArray().map(row => [row.qid,row.allocatedAt]));
@@ -789,6 +814,37 @@ export class IQAllocator {
     const selected = balancedPick(eligible, ROUND_SIZE), expiry = now + 120000;
     this.sql.exec("INSERT INTO reservations(reservationId,level,ids,expires) VALUES(?,?,?,?)", reservationId, level, JSON.stringify(selected.map(q => q.id)), expiry);
     return json({ ids: selected.map(q => q.id), level, bankVersion: this.env.IQ_BANK_VERSION || "unversioned", reservationExpiresAt: expiry });
+  }
+  async prepare(level, existingQuestions) {
+    const { diagnostics } = await runGenerationWave(this.env, {
+      level,
+      existingQuestions,
+      sourceCache: this.sourceCache,
+      onAccepted: items => this.persist(level, items),
+      ...this.generation,
+    });
+    console.log(JSON.stringify({ tag: "wallora_iq_generation", ...diagnostics }));
+    return diagnostics;
+  }
+  // Writes are chained so parallel batches cannot overwrite one another.
+  persist(level, items) {
+    const write = this.writes.then(async () => {
+      const key = dynamicBankObjectKey(this.env, level);
+      const current = await parseBankObject(await this.env.IQ_BANK.get(key));
+      const known = new Set(current.map(item => item.id));
+      await this.env.IQ_BANK.put(key, JSON.stringify({
+        version: 1,
+        generatedAt: new Date().toISOString(),
+        items: [...current, ...items.filter(item => !known.has(item.id))],
+      }), { httpMetadata: { contentType: "application/json; charset=utf-8" } });
+    }).catch(error => { throw new Error("question_bank_write_failed: " + String(error?.message).slice(0, 120)); });
+    this.writes = write.catch(() => {});
+    return write;
+  }
+  async dryRun(level) {
+    if (!Object.hasOwn(LEVELS, level)) return json({ error: "invalid_level" }, 400);
+    const { accepted, diagnostics } = await runGenerationWave(this.env, { level, sourceCache: this.sourceCache, ...this.generation });
+    return json({ diagnostics, samples: accepted.map(q => ({ prompt: q.prompt, options: q.options, correctIndex: q.correctIndex, evidenceQuote: q.evidenceQuote, url: q.source.url })) });
   }
 }
 

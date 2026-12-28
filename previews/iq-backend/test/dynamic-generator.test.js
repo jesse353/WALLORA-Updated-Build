@@ -1,177 +1,194 @@
 import { describe, expect, it } from "vitest";
-import { extractReadableText, generateVerifiedQuestions, probeCuratedSources } from "../dynamic-generator.js";
+import {
+  classifyModelError, extractProse, extractReadableText, generateVerifiedQuestions,
+  parseArray, probeCuratedSources, runGenerationWave,
+} from "../dynamic-generator.js";
+import { EVIDENCE, articleFetch, catalogue, makeAi, page, question, reply } from "./helpers.js";
 
-function makeAi() {
-  const evidence = "The archive records that the bronze instrument was made for measuring the position of stars during navigation.";
-  const concepts = ["amber","basalt","cedar","delta","ember","fossil","granite","harbor","ivory","jasper","kelp","linen","marble","nickel","onyx","pewter","quartz","rattan","saffron","topaz","umber","velvet","willow","xenon"];
-  const questions = Array.from({ length: 24 }, (_, index) => ({
-    topic: ["Art", "History", "Science", "Design"][index % 4],
-    prompt: "Which archival detail links the bronze instrument to the " + concepts[index] + " research record?",
-    options: [
-      "Measuring the position of stars during navigation " + index,
-      "Recording seasonal rainfall totals " + index,
-      "Calculating the mass of harvested grain " + index,
-      "Mapping underground mineral deposits " + index,
-    ],
-    correctIndex: 0,
-    explanation: "The cited archive explicitly identifies the instrument's navigational purpose by describing its use in measuring star positions.",
-    conceptKey: "bronze navigation instrument star measurement " + concepts[index],
-    sourceId: "S1",
-    evidenceQuote: evidence,
-  }));
-  let runCount = 0;
-  let lastBatch = [];
-  return {
-    questions,
-    ai: {
-      run: async () => {
-        runCount++;
-        if (runCount % 2 === 1) {
-          const batchIndex = Math.floor((runCount - 1) / 2);
-          lastBatch = questions.slice(batchIndex * 6, (batchIndex + 1) * 6);
-          return { response: JSON.stringify({ questions: lastBatch }) };
-        }
-        return { response: JSON.stringify({ decisions: lastBatch.map((_, candidateId) => ({ candidateId, pass: true, reason: "Supported by the cited source." })) }) };
-      },
-    },
+const options = extra => ({ level: "advanced", sourceCatalog: catalogue(), fetchImpl: articleFetch, retryDelayMs: 0, ...extra });
+const wave = (ai, extra) => runGenerationWave({ AI: ai }, options(extra));
+
+describe("the live failure: Gemma 4 hidden reasoning", () => {
+  it("disables thinking so the generator returns questions instead of an empty answer", async () => {
+    const ai = makeAi();
+    const result = await wave(ai);
+    expect(result.accepted).toHaveLength(20);
+    expect(ai.calls.filter(call => call.stage === "generation").every(call => call.input.chat_template_kwargs.enable_thinking === false)).toBe(true);
+  });
+
+  it("reports an empty reasoning-only response as malformed, not as a quality failure", async () => {
+    const ai = { run: async () => ({ choices: [{ message: { content: "", reasoning_content: "hmm" }, finish_reason: "length" }] }) };
+    const result = await wave(ai);
+    expect(result.diagnostics.fatal).toBe("question_model_malformed");
+    expect(result.diagnostics.malformedResponses).toBe(8);
+  });
+});
+
+describe("assembling a full round", () => {
+  it.each(["advanced", "expert", "master", "insane"])("verifies 20 distinct %s questions", async level => {
+    const questions = await generateVerifiedQuestions({ AI: makeAi() }, options({ level }));
+    expect(questions).toHaveLength(20);
+    expect(questions.every(item => item.level === level && item.approved === false && item.verification.status === "passed")).toBe(true);
+    expect(new Set(questions.map(item => item.conceptKey)).size).toBe(20);
+    expect(new Set(questions.map(item => item.id)).size).toBe(20);
+  });
+
+  it("hands verified items over batch by batch so a later failure loses nothing", async () => {
+    let generations = 0;
+    const ai = makeAi({ generate: questions => {
+      if (++generations > 1) throw new Error("4006: you have used up your daily free allocation of 10,000 neurons");
+      return reply({ questions });
+    } });
+    const saved = [];
+    const result = await wave(ai, { onAccepted: async items => saved.push(...items) });
+    expect(saved).toHaveLength(5);
+    expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
+    expect(generations).toBe(4);
+  });
+
+  it("surfaces storage failures instead of swallowing them", async () => {
+    await expect(wave(makeAi(), { onAccepted: async () => { throw new Error("question_bank_write_failed"); } })).rejects.toThrow("question_bank_write_failed");
+  });
+});
+
+describe("malformed and incomplete responses", () => {
+  it("keeps every complete object from a truncated array", () => {
+    const full = JSON.stringify({ questions: [{ prompt: "a } tricky \" string" }, { prompt: "two" }] });
+    const parsed = parseArray(reply(full.slice(0, -8)), "questions");
+    expect(parsed.truncated).toBe(true);
+    expect(parsed.items).toEqual([{ prompt: "a } tricky \" string" }]);
+  });
+
+  it("retries a malformed batch once, without restarting the others", async () => {
+    let generations = 0;
+    const ai = makeAi({ generate: questions => ++generations === 1 ? reply("not json") : reply({ questions }) });
+    const result = await wave(ai);
+    expect(result.accepted).toHaveLength(20);
+    expect(generations).toBe(5);
+    expect(result.diagnostics.malformedResponses).toBe(1);
+  });
+
+  it("fails closed when the validator is unreadable", async () => {
+    const result = await wave(makeAi({ review: () => reply("I think they are all fine") }));
+    expect(result.accepted).toHaveLength(0);
+    expect(result.diagnostics.fatal).toBe("question_model_malformed");
+  });
+});
+
+describe("quality gates", () => {
+  const rejected = async (extra, reason) => {
+    const result = await wave(makeAi(extra));
+    expect(result.accepted).toHaveLength(0);
+    expect(result.diagnostics.rejections[reason]).toBe(20);
   };
-}
 
-describe("WALLORA IQ dynamic question engine", () => {
-  it("extracts readable source text and removes executable page content", () => {
-    const text = extractReadableText("<html><script>alert(1)</script><nav>Menu</nav><main><h1>Archive</h1><p>Historical evidence survives in the catalogue.</p></main></html>");
-    expect(text).toContain("Archive");
+  it.each([
+    ["supported", "validator_unsupported"],
+    ["singleAnswer", "validator_ambiguous"],
+    ["levelFit", "validator_level_mismatch"],
+  ])("rejects items the reviewer fails on %s", async (field, reason) => {
+    await rejected({ review: decisions => reply({ decisions: decisions.map(item => ({ ...item, [field]: false })) }) }, reason);
+  });
+
+  it("rejects an item when the blind answer disagrees with the key", async () => {
+    await rejected({ solve: answers => reply({ answers: answers.map(item => ({ ...item, answerIndex: 2 })) }) }, "blind_answer_disagrees");
+  });
+
+  it("never shows the key to the blind check", async () => {
+    const ai = makeAi();
+    await wave(ai);
+    for (const call of ai.calls.filter(item => item.stage === "blind")) {
+      expect(call.input.messages[1].content).not.toContain("correctIndex");
+      expect(call.input.messages[1].content).not.toContain("explanation");
+    }
+  });
+
+  it("rejects quotes that are not in the cited source, before paying for validation", async () => {
+    const ai = makeAi({ generate: questions => reply({ questions: questions.map(item => ({ ...item, evidenceQuote: "This claim is not present anywhere in the retrieved source." })) }) });
+    await expect(generateVerifiedQuestions({ AI: ai }, options())).rejects.toThrow("question_quality_threshold_not_met");
+    expect(ai.calls.every(call => call.stage === "generation")).toBe(true);
+  });
+
+  it("rejects repeats of concepts the player could already have seen", async () => {
+    const existing = question();
+    const ai = makeAi({ generate: questions => reply({ questions: questions.map(item => ({ ...item, conceptKey: existing.conceptKey })) }) });
+    const result = await wave(ai, { existingQuestions: [existing] });
+    expect(result.accepted).toHaveLength(0);
+    expect(result.diagnostics.duplicates).toBe(20);
+  });
+});
+
+describe("limits and outages", () => {
+  it("classifies Workers AI errors", () => {
+    expect(classifyModelError(new Error("4006: you have used up your daily free allocation of 10,000 neurons"))).toBe("quota_exhausted");
+    expect(classifyModelError(new Error("3040: Capacity temporarily exceeded, please try again."))).toBe("rate_limited");
+    expect(classifyModelError(new Error("Too many subrequests."))).toBe("subrequest_limit");
+  });
+
+  it("stops at once when the free allowance is exhausted", async () => {
+    let calls = 0;
+    const ai = { run: async () => { calls++; throw new Error("4006: daily free allocation used"); } };
+    const result = await wave(ai);
+    expect(result.diagnostics.fatal).toBe("question_quota_exhausted");
+    expect(calls).toBe(4);
+  });
+
+  it("retries a rate limited call exactly once", async () => {
+    let calls = 0;
+    const ai = { run: async () => { calls++; throw new Error("429 too many requests"); } };
+    const result = await wave(ai);
+    expect(result.diagnostics.fatal).toBe("question_model_rate_limited");
+    expect(calls).toBe(8);
+  });
+
+  it("names a timeout as a timeout", async () => {
+    const result = await wave({ run: () => new Promise(() => {}) }, { modelTimeoutMs: 10 });
+    expect(result.diagnostics.fatal).toBe("question_model_timeout");
+  });
+
+  it("names a source outage, with the reason per source", async () => {
+    const result = await wave(makeAi(), { fetchImpl: async () => ({ ok: false, status: 403, headers: { get: () => null } }) });
+    expect(result.diagnostics.fatal).toBe("question_sources_insufficient");
+    expect(result.diagnostics.sourceFailures.http_403).toBe(10);
+  });
+
+  it("does not follow redirects to untrusted or private hosts", async () => {
+    let calls = 0;
+    const result = await wave(makeAi(), { sourceCatalog: catalogue(5), fetchImpl: async () => {
+      calls++;
+      return { ok: false, status: 302, url: "", headers: { get: name => name === "location" ? "http://127.0.0.1/private" : null } };
+    } });
+    expect(result.diagnostics.fatal).toBe("question_sources_insufficient");
+    expect(calls).toBe(5);
+  });
+
+  it("rejects an unavailable AI binding", async () => {
+    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
+  });
+});
+
+describe("source evidence", () => {
+  it("removes scripts and navigation", () => {
+    const text = extractReadableText("<html><script>alert(1)</script><nav>Menu</nav><main><h1>Archive</h1><p>Historical evidence survives.</p></main></html>");
     expect(text).toContain("Historical evidence");
     expect(text).not.toContain("alert");
     expect(text).not.toContain("Menu");
   });
 
-  it("generates 20 source-grounded questions only after a separate validator approves them", async () => {
-    const { ai } = makeAi();
-    const originalRun = ai.run;
-    let requestedCount = 0;
-    ai.run = async (model, input) => {
-      const payload = JSON.parse(input.messages[1].content);
-      if (Number.isInteger(payload.requestedCount)) requestedCount = payload.requestedCount;
-      return originalRun(model, input);
-    };
-    const evidence = "The archive records that the bronze instrument was made for measuring the position of stars during navigation.";
-    const questions = await generateVerifiedQuestions(
-      { AI: ai },
-      {
-        level: "advanced",
-        count: 20,
-        sourceCatalog: Array.from({ length: 5 }, (_, index) => ({ topic: "Art", title: "University archive source " + index, url: "https://archive.example.edu/item/" + index })),
-        fetchImpl: async url => ({
-          ok: true,
-          status: 200,
-          url,
-          headers: { get: name => name === "content-type" ? "text/html; charset=utf-8" : null },
-          text: async () => "<html><main><h1>University archive catalogue</h1><p>" + evidence + "</p><p>" + evidence.repeat(4) + "</p></main></html>",
-        }),
-      },
-    );
-    expect(questions).toHaveLength(20);
-    expect(requestedCount).toBe(6);
-    expect(questions.every(question => question.approved === false)).toBe(true);
-    expect(questions.every(question => question.verification.status === "passed")).toBe(true);
-    expect(questions.every(question => question.source.url.startsWith("https://archive.example.edu/"))).toBe(true);
-    expect(new Set(questions.map(question => question.conceptKey)).size).toBe(20);
+  it("keeps article sentences, drops link lists, and decodes numeric entities", () => {
+    const prose = extractProse("<ul><li>Collections</li><li>Visit us</li></ul><p>The <a href='x'>observatory</a>&#8217;s great refractor was completed after several years of careful work.</p>");
+    expect(prose).toBe("The observatory\u2019s great refractor was completed after several years of careful work.");
   });
 
-  it("fails closed when the source quote is not present in the retrieved evidence", async () => {
-    const { ai, questions } = makeAi();
-    for (const question of questions.slice(0, 5)) question.evidenceQuote = "This claim is not present in the retrieved archive source.";
-    ai.run = async (_model, input) => {
-      const userMessage = input.messages[1].content;
-      if (userMessage.includes("requestedCount")) return { response: JSON.stringify({ questions }) };
-      return { response: JSON.stringify({ decisions: questions.map((_, candidateId) => ({ candidateId, pass: true })) }) };
-    };
-    await expect(generateVerifiedQuestions(
-      { AI: ai },
-      {
-        level: "expert",
-        sourceCatalog: Array.from({ length: 5 }, (_, index) => ({ topic: "Art", title: "University archive source " + index, url: "https://archive.example.edu/item/" + index })),
-        fetchImpl: async url => ({
-          ok: true,
-          status: 200,
-          url,
-          headers: { get: name => name === "content-type" ? "text/html" : null },
-          text: async () => "<main><p>The archive records that the bronze instrument was made for measuring the position of stars during navigation.</p>" + "Historical archive content. ".repeat(30) + "</main>",
-        }),
-      },
-    )).rejects.toThrow("question_quality_threshold_not_met");
+  it("treats a navigation-only page as unusable", async () => {
+    const result = await probeCuratedSources(page("<main>" + "<li>Browse the collection</li>".repeat(200) + "</main>"), catalogue(3));
+    expect(result.reachable).toBe(0);
+    expect(result.failed[0].reason).toBe("too_little_prose");
   });
 
-  it("does not follow redirects to untrusted or private hosts", async () => {
-    const { ai } = makeAi();
-    let fetchCalls = 0;
-    const sourceCatalog = Array.from({ length: 5 }, (_, index) => ({
-      topic: "Art",
-      title: "University archive source " + index,
-      url: "https://archive.example.edu/item/" + index,
-    }));
-    await expect(generateVerifiedQuestions(
-      { AI: ai },
-      {
-        level: "master",
-        sourceCatalog,
-        fetchImpl: async () => {
-          fetchCalls++;
-          return {
-            ok: false,
-            status: 302,
-            url: "",
-            headers: { get: name => name === "location" ? "http://127.0.0.1/private" : null },
-          };
-        },
-      },
-    )).rejects.toThrow("question_sources_insufficient");
-    expect(fetchCalls).toBe(5);
-  });
-
-  it("probes only trusted curated HTTPS pages and reports reachable evidence", async () => {
-    const sourceCatalog = Array.from({ length: 5 }, (_, index) => ({
-      topic: "Art",
-      title: "University archive source " + index,
-      url: "https://archive.example.edu/item/" + index,
-    }));
-    const result = await probeCuratedSources(async url => ({
-      ok: true,
-      status: 200,
-      url,
-      headers: { get: name => name === "content-type" ? "text/html" : null },
-      text: async () => "<main>" + "Readable institutional evidence. ".repeat(30) + "</main>",
-    }), sourceCatalog);
-    expect(result.checked).toBe(5);
-    expect(result.reachable).toBe(5);
-    expect(result.sources.every(source => source.url.startsWith("https://archive.example.edu/"))).toBe(true);
-  });
-
-  it("fails quickly when a generation model stalls instead of leaving challenge preparation pending", async () => {
-    const sourceCatalog = Array.from({ length: 5 }, (_, index) => ({
-      topic: "Art",
-      title: "University archive source " + index,
-      url: "https://archive.example.edu/item/" + index,
-    }));
-    await expect(generateVerifiedQuestions(
-      { AI: { run: () => new Promise(() => {}) } },
-      {
-        level: "advanced",
-        sourceCatalog,
-        modelTimeoutMs: 10,
-        fetchImpl: async url => ({
-          ok: true,
-          status: 200,
-          url,
-          headers: { get: name => name === "content-type" ? "text/html" : null },
-          text: async () => "<main>" + "Verified archive evidence. ".repeat(40) + "</main>",
-        }),
-      },
-    )).rejects.toThrow("question_model_timeout_generation");
-  });
-
-  it("rejects an unavailable AI binding instead of serving unverified items", async () => {
-    await expect(generateVerifiedQuestions({}, { level: "master" })).rejects.toThrow("question_generator_unavailable");
+  it("probes trusted HTTPS pages in slices that respect the subrequest limit", async () => {
+    const result = await probeCuratedSources(page("<main><p>" + EVIDENCE + "</p>".repeat(1) + ("<p>" + EVIDENCE + "</p>").repeat(8) + "</main>"), catalogue(40), { offset: 14 });
+    expect(result.checked).toBe(14);
+    expect(result.reachable).toBe(14);
   });
 });

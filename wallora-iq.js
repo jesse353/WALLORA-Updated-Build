@@ -1,7 +1,7 @@
 /* WALLORA IQ integrated feature. Reuses WALLORA's existing Firebase session. */
 (function(){
 'use strict';
-const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,durationMs:0,timer:null,busy:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{},dynamicGeneration:false}};
+const IQ={level:'advanced',attemptId:null,questions:[],answers:{},index:0,deadline:0,durationMs:0,timer:null,busy:false,run:0,preparing:false,scope:'global',readiness:{ready:false,loading:true,approvedPerLevel:{},dynamicGeneration:false}};
 const levels=['advanced','expert','master','insane'];
 const testMode=false;
 const $=id=>document.getElementById(id);
@@ -37,6 +37,7 @@ async function refreshReadiness(){
  renderLaunchState();
 }
 function renderLaunchState(){
+ if(IQ.preparing)return;
  const button=$('iqStartButton'),note=$('iqReviewText');
  if(button){
   const canResume=!!IQ.attemptId,ready=IQ.readiness.ready;
@@ -57,7 +58,7 @@ function renderLaunchState(){
 function livingEntry(){return '<section class="iq-living-entry"><div class="iq-entry-art" aria-hidden="true"></div><div class="iq-entry-copy"><small>WALLORA / INTELLIGENCE</small><h2>WALLORA <em>IQ</em></h2><p>Clarity is a competitive edge. Twenty questions. One continuous clock. A rank that is earned.</p><button type="button" data-iq="open">ENTER THE IQ EXPERIENCE <span>↗</span></button></div><div class="iq-entry-mark">IQ</div></section>'}
 function open(){
  if(!user()){toast('Sign in to WALLORA first to access IQ.');if(typeof showGate==='function')showGate('welcome');return}
- IQ.attemptId=saved();IQ.questions=[];IQ.answers={};IQ.index=0;IQ.busy=false;
+ cancelPreparation();IQ.attemptId=saved();IQ.questions=[];IQ.answers={};IQ.index=0;IQ.busy=false;
  sheet('<div class="iq-panel iq-original-page iq-reference-page"><header class="iq-reference-head"><button class="iq-back" data-iq="close" aria-label="Back">‹</button><div class="iq-reference-brand">W A L L O R A <em>I Q</em></div><button class="iq-trophy" data-iq="leaderboard" aria-label="Leaderboard">♜</button></header><section class="iq-reference-hero"><h1>See deeper.<br><em>Think sharper.</em></h1></section><div id="iqView"></div><footer class="iq-page-footer">WALLORA IQ — SERVER VERIFIED</footer></div>');
  $('layer').classList.add('iq-layer');home();
 }
@@ -91,24 +92,59 @@ function tick(){
  if(s<=0&&IQ.timer){clearInterval(IQ.timer);IQ.timer=null;submit(true)}
 }
 function clock(deadline){IQ.deadline=Number(deadline);if(IQ.timer)clearInterval(IQ.timer);IQ.timer=setInterval(tick,200);tick()}
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function cancelButton(show){
+ let b=$('iqCancelButton');
+ if(!show){if(b)b.remove();return}
+ if(b)return;const at=$('iqLaunchStatus');if(!at)return;
+ b=document.createElement('button');b.type='button';b.id='iqCancelButton';b.className='iq-primary';b.dataset.iq='cancel';b.textContent='CANCEL PREPARATION';at.after(b);
+}
+// Stops waiting at once. Nothing is reserved while preparing; a late challenge is released below.
+function cancelPreparation(){
+ if(!IQ.preparing)return;IQ.run++;IQ.preparing=false;IQ.busy=false;cancelButton(false);renderLaunchState();
+ status('Preparation cancelled. No timer started. Verified questions are kept for next time.');
+}
+// Asks in short steps until 20 verified questions are ready. Returns null if cancelled.
+async function prepare(run,level){
+ const startedAt=Date.now();let stalled=0,ready=0,steps=0,following=false;
+ while(run===IQ.run){
+  let c;
+  try{c=await api('/challenge','POST',{level:level,continue:following})}
+  catch(e){
+   if(run!==IQ.run)return null;
+   if(e.code!=='preparation_in_progress'||Date.now()-startedAt>360000)throw e;
+   following=true;await pause(4000);continue;
+  }
+  if(run!==IQ.run){if(c.attemptId)api('/cancel','POST',{}).catch(()=>{});return null}
+  if(c.status!=='preparing')return c;
+  following=true;steps++;
+  stalled=Number(c.added)>0?0:stalled+1;ready=Number(c.ready)||0;
+  if(stalled>=3||steps>=10||Date.now()-startedAt>360000)throw Error('Only '+ready+' of 20 questions passed verification this time. They are saved, so trying again continues from there. No timer started.');
+  status(ready+' of 20 questions verified. Checking more sources and answers…');
+ }
+ return null;
+}
 async function start(){
  const button=$('iqStartButton');
  if(IQ.busy)return;
  if(!IQ.attemptId&&!IQ.readiness.ready){status('The ranked service has not confirmed readiness yet. Please wait for the readiness check.',true);return}
- IQ.busy=true;
+ IQ.busy=true;const run=++IQ.run,level=IQ.level;
  if(button){button.disabled=true;button.textContent=IQ.attemptId?'RESUMING CHALLENGE…':'PREPARING YOUR CHALLENGE…'}
- status('Preparing 20 fresh questions and reserving your challenge… This can take a little while while the source and answer checks finish.');
+ status('Preparing 20 fresh questions and reserving your challenge… This can take a few minutes when new questions need to be verified.');
  try{
   if(IQ.attemptId){await resume();return}
-  const c=await api('/challenge','POST',{level:IQ.level});
+  IQ.preparing=true;cancelButton(true);
+  const c=await prepare(run,level);
+  if(!c)return;
+  IQ.preparing=false;cancelButton(false);
   if(!c.attemptId||!Array.isArray(c.questions)||c.questions.length!==20)throw Error('The server did not return a complete 20-question challenge. No timer has started. Please retry.');
   if(c.questions.some(q=>!q||typeof q.id!=='string'||typeof q.prompt!=='string'||!Array.isArray(q.options)||q.options.length!==4))throw Error('The server returned an incomplete question set. No timer has started. Please retry.');
-  IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions;IQ.answers={};IQ.index=0;saveAnswers();
+  IQ.level=level;IQ.attemptId=c.attemptId;saveId(IQ.attemptId);IQ.questions=c.questions;IQ.answers={};IQ.index=0;saveAnswers();
   const s=await api('/start','POST',{attemptId:IQ.attemptId});
   if(!Number.isFinite(Number(s.deadlineAt)))throw Error('The server did not return a valid countdown deadline. Your challenge is saved; use Resume Challenge.');
   IQ.durationMs=Number(s.durationSeconds||({advanced:80,expert:120,master:160,insane:200}[IQ.level]))*1000;quiz();clock(s.deadlineAt);
- }catch(e){if(e.code==='attempt_in_progress'||e.message==='Finish or let your current challenge expire before starting another.'){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
- finally{IQ.busy=false;renderLaunchState()}
+ }catch(e){if(run!==IQ.run)return;if(e.code==='attempt_in_progress'||e.message==='Finish or let your current challenge expire before starting another.'){IQ.attemptId=null;saveId('');await resume()}else status(e.message||'The challenge could not be started. Please retry.',true)}
+ finally{if(run===IQ.run){IQ.busy=false;IQ.preparing=false;cancelButton(false);renderLaunchState()}}
 }
 async function resume(){
  try{const id=IQ.attemptId||saved(),r=await api('/resume'+(id?'?attemptId='+encodeURIComponent(id):''),'GET');
@@ -137,8 +173,9 @@ async function leaderboard(scope){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-iq]');if(!b)return;const a=b.dataset.iq;
- if(a==='open'){e.preventDefault();open()}else if(a==='close'){if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;const layer=$('layer');if(layer)layer.classList.remove('iq-layer');closeL()}
- else if(a==='level'){IQ.level=b.dataset.level;home()}
+ if(a==='open'){e.preventDefault();open()}else if(a==='close'){cancelPreparation();if(IQ.timer)clearInterval(IQ.timer);IQ.timer=null;const layer=$('layer');if(layer)layer.classList.remove('iq-layer');closeL()}
+ else if(a==='level'){cancelPreparation();IQ.level=b.dataset.level;home()}
+ else if(a==='cancel'){cancelPreparation()}
  else if(a==='start'){start()}
  else if(a==='answer'){const q=IQ.questions[IQ.index];if(q){IQ.answers[q.id]=b.dataset.id;saveAnswers();quiz()}}
  else if(a==='next'){const current=IQ.questions[IQ.index];if(!current||!IQ.answers[current.id]){status('Choose an answer before continuing.',true);const first=$('iqView')?.querySelector('.iq-option');if(first)first.focus();return}if(IQ.index<IQ.questions.length-1){IQ.index++;quiz()}else submit(false)}
