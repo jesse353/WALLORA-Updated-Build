@@ -744,7 +744,7 @@ export class IQAllocator {
         const avoidConcepts = userHistory.map(item => byId.get(item.id)?.conceptKey || item.id);
         const generated = await generateVerifiedQuestions(this.env, {
           level,
-          count: Math.max(24, ROUND_SIZE - freshForUser.length),
+          count: 32,
           existingQuestions: approved,
           avoidConcepts,
         });
