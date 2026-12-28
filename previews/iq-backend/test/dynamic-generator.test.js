@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   classifyModelError, extractProse, extractReadableText, generateVerifiedQuestions,
   parseArray, probeCuratedSources, runGenerationWave,
@@ -26,6 +26,51 @@ describe("isolated test adapter routing", () => {
     };
     const result = await runGenerationWave({ AI: ai, IQ_TEST_MODE: true, OPENROUTER_API_KEY: "obsolete-unused-secret" }, options({ fetchImpl }));
     expect(result.accepted).toHaveLength(20);
+  });
+});
+
+describe("Gemini and Groq production routing", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("sends generation to Gemini and both independent checks to Groq", async () => {
+    const ai = makeAi();
+    const requests = [];
+    vi.stubGlobal("fetch", vi.fn(async (url, init) => {
+      const body = JSON.parse(init.body);
+      requests.push({ url: String(url), headers: init.headers, body });
+      if (String(url).includes("generativelanguage.googleapis.com")) {
+        const input = {
+          messages: [
+            { role: "system", content: body.systemInstruction.parts[0].text },
+            { role: "user", content: body.contents[0].parts[0].text },
+          ],
+          chat_template_kwargs: { enable_thinking: false },
+        };
+        const result = await ai.run("@cf/google/gemma-4-26b-a4b-it", input);
+        return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: result.choices[0].message.content }] } }] }), { status: 200 });
+      }
+      const result = await ai.run("@cf/zai-org/glm-4.7-flash", body);
+      return new Response(JSON.stringify(result), { status: 200 });
+    }));
+
+    const result = await runGenerationWave(
+      { GEMINI_API_KEY: "gemini-test-secret", GROQ_API_KEY: "groq-test-secret" },
+      options(),
+    );
+    expect(result.accepted).toHaveLength(20);
+    expect(requests).toHaveLength(3);
+    expect(requests[0].url).toContain("generativelanguage.googleapis.com");
+    expect(requests[0].url).toContain("gemini-3.5-flash-lite");
+    expect(requests[0].headers["x-goog-api-key"]).toBe("gemini-test-secret");
+    expect(requests[1].url).toBe("https://api.groq.com/openai/v1/chat/completions");
+    expect(requests[2].url).toBe("https://api.groq.com/openai/v1/chat/completions");
+    expect(requests[1].body.model).toBe("openai/gpt-oss-20b");
+    expect(requests[2].body.messages[1].content).not.toContain("correctIndex");
+    expect(requests[2].body.messages[1].content).not.toContain("explanation");
+    expect(result.accepted.every(item =>
+      item.verification.generatorModel === "gemini-3.5-flash-lite" &&
+      item.verification.validatorModel === "openai/gpt-oss-20b"
+    )).toBe(true);
   });
 });
 
