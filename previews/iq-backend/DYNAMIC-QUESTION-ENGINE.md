@@ -7,7 +7,7 @@ WALLORA IQ is no longer designed around a fixed 800-question ceiling. The questi
 ## Generation pipeline
 
 1. When a player's unseen supply is below 20, the per-level `IQAllocator` Durable Object serializes generation for that difficulty.
-2. Cloudflare Web Search queries a rotating set of subjects and returns candidate source pages.
+2. The Worker rotates through a small, version-controlled catalogue of public institutional source pages (NASA, NOAA, Smithsonian, museums, national archives, universities, and public reference collections). It fetches those pages directly; no Web Search provider, Exa account, API key, or paid search credits are used.
 3. Only HTTPS pages on trusted public institutional, educational, government, museum, and reference domains are fetched. Redirect destinations are checked again. Page scripts, navigation, and other executable markup are removed before the text is used as evidence.
 4. Gemma 4 generates a candidate batch using only those source excerpts. Each item must carry a source ID, an exact evidence quote, a concept key, four distinct options, one answer index, and an explanation.
 5. Llama 3.3 independently reviews every candidate against its supplied excerpt for factual support, one defensible answer, distractor quality, duplicate concepts, clarity, and difficulty fit.
@@ -30,21 +30,21 @@ Enable only on an isolated preview Worker:
 - `IQ_DYNAMIC_GENERATION=true`
 - `IQ_DYNAMIC_BANK_OBJECT_KEY=generated-bank.json`
 - Workers AI binding named `AI`
-- AI Gateway `default` with Web Search provider access/credits (or configured provider credentials)
+- No AI Gateway Web Search provider or search-provider credentials are required
 - Existing private R2 `IQ_BANK` binding and `IQ_CORE` / `IQ_ALLOCATOR` Durable Object bindings
 
 The generator uses:
 - `@cf/google/gemma-4-26b-a4b-it` for question creation.
 - `@cf/meta/llama-3.3-70b-instruct-fp8-fast` for independent candidate review.
-- Cloudflare Web Search via `env.AI.websearch()` using Exa.
+- Curated HTTPS source catalogue in `dynamic-generator.js`; page redirects are revalidated against the trusted-source policy.
 
-Workers AI and Web Search are usage-billed services. Preview smoke tests that invoke real model/search calls should be run only after confirming the account's AI Gateway billing/credits. Unit tests use deterministic mocks and do not call paid inference.
+Workers AI uses the account's included daily free allocation where eligible; the allowance is finite and model eligibility/consumption must be confirmed in the Cloudflare account. There is no paid search-provider dependency or automatic paid fallback. If the free AI allocation is exhausted, generation fails closed. Unit tests use deterministic mocks and do not call inference.
 
 ## Quality and limitations
 
 - The two-model check is an automated quality gate, not a guarantee of truth and not a human editorial review. Evidence quotes and trusted sources improve auditability, but model judgments can still fail.
 - A generated question is not marked `approved:true` or given a human `reviewedAt`.
-- Generation requires usable search results, readable trusted source pages, AI model availability, and sufficient AI Gateway credits. A provider outage or exhausted credits pauses new challenge issuance rather than lowering standards.
+- Generation requires readable curated source pages, AI model availability, and remaining eligible Workers AI free allocation. A source outage or exhausted free AI allocation pauses new challenge issuance rather than lowering standards.
 - Concept deduplication combines canonical concept keys, lexical similarity, and the validator's duplicate-concept review. It is intentionally conservative, but semantic duplicates remain a test focus.
 - No static count or maximum bank size is imposed. Storage, model/search quotas, and cost remain practical service limits and must be monitored.
 - This branch and its Worker configuration are preview-only. Do not bind it to the production WALLORA Worker, merge it, or change the production R2 bank without explicit user approval.
