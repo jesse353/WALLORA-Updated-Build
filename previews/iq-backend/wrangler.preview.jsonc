@@ -12,9 +12,6 @@
     "IQ_BANK_OBJECT_KEY": "approved-bank-preview.json",
     "IQ_BANK_VERSION": "dynamic-preview-v1"
   },
-  "ai": {
-    "binding": "AI"
-  },
   "r2_buckets": [
     {
       "binding": "IQ_BANK",
