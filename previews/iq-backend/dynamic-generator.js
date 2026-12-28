@@ -613,7 +613,7 @@ export async function generateVerifiedQuestions(env, { count = 20, existingQuest
 }
 
 // Preview-only provider discovery and live text-generation smoke test.
-// Model IDs are selected from each key's live model catalogue, never hard-coded blindly.
+// Model IDs are selected from each key's live model catalogue.
 export async function probeExternalProviders(env, fetchImpl = fetch) {
   const timeout = () => AbortSignal.timeout(15000);
   const safeError = status => status === 401 || status === 403 ? "authentication_failed"
@@ -626,25 +626,29 @@ export async function probeExternalProviders(env, fetchImpl = fetch) {
     if (!geminiKey) return { provider: "Gemini", configured: false, ok: false, error: "secret_missing" };
     const started = Date.now();
     try {
-      const listResponse = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(geminiKey), {
-        headers: { accept: "application/json" }, signal: timeout(),
-      });
+      const listResponse = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(geminiKey), { headers: { accept: "application/json" }, signal: timeout() });
       const listing = await listResponse.json().catch(() => ({}));
       if (!listResponse.ok) return { provider: "Gemini", configured: true, ok: false, listStatus: listResponse.status, error: safeError(listResponse.status), ms: Date.now() - started };
       const models = (listing.models || []).filter(model => (model.supportedGenerationMethods || []).includes("generateContent"));
-      const preferred = ["models/gemini-3-flash-preview", "models/gemini-2.5-flash", "models/gemini-2.0-flash"];
-      const selected = preferred.map(name => models.find(model => model.name === name)).find(Boolean)
-        || models.find(model => /flash/i.test(model.name || ""));
-      if (!selected?.name) return { provider: "Gemini", configured: true, ok: false, listStatus: listResponse.status, availableModels: models.slice(0, 12).map(model => model.name), error: "no_supported_text_model", ms: Date.now() - started };
-      const modelId = selected.name.replace(/^models\//, "");
-      const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/" + selected.name + ":generateContent?key=" + encodeURIComponent(geminiKey), {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: "Reply with exactly: WALLORA_GEMINI_OK" }] }], generationConfig: { maxOutputTokens: 24, temperature: 0 } }),
-        signal: timeout(),
-      });
-      const payload = await response.json().catch(() => ({}));
-      const hasText = Boolean(payload.candidates?.[0]?.content?.parts?.some(part => typeof part.text === "string" && part.text.trim()));
-      return { provider: "Gemini", configured: true, ok: response.ok && hasText, model: modelId, catalogueCount: models.length, listStatus: listResponse.status, status: response.status, ...(response.ok && hasText ? {} : { error: response.ok ? "empty_model_response" : safeError(response.status) }), ms: Date.now() - started };
+      const preferred = ["models/gemini-2.5-flash", "models/gemini-3-flash-preview", "models/gemini-2.0-flash"];
+      const selected = [...preferred.map(name => models.find(model => model.name === name)).filter(Boolean), ...models.filter(model => /flash/i.test(model.name || ""))].filter((model, index, all) => all.findIndex(other => other.name === model.name) === index).slice(0, 3);
+      if (!selected.length) return { provider: "Gemini", configured: true, ok: false, listStatus: listResponse.status, availableModels: models.slice(0, 12).map(model => model.name), error: "no_supported_text_model", ms: Date.now() - started };
+      const attempts = [];
+      for (const model of selected) {
+        const response = await fetchImpl("https://generativelanguage.googleapis.com/v1beta/" + model.name + ":generateContent?key=" + encodeURIComponent(geminiKey), {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Reply with the single word OK." }] }], generationConfig: { maxOutputTokens: 128, temperature: 0 } }),
+          signal: timeout(),
+        });
+        const payload = await response.json().catch(() => ({}));
+        const candidates = payload.candidates || [];
+        const text = candidates.flatMap(candidate => candidate.content?.parts || []).map(part => part.text).filter(value => typeof value === "string" && value.trim()).join("");
+        attempts.push({ model: model.name.replace(/^models\//, ""), status: response.status, finishReason: candidates[0]?.finishReason || null, blockReason: payload.promptFeedback?.blockReason || null, candidateCount: candidates.length, partKeys: (candidates[0]?.content?.parts || []).map(part => Object.keys(part).slice(0, 5)) });
+        if (response.ok && text) return { provider: "Gemini", configured: true, ok: true, model: model.name.replace(/^models\//, ""), catalogueCount: models.length, listStatus: listResponse.status, status: response.status, ms: Date.now() - started };
+        if (!response.ok && response.status !== 404) break;
+      }
+      const last = attempts[attempts.length - 1] || {};
+      return { provider: "Gemini", configured: true, ok: false, catalogueCount: models.length, listStatus: listResponse.status, modelAttempts: attempts, status: last.status, error: last.status && last.status !== 200 ? safeError(last.status) : "empty_model_response", ms: Date.now() - started };
     } catch (error) {
       return { provider: "Gemini", configured: true, ok: false, error: error?.name === "TimeoutError" ? "timeout" : "network_error", ms: Date.now() - started };
     }
@@ -653,23 +657,30 @@ export async function probeExternalProviders(env, fetchImpl = fetch) {
     if (!groqKey) return { provider: "Groq", configured: false, ok: false, error: "secret_missing" };
     const started = Date.now();
     try {
-      const listResponse = await fetchImpl("https://api.groq.com/openai/v1/models", {
-        headers: { authorization: "Bearer " + groqKey, accept: "application/json" }, signal: timeout(),
-      });
+      const listResponse = await fetchImpl("https://api.groq.com/openai/v1/models", { headers: { authorization: "Bearer " + groqKey, accept: "application/json" }, signal: timeout() });
       const listing = await listResponse.json().catch(() => ({}));
       if (!listResponse.ok) return { provider: "Groq", configured: true, ok: false, listStatus: listResponse.status, error: safeError(listResponse.status), ms: Date.now() - started };
       const models = (listing.data || []).map(model => model.id).filter(id => typeof id === "string");
-      const preferred = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"];
-      const selected = preferred.find(id => models.includes(id)) || models.find(id => /(?:llama|gpt-oss|qwen)/i.test(id));
-      if (!selected) return { provider: "Groq", configured: true, ok: false, catalogueCount: models.length, availableModels: models.slice(0, 12), error: "no_supported_chat_model", ms: Date.now() - started };
-      const response = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST", headers: { authorization: "Bearer " + groqKey, "content-type": "application/json" },
-        body: JSON.stringify({ model: selected, messages: [{ role: "user", content: "Reply with exactly: WALLORA_GROQ_OK" }], max_tokens: 24, temperature: 0 }),
-        signal: timeout(),
-      });
-      const payload = await response.json().catch(() => ({}));
-      const hasText = Boolean(payload.choices?.[0]?.message?.content?.trim());
-      return { provider: "Groq", configured: true, ok: response.ok && hasText, model: selected, catalogueCount: models.length, listStatus: listResponse.status, status: response.status, ...(response.ok && hasText ? {} : { error: response.ok ? "empty_model_response" : safeError(response.status) }), ms: Date.now() - started };
+      const preferred = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+      const selected = [...preferred.filter(id => models.includes(id)), ...models.filter(id => /(?:llama|gpt-oss|qwen)/i.test(id))].filter((id, index, all) => all.indexOf(id) === index).slice(0, 3);
+      if (!selected.length) return { provider: "Groq", configured: true, ok: false, catalogueCount: models.length, availableModels: models.slice(0, 12), error: "no_supported_chat_model", ms: Date.now() - started };
+      const attempts = [];
+      for (const model of selected) {
+        const isGptOss = model.startsWith("openai/gpt-oss");
+        const response = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST", headers: { authorization: "Bearer " + groqKey, "content-type": "application/json" },
+          body: JSON.stringify({ model, messages: [{ role: "user", content: "Reply with the single word OK." }], ...(isGptOss ? { max_completion_tokens: 128 } : { max_tokens: 128 }), temperature: 0 }),
+          signal: timeout(),
+        });
+        const payload = await response.json().catch(() => ({}));
+        const message = payload.choices?.[0]?.message || {};
+        const text = typeof message.content === "string" ? message.content.trim() : "";
+        attempts.push({ model, status: response.status, finishReason: payload.choices?.[0]?.finish_reason || null, messageKeys: Object.keys(message).slice(0, 8), contentType: typeof message.content, contentLength: text.length, reasoningLength: typeof message.reasoning === "string" ? message.reasoning.length : 0 });
+        if (response.ok && text) return { provider: "Groq", configured: true, ok: true, model, catalogueCount: models.length, listStatus: listResponse.status, status: response.status, ms: Date.now() - started };
+        if (!response.ok && response.status !== 404) break;
+      }
+      const last = attempts[attempts.length - 1] || {};
+      return { provider: "Groq", configured: true, ok: false, catalogueCount: models.length, listStatus: listResponse.status, modelAttempts: attempts, status: last.status, error: last.status && last.status !== 200 ? safeError(last.status) : "empty_model_response", ms: Date.now() - started };
     } catch (error) {
       return { provider: "Groq", configured: true, ok: false, error: error?.name === "TimeoutError" ? "timeout" : "network_error", ms: Date.now() - started };
     }
