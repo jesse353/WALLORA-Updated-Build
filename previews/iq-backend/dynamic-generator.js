@@ -522,6 +522,7 @@ async function callForArray(ctx, stage, model, system, payload, key, options, ti
       ctx.diagnostics.errors[kind] = (ctx.diagnostics.errors[kind] || 0) + 1;
       if (kind === "quota_exhausted" || kind === "rate_limited") {
         ctx.quotaExhausted = true;
+        if (kind === "rate_limited") ctx.rateLimited = true;
         if (stage === "generation") ctx.generatorQuotaExhausted = true;
         else ctx.validatorQuotaExhausted = true;
       }
@@ -636,7 +637,9 @@ async function runBatch(ctx, sourcePack) {
   // The external independent reviewer combines editorial checks and a blind
   // answer solve in one call to conserve free-tier tokens. It never sees the
   // generator's answer key. Workers AI retains its existing two-pass path.
-  const externalReview = false;
+  // One independent Groq pass reduces repeated source/question tokens.
+  // The production payload omits the generator's key; Groq reviews and blind-solves.
+  const externalReview = !batchCtx.testMode;
   const reviewPrompt = externalReview
     ? 'You are an independent assessment editor and blind solver. Judge each item only against its source excerpt. supported: every factual claim in the question and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Independently solve each question without an answer key and return correctOptions with ALL 0-based option indexes supported by the excerpt. Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false,"correctOptions":[0]}]} with one decision per candidate.'
     : 'You are an independent assessment editor. Judge each item only against its source excerpt. supported: every factual claim in the question, keyed answer and explanation is stated in the excerpt. singleAnswer: exactly one option is defensible and the wording is clear. levelFit: it meets the difficulty description. duplicate: it tests the same fact as a listed concept or another candidate (mark only the later one). Never repair an item. Return JSON only: {"decisions":[{"candidateId":0,"supported":true,"singleAnswer":true,"levelFit":true,"duplicate":false}]} with one decision per candidate.';
@@ -750,7 +753,7 @@ export async function runGenerationWave(env, {
     ai: env?.AI, env, fetchImpl, externalRouting: false, testMode, generatorProvider: null,
     level, diagnostics, existing: existingQuestions, accepted: [], onAccepted, retryDelayMs,
     providerThrottle: { queues: {}, lastCallAt: {}, intervals: {} },
-    startedAt: Date.now(), quotaExhausted: false, generatorQuotaExhausted: false, validatorQuotaExhausted: false,
+    startedAt: Date.now(), quotaExhausted: false, rateLimited: false, generatorQuotaExhausted: false, validatorQuotaExhausted: false,
     generationTimeoutMs: modelTimeoutMs || 20000, validationTimeoutMs: modelTimeoutMs || 30000,
   };
   const { pages, retrieved, failures } = await searchSources(sourceCatalog, fetchImpl, sourceCache, batches * 4);
@@ -777,7 +780,8 @@ export async function runGenerationWave(env, {
     }
   }
   diagnostics.accepted = ctx.accepted.length;
-  if (ctx.quotaExhausted) diagnostics.fatal = "question_quota_exhausted";
+  if (ctx.rateLimited) diagnostics.fatal = "question_model_rate_limited";
+  else if (ctx.quotaExhausted) diagnostics.fatal = "question_quota_exhausted";
   else if (!ctx.accepted.length && diagnostics.failedBatches === batches) {
     const top = Object.entries(diagnostics.errors).sort((a, b) => b[1] - a[1])[0]?.[0];
     diagnostics.fatal = { timeout: "question_model_timeout", rate_limited: "question_model_rate_limited", malformed: "question_model_malformed" }[top] || "question_model_error";
