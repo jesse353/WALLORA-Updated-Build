@@ -65,7 +65,7 @@ jobs:
           SMOKE_TOKEN=$(openssl rand -hex 32)
           echo "::add-mask::$SMOKE_TOKEN"
           echo "IQ_SMOKE_TOKEN=$SMOKE_TOKEN" >> "$GITHUB_ENV"
-          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN" --var "IQ_PREVIEW_DIAGNOSTICS:true"
+          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
       - name: Deploy isolated integrated preview
         # Pull request runs validate only; a second deploy would overwrite the push deploy.
         if: github.event_name != 'pull_request'
