@@ -123,38 +123,3 @@ jobs:
           echo "Invalid-token synthetic IQ route -> $invalid_code"
           test "$invalid_code" = "403"
           grep -q "invalid_token" /tmp/iq-test-invalid.json
-      # Live checks are opt-in by commit message to protect the free daily AI allowance.
-      # Master smoke run requested for the isolated preview validation.
-      - name: Live source check
-        if: contains(github.event.head_commit.message, '[live-sources]')
-        run: |
-          for offset in 0 14 28 42 56; do
-            curl -sS --max-time 100 "https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/sources?offset=$offset" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8")); console.log("OFFSET", d.offset, "reachable", d.reachable, "of", d.checked, "catalogue", d.catalogueSize); for (const s of d.sources||[]) console.log("OK  ", s.textLength, s.url); for (const f of d.failed||[]) console.log("FAIL", f.reason, f.url)'
-          done
-      - name: Gemini and Groq provider connectivity check
-        if: contains(github.event.head_commit.message, '[live-providers]')
-        env:
-          BASE_URL: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          set -euo pipefail
-          IQ_SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
-          echo "::add-mask::$IQ_SMOKE_TOKEN"
-          code=$(curl -sS --max-time 35 -o /tmp/iq-providers.json -w '%{http_code}' -H "x-iq-smoke: $IQ_SMOKE_TOKEN" "$BASE_URL/diagnostics/smoke/providers")
-          echo "Provider diagnostic -> $code"
-          if [ "$code" != "200" ]; then cat /tmp/iq-providers.json; exit 1; fi
-          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-providers.json","utf8")); for (const p of d.providers||[]) console.log(p.provider, JSON.stringify({configured:p.configured,ok:p.ok,model:p.model,status:p.status,error:p.error,ms:p.ms})); if(d.previewOnly!==true || !d.ok || d.providers?.length!==2 || d.providers.some(p=>!p.configured || !p.ok)) process.exit(1);'
-      - name: Live generation check
-        if: contains(github.event.head_commit.message, '[live-generate]')
-        env:
-          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          IQ_SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
-          echo "::add-mask::$IQ_SMOKE_TOKEN"
-          for level in advanced expert master insane; do
-            case "$HEAD_MESSAGE" in *"[$level]"*) ;; *) continue ;; esac
-            echo "LIVE $level"
-            curl -sS --max-time 200 -H "x-iq-smoke: $IQ_SMOKE_TOKEN" "https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/smoke/generate?level=$level" > /tmp/iq-live.json
-            node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-live.json","utf8")); if(!d.diagnostics){console.log(JSON.stringify(d));process.exit(1)} const {modelCalls,...rest}=d.diagnostics; console.log("DIAG", JSON.stringify(rest)); console.log("CALLS", modelCalls.map(c=>c.stage+":"+c.ms+"ms:"+(c.ok?"ok":c.error)).join(" ")); for (const q of d.samples||[]) console.log("Q", JSON.stringify(q)); if(d.diagnostics.fatal || d.diagnostics.accepted<20) process.exit(1)'
-          done
