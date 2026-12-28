@@ -308,17 +308,17 @@ export default {
         const readiness = await getReadiness(env);
         let externalProviderCheck = null;
         if (readiness.dynamicGeneration && !readiness.testMode) {
-          let cached = providerProbeCache.get("agentrouter");
+          let cached = providerProbeCache.get("openrouter");
           if (!cached || Date.now() >= cached.expiresAt) {
             cached = { result: await probeExternalProviders(env), expiresAt: Date.now() + 5 * 60 * 1000 };
-            providerProbeCache.set("agentrouter", cached);
+            providerProbeCache.set("openrouter", cached);
           }
           externalProviderCheck = cached.result;
         }
         const blockers = [...readiness.blockers];
         if (externalProviderCheck && !externalProviderCheck.ok) {
           const providerError = externalProviderCheck.providers?.[0]?.error || "gateway_unavailable";
-          blockers.push(providerError === "authentication_rejected" ? "agentrouter_authentication_rejected" : "agentrouter_unavailable");
+          blockers.push(providerError === "authentication_rejected" ? "openrouter_authentication_rejected" : "openrouter_unavailable");
         }
         const ready = readiness.ready && blockers.length === 0;
         return new Response(JSON.stringify({ service: "wallora-iq-ranked-api", status: "preview-only", ...readiness, ready, blockers, externalProviderCheck, firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }), { status: ready ? 200 : 503, headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" } });
@@ -340,7 +340,7 @@ export default {
         return json({ service: "wallora-iq-ranked-api", status: "preview-only", firebaseCredentialCheck: inspectFirebaseServiceAccount(env) }, 200, corsHeaders);
       }
       const identity = await auth(request);
-      if (url.pathname === "/api/iq/diagnostics/agentrouter" && request.method === "GET") {
+      if (url.pathname === "/api/iq/diagnostics/openrouter" && request.method === "GET") {
         const diagnostic = await probeExternalProviders(env);
         return json({ service: "wallora-iq-ranked-api", ...diagnostic }, diagnostic.ok ? 200 : 503, corsHeaders);
       }
