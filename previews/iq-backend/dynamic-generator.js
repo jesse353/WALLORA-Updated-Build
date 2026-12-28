@@ -644,15 +644,15 @@ export async function probeExternalProviders(env, fetchImpl = fetch) {
   const geminiKey = env.GEMINI_API_KEY || "";
   const groqKey = env.GROQ_API_KEY || "";
   const [gemini, groq] = await Promise.all([
-    result("Gemini", Boolean(geminiKey), "gemini-2.5-flash", {
-      url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(geminiKey),
+    result("Gemini", Boolean(geminiKey), "gemini-2.0-flash", {
+      url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(geminiKey),
       headers: { "content-type": "application/json" },
       body: { contents: [{ parts: [{ text: "Reply with exactly: WALLORA_GEMINI_OK" }] }], generationConfig: { maxOutputTokens: 24, temperature: 0 } },
     }),
-    result("Groq", Boolean(groqKey), "openai/gpt-oss-20b", {
+    result("Groq", Boolean(groqKey), "llama-3.3-70b-versatile", {
       url: "https://api.groq.com/openai/v1/chat/completions",
       headers: { authorization: "Bearer " + groqKey, "content-type": "application/json" },
-      body: { model: "openai/gpt-oss-20b", messages: [{ role: "user", content: "Reply with exactly: WALLORA_GROQ_OK" }], max_tokens: 24, temperature: 0 },
+      body: { model: "llama-3.3-70b-versatile", messages: [{ role: "user", content: "Reply with exactly: WALLORA_GROQ_OK" }], max_tokens: 24, temperature: 0 },
     }),
   ]);
   return { previewOnly: true, checkedAt: new Date().toISOString(), ok: gemini.ok && groq.ok, providers: [gemini, groq] };
