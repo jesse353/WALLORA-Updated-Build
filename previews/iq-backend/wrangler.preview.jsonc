@@ -6,6 +6,7 @@
   "previews": {},
   "vars": {
     "IQ_DYNAMIC_GENERATION": "true",
+    "IQ_PREVIEW_MODE": "true",
     "IQ_PREVIEW_DIAGNOSTICS": "true",
     "IQ_DYNAMIC_BANK_OBJECT_KEY": "generated-bank-preview.json",
     "IQ_BANK_OBJECT_KEY": "approved-bank-preview.json",
