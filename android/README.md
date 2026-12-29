@@ -45,3 +45,7 @@ The Android APK includes Solana Mobile's native Mobile Wallet Adapter client (cl
 The web/PWA wallet discovery path remains available separately through Wallet Standard and browser-supported Mobile Wallet Adapter registration. Seeker Connect remains an additional Seeker-specific path, not the universal Android transport.
 
 APK version for this repair: 1.0.5 (versionCode 8).
+
+
+### Launcher branding
+The Android adaptive launcher foreground now uses the official WALLORA two-part orange wing mark from the supplied brand reference. The full WALLORA wordmark remains reserved for full-logo placements; launcher icons use the emblem so it remains legible at app-icon size.
