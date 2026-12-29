@@ -17,6 +17,14 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.net.URI
 
 class MainActivity : Activity() {
@@ -43,6 +51,7 @@ class MainActivity : Activity() {
         webView.settings.allowContentAccess = false
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(WallpaperBridge(), "WalloraWallpaper")
+        webView.addJavascriptInterface(GoogleAuthBridge(), "WalloraGoogleAuth")
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
@@ -91,6 +100,54 @@ class MainActivity : Activity() {
             val safeTarget = org.json.JSONObject.quote(target)
             webView.evaluateJavascript("window.location.href = new URL($safeTarget, window.location.origin).href", null)
         }
+    }
+
+    inner class GoogleAuthBridge {
+        @JavascriptInterface
+        fun signIn(callbackId: String) {
+            if (callbackId.isBlank() || callbackId.length > 100) return
+            runOnUiThread {
+                CoroutineScope(Dispatchers.Main).launch {
+                    try {
+                        val option = GetGoogleIdOption.Builder()
+                            .setFilterByAuthorizedAccounts(false)
+                            .setServerClientId(getString(R.string.default_web_client_id))
+                            .setAutoSelectEnabled(false)
+                            .build()
+                        val request = GetCredentialRequest.Builder()
+                            .addCredentialOption(option)
+                            .build()
+                        val response = CredentialManager.create(this@MainActivity)
+                            .getCredential(this@MainActivity, request)
+                        val credential = response.credential
+                        if (credential !is CustomCredential ||
+                            credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                        ) {
+                            throw IllegalStateException("Google did not return an ID token.")
+                        }
+                        val googleCredential = GoogleIdTokenCredential.createFrom(credential.data)
+                        deliverGoogleResult(callbackId, true, googleCredential.idToken)
+                    } catch (error: Exception) {
+                        deliverGoogleResult(
+                            callbackId,
+                            false,
+                            error.message ?: "Google sign-in was cancelled or could not be completed."
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun deliverGoogleResult(callbackId: String, success: Boolean, value: String) {
+        if (!::webView.isInitialized) return
+        val safeId = org.json.JSONObject.quote(callbackId)
+        val safeValue = org.json.JSONObject.quote(value)
+        val ok = if (success) "true" else "false"
+        webView.evaluateJavascript(
+            "if(window.WalloraGoogleNativeResult)window.WalloraGoogleNativeResult($safeId,$ok,$safeValue)",
+            null
+        )
     }
 
     inner class WallpaperBridge {
