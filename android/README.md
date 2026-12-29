@@ -36,3 +36,12 @@ The debug workflow builds against the production WALLORA domain and verifies the
 - File and content access remain disabled.
 - Wallet connection requires a compatible Solana Mobile Wallet Adapter wallet installed on the device and user approval in that wallet.
 - The native calendar widget and full device behavior still require a real Seeker test before being described as fully verified.
+
+
+## Android Solana wallet connection
+
+The Android APK includes Solana Mobile's native Mobile Wallet Adapter client (clientlib-ktx). The WebView calls a narrow JavaScript bridge for wallet discovery, authorization, and message signing; the native SDK launches the installed MWA-compatible wallet and returns only the public address/signature to WALLORA. The production chain is explicitly set to Solana mainnet. This supports MWA-compatible Android wallets (including Jupiter Mobile where its MWA handler is installed), rather than relying on browser-extension injection inside Android WebView.
+
+The web/PWA wallet discovery path remains available separately through Wallet Standard and browser-supported Mobile Wallet Adapter registration. Seeker Connect remains an additional Seeker-specific path, not the universal Android transport.
+
+APK version for this repair: 1.0.5 (versionCode 8).
