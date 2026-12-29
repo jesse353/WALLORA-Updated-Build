@@ -2,18 +2,34 @@
   const API="/api/solana-events";
   const CACHE="wallora.solana.events.v1";
   const MAX_AGE=15*60*1000;
-  let busy=false, filter="All";
+  let busy=false, filter="All", monthCursor=new Date(new Date().getFullYear(),new Date().getMonth(),1), selectedDay="";
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const read=()=>{try{return JSON.parse(localStorage.getItem(CACHE)||"null")}catch(_){return null}};
   const save=v=>{try{localStorage.setItem(CACHE,JSON.stringify(v))}catch(_){}};
   const dateLabel=v=>v?new Date(v).toLocaleTimeString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"Time shown on event page";
+  function calendarMarkup(events){
+    const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),lead=(first.getDay()+6)%7;
+    const byDay=new Map();
+    events.forEach(event=>{if(!event.startAt)return;const d=new Date(event.startAt);if(!Number.isNaN(d.getTime())&&d.getFullYear()===y&&d.getMonth()===m){const k=d.getDate();byDay.set(k,[...(byDay.get(k)||[]),event]);}});
+    let grid=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<b>'+x+'</b>').join('');
+    for(let i=0;i<lead;i++)grid+='<span aria-hidden="true"></span>';
+    for(let day=1;day<=days;day++){
+      const key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),has=byDay.has(day),today=new Date(),isToday=day===today.getDate()&&m===today.getMonth()&&y===today.getFullYear(),active=selectedDay===key;
+      grid+='<button type="button" data-event-day="'+key+'" aria-pressed="'+active+'" aria-label="'+new Date(y,m,day).toLocaleDateString([], {weekday:"long",month:"long",day:"numeric"})+(has?', '+byDay.get(day).length+' events':'')+'" style="position:relative;min-width:0;min-height:37px;border-radius:9px;padding:6px 2px 9px;font-size:12px;font-variant-numeric:tabular-nums;color:'+(active?'#211308':isToday?'var(--amber)':'var(--fg)')+';background:'+(active?'var(--amber)':isToday?'rgba(242,162,77,.12)':'transparent')+';border:1px solid '+(active?'var(--amber)':isToday?'rgba(242,162,77,.45)':'transparent')+';font-weight:'+(active||isToday?'700':'500')+'">'+day+(has?'<i style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:'+(active?'#211308':'var(--amber)')+'"></i>':'')+'</button>';
+    }
+    return '<div class="cal" style="margin:12px 0 14px"><h4><button type="button" data-event-month="-1" aria-label="Previous month" style="color:var(--amber);padding:4px 8px">‹</button><span>'+first.toLocaleDateString([], {month:"long",year:"numeric"})+'</span><button type="button" data-event-month="1" aria-label="Next month" style="color:var(--amber);padding:4px 8px">›</button></h4><div class="cg" style="align-items:center">'+grid+'</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><small style="color:var(--mute)">Amber dots mark verified event dates</small><button type="button" data-event-clear-day style="color:var(--amber);font-size:11px">'+(selectedDay?'Show all events':'All events')+'</button></div></div>';
+  }
   function render(data,error,stale=false){
     const root=document.getElementById("solana-events"); if(!root)return;
     const events=Array.isArray(data?.events)?data.events:[];
     const cats=["All","Conference","Hackathon","Workshop","Community","Network"];
-    const visible=events.filter(e=>filter==="All"||e.category===filter);
+    const visible=events.filter(e=>{
+      if(selectedDay){if(!e.startAt)return false;const d=new Date(e.startAt),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(key!==selectedDay)return false;}
+      return filter==="All"||e.category===filter;
+    });
     root.innerHTML=`
       <div class="msg" style="margin-top:14px">
+        ${calendarMarkup(events)}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <b>VERIFIED SOLANA EVENTS</b>
           <span class="chip" style="min-height:24px;padding:2px 8px;font-size:10px;cursor:default">${stale?"Saved feed":"Official Solana calendar"}</span>
@@ -89,6 +105,11 @@
         return;
       }
       const calendar=e.target.closest("[data-event-calendar]");if(calendar){addToCalendar(calendar);return}
+      const month=e.target.closest("[data-event-month]");
+      if(month){monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+Number(month.dataset.eventMonth),1);const c=read();render(c?.data||{events:[]});return}
+      const day=e.target.closest("[data-event-day]");
+      if(day){selectedDay=selectedDay===day.dataset.eventDay?"":day.dataset.eventDay;const c=read();render(c?.data||{events:[]});return}
+      if(e.target.closest("[data-event-clear-day]")){selectedDay="";const c=read();render(c?.data||{events:[]});return}
       const f=e.target.closest("[data-event-filter]");if(f){filter=f.dataset.eventFilter;const c=read();render(c?.data||{events:[]});return}
       if(e.target.closest("[data-events-refresh]"))refresh(true);
     });
