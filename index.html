@@ -2165,7 +2165,7 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
-  /* Always ask which Google identity to use; never silently reuse the last account. */
+  /* Web and Android WebView: always ask which Google identity to use; never silently reuse the last account. */
   pr.setCustomParameters({prompt:'select_account'});
   let redirectStorage=false;
   try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
