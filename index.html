@@ -1031,9 +1031,23 @@ const PCOLS=[{id:'pc1',t:'Simple Calendar',k:'SOLANA PULSE',b:'Calm backgrounds 
 
 /* ---------- State ---------- */
 const KEY0='wallora.v1',META_K='wallora.meta.v1';
-const CFG0=window.WALLORA_CONFIG||{},FBCFG=CFG0.FIREBASE_CONFIG||{};
+/* Production must never silently fall back to device-only prototype accounts.
+   Keep the public Firebase web config available even if the external config script
+   is blocked, stale, or fails to load in an Android WebView. */
+const WALLORA_PRODUCTION_HOST=/^(www\\.)?wallorawall\\.com$/i.test(String(location.hostname||''));
+const WALLORA_FIREBASE_DEFAULT={
+ apiKey:'AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU',
+ authDomain:String(location.hostname||'wallorawall.com'),
+ projectId:'wallora-9c038',
+ storageBucket:'wallora-9c038.firebasestorage.app',
+ messagingSenderId:'900030106226',
+ appId:'1:900030106226:web:363bb580bd5fbea0bd50eb',
+ measurementId:'G-JEHWG4EXNE'
+};
+const CFG0=Object.assign(WALLORA_PRODUCTION_HOST?{AUTH_PROVIDER:'firebase',FIREBASE_CONFIG:WALLORA_FIREBASE_DEFAULT}:{},window.WALLORA_CONFIG||{});
+const FBCFG=Object.assign(WALLORA_PRODUCTION_HOST?WALLORA_FIREBASE_DEFAULT:{},CFG0.FIREBASE_CONFIG||{});
 const FBOK=['apiKey','authDomain','projectId','appId'].every(k=>typeof FBCFG[k]==='string'&&FBCFG[k].length>3)&&/^[a-z0-9.-]+$/i.test(FBCFG.authDomain)&&!/private_key|service_account/i.test(JSON.stringify(FBCFG));
-const PROV=['firebase','supabase','local'].includes(CFG0.AUTH_PROVIDER)?CFG0.AUTH_PROVIDER:(FBOK?'firebase':(CFG0.SUPABASE_URL&&CFG0.SUPABASE_PUBLISHABLE_KEY?'supabase':'local'));
+const PROV=WALLORA_PRODUCTION_HOST?'firebase':(['firebase','supabase','local'].includes(CFG0.AUTH_PROVIDER)?CFG0.AUTH_PROVIDER:(FBOK?'firebase':(CFG0.SUPABASE_URL&&CFG0.SUPABASE_PUBLISHABLE_KEY?'supabase':'local')));
 function readBrowserStore(k){try{const v=window.localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return window.sessionStorage.getItem(k)}catch(e){return null}}
 function resolveNS(){try{if(PROV==='firebase'){const f=JSON.parse(readBrowserStore('wallora.fb.v1')||'null');if(f&&/^[A-Za-z0-9_-]{6,128}$/.test(String(f.uid)))return 'fb.'+f.uid}
  if(PROV!=='supabase'){const a0=JSON.parse(readBrowserStore('wallora.auth.v1')||'null'),s0=a0&&a0.session;if(s0&&!s0.guest&&!s0.sb&&!s0.fb&&/^[A-Za-z0-9]{3,40}$/.test(String(s0.id))&&Array.isArray(a0.accounts)&&a0.accounts.some(x=>x&&x.id===s0.id))return 'loc.'+s0.id;return 'guest'}
@@ -2545,12 +2559,14 @@ function gerr(m){const e=$('#gerr');if(e){e.textContent=m;e.hidden=!m}}
 async function doSignup(){const n=$('#suN').value.trim(),e=$('#suE').value.trim().toLowerCase(),p=$('#suP').value,c=$('#suC').value;
  if(!n)return gerr('Enter a display name.');if(!okEmail(e))return gerr('Enter a valid email address.');const pp=pwProblem(p);if(pp)return gerr(pp);if(p!==c)return gerr('The two passwords do not match.');if(!$('#suT').checked)return gerr('Please accept the Terms and Privacy Policy to continue.');
  if(FB.on)return fbSignup(n,e,p);if(SB.on)return sbSignup(n,e,p);
+ if(WALLORA_PRODUCTION_HOST)return gerr('Secure account sign-in is temporarily unavailable. Please refresh WALLORA and try again. Your existing account and saved content have not been changed.');
  if(AUTH.accounts.some(a=>a.email===e))return gerr('An account with this email already exists on this device. Try signing in.');
  try{const salt=b64(crypto.getRandomValues(new Uint8Array(16))),hash=await hashPw(p,salt),a={id:'u'+nid()+nid(),email:e,name:n,salt,hash,created:Date.now()};
   AUTH.accounts.push(a);AUTH.session={id:a.id,ts:Date.now()};const r=authSave();if(!r.ok){AUTH.accounts.pop();AUTH.session=null;return gerr('Could not save the account: '+r.error+'.')}
   store.del(SBKEY);if(enterAccount())return;toast('Account created on this device');nextGate()}catch(x){gerr(x.message||'Something went wrong.')}}
 async function doSignin(){const e=$('#siE').value.trim().toLowerCase(),p=$('#siP').value;if(!okEmail(e)||!p)return gerr('Enter your email and password.');
  if(FB.on)return fbSignin(e,p);if(SB.on)return sbSignin(e,p);
+ if(WALLORA_PRODUCTION_HOST)return gerr('Secure account sign-in is temporarily unavailable. Please refresh WALLORA and try again. Your existing account and saved content have not been changed.');
  if(Date.now()<AUTH.lock)return gerr('Too many attempts. Try again in '+Math.ceil((AUTH.lock-Date.now())/1000)+' seconds.');
  const a=AUTH.accounts.find(x=>x.email===e);let ok=false;try{ok=!!a&&(await hashPw(p,a.salt))===a.hash}catch(x){return gerr(x.message)}
  if(!ok){AUTH.fails++;if(AUTH.fails>=5){AUTH.lock=Date.now()+30000;AUTH.fails=0;return gerr('Too many attempts. Wait 30 seconds and try again.')}return gerr('That email and password do not match a local account.')}
