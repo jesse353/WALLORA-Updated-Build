@@ -92,13 +92,13 @@ jobs:
           test -s "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")
-          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='7' versionName='1.0.4'"
+          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='8' versionName='1.0.5'"
           echo "$BADGING" | head -n 1
 
       - name: Upload signed APK for Seeker device testing
         uses: actions/upload-artifact@v4
         with:
-          name: wallora-android-signed-v1.0.4
+          name: wallora-android-signed-v1.0.5
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
