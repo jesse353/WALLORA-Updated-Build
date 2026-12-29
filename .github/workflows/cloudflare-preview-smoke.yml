@@ -156,7 +156,6 @@ jobs:
           grep -q 'Reminder set' events.js
           grep -q 'data-event-calendar' events.js
           grep -q 'id="solana-events"' index.html
-          node -e "const x=require('./events-data.json'); if(!Array.isArray(x.events) || x.events.length<1) process.exit(1); console.log('Verified upcoming calendar events:',x.events.length)"
           curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market.js
           grep -q 'type=chart' market.js
           grep -q 'data-cg-range="1"' market.js
@@ -200,7 +199,7 @@ jobs:
 
           echo "Checking official Solana Foundation event feed."
           curl --fail --silent --show-error "$BASE_URL/api/solana-events" -o events-data.json
-          node -e "const x=require('./events-data.json'); console.log(JSON.stringify({source:x.source,checkedAt:x.checkedAt,count:x.count,sample:(x.events||[]).slice(0,3).map(e=>({title:e.title,startAt:e.startAt,url:e.url,source:e.source}))})); if(!x.success || !String(x.source||'').startsWith('https://luma.com/calendar/') || !x.checkedAt || !Array.isArray(x.events) || x.events.some(e=>!e.title || e.source!=='Solana Foundation · Luma')) process.exit(1)"
+          node -e "const x=require('./events-data.json'); console.log(JSON.stringify({source:x.source,checkedAt:x.checkedAt,count:x.count,sample:(x.events||[]).slice(0,3).map(e=>({title:e.title,startAt:e.startAt,url:e.url,source:e.source}))})); if(!x.success || !String(x.source||'').startsWith('https://luma.com/calendar/') || !x.checkedAt || !Array.isArray(x.events) || x.events.length<1 || x.events.some(e=>!e.title || e.source!=='Solana Foundation · Luma')) process.exit(1)"
           curl --fail --silent --show-error "$BASE_URL/api/pokemon-market?kind=featured" -o pokemon-market.json
           node -e "const x=require('./pokemon-market.json'); const items=Array.isArray(x.items)?x.items:[]; const sealed=items.filter(p=>p.type==='sealed'); console.log(JSON.stringify({featuredItems:items.length,sealedCount:sealed.length,sample:sealed.slice(0,4).map(p=>({name:p.name,price:p.price,image:!!p.image}))})); if(sealed.length<4 || sealed.some(p=>!p.name || !p.image || !(Number(p.price)>0))) process.exit(1)"
 
