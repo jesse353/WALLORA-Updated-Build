@@ -188,7 +188,7 @@ jobs:
             grep -q 'data-cg-range="7"' market-ui.js
             echo "Checking featured Pokémon cards and sealed products."
             curl --fail --silent --show-error "$BASE_URL/api/pokemon-market?kind=featured" -o pokemon-market.json
-            node -e "const x=require('./pokemon-market.json'); const a=Array.isArray(x.items)?x.items:[]; const cards=a.filter(v=>v.type==='card'),sealed=a.filter(v=>v.type==='sealed'); console.log(JSON.stringify({featuredCards:cards.length,sealedProducts:sealed.length,sealedUnavailable:x.sealedUnavailable,sealedSample:sealed.slice(0,4).map(p=>({name:p.name,price:p.price,image:!!p.image}))})); if(cards.length<1 || sealed.length<4 || x.sealedUnavailable || sealed.some(p=>!p.name || !p.image || !(Number(p.price)>0))) process.exit(1)"
+            node -e "const x=require('./pokemon-market.json'); const a=Array.isArray(x.items)?x.items:[]; const cards=a.filter(v=>v.type==='card'),sealed=a.filter(v=>v.type==='sealed'); console.log(JSON.stringify({featuredCards:cards.length,sealedProducts:sealed.length,sealedUnavailable:x.sealedUnavailable,sealedError:x.sealedError,sealedSample:sealed.slice(0,4).map(p=>({name:p.name,price:p.price,image:!!p.image}))})); if(cards.length<1 || sealed.length<4 || x.sealedUnavailable || sealed.some(p=>!p.name || !p.image || !(Number(p.price)>0))) process.exit(1)"
           else
             echo "Staging CoinGecko endpoint must return HTTP 200 now that its secret is configured."
             cat market-data.json
