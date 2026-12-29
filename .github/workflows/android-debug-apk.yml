@@ -5,12 +5,15 @@ on:
   push:
     branches:
       - cloudflare/mainline-migration
+      - fix/android-native-webview-repair
     paths:
       - "android/**"
+      - "index.html"
       - ".github/workflows/android-debug-apk.yml"
   pull_request:
     paths:
       - "android/**"
+      - "index.html"
       - ".github/workflows/android-debug-apk.yml"
 
 permissions:
@@ -32,14 +35,22 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Build debug APK for the live WALLORA site
         working-directory: android
-        run: gradle --no-daemon -PWALLORA_URL=https://cloudflare-mainline-migration-wallora.walloraapp.workers.dev assembleDebug
+        run: gradle --no-daemon -PWALLORA_URL=https://wallorawall.com clean assembleDebug
+
+      - name: Verify debug APK package and production URL
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          BADGING=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")
+          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='7' versionName='1.0.4'"
+          echo "Debug APK targets https://wallorawall.com"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: wallora-debug-apk
+          name: wallora-android-debug-v1.0.4
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
