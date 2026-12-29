@@ -20,7 +20,7 @@ import android.widget.Toast
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -109,11 +109,12 @@ class MainActivity : Activity() {
             runOnUiThread {
                 CoroutineScope(Dispatchers.Main).launch {
                     try {
-                        val option = GetGoogleIdOption.Builder()
-                            .setFilterByAuthorizedAccounts(false)
-                            .setServerClientId(getString(R.string.default_web_client_id))
-                            .setAutoSelectEnabled(false)
-                            .build()
+                        // This is an explicit button tap, so use Google's dedicated
+                        // Sign in with Google flow. Unlike the One Tap-style option,
+                        // it lets the user choose another account or add one.
+                        val option = GetSignInWithGoogleOption.Builder(
+                            getString(R.string.default_web_client_id)
+                        ).build()
                         val request = GetCredentialRequest.Builder()
                             .addCredentialOption(option)
                             .build()
