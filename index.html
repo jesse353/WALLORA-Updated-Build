@@ -2064,7 +2064,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{name:String(p.displayName||S.prof.name||'').slice(0,60),bio:String(p.bio||S.prof.bio||'').slice(0,300),username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){/* A missing public card is not permission to publish stale local/demo profile values. */return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{name:String(p.displayName||S.prof.name||'').slice(0,60),bio:String(p.bio||S.prof.bio||'').slice(0,300),username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function prepareProfileMediaFile(file,kind){
  try{
   const bitmap=await createImageBitmap(file);
@@ -2142,13 +2142,15 @@ function fbOnAuth(u){
     STORAGE_ERROR='This browser blocks site storage. Your sign-in and changes last only while this tab stays open.';
     FB.msg=FB.msg||'Signed in for this tab only. Enable site storage to keep your session.';
    }else{location.reload();return}}
-  AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
+  AUTH.session={fb:true,id:uid,ts:Date.now(),memoryOnly:FB.memoryOnly};if(!FB.memoryOnly)authSave();S.acct=uid;
+  /* The shipped guest/demo state used Ava Morgan as its sample identity. Never let that placeholder become a real Firebase user's name or get synced to their cloud profile. */
+  if(S.prof.name==='Ava Morgan')S.prof.name=String(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'').slice(0,30);
+  if(!S.prof.name)S.prof.name=(u.displayName||FB.signupName||String(u.email||'').split('@')[0]||'Creator').slice(0,30);if(!FB.memoryOnly)ownState();
   const first=FB.entered!==uid;FB.entered=uid;
   const g=$('#gate');const inAuth=g&&['welcome','signin','signup','forgot','busy','reset'].includes(GV);
   if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}const quiet=!g;
-   /* Wait for the cloud profile before deciding whether onboarding is complete.
-      Without this, returning users briefly look like new users on a fresh tab. */
-   if(!FB.memoryOnly){fbSyncRun().finally(async()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid){await fbLoadPublicProfile(uid);if(FB.user&&FB.user.uid===uid){nextGate(quiet);if(!quiet||!$('#gate'))render()}}})}
+   /* Hydrate the selected account's public identity before any local-first sync can write profile values back to Firestore. */
+   if(!FB.memoryOnly){(async()=>{await fbLoadPublicProfile(uid);await fbSyncRun();if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid){await fbLoadPublicProfile(uid);if(FB.user&&FB.user.uid===uid){nextGate(quiet);if(!quiet||!$('#gate'))render()}}})()}
    else{fbRestoreMemoryProfile(uid).finally(async()=>{if(FB.user&&FB.user.uid===uid){await fbLoadPublicProfile(uid);nextGate(quiet);if(!quiet)render()}})}}
   if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
