@@ -1,0 +1,66 @@
+name: Cloudflare production deploy
+
+on:
+  push:
+    branches:
+      - cloudflare/mainline-migration
+    paths:
+      - "index.html"
+      - "src/**"
+      - "wallora-push.js"
+      - "wallora-events.js"
+      - "wallora-market.js"
+      - "wallora-daily.js"
+      - "wallora-wallets.js"
+      - "firebase-messaging-sw.js"
+      - "wallora-config.js"
+      - "wallora-notification.svg"
+      - "manifest.webmanifest"
+      - "wallora-icon.svg"
+      - "apple-touch-icon.png"
+      - "wrangler.jsonc"
+      - ".assetsignore"
+      - ".github/workflows/cloudflare-production-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out production source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate browser and Worker JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No script tags found in index.html');
+          scripts.forEach((match, index) => fs.writeFileSync(`/tmp/wallora-inline-${index}.js`, match[1]));
+          NODE
+          for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
+          for file in src/*.js wallora-push.js wallora-events.js wallora-market.js wallora-daily.js wallora-wallets.js firebase-messaging-sw.js; do
+            if [ -f "$file" ]; then node --check "$file"; fi
+          done
+
+      - name: Dry-run production Worker and static assets
+        run: npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-production-dry-run --config wrangler.jsonc
+
+      - name: Deploy WALLORA to Cloudflare production
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc
