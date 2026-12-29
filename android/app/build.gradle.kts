@@ -20,8 +20,8 @@ android {
         applicationId = "com.wallora.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.0.4"
+        versionCode = 8
+        versionName = "1.0.5"
         buildConfigField("String", "WALLORA_URL", "\"$walloraUrl\"")
     }
 
@@ -56,6 +56,7 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("androidx.activity:activity-ktx:1.10.1")
+    implementation("com.solanamobile:mobile-wallet-adapter-clientlib-ktx:2.0.7")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }
