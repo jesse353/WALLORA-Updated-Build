@@ -123,7 +123,7 @@ async function fetchSealedProducts() {
   };
   const productIdOf = (value, url) => {
     const direct = value && typeof value === "object"
-      ? value.productId || value.tcgplayerId || value.product_id || value.tcgplayer_id || value.id
+      ? value.productId || value.tcgplayerId || value.tcgcsvProductId || value.tcgcsv_product_id || value.product_id || value.tcgplayer_id || value.id
       : null;
     if (direct != null && /^\d+$/.test(String(direct))) return String(direct);
     const match = String(url || "").match(/(?:tcgplayer\.com\/product\/|product-images\.tcgplayer\.com\/(?:fit-in\/\d+x\d+\/)?)(\d+)/i);
