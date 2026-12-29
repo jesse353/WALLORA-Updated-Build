@@ -14,6 +14,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "900030106226-euso1faj6cm8b60u73k6fhvm8214ji25.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wallora.app",
+            "certificate_hash": "a31786ffb4f051fa237741437737471d468ef1e6"
+          }
+        },
+        {
+          "client_id": "900030106226-m5qc7a7ablf34t0q0g088m6hpehgd3ie.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wallora.app",
+            "certificate_hash": "c764065d964ad6879d075491511bc455378f9bd6"
+          }
+        },
+        {
+          "client_id": "900030106226-rcgeer854e9nr0lrbrl2ebl27dshla2o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.wallora.app",
+            "certificate_hash": "12f7d378db7a88765408029109fe069b1398030a"
+          }
+        },
+        {
           "client_id": "900030106226-tede4rdg5tc2jjijko3bt12u3c0s4ftj.apps.googleusercontent.com",
           "client_type": 3
         }
