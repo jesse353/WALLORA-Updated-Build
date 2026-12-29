@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(WallpaperBridge(), "WalloraWallpaper")
         webView.addJavascriptInterface(NativeGoogleAuthBridge(), "WalloraGoogleAuth")
-        webView.addJavascriptInterface(NativeWalletBridge(), "WalloraNativeMWA")
+        webView.addJavascriptInterface(NativeWalletBridge(), "WalloraMobileWallet")
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
@@ -288,12 +288,13 @@ class MainActivity : ComponentActivity() {
     }
 
     inner class NativeWalletBridge {
+        // Names intentionally match the JavaScript adapter in index.html.
         @JavascriptInterface
-        fun isWalletAvailable(): Boolean =
+        fun hasCompatibleWallet(): Boolean =
             LocalAssociationIntentCreator.isWalletEndpointAvailable(packageManager)
 
         @JavascriptInterface
-        fun connectWallet(callbackId: String) {
+        fun connect(callbackId: String) {
             runOnUiThread { connectNativeWallet(callbackId) }
         }
 
@@ -303,7 +304,7 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun disconnectWallet(callbackId: String) {
+        fun disconnect(callbackId: String) {
             getSharedPreferences(MWA_PREFS, MODE_PRIVATE).edit().clear().apply()
             sendNativeWalletResult(callbackId, true, "OK")
         }
