@@ -34,7 +34,7 @@ import java.net.URI
 class MainActivity : ComponentActivity() {
     companion object {
         @Volatile private var active: MainActivity? = null
-        private const val GOOGLE_WEB_CLIENT_ID = "900030106226-tede4rdg5tc2jjijko3bt12u3c4s0ftj.apps.googleusercontent.com"
+        private const val GOOGLE_WEB_CLIENT_ID = "900030106226-tede4rdg5tc2jjijko3bt12u3c0s4ftj.apps.googleusercontent.com"
         fun deliverFcmToken(token: String) {
             active?.runOnUiThread { active?.pushTokenToWeb(token) }
         }
