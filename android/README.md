@@ -49,3 +49,6 @@ APK version for this repair: 1.0.5 (versionCode 8).
 
 ### Launcher branding
 The Android adaptive launcher foreground now uses the official WALLORA two-part orange wing mark from the supplied brand reference. The full WALLORA wordmark remains reserved for full-logo placements; launcher icons use the emblem so it remains legible at app-icon size.
+
+
+The Android launcher now uses the supplied complete WALLORA artwork, including the orange emblem and WALLORA wordmark, in the adaptive icon safe area. Native Android wallet discovery uses the same `WalloraNativeMWA` bridge contract consumed by the deployed wallet-discovery script.
