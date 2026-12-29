@@ -1780,10 +1780,23 @@ async function walletStandardBoot(){
   const mod=await import('https://esm.sh/@wallet-standard/app@1.1.0');
   if(!mod||typeof mod.getWallets!=='function')throw new Error('Wallet Standard registry unavailable');
   window.WALLORA_WALLETS=mod.getWallets();
-  /* Official Solana Mobile Wallet Adapter. On supported Android browsers and
-     Solana Mobile shells this registers compatible on-device wallets (including
-     Jupiter Mobile) in the same Wallet Standard registry. It is optional:
-     injected/desktop wallets must still work if MWA is unavailable. */
+  /* Seeker Connect is Solana Mobile's current Seeker-native Wallet Standard
+     integration. It uses the official relay transport and avoids relying on
+     the WebView's local-WebSocket MWA path. Other wallet providers remain enabled. */
+  if(!window.WALLORA_SEEKER_REGISTERED){
+   try{
+    const seeker=await import('https://esm.sh/@solana-mobile/seeker-connect-wallet-standard@0.3.0');
+    if(typeof seeker.registerSeekerConnect==='function'){
+     seeker.registerSeekerConnect({
+      identity:{name:'WALLORA',uri:location.origin,icon:'/wallora-icon.svg'},
+      relayDomain:'relay.solanamobile.com',
+      chain:'solana:mainnet'
+     });
+     window.WALLORA_SEEKER_REGISTERED=true;
+    }
+   }catch(e){console.warn('WALLORA Seeker Connect unavailable',e)}
+  }
+  /* Keep standard MWA available as a fallback for other compatible wallets. */
   if(!window.WALLORA_MWA_REGISTERED){
    try{
     const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile');
@@ -2031,7 +2044,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{name:String(p.displayName||S.prof.name||FB.user&&FB.user.displayName||'WALLORA user').slice(0,30),bio:String(p.bio||S.prof.bio||'').slice(0,300),username:String(p.username||''),avatarUrl:String(p.avatarUrl||S.prof.avatarUrl||FB.user&&FB.user.photoURL||''),bannerUrl:String(p.bannerUrl||S.prof.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function prepareProfileMediaFile(file,kind){
  try{
   const bitmap=await createImageBitmap(file);
