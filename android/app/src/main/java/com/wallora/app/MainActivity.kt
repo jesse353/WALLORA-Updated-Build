@@ -25,17 +25,22 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.lifecycle.lifecycleScope
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.messaging.FirebaseMessaging
-import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
-import com.solana.mobilewalletadapter.clientlib.ConnectionIdentity
-import com.solana.mobilewalletadapter.clientlib.MobileWalletAdapter
-import com.solana.mobilewalletadapter.clientlib.Solana
-import com.solana.mobilewalletadapter.clientlib.TransactionResult
+import com.solana.mobilewalletadapter.clientlib.protocol.MobileWalletAdapterClient
+import com.solana.mobilewalletadapter.clientlib.scenario.LocalAssociationIntentCreator
+import com.solana.mobilewalletadapter.clientlib.scenario.LocalAssociationScenario
+import com.solana.mobilewalletadapter.clientlib.scenario.Scenario
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.URI
+import java.math.BigInteger
+import java.util.concurrent.TimeUnit
 
 class MainActivity : ComponentActivity() {
     companion object {
@@ -44,22 +49,12 @@ class MainActivity : ComponentActivity() {
         fun deliverFcmToken(token: String) {
             active?.runOnUiThread { active?.pushTokenToWeb(token) }
         }
+        private const val MWA_PREFS = "wallora_native_mwa"
     }
 
     private lateinit var webView: WebView
-    private lateinit var mwaActivityResultSender: ActivityResultSender
-    private val mobileWalletAdapter: MobileWalletAdapter by lazy {
-        MobileWalletAdapter(
-            connectionIdentity = ConnectionIdentity(
-                identityUri = Uri.parse("https://wallorawall.com"),
-                iconUri = Uri.parse("https://wallorawall.com/wallora-icon.svg"),
-                identityName = "WALLORA"
-            )
-        ).apply {
-            // This is the production WALLORA network. The SDK defaults to devnet.
-            blockchain = Solana.Mainnet
-        }
-    }
+    private val mwaLauncher: ActivityResultLauncher<Intent> =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
     private val allowedHost: String by lazy { URI(BuildConfig.WALLORA_URL).host ?: "" }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,8 +66,6 @@ class MainActivity : ComponentActivity() {
         }
 
         active = this
-        // Register the Activity Result sender during onCreate, before the Activity is started.
-        mwaActivityResultSender = ActivityResultSender(this)
         webView = WebView(this)
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
@@ -82,7 +75,7 @@ class MainActivity : ComponentActivity() {
         webView.webChromeClient = WebChromeClient()
         webView.addJavascriptInterface(WallpaperBridge(), "WalloraWallpaper")
         webView.addJavascriptInterface(NativeGoogleAuthBridge(), "WalloraGoogleAuth")
-        webView.addJavascriptInterface(NativeWalletBridge(), "WalloraMobileWallet")
+        webView.addJavascriptInterface(NativeWalletBridge(), "WalloraNativeMWA")
         webView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
@@ -227,63 +220,92 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun walletIdentityUri() = Uri.parse(BuildConfig.WALLORA_URL)
+    private fun walletIconUri() = Uri.parse("https://wallorawall.com/favicon.ico")
+
+    private suspend fun <T> withWalletSession(action: (MobileWalletAdapterClient) -> T): T =
+        withContext(Dispatchers.IO) {
+            val scenario = LocalAssociationScenario(Scenario.DEFAULT_CLIENT_TIMEOUT_MS)
+            try {
+                val associationIntent = LocalAssociationIntentCreator.createAssociationIntent(
+                    null, scenario.port, scenario.session
+                )
+                withContext(Dispatchers.Main) { mwaLauncher.launch(associationIntent) }
+                val client = scenario.start().get(60, TimeUnit.SECONDS)
+                action(client)
+            } finally {
+                try { scenario.close().get(2, TimeUnit.SECONDS) } catch (_: Exception) { }
+            }
+        }
+
+    private fun connectNativeWallet(callbackId: String) {
+        lifecycleScope.launch {
+            try {
+                if (!LocalAssociationIntentCreator.isWalletEndpointAvailable(packageManager)) {
+                    throw IllegalStateException("No compatible Solana Mobile wallet was detected on this device.")
+                }
+                val address = withWalletSession { client ->
+                    val result = client.authorize(
+                        walletIdentityUri(), walletIconUri(), "WALLORA",
+                        "solana:mainnet", null, null, null, null
+                    ).get(60, TimeUnit.SECONDS)
+                    val account = result.accounts.firstOrNull()
+                        ?: throw IllegalStateException("The wallet did not return an authorized account.")
+                    getSharedPreferences(MWA_PREFS, MODE_PRIVATE).edit()
+                        .putString("auth_token", result.authToken)
+                        .putString("public_key", Base64.encodeToString(account.publicKey, Base64.NO_WRAP))
+                        .apply()
+                    encodeBase58(account.publicKey)
+                }
+                sendNativeWalletResult(callbackId, true, address)
+            } catch (e: Exception) {
+                sendNativeWalletResult(callbackId, false, e.message ?: "Wallet connection failed.")
+            }
+        }
+    }
+
+    private fun signNativeWalletMessage(callbackId: String, messageBase64: String) {
+        lifecycleScope.launch {
+            try {
+                val prefs = getSharedPreferences(MWA_PREFS, MODE_PRIVATE)
+                val authToken = prefs.getString("auth_token", null)
+                    ?: throw IllegalStateException("Connect your wallet again before signing.")
+                val publicKeyBase64 = prefs.getString("public_key", null)
+                    ?: throw IllegalStateException("No connected wallet account was found.")
+                val publicKey = Base64.decode(publicKeyBase64, Base64.DEFAULT)
+                val message = Base64.decode(messageBase64, Base64.DEFAULT)
+                val signature = withWalletSession { client ->
+                    client.reauthorize(walletIdentityUri(), walletIconUri(), "WALLORA", authToken)
+                        .get(60, TimeUnit.SECONDS)
+                    client.signMessagesDetached(arrayOf(message), arrayOf(publicKey))
+                        .get(60, TimeUnit.SECONDS).messages.first().signatures.first()
+                }
+                sendNativeWalletResult(callbackId, true, Base64.encodeToString(signature, Base64.NO_WRAP))
+            } catch (e: Exception) {
+                sendNativeWalletResult(callbackId, false, e.message ?: "Wallet message signing failed.")
+            }
+        }
+    }
+
     inner class NativeWalletBridge {
         @JavascriptInterface
-        fun hasCompatibleWallet(): Boolean {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("solana-wallet://v1/associate/local"))
-                .addCategory(Intent.CATEGORY_BROWSABLE)
-            return packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY).isNotEmpty()
+        fun isWalletAvailable(): Boolean =
+            LocalAssociationIntentCreator.isWalletEndpointAvailable(packageManager)
+
+        @JavascriptInterface
+        fun connectWallet(callbackId: String) {
+            runOnUiThread { connectNativeWallet(callbackId) }
         }
 
         @JavascriptInterface
-        fun connect(callbackId: String) {
-            lifecycleScope.launch {
-                try {
-                    val result = mobileWalletAdapter.transact(mwaActivityResultSender) { authResult ->
-                        val account = authResult.accounts.firstOrNull()
-                            ?: throw IllegalStateException("The wallet did not share a Solana account.")
-                        encodeBase58(account.publicKey)
-                    }
-                    when (result) {
-                        is TransactionResult.Success -> sendNativeWalletResult(callbackId, true, result.payload)
-                        is TransactionResult.NoWalletFound -> sendNativeWalletResult(callbackId, false, result.message)
-                        is TransactionResult.Failure -> sendNativeWalletResult(
-                            callbackId, false, result.message.ifBlank { "The wallet connection failed." }
-                        )
-                    }
-                } catch (e: Exception) {
-                    sendNativeWalletResult(callbackId, false, e.message ?: "The wallet connection failed.")
-                }
-            }
+        fun signMessage(callbackId: String, messageBase64: String) {
+            runOnUiThread { signNativeWalletMessage(callbackId, messageBase64) }
         }
 
         @JavascriptInterface
-        fun signMessage(callbackId: String, message: String) {
-            lifecycleScope.launch {
-                try {
-                    val result = mobileWalletAdapter.transact(mwaActivityResultSender) { authResult ->
-                        val account = authResult.accounts.firstOrNull()
-                            ?: throw IllegalStateException("The wallet account is no longer authorized.")
-                        val signed = signMessagesDetached(
-                            arrayOf(message.toByteArray(Charsets.UTF_8)),
-                            arrayOf(account.publicKey)
-                        )
-                        signed.messages.firstOrNull()?.signatures?.firstOrNull()
-                            ?: throw IllegalStateException("The wallet did not return a message signature.")
-                    }
-                    when (result) {
-                        is TransactionResult.Success -> sendNativeWalletResult(
-                            callbackId, true, Base64.encodeToString(result.payload, Base64.NO_WRAP)
-                        )
-                        is TransactionResult.NoWalletFound -> sendNativeWalletResult(callbackId, false, result.message)
-                        is TransactionResult.Failure -> sendNativeWalletResult(
-                            callbackId, false, result.message.ifBlank { "Message signing failed." }
-                        )
-                    }
-                } catch (e: Exception) {
-                    sendNativeWalletResult(callbackId, false, e.message ?: "Message signing failed.")
-                }
-            }
+        fun disconnectWallet(callbackId: String) {
+            getSharedPreferences(MWA_PREFS, MODE_PRIVATE).edit().clear().apply()
+            sendNativeWalletResult(callbackId, true, "OK")
         }
     }
 
