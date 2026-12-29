@@ -370,6 +370,40 @@ export default {
       });
     }
 
+    // Synthetic IQ route is preview-only and backed by isolated Worker/DO storage.
+    if (url.pathname.startsWith("/api/__test/iq/")) {
+      if (!env.WALLORA_IQ_TEST_API) return json(503, { error: "iq_test_service_unavailable" });
+      if (!String(request.headers.get("authorization") || "").startsWith("Bearer ")) return json(401, { error: "signed_out" });
+      const requestOrigin = request.headers.get("origin");
+      if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
+      const target = new URL(request.url);
+      target.pathname = target.pathname.replace(/^\/api\/__test/, "/api");
+      if (target.pathname === "/api/iq/health") target.pathname = "/health";
+      const headers = new Headers(request.headers);
+      headers.set("origin", "https://wallora-iq-preview.walloraapp.workers.dev");
+      return env.WALLORA_IQ_TEST_API.fetch(new Request(target.toString(), {
+        method: request.method,
+        headers,
+        body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body
+      }));
+    }
+
+    // WALLORA IQ ranked API — routed through a preview-only service binding.
+    if (url.pathname === "/api/iq" || url.pathname.startsWith("/api/iq/")) {
+      if (!env.WALLORA_IQ_API) return json(503, { error: "iq_service_unavailable" });
+      // This route is same-origin only. Preserve the isolated API preview origin gate across this trusted service hop.
+      const requestOrigin = request.headers.get("origin");
+      if (requestOrigin && requestOrigin !== url.origin) return json(403, { error: "origin_not_allowed" });
+      const upstreamHeaders = new Headers(request.headers);
+      upstreamHeaders.set("origin", env.WALLORA_IQ_UPSTREAM_ORIGIN || url.origin);
+      const upstreamUrl = new URL(request.url);
+      if (upstreamUrl.pathname === "/api/iq/health") upstreamUrl.pathname = "/health";
+      return env.WALLORA_IQ_API.fetch(new Request(upstreamUrl.toString(), {
+        method: request.method, headers: upstreamHeaders,
+        body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body
+      }));
+    }
+
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
       return json(404, { error: "This WALLORA API route is not available on this release." });
     }

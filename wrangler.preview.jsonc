@@ -16,4 +16,7 @@
       "bucket_name": "wallora-preview-storage"
     }
   ]
+  ,"services": [
+    { "binding": "WALLORA_IQ_API", "service": "wallora-iq-ranked-api-preview" }
+  ]
 }

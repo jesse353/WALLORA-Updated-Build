@@ -6,7 +6,8 @@
   "triggers": { "crons": ["*/5 * * * *"] },
   "workers_dev": true,
   "vars": {
-    "WALLORA_ALLOWED_MEDIA_ORIGINS": "https://wallorawall.com"
+    "WALLORA_ALLOWED_MEDIA_ORIGINS": "https://wallorawall.com",
+    "WALLORA_IQ_UPSTREAM_ORIGIN": "https://wallorawall.com"
   },
   "assets": {
     "directory": ".",
@@ -20,4 +21,11 @@
       "bucket_name": "wallora-storage",
       "preview_bucket_name": "wallora-preview-storage"
     }
-  ]}
+  ],
+  "services": [
+    {
+      "binding": "WALLORA_IQ_API",
+      "service": "wallora-iq-ranked-api"
+    }
+  ]
+}

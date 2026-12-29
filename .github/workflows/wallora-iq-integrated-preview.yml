@@ -1,0 +1,153 @@
+name: WALLORA IQ integrated preview
+
+on:
+  push:
+    branches:
+      - feat/wallora-iq-integration
+      - feat/wallora-iq-living-original
+      - feat/wallora-iq-dynamic-integrated-preview
+    paths:
+      - "index.html"
+      - "wallora-iq.js"
+      - "wallora-iq.css"
+      - "src/**"
+      - "previews/iq-backend/**"
+      - "wrangler.iq-preview.jsonc"
+      - ".github/workflows/wallora-iq-integrated-preview.yml"
+  pull_request:
+    branches:
+      - cloudflare/mainline-migration
+    paths:
+      - "index.html"
+      - "wallora-iq.js"
+      - "wallora-iq.css"
+      - "src/**"
+      - "wrangler.iq-preview.jsonc"
+      - ".github/workflows/wallora-iq-integrated-preview.yml"
+  workflow_dispatch:
+
+# Keep PR validation independent. Serialize every run that can deploy to the
+# shared preview Workers so two deployments cannot overwrite each other.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('wallora-iq-pr-{0}', github.event.pull_request.number) || 'wallora-iq-preview-deploy' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate integrated IQ and Worker JavaScript
+        run: |
+          node --check wallora-iq.js
+          for file in src/*.js wallora-push.js wallora-events.js wallora-daily.js wallora-wallets.js firebase-messaging-sw.js; do node --check "$file"; done
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
+          scripts.forEach((match, i) => fs.writeFileSync('/tmp/wallora-inline-' + i + '.js', match[1]));
+          NODE
+          for file in /tmp/wallora-inline-*.js; do node --check "$file"; done
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-iq-backend-dry-run --config previews/iq-backend/wrangler.production.jsonc
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-main-dry-run --config wrangler.jsonc
+      - name: Deploy isolated dynamic IQ backend and run bounded provider smoke test
+        # Pull request runs validate only; a second deploy would overwrite the push deploy.
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKEND_URL: https://wallora-iq-ranked-api-preview.walloraapp.workers.dev
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          # Keep deployment and authenticated smoke call in one shell so the exact
+          # per-run token is reused without writing it to a GitHub output.
+          SMOKE_TOKEN=$(printf '%s' "${GITHUB_RUN_ID}:${GITHUB_RUN_ATTEMPT}:${GITHUB_SHA}" | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $NF}')
+          echo "::add-mask::$SMOKE_TOKEN"
+          npx --yes wrangler@4.177.0 deploy --config previews/iq-backend/wrangler.preview.jsonc --var "IQ_SMOKE_TOKEN:$SMOKE_TOKEN"
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${HEAD_COMMIT_MESSAGE:-}" == *"[provider-smoke]"* ]]; then
+            # Read the exact deployed preview-only token from Worker settings;
+            # never print it or write it to a repository file.
+            SMOKE_TOKEN=$(curl --fail --silent --show-error \
+              --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/wallora-iq-ranked-api-preview/settings" \
+              | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const x=JSON.parse(s);const b=(x.result?.bindings||[]).find(v=>v.name==="IQ_SMOKE_TOKEN");if(!x.success||!b?.text)process.exit(2);process.stdout.write(b.text);});')
+            echo "::add-mask::$SMOKE_TOKEN"
+            # Cloudflare edge propagation can briefly serve the prior Worker
+            # version. Retry only the no-provider-call token-mismatch response.
+            for attempt in 1 2 3 4 5 6; do
+              status=$(curl --silent --show-error --write-out '%{http_code}' \
+                --header "x-iq-smoke: $SMOKE_TOKEN" \
+                "$BACKEND_URL/diagnostics/smoke/providers" \
+                -o /tmp/iq-provider-smoke.json)
+              if [[ "$status" != "404" ]]; then break; fi
+              if ! node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-provider-smoke.json","utf8")); process.exit(d.diagnostic?.tokenMatches===false?0:1);'; then break; fi
+              sleep 3
+            done
+            echo "Provider smoke HTTP status: $status"
+            cat /tmp/iq-provider-smoke.json
+            node -e 'const r=JSON.parse(require("fs").readFileSync("/tmp/iq-provider-smoke.json","utf8")); const c=r.modelCalls||[]; const gen=c.filter(x=>x.stage==="generation"&&x.ok); const rev=c.filter(x=>x.stage==="review"&&x.ok); const blind=c.filter(x=>x.stage==="blind_answer"&&x.ok); const sum=a=>a.reduce((n,x)=>n+(Number(x.itemCount)||0),0); const allowed=["gemini-3.8-flash","gemini-3.5-flash-lite","gemini-3.1-flash-lite"]; console.log(JSON.stringify({previewOnly:r.previewOnly,persisted:r.persisted,providers:r.providers,ok:r.ok,accepted:r.accepted,verifiedCount:r.verifiedCount,verificationCounts:r.verificationCounts,candidatesGenerated:r.candidatesGenerated,geminiModels:[...new Set(gen.map(x=>x.model))],modelCalls:c.map(x=>({stage:x.stage,model:x.model,ok:x.ok,error:x.error,detail:x.detail,itemCount:x.itemCount})),totals:{generated:sum(gen),reviewed:sum(rev),blindSolved:sum(blind)},elapsedMs:r.elapsedMs})); if(r.previewOnly!==true||r.persisted!==false||r.ok!==true||r.accepted<20||r.verifiedCount!==r.accepted||r.verificationCounts?.blindSolved<r.accepted||r.verificationCounts?.reviewed<r.verificationCounts?.blindSolved||sum(gen)<20||!gen.length||gen.some(x=>!allowed.includes(x.model))||!rev.length||rev.some(x=>x.model!=="openai/gpt-oss-20b")||!blind.length||blind.some(x=>x.model!=="openai/gpt-oss-20b")) process.exit(1);'
+          fi
+      - name: Deploy isolated integrated preview
+        # Pull request runs validate only; a second deploy would overwrite the push deploy.
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy --config wrangler.iq-preview.jsonc
+      - name: Verify preview shell and same-origin IQ route
+        # Pull request runs validate only; a second deploy would overwrite the push deploy.
+        if: github.event_name != 'pull_request'
+        env:
+          BASE_URL: https://wallora-iq-integrated-preview.walloraapp.workers.dev
+        run: |
+          set -euo pipefail
+          for path in / /api/_cloudflare-health; do
+            code=$(curl -sS -o /tmp/body -w '%{http_code}' "$BASE_URL$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+          # A fresh deploy can take a short while to reach every edge.
+          for attempt in 1 2 3 4 5 6; do
+            curl -fsS "$BASE_URL/" -o /tmp/iq-shell.html
+            grep -q '/wallora-iq.js?v=9' /tmp/iq-shell.html && break
+            sleep 5
+          done
+          grep -q '/wallora-iq.js?v=9' /tmp/iq-shell.html
+          test "$(grep -o 'wallora-iq.js?v=[0-9]*' /tmp/iq-shell.html | wc -l)" -eq 1
+          curl -fsS "$BASE_URL/wallora-iq.js?v=9" -o /tmp/iq-ui.js
+          grep -q 'function livingEntry()' /tmp/iq-ui.js
+          grep -q 'Preparing 20 fresh questions' /tmp/iq-ui.js
+          echo "Integrated IQ UI asset -> loaded and current"
+          readiness_code=$(curl -sS -o /tmp/iq-readiness.json -w '%{http_code}' "$BASE_URL/api/iq/health")
+          echo "Ranked readiness route -> $readiness_code"
+          test "$readiness_code" = "200"
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-readiness.json","utf8")); console.log("Dynamic readiness:", JSON.stringify({ready:d.ready,dynamicGeneration:d.dynamicGeneration,requiredPerLevel:d.requiredPerLevel,firebaseCredentialReady:d.firebaseCredentialCheck?.ready,blockers:d.blockers})); if(d.ready!==true || d.dynamicGeneration!==true || d.requiredPerLevel!==0 || d.firebaseCredentialCheck?.ready!==true) process.exit(1);'
+          source_code=$(curl -sS -o /tmp/iq-sources.json -w '%{http_code}' https://wallora-iq-ranked-api-preview.walloraapp.workers.dev/diagnostics/sources)
+          echo "Live curated-source retrieval -> $source_code"
+          test "$source_code" = "200"
+          node -e 'const d=JSON.parse(require("fs").readFileSync("/tmp/iq-sources.json","utf8")); console.log("Source probe:", JSON.stringify({checked:d.checked,reachable:d.reachable,sources:d.sources?.map(s=>s.title)})); if(d.previewOnly!==true || d.ok!==true || Number(d.reachable)<4) process.exit(1);'
+          test_readiness_code=$(curl -sS -o /tmp/iq-test-readiness.json -w '%{http_code}' -H "Authorization: Bearer readiness-probe" "$BASE_URL/api/__test/iq/health")
+          echo "Synthetic readiness route -> $test_readiness_code"
+          test "$test_readiness_code" = "200"
+          grep -q '"testMode":true' /tmp/iq-test-readiness.json
+          code=$(curl -sS -o /tmp/iq-auth.json -w '%{http_code}' "$BASE_URL/api/iq/leaderboard?scope=global")
+          echo "Unauthenticated IQ route -> $code"
+          test "$code" = "401"
+          grep -q "signed_out" /tmp/iq-auth.json
+          test_code=$(curl -sS -o /tmp/iq-test-auth.json -w "%{http_code}" "$BASE_URL/api/__test/iq/leaderboard?scope=global")
+          echo "Unauthenticated synthetic IQ route -> $test_code"
+          cat /tmp/iq-test-auth.json
+          test "$test_code" = "401"
+          grep -q "signed_out" /tmp/iq-test-auth.json
+          invalid_code=$(curl -sS -o /tmp/iq-test-invalid.json -w "%{http_code}" -H "Authorization: Bearer invalid.token.value" "$BASE_URL/api/__test/iq/leaderboard?scope=global")
+          echo "Invalid-token synthetic IQ route -> $invalid_code"
+          test "$invalid_code" = "403"
+          grep -q "invalid_token" /tmp/iq-test-invalid.json

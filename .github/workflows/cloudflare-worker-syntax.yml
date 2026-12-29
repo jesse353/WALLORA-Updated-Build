@@ -17,3 +17,7 @@ jobs:
       - name: Check Worker modules
         run: |
           for file in src/*.js wallora-push.js wallora-events.js wallora-daily.js wallora-wallets.js firebase-messaging-sw.js; do node --check "$file"; done
+      - name: Dry-run production Worker configs without deploying
+        run: |
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-iq-backend-dry-run --config previews/iq-backend/wrangler.production.jsonc
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir /tmp/wallora-main-dry-run --config wrangler.jsonc

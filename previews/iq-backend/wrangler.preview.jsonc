@@ -1,0 +1,46 @@
+{
+  "name": "wallora-iq-ranked-api-preview",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-13",
+  "workers_dev": true,
+  "previews": {},
+  "vars": {
+    "IQ_DYNAMIC_GENERATION": "true",
+    "IQ_PREVIEW_MODE": "true",
+    "IQ_PREVIEW_DIAGNOSTICS": "true",
+    "IQ_DYNAMIC_BANK_OBJECT_KEY": "generated-bank-preview.json",
+    "IQ_BANK_OBJECT_KEY": "approved-bank-preview.json",
+    "IQ_BANK_VERSION": "dynamic-preview-v1"
+  },
+  "r2_buckets": [
+    {
+      "binding": "IQ_BANK",
+      "bucket_name": "wallora-iq-test-bank"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "IQ_ALLOCATOR",
+        "class_name": "IQAllocator"
+      },
+      {
+        "name": "IQ_CORE",
+        "class_name": "IQCore"
+      }
+    ]
+  },
+  "exports": {
+    "IQAllocator": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    },
+    "IQCore": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "observability": {
+    "enabled": true
+  }
+}

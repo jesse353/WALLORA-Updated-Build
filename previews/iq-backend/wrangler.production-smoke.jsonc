@@ -1,0 +1,37 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "wallora-iq-ranked-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-13",
+  "workers_dev": true,
+  "vars": {
+    "IQ_ENVIRONMENT": "production",
+    "IQ_PREVIEW_MODE": "false",
+    "IQ_DYNAMIC_GENERATION": "true",
+    "IQ_DYNAMIC_BANK_OBJECT_KEY": "generated-bank-production.json",
+    "IQ_BANK_OBJECT_KEY": "approved-bank-production.json",
+    "IQ_BANK_VERSION": "dynamic-production-v1",
+    "ALLOWED_ORIGINS": "https://wallorawall.com"
+  },
+  "r2_buckets": [
+    {
+      "binding": "IQ_BANK",
+      "bucket_name": "wallora-iq-production-bank"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "IQ_ALLOCATOR", "class_name": "IQAllocator" },
+      { "name": "IQ_CORE", "class_name": "IQCore" }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["IQAllocator", "IQCore"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
