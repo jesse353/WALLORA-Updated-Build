@@ -1780,10 +1780,23 @@ async function walletStandardBoot(){
   const mod=await import('https://esm.sh/@wallet-standard/app@1.1.0');
   if(!mod||typeof mod.getWallets!=='function')throw new Error('Wallet Standard registry unavailable');
   window.WALLORA_WALLETS=mod.getWallets();
-  /* Official Solana Mobile Wallet Adapter. On supported Android browsers and
-     Solana Mobile shells this registers compatible on-device wallets (including
-     Jupiter Mobile) in the same Wallet Standard registry. It is optional:
-     injected/desktop wallets must still work if MWA is unavailable. */
+  /* Seeker Connect is Solana Mobile's current Seeker-native Wallet Standard
+     integration. It uses the official relay transport and avoids relying on
+     the WebView's local-WebSocket MWA path. Other wallet providers remain enabled. */
+  if(!window.WALLORA_SEEKER_REGISTERED){
+   try{
+    const seeker=await import('https://esm.sh/@solana-mobile/seeker-connect-wallet-standard@0.3.0');
+    if(typeof seeker.registerSeekerConnect==='function'){
+     seeker.registerSeekerConnect({
+      identity:{name:'WALLORA',uri:location.origin,icon:'/wallora-icon.svg'},
+      relayDomain:'relay.solanamobile.com',
+      chain:'solana:mainnet'
+     });
+     window.WALLORA_SEEKER_REGISTERED=true;
+    }
+   }catch(e){console.warn('WALLORA Seeker Connect unavailable',e)}
+  }
+  /* Keep standard MWA available as a fallback for other compatible wallets. */
   if(!window.WALLORA_MWA_REGISTERED){
    try{
     const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile');
@@ -1802,9 +1815,44 @@ async function walletStandardBoot(){
   return window.WALLORA_WALLETS;
  }catch(e){console.warn('WALLORA Wallet Standard discovery unavailable',e);return null}
 }
+const WALLORA_NATIVE_WALLET_PENDING=new Map();
+let WALLORA_NATIVE_WALLET_SEQUENCE=0;
+function walloraNativeWalletCall(method,...args){
+ return new Promise((resolve,reject)=>{
+  const id='mwa_'+Date.now().toString(36)+'_'+(++WALLORA_NATIVE_WALLET_SEQUENCE);
+  WALLORA_NATIVE_WALLET_PENDING.set(id,{resolve,reject});
+  try{window.WalloraMobileWallet[method](id,...args)}
+  catch(e){WALLORA_NATIVE_WALLET_PENDING.delete(id);reject(e instanceof Error?e:new Error(String(e)));return}
+  setTimeout(()=>{
+   const pending=WALLORA_NATIVE_WALLET_PENDING.get(id);
+   if(pending){WALLORA_NATIVE_WALLET_PENDING.delete(id);pending.reject(new Error('The wallet did not respond. Please try again.'))}
+  },120000);
+ });
+}
+window.WalloraNativeWalletResult=function(id,success,value){
+ const pending=WALLORA_NATIVE_WALLET_PENDING.get(String(id));
+ if(!pending)return;
+ WALLORA_NATIVE_WALLET_PENDING.delete(String(id));
+ if(success)pending.resolve(value);
+ else pending.reject(new Error(String(value||'Wallet request failed.')));
+};
 function walletOptions(){
  const out=[],seen=new Set();
  const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
+ // Native Android builds use Solana Mobile's Kotlin MWA client. This bridge is
+ // required inside WALLORA's WebView; browser-only MWA discovery is not enough.
+ if(window.WalloraMobileWallet&&typeof window.WalloraMobileWallet.connect==='function'&&
+    typeof window.WalloraMobileWallet.hasCompatibleWallet==='function'&&window.WalloraMobileWallet.hasCompatibleWallet()){
+  add('Mobile Wallet Adapter',
+   async()=>walloraNativeWalletCall('connect'),
+   async()=>{},
+   'mwa',
+   async message=>{
+    const encoded=await walloraNativeWalletCall('signMessage',message);
+    return Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   });
+ }
+
  [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Jupiter',window.jupiter&&(window.jupiter.solana||window.jupiter)],['Coinbase',window.coinbaseSolana],['Trust Wallet',window.trustwallet&&window.trustwallet.solana],['Brave Wallet',window.braveSolana],['OKX',window.okxwallet&&window.okxwallet.solana],['Bitget',window.bitkeep&&window.bitkeep.solana],['Backpack',window.xnft&&window.xnft.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{
   if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()},'injected',async message=>{
    if(typeof p.signMessage!=='function')throw new Error('This wallet does not support message signing');
@@ -2031,7 +2079,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;let p={};const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(snap.exists())p=snap.data()||{};let account={};try{const userSnap=await tmo(sdk.getDoc(sdk.doc(db,'users',uid)));if(userSnap.exists())account=userSnap.data()||{}}catch(e){console.warn('[WALLORA profile fallback] Account profile read unavailable',String(e&&e.code||e&&e.message||'unknown'))}const authUser=FB.user&&FB.user.uid===uid?FB.user:null;S.prof=Object.assign({},S.prof,{name:String(p.displayName||account.name||S.prof.name||authUser&&authUser.displayName||'WALLORA user').slice(0,30),bio:String(p.bio||account.bio||S.prof.bio||'').slice(0,300),username:String(p.username||S.prof.username||''),avatarUrl:String(p.avatarUrl||account.avatarUrl||account.photoURL||S.prof.avatarUrl||authUser&&authUser.photoURL||''),bannerUrl:String(p.bannerUrl||account.bannerUrl||S.prof.bannerUrl||''),creatorEnabled:typeof p.creatorEnabled==='boolean'?p.creatorEnabled:!!S.prof.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function prepareProfileMediaFile(file,kind){
  try{
   const bitmap=await createImageBitmap(file);
@@ -2080,7 +2128,7 @@ async function fbSavePublicProfile(files={}){
  try{existing=await tmo(sdk.getDoc(profRef),15000);prior=existing.exists()?(existing.data()||{}):{}}
  catch(e){throw new Error('Firestore public-profile read failed: '+String(e&&e.code||e&&e.message||e||'unknown error'))}
  try{
-  await tmo(sdk.runTransaction(db,async tx=>{const oldName=String(prior.username||'').toLowerCase(),newRef=username?sdk.doc(db,'usernames',username):null;let newSnap=null;if(newRef)newSnap=await tx.get(newRef);if(newSnap&&newSnap.exists()&&newSnap.data().uid!==uid)throw new Error('That username is already taken.');if(oldName&&oldName!==username){const oldRef=sdk.doc(db,'usernames',oldName),oldSnap=await tx.get(oldRef);if(oldSnap.exists()&&oldSnap.data().uid===uid)tx.delete(oldRef)}if(newRef)tx.set(newRef,{uid,username,updatedAt:sdk.serverTimestamp()});tx.set(profRef,{uid,displayName:String(S.prof.name||'').slice(0,30),username,bio:String(S.prof.bio||'').slice(0,60),avatarUrl:avatarUrl||prior.avatarUrl||'',bannerUrl:bannerUrl||prior.bannerUrl||'',creatorEnabled:!!S.prof.creatorEnabled,createdAt:prior.createdAt||sdk.serverTimestamp(),updatedAt:sdk.serverTimestamp()},{merge:true})}),20000);
+  await tmo(sdk.runTransaction(db,async tx=>{const oldName=String(prior.username||'').toLowerCase(),newRef=username?sdk.doc(db,'usernames',username):null;let newSnap=null;if(newRef)newSnap=await tx.get(newRef);if(newSnap&&newSnap.exists()&&newSnap.data().uid!==uid)throw new Error('That username is already taken.');if(oldName&&oldName!==username){const oldRef=sdk.doc(db,'usernames',oldName),oldSnap=await tx.get(oldRef);if(oldSnap.exists()&&oldSnap.data().uid===uid)tx.delete(oldRef)}if(newRef)tx.set(newRef,{uid,username,updatedAt:sdk.serverTimestamp()});tx.set(profRef,{uid,displayName:String(S.prof.name||'').slice(0,30),username,bio:String(S.prof.bio||'').slice(0,300),avatarUrl:avatarUrl||prior.avatarUrl||'',bannerUrl:bannerUrl||prior.bannerUrl||'',creatorEnabled:!!S.prof.creatorEnabled,createdAt:prior.createdAt||sdk.serverTimestamp(),updatedAt:sdk.serverTimestamp()},{merge:true})}),20000);
  }catch(e){throw new Error('Firestore public-profile write failed: '+String(e&&e.code||e&&e.message||e||'unknown error'))}
  S.prof.avatarUrl=avatarUrl||prior.avatarUrl||'';S.prof.bannerUrl=bannerUrl||prior.bannerUrl||'';S.prof.creatorEnabled=!!S.prof.creatorEnabled;return true;
 }
@@ -2131,7 +2179,22 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   FB.hold=false;fbOnAuth(FB.auth.currentUser||FB.held||c.user)}finally{FB.hold=false}
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
-async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
+async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';
+  /* Android WALLORA uses native Credential Manager, then exchanges the ID token
+     through this same Firebase Web SDK session so profiles and sync stay unified. */
+  if(window.WalloraGoogleAuth&&typeof window.WalloraGoogleAuth.signIn==='function'){
+    const idToken=await new Promise((resolve,reject)=>{
+      const callbackId='google_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+      window.WalloraNativeGoogleCallbacks=window.WalloraNativeGoogleCallbacks||{};
+      const timer=setTimeout(()=>{delete window.WalloraNativeGoogleCallbacks[callbackId];reject(new Error('Google sign-in timed out. Please try again.'))},120000);
+      window.WalloraNativeGoogleCallbacks[callbackId]=(ok,value)=>{clearTimeout(timer);delete window.WalloraNativeGoogleCallbacks[callbackId];if(ok)resolve(value);else reject(new Error(value||'Google sign-in failed.'))};
+      window.WalloraNativeGoogleResult=(id,ok,value)=>{const cb=window.WalloraNativeGoogleCallbacks&&window.WalloraNativeGoogleCallbacks[id];if(cb)cb(ok,value)};
+      try{window.WalloraGoogleAuth.signIn(callbackId)}catch(e){clearTimeout(timer);delete window.WalloraNativeGoogleCallbacks[callbackId];reject(e)}
+    });
+    await sdk.signInWithCredential(FB.auth,sdk.GoogleAuthProvider.credential(idToken));
+    return;
+  }
+  const pr=new sdk.GoogleAuthProvider();
   let redirectStorage=false;
   try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
   /* iOS Safari and installed web-app browsers are more reliable with a full-page
