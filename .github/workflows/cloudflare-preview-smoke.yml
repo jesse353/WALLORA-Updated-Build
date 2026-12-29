@@ -1,5 +1,9 @@
 name: Cloudflare preview smoke
 
+concurrency:
+  group: wallora-cloudflare-preview-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches:
@@ -148,6 +152,11 @@ jobs:
           grep -q 'data-a="testPush"' index.html
           curl --fail --silent --show-error "$BASE_URL/wallora-events.js" -o events.js
           grep -q 'setInterval(()=>{if(!document.hidden)refresh(false)},MAX_AGE)' events.js
+          grep -q 'Add to Calendar' events.js
+          grep -q 'Reminder set' events.js
+          grep -q 'data-event-calendar' events.js
+          grep -q 'id="solana-events"' index.html
+          node -e "const x=require('./events-data.json'); if(!Array.isArray(x.events) || x.events.length<1) process.exit(1); console.log('Verified upcoming calendar events:',x.events.length)"
           curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market.js
           grep -q 'type=chart' market.js
           curl --fail --silent --show-error "$BASE_URL/firebase-messaging-sw.js" -o messaging-sw.js
@@ -169,6 +178,14 @@ jobs:
             node -e "const x=require('./market-data.json'); const m=Array.isArray(x)?x[0]:null; console.log(JSON.stringify({source:'CoinGecko',price:m?.current_price,change24h:m?.price_change_percentage_24h,marketCap:m?.market_cap,volume24h:m?.total_volume,updatedAt:m?.last_updated})); if(!m || !(m.current_price>0) || !Number.isFinite(m.price_change_percentage_24h) || !(m.market_cap>0) || !(m.total_volume>0) || !m.last_updated) process.exit(1)"
             curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart" -o chart-data.json
             node -e "const x=require('./chart-data.json'); const p=x.prices||[]; console.log(JSON.stringify({chartPoints:p.length,first:p[0]?.[0],last:p.at(-1)?.[0]})); if(!Array.isArray(p) || p.length<24 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
+            curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart&days=1" -o chart-24h.json
+            node -e "const x=require('./chart-24h.json'); const p=x.prices||[]; const span=p.length>1?p.at(-1)[0]-p[0][0]:0; console.log(JSON.stringify({chart24hPoints:p.length,spanHours:Math.round(span/3600000)})); if(!Array.isArray(p) || p.length<2 || span>36*3600000 || span<8*3600000) process.exit(1)"
+            curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market-ui.js
+            grep -q 'data-cg-range="1"' market-ui.js
+            grep -q 'data-cg-range="7"' market-ui.js
+            echo "Checking featured Pokémon cards and sealed products."
+            curl --fail --silent --show-error "$BASE_URL/api/pokemon-market?kind=featured" -o pokemon-market.json
+            node -e "const x=require('./pokemon-market.json'); const a=Array.isArray(x.items)?x.items:[]; const cards=a.filter(v=>v.type==='card'),sealed=a.filter(v=>v.type==='sealed'); console.log(JSON.stringify({featuredCards:cards.length,sealedProducts:sealed.length,sealedUnavailable:x.sealedUnavailable,sealedError:x.sealedError})); if(cards.length<1 || sealed.length<4 || x.sealedUnavailable) process.exit(1)"
           else
             echo "Staging CoinGecko endpoint must return HTTP 200 now that its secret is configured."
             cat market-data.json
