@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="512" android:viewportHeight="512">
-    <path android:fillColor="#FF9B45" android:pathData="M142,113 C241,68 334,102 402,217 C325,185 261,195 195,268 C160,229 141,177 142,113 Z"/>
-    <path android:fillColor="#D99A55" android:pathData="M371,238 C349,342 269,400 142,397 C219,355 253,303 266,228 C314,216 351,220 371,238 Z"/>
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <!-- Official WALLORA two-part wing mark, traced from the supplied logo. -->
+    <path
+        android:fillColor="#E96C27"
+        android:pathData="M142,149 C180,135 228,132 261,151 C285,166 294,194 300,224 C274,201 247,184 219,176 C204,172 190,172 179,177 C165,184 170,213 184,256 C156,237 143,198 142,149 Z"/>
+    <path
+        android:fillColor="#FF9140"
+        android:pathData="M142,149 C180,135 228,132 261,151 C279,163 290,182 297,211 C273,189 245,174 216,170 C188,165 164,174 142,187 Z"/>
+    <path
+        android:fillColor="#B96A32"
+        android:pathData="M369,212 C354,239 332,263 307,279 C283,294 255,297 230,291 C270,267 301,237 326,216 C341,211 356,210 369,212 Z"/>
+    <path
+        android:fillColor="#D18A4A"
+        android:pathData="M369,212 C350,237 326,258 299,273 C279,284 256,290 237,291 C275,269 306,238 326,216 C342,212 356,210 369,212 Z"/>
 </vector>
