@@ -1815,9 +1815,44 @@ async function walletStandardBoot(){
   return window.WALLORA_WALLETS;
  }catch(e){console.warn('WALLORA Wallet Standard discovery unavailable',e);return null}
 }
+const WALLORA_NATIVE_WALLET_PENDING=new Map();
+let WALLORA_NATIVE_WALLET_SEQUENCE=0;
+function walloraNativeWalletCall(method,...args){
+ return new Promise((resolve,reject)=>{
+  const id='mwa_'+Date.now().toString(36)+'_'+(++WALLORA_NATIVE_WALLET_SEQUENCE);
+  WALLORA_NATIVE_WALLET_PENDING.set(id,{resolve,reject});
+  try{window.WalloraMobileWallet[method](id,...args)}
+  catch(e){WALLORA_NATIVE_WALLET_PENDING.delete(id);reject(e instanceof Error?e:new Error(String(e)));return}
+  setTimeout(()=>{
+   const pending=WALLORA_NATIVE_WALLET_PENDING.get(id);
+   if(pending){WALLORA_NATIVE_WALLET_PENDING.delete(id);pending.reject(new Error('The wallet did not respond. Please try again.'))}
+  },120000);
+ });
+}
+window.WalloraNativeWalletResult=function(id,success,value){
+ const pending=WALLORA_NATIVE_WALLET_PENDING.get(String(id));
+ if(!pending)return;
+ WALLORA_NATIVE_WALLET_PENDING.delete(String(id));
+ if(success)pending.resolve(value);
+ else pending.reject(new Error(String(value||'Wallet request failed.')));
+};
 function walletOptions(){
  const out=[],seen=new Set();
  const add=(name,connect,disconnect,kind='injected',signMessage=null)=>{const key=String(name||'Solana wallet').toLowerCase();if(seen.has(key))return;seen.add(key);out.push({name:name||'Solana wallet',connect,disconnect,kind,signMessage})};
+ // Native Android builds use Solana Mobile's Kotlin MWA client. This bridge is
+ // required inside WALLORA's WebView; browser-only MWA discovery is not enough.
+ if(window.WalloraMobileWallet&&typeof window.WalloraMobileWallet.connect==='function'&&
+    typeof window.WalloraMobileWallet.hasCompatibleWallet==='function'&&window.WalloraMobileWallet.hasCompatibleWallet()){
+  add('Mobile Wallet Adapter',
+   async()=>walloraNativeWalletCall('connect'),
+   async()=>{},
+   'mwa',
+   async message=>{
+    const encoded=await walloraNativeWalletCall('signMessage',message);
+    return Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   });
+ }
+
  [['Phantom',window.phantom&&window.phantom.solana],['Solflare',window.solflare],['Backpack',window.backpack&&window.backpack.solana],['Jupiter',window.jupiter&&(window.jupiter.solana||window.jupiter)],['Coinbase',window.coinbaseSolana],['Trust Wallet',window.trustwallet&&window.trustwallet.solana],['Brave Wallet',window.braveSolana],['OKX',window.okxwallet&&window.okxwallet.solana],['Bitget',window.bitkeep&&window.bitkeep.solana],['Backpack',window.xnft&&window.xnft.solana],['Solana wallet',window.solana]].forEach(([name,p])=>{
   if(p&&typeof p.connect==='function')add(name,async()=>{const r=await p.connect();return String((r&&r.publicKey)||p.publicKey||'')},async()=>{if(typeof p.disconnect==='function')await p.disconnect()},'injected',async message=>{
    if(typeof p.signMessage!=='function')throw new Error('This wallet does not support message signing');
