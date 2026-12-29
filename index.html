@@ -2064,7 +2064,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){/* A missing public card is not permission to publish stale local/demo profile values. */return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{name:String(p.displayName||S.prof.name||'').slice(0,60),bio:String(p.bio||S.prof.bio||'').slice(0,300),username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){/* Do not preserve the shipped sample identity when this account has no public card. */if(S.prof.name==='Ava Morgan')S.prof.name=String(FB.user&&FB.user.uid===uid?FB.user.displayName||'':'').slice(0,60);return true}const p=snap.data()||{},sampleName='Ava Morgan',sampleBio='Wallpaper explorer · Creator · Nature lover',publicName=String(p.displayName||'').trim(),authName=String(FB.user&&FB.user.uid===uid?FB.user.displayName||'':'').trim();S.prof=Object.assign({},S.prof,{name:String(publicName&&publicName!==sampleName?publicName:(authName!==sampleName?authName:S.prof.name===sampleName?'':S.prof.name)||'').slice(0,60),bio:String(p.bio===sampleBio?'':p.bio||S.prof.bio||'').slice(0,300),username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function prepareProfileMediaFile(file,kind){
  try{
   const bitmap=await createImageBitmap(file);
@@ -2322,7 +2322,20 @@ async function fbPull(uid){
  const parts=await Promise.all(col.docs.map(async d=>{raw.cols[d.id]=d.data();const it=await tmo(sdk.getDocs(sdk.collection(db,'users',uid,'collections',d.id,'items')));return [d,it]}));
  parts.forEach(([d,it])=>{const rows=it.docs.map(x=>{raw.items[d.id+'/'+x.id]=x.data();return [x.id,+x.data().pos||0]});rows.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1));cols[d.id]={n:String(d.data().name||''),items:rows.map(r=>r[0])}});
  const u=raw.user||{};
- return {exists:!!raw.user,raw,snap:{saved:savedRows,designs:designRows,favs:favRows.map(r=>r[0]),cols,prof:{name:String(u.name||''),bio:String(u.bio||''),av:+u.av||0},interests:Array.isArray(u.interests)?u.interests.map(String):[],onboarded:!!u.onboarded,skipped:0}}}
+ /* The public profile is the canonical source for a member's displayed identity.
+    The users/{uid} document is also used for library sync and may contain an old
+    prototype/demo name. Do not let that stale value overwrite the public profile. */
+ let publicProfile=null;
+ try{const ps=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(ps.exists())publicProfile=ps.data()||{}}catch(e){console.warn('[WALLORA profile sync] Public profile could not be read',String(e&&e.code||e&&e.message||'unknown'))}
+ const demoName='Ava Morgan',demoBio='Wallpaper explorer · Creator · Nature lover';
+ const publicName=String(publicProfile&&publicProfile.displayName||'').trim();
+ const storedName=String(u.name||'').trim();
+ const authName=String(FB.user&&FB.user.uid===uid?FB.user.displayName||'':'').trim();
+ const resolvedName=(publicName&&publicName!==demoName)?publicName:(storedName&&storedName!==demoName?storedName:(authName!==demoName?authName:''));
+ const publicBio=String(publicProfile&&publicProfile.bio||'').trim();
+ const storedBio=String(u.bio||'').trim();
+ const resolvedBio=publicProfile?(publicBio===demoBio?'':publicBio):(storedBio===demoBio?'':storedBio);
+ return {exists:!!raw.user,raw,snap:{saved:savedRows,designs:designRows,favs:favRows.map(r=>r[0]),cols,prof:{name:resolvedName,bio:resolvedBio,av:+u.av||0},interests:Array.isArray(u.interests)?u.interests.map(String):[],onboarded:!!u.onboarded,skipped:0}}}
 async function fbPush(uid,ops,M,raw,exists){
  const sdk=FB.sdk,db=FB.db,ref=(...p)=>sdk.doc(db,'users',uid,...p),ts=()=>sdk.serverTimestamp(),W=[];
  for(const o of ops){
