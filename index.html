@@ -2064,7 +2064,7 @@ async function fbRestoreMemoryProfile(uid){
   return false;
  }
 }
-async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
+async function fbLoadPublicProfile(uid){try{const sdk=FB.sdk,db=FB.db;if(!sdk||!db||!uid)return false;const snap=await tmo(sdk.getDoc(sdk.doc(db,'publicProfiles',uid)));if(!snap.exists()){if(FB.memoryOnly)return true;await fbSavePublicProfile();return true}const p=snap.data()||{};S.prof=Object.assign({},S.prof,{name:String(p.displayName||S.prof.name||'').slice(0,60),bio:String(p.bio||S.prof.bio||'').slice(0,300),username:String(p.username||''),avatarUrl:String(p.avatarUrl||''),bannerUrl:String(p.bannerUrl||''),creatorEnabled:!!p.creatorEnabled});if(typeof publishWalloraProfile==='function')publishWalloraProfile();return true}catch(e){console.warn('[WALLORA public profile] Could not load',String(e&&e.code||e&&e.message||'unknown'));return false}}
 async function prepareProfileMediaFile(file,kind){
  try{
   const bitmap=await createImageBitmap(file);
@@ -2148,7 +2148,7 @@ function fbOnAuth(u){
   if(first||inAuth){if(FB.msg){toast(FB.msg);FB.msg=''}const quiet=!g;
    /* Wait for the cloud profile before deciding whether onboarding is complete.
       Without this, returning users briefly look like new users on a fresh tab. */
-   if(!FB.memoryOnly){fbSyncRun().finally(async()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid){await fbLoadPublicProfile(uid);if(FB.user&&FB.user.uid===uid){nextGate(quiet);if(!quiet)render()}}})}
+   if(!FB.memoryOnly){fbSyncRun().finally(async()=>{if(FB.user&&FB.user.uid===uid&&NS==='fb.'+uid){await fbLoadPublicProfile(uid);if(FB.user&&FB.user.uid===uid){nextGate(quiet);if(!quiet||!$('#gate'))render()}}})}
    else{fbRestoreMemoryProfile(uid).finally(async()=>{if(FB.user&&FB.user.uid===uid){await fbLoadPublicProfile(uid);nextGate(quiet);if(!quiet)render()}})}}
   if(typeof fbSyncStart==='function'&&!FB.memoryOnly)fbSyncStart();return}
  /* signed out */
@@ -2165,6 +2165,8 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
+  /* Always ask which Google identity to use; never silently reuse the last account. */
+  pr.setCustomParameters({prompt:'select_account'});
   let redirectStorage=false;
   try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
   /* iOS Safari and installed web-app browsers are more reliable with a full-page
@@ -2172,7 +2174,8 @@ async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await f
      OAuth helper first-party during the redirect round trip. */
   const ua=String(navigator.userAgent||'');
   const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(isIOS){
+  const isAndroidWebView=/Android/i.test(ua)&&/;\s*wv\)/i.test(ua);
+  if(isIOS||isAndroidWebView){
     if(!redirectStorage)throw new Error('Safari is blocking session storage needed to complete Google sign-in. Allow website data for wallorawall.com and try again.');
     try{sessionStorage.setItem('wallora.fbredir','1')}catch(e){}
     await sdk.signInWithRedirect(FB.auth,pr);
