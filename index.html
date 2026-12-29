@@ -1034,7 +1034,7 @@ const KEY0='wallora.v1',META_K='wallora.meta.v1';
 /* Production must never silently fall back to device-only prototype accounts.
    Keep the public Firebase web config available even if the external config script
    is blocked, stale, or fails to load in an Android WebView. */
-const WALLORA_PRODUCTION_HOST=/^(www\\.)?wallorawall\\.com$/i.test(String(location.hostname||''));
+const WALLORA_PRODUCTION_HOST=/^(www\.)?wallorawall\.com$/i.test(String(location.hostname||''));
 const WALLORA_FIREBASE_DEFAULT={
  apiKey:'AIzaSyDh47nP5KzUVPN8QTkcMIi1SwBy8wX2NdU',
  authDomain:String(location.hostname||'wallorawall.com'),
