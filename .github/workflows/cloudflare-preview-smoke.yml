@@ -159,6 +159,10 @@ jobs:
           node -e "const x=require('./events-data.json'); if(!Array.isArray(x.events) || x.events.length<1) process.exit(1); console.log('Verified upcoming calendar events:',x.events.length)"
           curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market.js
           grep -q 'type=chart' market.js
+          grep -q 'data-cg-range="1"' market.js
+          grep -q 'data-cg-range="7"' market.js
+          grep -q 'Add to Calendar' events.js
+          grep -q 'Reminder set' events.js
           curl --fail --silent --show-error "$BASE_URL/firebase-messaging-sw.js" -o messaging-sw.js
           grep -q 'onBackgroundMessage' messaging-sw.js
           curl --fail --silent --show-error "$BASE_URL/wallora-notification.svg" -o notification-icon.svg
@@ -179,6 +183,8 @@ jobs:
             curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart" -o chart-data.json
             node -e "const x=require('./chart-data.json'); const p=x.prices||[]; console.log(JSON.stringify({chartPoints:p.length,first:p[0]?.[0],last:p.at(-1)?.[0]})); if(!Array.isArray(p) || p.length<24 || p.at(-1)[0]-p[0][0]<5*86400000) process.exit(1)"
             curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart&days=1" -o chart-24h.json
+            node -e "const x=require('./chart-24h.json'); const p=x.prices||[]; const span=p.length?p.at(-1)[0]-p[0][0]:0; console.log(JSON.stringify({chart24hPoints:p.length,spanHours:span/3600000})); if(!Array.isArray(p) || p.length<12 || span<20*3600000 || span>26*3600000) process.exit(1)"
+            curl --fail --silent --show-error "$BASE_URL/api/coingecko?type=chart&days=1" -o chart-24h.json
             node -e "const x=require('./chart-24h.json'); const p=x.prices||[]; const span=p.length>1?p.at(-1)[0]-p[0][0]:0; console.log(JSON.stringify({chart24hPoints:p.length,spanHours:Math.round(span/3600000)})); if(!Array.isArray(p) || p.length<2 || span>36*3600000 || span<8*3600000) process.exit(1)"
             curl --fail --silent --show-error "$BASE_URL/wallora-market.js" -o market-ui.js
             grep -q 'data-cg-range="1"' market-ui.js
@@ -195,6 +201,8 @@ jobs:
           echo "Checking official Solana Foundation event feed."
           curl --fail --silent --show-error "$BASE_URL/api/solana-events" -o events-data.json
           node -e "const x=require('./events-data.json'); console.log(JSON.stringify({source:x.source,checkedAt:x.checkedAt,count:x.count,sample:(x.events||[]).slice(0,3).map(e=>({title:e.title,startAt:e.startAt,url:e.url,source:e.source}))})); if(!x.success || !String(x.source||'').startsWith('https://luma.com/calendar/') || !x.checkedAt || !Array.isArray(x.events) || x.events.some(e=>!e.title || e.source!=='Solana Foundation · Luma')) process.exit(1)"
+          curl --fail --silent --show-error "$BASE_URL/api/pokemon-market?kind=featured" -o pokemon-market.json
+          node -e "const x=require('./pokemon-market.json'); const items=Array.isArray(x.items)?x.items:[]; const sealed=items.filter(p=>p.type==='sealed'); console.log(JSON.stringify({featuredItems:items.length,sealedCount:sealed.length,sample:sealed.slice(0,4).map(p=>({name:p.name,price:p.price,image:!!p.image}))})); if(sealed.length<4 || sealed.some(p=>!p.name || !p.image || !(Number(p.price)>0))) process.exit(1)"
 
           echo "Checking staging push configuration."
           node -e "const x=require('./health.json'); console.log(JSON.stringify({pushConfigured:x.pushConfigured,apiMode:x.apiMode})); if(!x.ok || !String(x.apiMode||'').includes('cloudflare-event-reminders')) process.exit(1)"
