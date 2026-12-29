@@ -2164,9 +2164,35 @@ async function fbSignup(n,e,p){return fbOnce('#fsu button[type=submit]',async()=
   FB.hold=false;fbOnAuth(FB.auth.currentUser||FB.held||c.user)}finally{FB.hold=false}
   }catch(x){FB.msg='';gerr(fbMsg(x))}})}
 async function fbSignin(e,p){return fbOnce('#fsi button[type=submit]',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in';await sdk.signInWithEmailAndPassword(FB.auth,e,p)}catch(x){FB.msg='';gerr(fbMsg(x))}})}
+const WALLORA_GOOGLE_NATIVE_PENDING=new Map();
+let WALLORA_GOOGLE_NATIVE_SEQ=0;
+window.WalloraGoogleNativeResult=(id,ok,value)=>{
+ const pending=WALLORA_GOOGLE_NATIVE_PENDING.get(String(id));
+ if(!pending)return;
+ WALLORA_GOOGLE_NATIVE_PENDING.delete(String(id));
+ if(ok)pending.resolve(String(value||''));
+ else pending.reject(new Error(String(value||'Google sign-in could not be completed.')));
+};
+function walloraGoogleNativeSignIn(){
+ return new Promise((resolve,reject)=>{
+  const id='wallora-google-'+(++WALLORA_GOOGLE_NATIVE_SEQ)+'-'+Date.now();
+  WALLORA_GOOGLE_NATIVE_PENDING.set(id,{resolve,reject});
+  try{window.WalloraGoogleAuth.signIn(id)}
+  catch(error){WALLORA_GOOGLE_NATIVE_PENDING.delete(id);reject(error)}
+ });
+}
 async function fbGoogle(){return fbOnce('#ggbtn',async()=>{try{const sdk=await fbEnsure();FB.msg='Signed in with Google';const pr=new sdk.GoogleAuthProvider();
   /* Web and Android WebView: always ask which Google identity to use; never silently reuse the last account. */
   pr.setCustomParameters({prompt:'select_account'});
+  /* The Android app uses Credential Manager in the native shell. The returned
+     Google ID token is exchanged by Firebase JS so the WebView gets the same
+     Firebase session as the website. */
+  if(window.WalloraGoogleAuth&&typeof window.WalloraGoogleAuth.signIn==='function'){
+    const idToken=await walloraGoogleNativeSignIn();
+    const credential=sdk.GoogleAuthProvider.credential(idToken);
+    await sdk.signInWithCredential(FB.auth,credential);
+    return;
+  }
   let redirectStorage=false;
   try{const k='wallora.fb.redirect.probe';sessionStorage.setItem(k,'1');redirectStorage=sessionStorage.getItem(k)==='1';sessionStorage.removeItem(k)}catch(e){}
   /* iOS Safari and installed web-app browsers are more reliable with a full-page
