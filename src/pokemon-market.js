@@ -238,7 +238,7 @@ export async function handlePokemonMarket(request, env) {
         items: [...cards, ...sealed],
         cardsSetupRequired: !key,
         sealedUnavailable,
-        sealedError: sealedUnavailable ? "Sealed products are temporarily unavailable. Please try again shortly." : "",
+        sealedError: sealedUnavailable ? String(sealedResult.reason && sealedResult.reason.message || "Sealed-product feed unavailable.").slice(0,180) : "",
         updatedAt: new Date().toISOString(),
         refresh: "about every 2 hours",
         sources: ["PkmnPrices", "TCGdex", "Worth the Rip"],
