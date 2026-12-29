@@ -100,8 +100,8 @@ async function fetchSealedProducts() {
   // Worth the Rip publishes the EV snapshot and a companion sealed-price feed.
   // The companion feed carries TCGplayer product URLs, which provide stable image IDs.
   const [snapshotResponse, pricesResponse] = await Promise.all([
-    fetch("https://worththerip.com/ev-snapshot.json", { headers: { Accept: "application/json" } }),
-    fetch("https://worththerip.com/sealed-prices.json", { headers: { Accept: "application/json" } })
+    fetch("https://worththerip.com/ev-snapshot.json", { headers: { Accept: "application/json", "User-Agent": "WALLORA/1.0 (+https://wallorawall.com)" } }),
+    fetch("https://worththerip.com/sealed-prices.json", { headers: { Accept: "application/json", "User-Agent": "WALLORA/1.0 (+https://wallorawall.com)" } })
   ]);
   if (!snapshotResponse.ok) throw new Error("Worth the Rip sealed-product feed is unavailable.");
   if (!pricesResponse.ok) throw new Error("Worth the Rip sealed-product image links are unavailable.");
