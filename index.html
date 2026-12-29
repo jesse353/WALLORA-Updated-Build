@@ -2567,7 +2567,7 @@ async function doSignup(){const n=$('#suN').value.trim(),e=$('#suE').value.trim(
   store.del(SBKEY);if(enterAccount())return;toast('Account created on this device');nextGate()}catch(x){gerr(x.message||'Something went wrong.')}}
 async function doSignin(){const e=$('#siE').value.trim().toLowerCase(),p=$('#siP').value;if(!okEmail(e)||!p)return gerr('Enter your email and password.');
  if(FB.on)return fbSignin(e,p);if(SB.on)return sbSignin(e,p);
- if(WALLORA_PRODUCTION_HOST)return gerr('Secure account sign-in is temporarily unavailable. Please refresh WALLORA and try again. Your existing account and saved content have not been changed.');
+ if(WALLORA_DEPLOYED_HOST)return gerr('Secure account sign-in is temporarily unavailable. Please refresh WALLORA and try again. Your existing account and saved content have not been changed.');
  if(Date.now()<AUTH.lock)return gerr('Too many attempts. Try again in '+Math.ceil((AUTH.lock-Date.now())/1000)+' seconds.');
  const a=AUTH.accounts.find(x=>x.email===e);let ok=false;try{ok=!!a&&(await hashPw(p,a.salt))===a.hash}catch(x){return gerr(x.message)}
  if(!ok){AUTH.fails++;if(AUTH.fails>=5){AUTH.lock=Date.now()+30000;AUTH.fails=0;return gerr('Too many attempts. Wait 30 seconds and try again.')}return gerr('That email and password do not match a local account.')}
