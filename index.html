@@ -1147,7 +1147,7 @@ function rHome12(){const c=curDisp(),ch=todayCh(),jn=!!S.joined[dayKey()];
  <div class="tiles">${st.map(([i,n,l])=>`<div class="tile"><span class="ico">${ic(i,18)}</span><div style="min-width:0"><b>${n}</b><span>${l}</span></div></div>`).join('')}</div>
  <div class="sech"><h2 class="sec">Quick Actions</h2><span class="more">Take action, create, and explore more</span></div>
  <div class="qa">${qa.map(([t,i,n,s,sc,a])=>`<button class="qc" data-a="${a}" data-t="${t}"><div class="wimg sc-${sc}"></div><div class="shade"></div><span class="qi">${ic(i,24)}</span><b>${n}</b><small>${s}</small><span class="ch">${ic('chev',14)}</span></button>`).join('')}</div>
- ${window.WalloraDaily.homeCard()}
+ ${window.WalloraDaily?.homeCard?.()||''}
  <div class="sech"><h2 class="sec">Made for You</h2><button class="more" data-a="go" data-t="explore">Handpicked wallpapers just for you ${ic('chev',13)}</button></div>
  <div class="g3">${forYou().map(w=>wcard(w,'h')).join('')}</div>
  <div class="banner wl"><div class="wimg sc-lonepine"></div><div class="shade"></div><div class="in"><span class="badge">${ic('trophy',26)}</span><div style="min-width:0"><h3>Daily Canvas</h3><p>A new wallpaper challenge every day</p><div class="row" style="align-items:center;justify-content:space-between"><span class="chip" style="cursor:default">${ic('cal',16)}<span style="color:var(--amber)">Today's Challenge:</span> ${esc(ch.n)}</span><button class="btn p" data-a="challenge">${jn?'Joined':'Join Today'} ${ic('chev',16)}</button></div></div></div></div>`+homeExtras()}
@@ -1217,8 +1217,10 @@ function rProfile(){const p=S.prof,ini=p.name.trim().split(/\s+/).map(x=>x[0]).s
 /* ---------- Shell: tabs, render, sheets, toast ---------- */
 const TABS=[['home','Home','home'],['explore','Explore','compass'],['create','Create','wand'],['living','Living','play'],['profile','Profile','user']];
 function tabs(){$('#tabbar').innerHTML=TABS.map(([k,n,i])=>`<button class="tab ${S.tab===k?'on':''}" data-a="go" data-t="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i,22)}<span>${n}</span></button>`).join('')}
-function render(){tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
- document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+S.tab));$('#s-'+S.tab).innerHTML=f[S.tab]();after()}
+function render(){try{tabs();const f={home:rHome,explore:rExplore,create:rCreate,living:rLiving,profile:rProfile};
+ const screen=$('#s-'+S.tab);document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s===screen));screen.innerHTML=f[S.tab]();
+ try{after()}catch(error){console.warn('[WALLORA screen enhancement]',error)}
+ }catch(error){console.error('[WALLORA screen render]',error);const screen=$('#s-'+(S.tab||'home'));if(screen)screen.innerHTML='<div class="msg" role="alert"><b>This WALLORA screen could not load.</b><p>Please refresh and try again.</p></div>'}}
 function publishWalloraProfile(){try{const p=S&&S.prof?S.prof:{};window.WALLORA_PROFILE={name:String(p.name||''),displayName:String(p.name||''),avatarUrl:String(p.avatarUrl||''),photoUrl:String(p.avatarUrl||'')};}catch(e){}}
 function after(){publishWalloraProfile();v13After();pokeAfter();pulseAfter();window.WALLORA_MARKET?.mount();window.WALLORA_EVENTS?.mount();const car=$('#fcar');if(car){car.onscroll=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);document.querySelectorAll('#fdots button').forEach((b,k)=>b.classList.toggle('on',k===i))}}}
 function go(t){closeL();S.tab=t;save();render();window.scrollTo(0,0)}
