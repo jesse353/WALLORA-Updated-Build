@@ -12,6 +12,7 @@ on:
       - "src/**"
       - "index.html"
       - "wallora-push.js"
+      - "wallora-wallets.js"
       - "wallora-events.js"
       - "wallora-market.js"
       - "wallora-daily.js"
