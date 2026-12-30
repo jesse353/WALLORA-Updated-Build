@@ -20,6 +20,8 @@ import android.widget.Toast
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.NoCredentialException
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.CoroutineScope
@@ -109,17 +111,29 @@ class MainActivity : Activity() {
             runOnUiThread {
                 CoroutineScope(Dispatchers.Main).launch {
                     try {
-                        // This is an explicit button tap, so use Google's dedicated
-                        // Sign in with Google flow. Unlike the One Tap-style option,
-                        // it lets the user choose another account or add one.
-                        val option = GetSignInWithGoogleOption.Builder(
-                            getString(R.string.default_web_client_id)
-                        ).build()
+                        // Explicitly show the account picker on every tap. Do not
+                        // auto-select the last Google account for this WALLORA sign-in.
+                        val clientId = getString(R.string.default_web_client_id)
+                        val manager = CredentialManager.create(this@MainActivity)
+                        val option = GetGoogleIdOption.Builder()
+                            .setFilterByAuthorizedAccounts(false)
+                            .setServerClientId(clientId)
+                            .setAutoSelectEnabled(false)
+                            .build()
                         val request = GetCredentialRequest.Builder()
                             .addCredentialOption(option)
                             .build()
-                        val response = CredentialManager.create(this@MainActivity)
-                            .getCredential(this@MainActivity, request)
+                        val response = try {
+                            manager.getCredential(this@MainActivity, request)
+                        } catch (noCredential: NoCredentialException) {
+                            // If the device has no selectable saved credential, retain
+                            // Google's dedicated button flow so a user can add an account.
+                            val fallback = GetSignInWithGoogleOption.Builder(clientId).build()
+                            val fallbackRequest = GetCredentialRequest.Builder()
+                                .addCredentialOption(fallback)
+                                .build()
+                            manager.getCredential(this@MainActivity, fallbackRequest)
+                        }
                         val credential = response.credential
                         if (credential !is CustomCredential ||
                             credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
