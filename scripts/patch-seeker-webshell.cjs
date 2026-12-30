@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const projectDir = path.resolve(process.argv[2] || 'wallora-seeker');
-const sourcePath = path.join(projectDir, 'app/src/main/java/com/solanamobile/webshell/MainActivity.kt');
+const sourcePath = path.join(projectDir, 'app/src/main/java/com/wallora/app/MainActivity.kt');
 const gradlePath = path.join(projectDir, 'app/build.gradle.kts');
 const googleJsonPath = path.resolve('android/app/google-services.json');
 for (const file of [sourcePath, gradlePath, googleJsonPath]) if (!fs.existsSync(file)) throw new Error('Required file missing: ' + file);
@@ -29,7 +29,7 @@ if (!gradle.includes('androidx.credentials:credentials:')) {
 }
 fs.writeFileSync(gradlePath, gradle);
 let kotlin = fs.readFileSync(sourcePath, 'utf8');
-const packageLine = 'package com.solanamobile.webshell';
+const packageLine = 'package com.wallora.app';
 if (!kotlin.includes(packageLine)) throw new Error('Generated Web Shell package name changed.');
 const imports = [
   'import android.app.Activity',
