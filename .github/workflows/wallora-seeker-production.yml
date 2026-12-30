@@ -94,8 +94,8 @@ jobs:
             --url https://wallorawall.com \
             --app-name WALLORA \
             --application-id com.wallora.app \
-            --version-code 5 \
-            --version-name 1.0.2 \
+            --version-code 6 \
+            --version-name 1.0.3 \
             --keystore-path "$RUNNER_TEMP/wallora-signing/wallora-release.jks" \
             --keystore-alias android
 
@@ -115,7 +115,7 @@ jobs:
           test -s "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
           BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK")
-          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='5' versionName='1.0.2'"
+          echo "$BADGING" | grep -q "package: name='com.wallora.app' versionCode='6' versionName='1.0.3'"
           echo "$BADGING" | head -n 1
 
       - name: Back up the encrypted permanent signing keystore
