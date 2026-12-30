@@ -27,7 +27,7 @@ function refresh(){
   try{
     const mwa=await import('https://esm.sh/@solana-mobile/wallet-standard-mobile@0.7.1');
     mwa.registerMwa({
-      appIdentity:{name:'WALLORA',uri:window.location.origin,icon:'favicon.ico'},
+      appIdentity:{name:'WALLORA',uri:window.location.origin,icon:'./apple-touch-icon.png'},
       authorizationCache:mwa.createDefaultAuthorizationCache(),
       chains:['solana:mainnet','solana:devnet'],
       chainSelector:mwa.createDefaultChainSelector(),
