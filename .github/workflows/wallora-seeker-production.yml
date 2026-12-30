@@ -99,6 +99,9 @@ jobs:
             --keystore-path "$RUNNER_TEMP/wallora-signing/wallora-release.jks" \
             --keystore-alias android
 
+      - name: Add WALLORA native Google account picker
+        run: node scripts/patch-seeker-webshell.cjs wallora-seeker
+
       - name: Build signed release APK
         working-directory: wallora-seeker
         env:
